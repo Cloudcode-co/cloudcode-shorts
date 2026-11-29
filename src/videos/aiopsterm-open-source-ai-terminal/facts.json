@@ -1,0 +1,185 @@
+{
+  "topic": "Trải nghiệm aiopsterm: Terminal AI mã nguồn mở quản lý SSH, VPS và Kubernetes thay thế Warp Terminal",
+  "models": [
+    "ag/gemini-3.8-flash",
+    "ag/gemini-3.8-flash-medium",
+    "ag/gpt-oss-120b-medium",
+    "ds/deepseek-v4.1-flash",
+    "ag/gemini-3.8-flash-high",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-11-29",
+  "repos": [
+    {
+      "repo": "TangGee/aiopsterm",
+      "asked": "TangGee/aiopsterm",
+      "name": "aiopsterm",
+      "stars": 306,
+      "description": "AI operations terminal for SSH, files, databases, Kubernetes, and AI workflows — macOS, Windows, Linux.",
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "pushedAt": "2026-11-19T01:20:22Z",
+      "url": "https://github.com/TangGee/aiopsterm",
+      "avatar": "repos/TangGee.png"
+    },
+    {
+      "repo": "jumpserver/jumpserver",
+      "asked": "jumpserver/jumpserver",
+      "name": "JumpServer",
+      "stars": 32061,
+      "description": "JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more.",
+      "license": "GPL-3.0",
+      "language": "Python",
+      "pushedAt": "2026-11-27T10:49:25Z",
+      "url": "https://github.com/jumpserver/jumpserver",
+      "avatar": "repos/jumpserver.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Developers, DevOps engineers, and self-hosters managing Linux VPS, game servers, or Kubernetes clusters looking for an open-source, AI-integrated terminal alternative to Warp.",
+    "angle": "An open-source (Apache-2.0) AI terminal desktop app that lets AI troubleshoot remote VPS and Kubernetes clusters via SSH without installing agents on the remote host, featuring JumpServer sync and MCP integration.",
+    "facts": [
+      {
+        "fact": "aiopsterm is licensed under Apache-2.0 and built using TypeScript.",
+        "quote": "Language: TypeScript; license: Apache-2.0",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "It combines SSH, bastion hosts, terminal splits, host agents, external AI sessions, MCP, databases, and Kubernetes into one desktop workspace.",
+        "quote": "把终端、SSH 与堡垒机、主机 Agent、AI 会话、文件、资产、MCP、数据库 AI 和 Kubernetes 收进同一个桌面工作区。",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "Remote hosts require no agent installation; AI commands run through the bound SSH terminal, even through proxies or jump hosts.",
+        "quote": "远程主机无需安装 Agent，经代理或跳板的主机同样可管理。",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "System-changing operations performed by the AI agent require user approval, and every command remains visible.",
+        "quote": "every command visible, system-changing actions require your approval.",
+        "source": "https://github.com/TangGee/aiopsterm/releases"
+      },
+      {
+        "fact": "It supports asset synchronization directly from JumpServer bastion hosts with double-click connection.",
+        "quote": "支持 JumpServer 堡垒机资产同步，双击主机即可连接。",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "aiopsterm embeds Codex CLI and Classic assistants to execute commands and manipulate files.",
+        "quote": "内嵌 Codex CLI 与 Classic 助手，AI 通过绑定终端执行命令、读写文件",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "It aggregates external AI coding sessions from tools including Codex, Claude Code, OpenCode, and Kimi Code in a unified list with transcripts and desktop notifications.",
+        "quote": "集中接入 Codex、Claude Code、OpenCode、Kimi Code 等外部 AI 编程会话，实时状态与桌面通知，可查看、搜索并修订完整 transcript",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "It provides two-way MCP integration, letting users connect MCP servers and export host SSH, AI sessions, and database access to external agents.",
+        "quote": "既能接入第三方 MCP Server 扩展工具，也能把主机 SSH、托管 AI 会话和数据库只读能力通过 MCP 导出给外部 Agent。",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "Kubernetes management features include kubeconfig import, resource overview, logs, describe, isolated kubectl terminal, and cluster agent command bar.",
+        "quote": "kubeconfig 导入、资源概览、日志与 Describe、隔离的 kubectl 终端，以及集群 Agent 命令栏。",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "Its database management supports MySQL, PostgreSQL, Oracle, SQL Server, and SQLite, with natural language-to-SQL translation, explanation, and optimization.",
+        "quote": "MySQL、PostgreSQL、Oracle、SQL Server、SQLite 等连接管理与 SQL 控制台，DB AI 支持自然语言转 SQL、解释、优化与诊断。",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "Telemetry is anonymous and can be disabled in settings, without collecting terminal content, commands, logs, SSH credentials, or AI dialogues.",
+        "quote": "不包含终端内容、命令、路径、日志、SSH 凭据或 AI 对话内容。",
+        "source": "https://github.com/TangGee/aiopsterm"
+      },
+      {
+        "fact": "The product is currently offered as a free public beta.",
+        "quote": "Free Public Beta",
+        "source": "https://aiopsterm.com/download/"
+      },
+      {
+        "fact": "Version 0.1.4 adds IM terminal remote control via Feishu to create or bind local and SSH terminals, operate interactive Codex, and receive screenshots.",
+        "quote": "通过飞书选择、新建或绑定本机与 SSH 终端，操作交互式 Codex，接收终端输出并查看截图。",
+        "source": "https://github.com/TangGee/aiopsterm/releases"
+      },
+      {
+        "fact": "Offline speech dictation uses a local streaming Zipformer model with CT-Transformer punctuation recovery, while supporting Doubao online recognition.",
+        "quote": "默认本地识别采用 Zipformer 流式模型，停录后通过 CT-Transformer 恢复标点",
+        "source": "https://github.com/TangGee/aiopsterm/releases"
+      },
+      {
+        "fact": "The terminal supports direct font file importing (TTF, OTF, WOFF, WOFF2) and includes built-in Nerd Fonts icon fallback.",
+        "quote": "支持在终端设置中直接导入 TTF、OTF、WOFF、WOFF2 字体文件",
+        "source": "https://github.com/TangGee/aiopsterm/releases"
+      },
+      {
+        "fact": "Wave Terminal is an alternative open-source (Apache-2.0, Go) terminal that supports BYOK API keys (OpenAI, Claude, Gemini) and local models via Ollama and LM Studio without requiring an account.",
+        "quote": "Bring your own API keys for OpenAI, Claude, or Gemini, or run local models via Ollama and LM Studio. No accounts required.",
+        "source": "https://github.com/wavetermdev/waveterm"
+      }
+    ],
+    "install": [
+      "npm ci",
+      "npm run dev",
+      "npm run typecheck",
+      "npm test"
+    ],
+    "caveats": [
+      "The desktop app and bound terminal must remain running continuously for IM gateway remote control to function.",
+      "IM remote control only allows one IM platform active at a time; Telegram and Baidu Infoflow lack live bot verification in v0.1.4.",
+      "The software is in early public beta (v0.1.4) and ongoing rapid development.",
+      "macOS prebuilt binary packages are currently provided only for Apple Silicon (arm64 DMG and ZIP)."
+    ],
+    "gaps": [
+      "How users configure their own LLM API keys (BYOK) or local models (e.g., Ollama) inside aiopsterm, and what AI provider costs or limits apply.",
+      "Whether aiopsterm provides native Vietnamese localization or documentation beyond Chinese and English.",
+      "Direct performance benchmarks and memory usage comparisons against Warp Terminal."
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-11-29:\n\n## TangGee/aiopsterm (https://github.com/TangGee/aiopsterm)\nDescription: AI operations terminal for SSH, files, databases, Kubernetes, and AI workflows — macOS, Windows, Linux.\nHomepage: https://aiopsterm.com\nLanguage: TypeScript; license: Apache-2.0; created 2026-08-10; last push 2026-11-19\nLatest release: v0.1.4 (2026-11-19)\nREADME (start):\n# aiopsterm\n\n中文 | [English](README.en.md)\n\n**为人和 AI 打造的运维终端**：把终端、SSH 与堡垒机、主机 Agent、AI 会话、文件、资产、MCP、数据库 AI 和 Kubernetes 收进同一个桌面工作区。\n\n[官网](https://aiopsterm.com/zh-cn/) · [下载](https://aiopsterm.com/zh-cn/download/) · [文档](https://aiopsterm.com/zh-cn/docs) · [GitHub Releases](https://github.com/TangGee/aiopsterm/releases)\n\n[](https://github.com/TangGee/aiopsterm/releases)\n[](LICENSE)\n[](https://github.com/TangGee/aiopsterm/actions/workflows/ci.yml)\n[](https://aiopsterm.com/zh-cn/download/)\n[](https://discord.gg/jbWEjKCm8w)\n\n## 功能特性\n\n- **多标签终端工作区** — 本地与远程终端共享标签、左右/上下分屏、拖拽合并、搜索与多终端广播，内置 `aio`、`aiossh` 等控制命令。\n- **SSH 与堡垒机** — 密钥与 SSH Agent 认证、标准跳板与 relay-shell，支持 JumpServer 堡垒机资产同步，双击主机即可连接。\n- **主机 Agent** — 内嵌 Codex CLI 与 Classic 助手，AI 通过绑定终端执行命令、读写文件；远程主机无需安装 Agent，经代理或跳板的主机同样可管理。\n- **AI 会话管理** — 集中接入 Codex、Claude Code、OpenCode、Kimi Code 等外部 AI 编程会话，实时状态与桌面通知，可查看、搜索并修订完整 transcript，审查项目文件变更。\n- **MCP 双向集成** — 既能接入第三方 MCP Server 扩展工具，也能把主机 SSH、托管 AI 会话和数据库只读能力通过 MCP 导出给外部 Agent。\n- **Kubernetes 运维** — kubeconfig 导入、资源概览、日志与 Describe、隔离的 kubectl 终端，以及集群 Agent 命令栏。\n- **数据库与 DB AI** — MySQL、PostgreSQL、Oracle、SQL Server、SQLite 等连接管理与 SQL 控制台，DB AI 支持自然语言转 SQL、解释、优化与诊断。\n- **安全与隐私** — 全平台安装包签名发布并附带 SHA-256 校验和，macOS 经 Apple 签名与公证；遥测匿名且可关闭，不采集终端内容、SSH 凭据或 AI 对话。\n\n## 界面预览\n\n**终端分屏与主机资源**\n\n**Kubernetes 资源与 AI 命令**\n\n**数据库工作区与 DB AI**\n\n## 下载\n\n- 官网下载页：[aiopsterm.com/zh-cn/download](https://aiopsterm.com/zh-cn/download/)（macOS / Windows / Linux）\n- GitHub Releases：[github.com/TangGee/aiopsterm/releases](https://github.com/TangGee/aiopsterm/releases)\n\n每个正式安装包均签名发布并附带 SHA-256 校验和，下载后可比对校验；macOS 安装包（DMG/ZIP）经 Apple 签名与公证，可直接通过 Gatekeeper 检查。\n\n## 文档\n\n完整文档随桌面安装包一起提供，也可以从[官网文档索引](https://aiopsterm.com/zh-cn/docs)或 GitHub 阅读：\n\n- [使用文档索引](docs/usage/index.md)\n- [安装与运行时依赖说明](docs/usage/installation.md)\n- [双语场景化使用指南](docs/usage/best-practices/index.md)\n- [产品总览与快速上手](docs/usage/best-practices/zh-CN/01-getting-started.md)\n- [终端与主工作区](docs/usage/best-practices/zh-CN/02-terminal-workspace.md)\n- [主机 Agent](docs/usage/best-practices/zh-CN/03-host-agent.md)\n- [Agents 产品会话](docs/usage/best-practices/zh-CN/04-agents-product-sessions.md)\n- [AI 会话管理](docs/usage/best-practices/zh-CN/05-ai-sessions.md)\n- [快捷命令与宏](docs/usage/best-practices/zh-CN/06-quick-commands.md)\n- [快捷键与内置命令参考](docs/usage/best-practices/zh-CN/07-shortcuts.md)\n- [Kubernetes](docs/usage/best-practices/zh-CN/14-kubernetes.md)\n- [数据库与 DB AI](docs/usage/best-practices/zh-CN/15-database.md)\n- [故障排查](docs/usage/best-practices/zh-CN/17-troubleshooting.md)\n\n## 从源码构建\n\n```bash\nnpm ci\nnpm run dev\nnpm run typecheck\nnpm test\n```\n\n平台构建和发布审计见[开发命令](docs/usage/development-commands.md)与[技术开发说明](docs/technical/development.md)，参与贡献请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。\n\n## 隐私\n\n匿名遥测默认开启，可在设置中关闭。遥测仅用于版本、平台、架构、启动和功能使用统计；不包含终端内容、命令、路径、日志、SSH 凭据或 AI 对话内容。\n\n## 社区与支持\n\n- 普通问题请提交 [GitHub Issues](https://github.com/TangGee/aiopsterm/issues)。\n- 邮件支持：support@aiopsterm.com。\n- 安全漏洞请按 [SECURITY.md](SECURITY.md) 中的流程报告。\n\n## License\n\naiopsterm 自有代码采用 [Apache License 2.0](LICENSE)；第三方归因见 [NOTICE](NOTICE)，第三方依赖许可见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。\n\n## wavetermdev/waveterm (https://github.com/wavetermdev/waveterm)\nDescription: An open-source, AI-integrated, cross-platform terminal for seamless workflows\nHomepage: https://www.waveterm.dev\nLanguage: Go; license: Apache-2.0; created 2022-06-08; last push 2026-11-24\nLatest release: v0.14.5 (2026-04-16)\nREADME (start):\n# Wave Terminal\n\n[English](README.md) | [한국어](README.ko.md) | [繁體中文](README.zh-TW.md)\n\n[](https://app.fossa.com/projects/git%2Bgithub.com%2Fwavetermdev%2Fwaveterm?ref=badge_shield)\n\nWave is an open-source, AI-integrated terminal for macOS, Linux, and Windows. It works with any AI model. Bring your own API keys for OpenAI, Claude, or Gemini, or run local models via Ollama and LM Studio. No accounts required.\n\nWave also supports durable SSH sessions that survive network interruptions and restarts, with automatic reconnection. Edit remote files with a built-in graphical editor and preview files inline without leaving the terminal.\n\n## Key Features\n\n- Wave AI - Context-aware terminal assistant that reads your terminal output, analyzes widgets, and performs file operations\n- Durable SSH Sessions - Remote terminal sessions survive connection interruptions, network changes, and Wave restarts with automatic reconnection\n- Flexible drag & drop interface to organize terminal blocks, editors, web browsers, and AI assistants\n- Built-in editor for editing remote files with syntax highlighting and modern editor features\n- Rich file preview system for remote files (markdown, images, video, PDFs, CSVs, directories)\n- Quick full-screen toggle for any block - expand terminals, editors, and previews for better visibility, then instantly return to multi-block view\n- AI chat widget with support for multiple models (OpenAI, Claude, Azure, Perplexity, Ollama)\n- Command Blocks for isolating and monitoring individual commands\n- One-click remote connections with full terminal and file system access\n- Secure secret storage using native system backends - store API keys and credentials locally, access them across SSH sessions\n- Rich customization including tab themes, terminal styles, and background images\n- Powerful `wsh` command system for managing your workspace from the CLI and sharing data between terminal sessions\n- Connected file management with `wsh file` - seamlessly copy and sync files between local and remote SSH hosts\n\n## Wave AI\n\nWave AI is your context-aware terminal assistant with access to your workspace:\n\n- **Terminal Context**: Reads terminal output and scrollback for debugging and analysis\n- **File Operations**: Read, write, and edit files with automatic backups and user approval\n- **CLI Integration**: Use `wsh ai` to pipe output or attach files directly from the command line\n- **BYOK Support**: Bring your own API keys for OpenAI, Claude, Gemini, Azure, and other providers\n- **Local Models**: Run local models with Ollama, LM Studio, and other OpenAI-compatible providers\n- **Free Beta**: Included AI credits while we refine the experience\n- **Coming Soon**: Command execution (with approval)\n\nLearn more in our [Wave AI documentation](https://docs.waveterm.dev/waveai) and [Wave AI Modes documentation](https://docs.waveterm.dev/waveai-modes).\n\n## Installation\n\nWave Terminal works on macOS, Linux, and Windows.\n\nPlatform-specific installation instructions can be found [here](https://docs.waveterm.dev/gettingstarted).\n\nYou can also install Wave Terminal directly from: [www.waveterm.dev/download](https://www.waveterm.dev/download).\n\n### Minimum requirements\n\nWave Terminal runs on the following platforms:\n\n- macOS 11 or later (arm64, x64)\n- Windows 10 1809 or later (x64)\n- Linux based on glibc-2.28 or later (Debian 10, RHEL 8, Ubuntu 20.04, etc.) (arm64, x64)\n\nThe WSH helper runs on the following platforms:\n\n- macOS 11 or later (arm64, x64)\n- Windows 10 or later (x64)\n- Linux Kernel 2.6.32 or later (x64), Linux Kernel 3.1 or later (arm64)\n\n## Roadmap\n\nWave is constantly improving! Our roadmap will be continuously updated with our goals for each release. You can find it [here](./ROADMAP.md).\n\nWant to provide input to our future releases? Connect with us on [Discord](https://discord.gg/XfvZ334gwU) or open a [Feature Request](https://github.com/wavetermdev/waveterm/issues/new/choose)!\n\n## Links\n\n- Homepage &mdash; https://www.waveterm.dev\n- Download Page &mdash; https://www.waveterm.dev/download\n- Documentation &mdash; https://docs.waveterm.dev\n- X &mdash; https://x.com/wavetermdev\n- Discord Community &mdash; https://discord.gg/XfvZ334gwU\n\n## Building from Source\n\nSee [Building Wave Terminal](BUILD.md).\n\n## Contributing\n\nWave uses GitHub Issues for issue tracking.\n\nFind more information in our [Contributions Guide](CONTRIBUTING.md), which includes:\n\n- [Ways to contribute](CONTRIBUTING.md#contributing-to-wave-terminal)\n- [Contribution guidelines](CONTRIBUTING.md#before-you-start)\n\n### Sponsoring Wave ❤️\n\nIf Wave Terminal is useful to you or your company, consider sponsoring development.\n\nSponsorship helps support the time spent building and maintaining the project.\n\n- https://github.com/sponsors/wavetermdev\n\n## License\n\nWave Terminal is licensed under the Apache-2.0 License. For more information on our dependencies, see [here](./ACKNOWLEDGEMENTS.md).\n\n## jumpserver/jumpserver (https://github.com/jumpserver/jumpserver)\nDescription: JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more.\nHomepage: https://jumpserver.com\nLanguage: Python; license: GPL-3.0; created 2014-07-04; last push 2026-11-27\nLatest release: v5.2.1 (2026-11-20)\nREADME (start):\n## An open-source PAM platform (Bastion Host)\n\n[English](/README.md) · [中文(简体)](/readmes/README.zh-hans.md) · [中文(繁體)](/readmes/README.zh-hant.md) · [日本語](/readmes/README.ja.md) · [Português (Brasil)](/readmes/README.pt-br.md) · [Español](/readmes/README.es.md) · [Français](/readmes/README.fr.md) · [Русский](/readmes/README.ru.md) · [한국어](/readmes/README.ko.md) · [Tiếng Việt](/readmes/README.vi.md)\n\n## What is JumpServer?\n\nJumpServer is an open-source Privileged Access Management (PAM) platform with AI-powered capabilities. It gives DevOps and IT teams a unified workspace for secure access to SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more.\n\n## Version Maintenance\n\n5.x is actively maintained, 4.10.x is an LTS release, and 3.10.x receives critical fixes only. V3 Community Edition (CE) reaches end of life on **December 31, 2026**, and Enterprise Edition (EE) on **December 31, 2028**.\n\nSee [SECURITY.md](SECURITY.md) for version maintenance status and how to report security vulnerabilities.\n\n## Quickstart\n\nPrepare a clean 64-bit Linux server with at least 4 CPU cores and 8 GB of RAM.\n\n```sh\ncurl -sSL https://github.com/jumpserver/jumpserver/releases/latest/download/quick_start.sh | bash\n```\n\nOpen `https:///` in your browser, replacing `` with the IP address or domain name of the host running JumpServer.\n\n- Username: `admin`\n- Password: `ChangeMe`\n\n## Screenshots\n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n  \n  \n\n## Components\n\nJumpServer groups its components by role. Core projects provide the platform, web interface, terminal, protocol connections, and AI capabilities. Enterprise components extend application and protocol access. Supporting services handle session recordings and host operations, while deployment tools simplify installation and web delivery.\n\n### Core Projects\n\n  \n    \n      Project\n      Version\n      Description\n    \n  \n  \n    \n      JumpServer\n      \n      Open-source Privileged Access Management platform\n    \n    \n      Lina\n      \n      JumpServer web interface\n    \n    \n      Luna\n      \n      JumpServer web terminal and native client\n    \n    \n      KoKo\n      \n      JumpServer general-purpose protocol connector and proxy\n    \n    \n      Chen\n      \n      JumpServer web database connector\n    \n    \n      Kael\n      \n      JumpServer AI component\n    \n  \n\n### Enterprise Components\n\n  \n    \n      Project\n      Version\n      Description\n    \n  \n  \n    \n      Tinker\n      \n      JumpServer Windows application connector (free for Community Edition)\n    \n    \n      Panda\n      \n      JumpServer Enterprise Edition Linux application connector\n    \n    \n      Razor\n      \n      JumpServer Enterprise Edition RDP protocol proxy\n    \n    \n      Magnus\n      \n      JumpServer Enterprise Edition database protocol proxy\n    \n    \n      Nec\n      \n      JumpServer Enterprise Edition VNC protocol proxy\n    \n  \n\n### Supporting Services\n\n  \n    \n      Project\n      Version\n      Description\n    \n  \n  \n    \n      Video&nbsp;Worker\n      \n      JumpServer Enterprise Edition session recording transcoding worker\n    \n    \n      JDMC\n      \n      JumpServer Enterprise Edition host operations and management service\n    \n  \n\n### Deployment & Tooling\n\n  \n    \n      Project\n      Version\n      Description\n    \n  \n  \n    \n      Installer\n      \n      JumpServer installation and management tool\n    \n    \n      Docker&nbsp;Web\n      \n      JumpServer web gateway and static assets\n    \n  \n\n## Contributing\n\nContributions are welcome. See [CONTRIBUTING.md][contributing-link] for guidelines.\n\n## License\n\nCopyright (c) 2014-2026 FIT2CLOUD, All rights reserved.\n\nLicensed under The GNU General Public License version 3 (GPLv3) (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at\n\nhttps://www.gnu.org/licenses/gpl-3.0.html\n\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.\n\n[docs-link]: https://jumpserver.com/docs\n[discord-link]: https://discord.com/invite/W6vYXmAQG2\n[deepwiki-link]: https://deepwiki.com/jumpserver/jumpserver/\n[contributing-link]: https://github.com/jumpserver/jumpserver/blob/dev/CONTRIBUTING.md\n\n[license-link]: https://www.gnu.org/licenses/gpl-3.0.html\n[docker-link]: https://hub.docker.com/u/jumpserver\n[github-release-link]: https://github.com/jumpserver/jumpserver/releases/latest\n[github-stars-link]: https://github.com/jumpserver/jumpserver\n[github-issues-link]: https://github.com/jumpserver/jumpserver/issues\n\n[docs-shield]: https://img.shields.io/badge/documentation-148F76\n[github-release-shield]: https://img.shields.io/github/v/release/jumpserver/jumpserver\n[github-stars-shield]: https://img.shields.io/github/stars/jumpserver/jumpserver?color=%231890FF&style=flat-square   \n[do\n\nMore pages, read on 2026-11-29:\n\n## Documentation - aiopsterm\nURL: https://aiopsterm.com/docs/\nDescription: aiopsterm user guides, keyboard shortcuts, built-in commands, and complete documentation index.\n\naiopsterm\nProduct\nAI Sessions\nMCP\nSecurity\nDocs\nGitHub\n\nPRODUCT DOCUMENTATION\n\nLearn aiopsterm from one place\n\nBilingual, workflow-based guides for terminals, agents, AI sessions, assets, databases, Kubernetes, keyboard shortcuts, and built-in commands.\n\nOpen the complete guide index\nBrowse all repository docs\nAvailable offline after installation\n\nThese documents ship with every desktop package. In the app, open Settings -> Docs and choose a guide from the index.\n\nStart Here\n\nLearn the interface, terminal workspace, commands, and keyboard workflow.\n\n01\nProduct Tour And Getting Started\nRead on GitHub\n02\nTerminal And Main Workspace\nRead on GitHub\n06\nQuick Commands And Macros\nRead on GitHub\n07\nKeyboard Shortcuts And Built-in Commands\nRead on GitHub\nAI Workflows\n\nManage agents, product sessions, history, and MCP integrations.\n\n03\nHost Agent\nRead on GitHub\n04\nAgents Product Sessions\nRead on GitHub\n05\nAI Session Management\nRead on GitHub\n08\nExport MCP\nRead on GitHub\n09\nThird-party MCP Servers\nRead on GitHub\n13\nPlugins And Extensions\nRead on GitHub\nOperations Workspace\n\nWork with files, assets, knowledge, clusters, databases, themes, and troubleshooting.\n\n10\nFile Management\nRead on GitHub\n11\nAsset Management\nRead on GitHub\n12\nKnowledge Base\nRead on GitHub\n14\nKubernetes\nRead on GitHub\n15\nDatabase And DB AI\nRead on GitHub\n16\nThemes And Terminal Appearance\nRead on GitHub\n17\nTroubleshooting\nRead on GitHub\naiopsterm\nFree Public Beta\nSupport\nSecurity\nPrivacy\nTerms\nCopyright 2026 TangGee. All rights reserved.\n\n## Releases · TangGee/aiopsterm · GitHub\nURL: https://github.com/TangGee/aiopsterm/releases\nDescription: AI operations terminal for SSH, files, databases, Kubernetes, and AI workflows — macOS, Windows, Linux. - Releases · TangGee/aiopsterm\n\nSkip to content\nNavigation Menu\nSign in\nTangGee\naiopsterm\nRepository navigation\nCode\nIssues\n1\n (1)\nPull requests\nMore\nitems\nReleases\naiopsterm v0.1.4\naiopsterm v0.1.4\nLatest\nCompare\n TangGee released this \n v0.1.4\n 2003b6c\n\naiopsterm 0.1.4\n\n三平台构建及自动化回归已通过。Windows 安装器已完成带可信时间戳的 Authenticode 签名；macOS 应用和 DMG 已完成 Developer ID 签名、Apple 公证、票据附加及 Gatekeeper 验证。Windows、macOS 签名后的应用测试各通过 2 项，另各有 6 项 Linux 专用用例跳过。\n\n新增 IM 终端控制：通过飞书选择、新建或绑定本机与 SSH 终端，操作交互式 Codex，接收终端输出并查看截图。\n修复交互消息输入：普通消息自动提交，按键命令不额外回车；非网关内置 slash 命令（如 /model）直接发送到终端。交互后的终端回复出现在聊天底部，连续重绘仍更新当前回复，按键帮助按类别清晰展示。\n改进主机连接与文件传输：支持从最近面板搜索主机，连接时立即打开终端标签并保留失败状态，文件传输支持断点续传与任务恢复。\n改进内嵌 Codex 与语音输入：保留切换目录后的内嵌会话，修复读取无末尾换行文件时的命令完成识别，以及编辑器样式更新导致语音文字丢失的问题。\n修复 Kubernetes exec 的容器参数位置；控制台跟随新输出，并在用户向上查看历史时保留位置。\n修复 Linux AppImage 内部控制命令启动路径、Windows 终端缩放后的光标位置，以及兼容终端加载自定义字体后反复调整尺寸导致卡顿的问题。\n\n使用说明：IM 网关默认关闭，一次启用一个平台，桌面应用及绑定终端必须保持运行。网关内置 /help 由网关处理，需要终端自身帮助时使用 /run /help。Telegram 和百度如流基础接入已有自动化覆盖，本轮尚未完成真实机器人联调；如流交互卡片与主动更新不在本版交付范围。\n\n构建提交：2003b6cfb7b79f58c1fbc17b58453599b14f9ef2。\n构建与 CI 验证：Build installers for local signing。\n安装包：Linux x86_64 AppImage、DEB；Windows x64 安装器；macOS Apple Silicon DMG、ZIP。下载后可使用 SHA256SUMS.txt 核对文件；release-provenance.json 记录构建提交、签名与验证信息。升级前请先结束正在运行的终端任务。\n\nEnglish\n\nAll three platform builds and CI regressions passed. Windows artifacts are Authenticode-signed with trusted timestamps. The macOS application and DMG are Developer ID-signed, notarized, stapled and Gatekeeper-verified. Post-sign application tests passed on Windows and macOS (2 passed and 6 Linux-only cases skipped on each). Final checksums and build/signing provenance are attached. Finish active terminal tasks before upgrading.\n\nControl local and SSH terminals from Feishu, including interactive Codex, terminal output and screenshots.\nSubmit ordinary input automatically, preserve explicit key actions, forward non-gateway slash commands, and place new interactions at the bottom of chat.\nImprove host discovery and connection state, resumable file transfers, embedded Codex session retention and voice input stability.\nFix Kubernetes exec arguments and console scrolling, AppImage control-command launchers, Windows cursor alignment and repeated font layout refreshes.\nTelegram and Baidu Infoflow have automated protocol coverage but no live-bot verification for this release; Infoflow interactive cards and proactive updates are not included.\nAssets\n15\naiopsterm-0.1.4-linux-amd64.deb\nsha256:872d5ac628fd0e9f5579ccc15a67911d391765ff4a9500c66a8d32171190ff46\n248 MB\naiopsterm-0.1.4-linux-x86_64.AppImage\nsha256:7c8e66116c0aa454890c5224cd1f974be77b6ecd38687d1c351bc9f772a55de7\n301 MB\naiopsterm-0.1.4-macos-arm64.dmg\nsha256:d3c25189c16c0ac5a6c988b5ea11ab72c03a6543ba29d4fea881a46bd866b219\n296 MB\naiopsterm-0.1.4-macos-arm64.zip\nsha256:0b512a897eef79011d8ad510b45a22d8049c330acfb7c077ae36fb932c9d2b93\n295 MB\naiopsterm-0.1.4-setup-x64.exe\nsha256:5f4840e584091efc5a1ba9afc0d480245a98f2434a3cc0ac0dedc8e5524765f8\n235 MB\nregression-provenance-linux.json\nsha256:90ccac8c20bf3bbeca645cc12a2a1f60640b00b7f6839dd5d471a8673b204406\n487 Bytes\nrelease-provenance.json\nsha256:d579d9f54cf80b6845498167d4c80a111ee6e015324e21d45c3e46a4bd6b9ebb\n3.05 KB\nSHA256SUMS-linux.txt\nsha256:39a4edaf618ff54e6ebf2085c49679cd1d2b26078eb8f86b4ac3e035c4147aa5\n202 Bytes\nSHA256SUMS-macos.txt\nsha256:7c414824e09d7dc30568e125bde1fb90886ef50e756d0eb8c5a583ac8eee2f1c\n196 Bytes\nSHA256SUMS-windows.txt\nsha256:d00553b9d9612394761d38fb7d65400b09ec7b93fc10899f6ea2218509e9220b\n96 Bytes\nSource code (zip)\nSource code (tar.gz)\nShow all 15 assets\naiopsterm v0.1.3\naiopsterm v0.1.3\nCompare\n TangGee released this \n v0.1.3\n 41633c4\n\naiopsterm 0.1.3\n\n新增全局语音输入：在当前输入框或终端实时显示识别文字，无输入目标时提供可编辑、可复制的文本框；支持快捷键，设置中可隐藏语音按钮。\n默认本地识别采用 Zipformer 流式模型，停录后通过 CT-Transformer 恢复标点；支持静音自动停录、模型预加载与复用，并保留豆包在线识别配置。\n改进语音模型一键安装、进度显示、失败日志与下载恢复，移除安装总时长的 30 分钟限制；修复 Windows 解压模型时依赖外部工具导致的失败。\n修复 SSH 主机之间文件和目录传输、多任务列表闪烁、切换标签后目录重置；默认进入主机 HOME 目录，文件面板空白区域也可接收拖拽。\n修复 Windows 新版 Codex 的输入、光标与重绘错位，以及恢复历史被控制台启动内容覆盖的问题。\n修复 SSH 跳板连接进入交互阶段后，部分输入字符延迟显示的问题。\n\n安装包：Linux x86_64（AppImage、DEB）、Windows x64（EXE，已签名）、macOS Apple Silicon（DMG、ZIP，已签名、公证）。\n所有安装包来自同一提交 41633c4，已完成三平台回归、签名包验证和用户验收。\n最终安装包校验值见 SHA256SUMS.txt，构建、签名及测试来源见 release-provenance.json。\n\nEnglish\n\nAdd focus-aware voice dictation with live insertion, keyboard shortcuts and an optional floating button.\nUse local streaming Zipformer recognition with CT-Transformer punctuation, silence-based automatic stop and reusable preloaded models. Doubao online speech settings remain available.\nImprove one-click model installation, download recovery and diagnostics; remove the 30-minute overall installation deadline and fix Windows model extraction without external tools.\nFix cross-host file/directory transfers, transfer-list flicker and directory state across tabs; start in HOME and accept drops across the file panel.\nFix cursor/input alignment for newer Codex versions on Windows and preserve restored terminal history.\nFix delayed character display after SSH relay bootstrap.\n\nDownloads: Linux x86_64, Windows x64 and macOS Apple Silicon. Windows packages are signed; macOS packages are signed and notarized.\n\nAssets\n9\naiopsterm v0.1.2\naiopsterm v0.1.2\nCompare\n TangGee released this \n v0.1.2\n 99acddf\n\naiopsterm 0.1.2\n\n修复 SSH 跳板机回退到交互式连接后，一级和二级认证期间无法输入密码或验证码的问题。\n修复 AI 会话完成或报错后立即重试，偶发提示上一轮仍在运行的问题。\n保留断线期间的输入保护，避免将断线时的输入补发到新连接。\n新增覆盖自动重连、Shell 集成、两级认证及取消场景的回归测试。\n\n安装包：Linux x86_64（AppImage、DEB）、Windows x64（EXE）、macOS Apple Silicon（DMG、ZIP）。\n最终安装包校验值见 SHA256SUMS.txt，构建和签名来源见 release-provenance.json。\n\naiopsterm v0.1.2 — English\n\nAn open-source AI operations terminal (Apache 2.0) for SSH, files, databases, Kubernetes and AI workflows.\n\nAI session inbox: Codex / Claude Code / Cursor / Kimi Code sessions in one list — live status, desktop notifications, approvals, file previews, full transcripts (view & revise). When it needs you, it calls you.\nAI on remote hosts (zero install): bind an AI agent to a bound SSH terminal; it runs diagnostics and fixes on remote hosts through the terminal — works behind jump hosts (JumpServer sync), every command visible, system-changing actions require your approval.\nSSH with bastion sync, K8s workspace, DB AI: natural language → SQL.\n\nDownloads: https://aiopsterm.com · Star & feedback: https://github.com/TangGee/aiopsterm\n\nAssets\n9\naiopsterm v0.1.1\naiopsterm v0.1.1\nCompare\n TangGee released this \n v0.1.1\n 400468f\naiopsterm 0.1.1\n支持在终端设置中直接导入 TTF、OTF、WOFF、WOFF2 字体文件，导入后保存在应用内，重启仍可使用。\n内置 Nerd Fonts 图标回退，修复终端图标缺失问题，默认文字字体保持不变。关联 issue：#3。\n字体设置保留预设选择和文件导入，移除手动输入已安装字体名称的入口。\n移除 Classic AI 单次任务的执行轮数上限，保留自动上下文压缩及手动停止能力。\n修复快速退出时托管 AI 会话可能尚未保存，以及终端恢复状态可能被清掉的问题。\n\n安装包：Linux x86_64（AppImage、DEB）、Windows x64（EXE）、macOS Apple Silicon（DMG、ZIP）。\n最终安装包校验值见 SHA256SUMS.txt，构建和签名来源见 release-provenance.json。\n\nAssets\n11\naiopsterm 0.1.0 (2026-09-12)\naiopsterm 0.1.0 (2026-09-12)\nCompare\n TangGee released this \n v0.1.0-20260912\n 28b6bde\n\naiopsterm 0.1.0（2026-09-12 构建）\n\n本次发布提供经过 GitHub CI 回归测试及本地签名验证的三平台安装包。\n\nWindows x64：安装器与应用文件已完成 Authenticode 签名和时间戳验证，签名后启动测试通过。\nmacOS Apple Silicon（ARM64）：Developer ID 签名、Apple 公证及签名后启动测试通过。DMG 和 ZIP 均可下载。\nLinux x86_64：提供 AppImage 和 DEB，已在 Ubuntu 20.04 基线环境验证。\n\nCI 完整回归：Linux 60 个通过；macOS、Windows 各 59 个通过、1 个 Linux 专属用例跳过。覆盖 SSH 自动重连、终端恢复、内嵌 Codex 交互等场景。\n\n安装包版本仍为 0.1.0，发布标签使用日期区分本次构建。各平台的确切构建提交及 CI 记录见 release-provenance.json；校验安装包请使用 SHA256SUMS.txt。各平台构建后的测试及签名脚本修正未改变已构建应用的源代码。\n\nAssets\n9\naiopsterm 0.1.0\naiopsterm 0.1.0\nCompare\n TangGee released this \n v0.1.0\n db01fdb\n\naiopsterm 0.1.0 formal desktop release.\n\nSource commit: db01fdb\n\nPackages:\n\nLinux x86_64 AppImage\nLinux amd64 Deb\nWindows x64 installer\nmacOS Apple silicon DMG\n\nRelease verification:\n\nWindows installer: Authenticode SHA-1 and SHA-256 signatures verified, with trusted timestamps.\nmacOS application: Developer ID signature and Apple secure timestamp present; notarization ticket detected in the DMG.\nLinux packages: verified compatible with the Ubuntu 20.04 GLIBC baseline; integrity is provided by the SHA-256 values below.\n\nSHA-256:\n\nAppImage: ea3def8eb679ec3a84043fe23d79f7ef91ddb6fbaac4d93fca634e791eb39900\nDeb: 71aa06373e584e999f60824124e72cf4564b701a2c21a19e68653852e3b773c4\nWindows: 8f1a7da97e3fb1bfc2538231530a2cbf73a065521e13328ff4c5603062a4f64d\nmacOS: b17c4fb48c0a6ca76073869cd97754275b59f7b27de762c7426b540de0cc202a\nAssets\n7\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information\n\n## Download aiopsterm\nURL: https://aiopsterm.com/download/\nDescription: Download signed aiopsterm releases for Windows, macOS, and Linux.\n\naiopsterm\nProduct\nAI Sessions\nMCP\nSecurity\nDocs\nGitHub\n\nSIGNED RELEASES\n\nChoose your platform.\n\nEvery stable installer is signed and published with a SHA-256 checksum. The matching build for your current device is highlighted automatically.\n\nWindows code signed\nmacOS signed and notarized\nLinux AppImage signed\nLinux\nx86_64 Deb\nRecommended for this device\n\nVerified stable release\n\nVersion\n0.1.4\nSHA-256\n872d5ac628fd0e9f5579ccc15a67911d391765ff4a9500c66a8d32171190ff46\nDownload from GitHub\nMainland China mirror\nLinux\nx86_64 AppImage\nRecommended for this device\n\nVerified stable release\n\nVersion\n0.1.4\nSHA-256\n7c8e66116c0aa454890c5224cd1f974be77b6ecd38687d1c351bc9f772a55de7\nDownload from GitHub\nMainland China mirror\nmacOS\narm64 DMG\n\nVerified stable release\n\nVersion\n0.1.4\nSHA-256\nd3c25189c16c0ac5a6c988b5ea11ab72c03a6543ba29d4fea881a46bd866b219\nDownload from GitHub\nMainland China mirror\nWindows\nx64 Installer\n\nVerified stable release\n\nVersion\n0.1.4\nSHA-256\n5f4840e584091efc5a1ba9afc0d480245a98f2434a3cc0ac0dedc8e5524765f8\nDownload from GitHub\nMainland China mirror\nRelease notes and checksums\nNeed help installing? Read the install guide\naiopsterm\nFree Public Beta\nSupport\nSecurity\nPrivacy\nTerms\nCopyright 2026 TangGee. All rights reserved.",
+  "footage": [
+    {
+      "scene": "s1",
+      "query": "developer working on server terminal",
+      "file": "footage/developer-working-on-server-terminal-pixabay-3593.mp4",
+      "id": "pixabay-3593",
+      "page": "https://pixabay.com/videos/id-3593/",
+      "author": "Life-Of-Vids",
+      "tags": "escalator, airport, terminal, moving, transport, technology, modern, walkway, perspective",
+      "duration": 20,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/06/27/3593-172488287_large.mp4"
+    },
+    {
+      "scene": "s4",
+      "query": "modern data center server racks",
+      "file": "footage/modern-data-center-server-racks-pixabay-171185.mp4",
+      "id": "pixabay-171185",
+      "page": "https://pixabay.com/videos/id-171185/",
+      "author": "MozoMozo",
+      "tags": "ai generated, robot, technology, future, screens, futuristic, sci fi, server, date",
+      "duration": 21,
+      "width": 1080,
+      "height": 1881,
+      "link": "https://cdn.pixabay.com/video/2023/07/12/171185-844787983_large.mp4"
+    },
+    {
+      "scene": "s11",
+      "query": "engineer closing laptop at desk",
+      "file": "footage/engineer-closing-laptop-at-desk-pixabay-1028.mp4",
+      "id": "pixabay-1028",
+      "page": "https://pixabay.com/videos/id-1028/",
+      "author": "Coverr-Free-Footage",
+      "tags": "homework, girl, student, laptop, study, studying, notebook, work, fan, chair, desk, concentrated, concentrating, education, school, learning, reading, female, people, college",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2015/10/16/1028-142624363_large.mp4"
+    }
+  ]
+}

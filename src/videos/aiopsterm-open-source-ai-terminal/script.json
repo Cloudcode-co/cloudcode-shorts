@@ -1,0 +1,227 @@
+{
+  "slug": "aiopsterm-open-source-ai-terminal",
+  "format": "explainer",
+  "topic": "Trải nghiệm aiopsterm: Terminal AI mã nguồn mở quản lý SSH, VPS và Kubernetes thay thế Warp Terminal",
+  "title": "AI sửa VPS qua SSH không cần cài agent?",
+  "caption": "Trải nghiệm aiopsterm, terminal AI mã nguồn mở tích hợp SSH, Kubernetes và JumpServer.",
+  "hashtags": [
+    "#aiopsterm",
+    "#devops",
+    "#terminal",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Modern low-profile electronic ambient synth groove with subtle rhythmic hi-hats, tech conference vibe, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious",
+        "electronic"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "steady beat",
+        "clean synth"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s6",
+      "styles": [
+        "confident",
+        "driving beat",
+        "modern groove"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "warm",
+        "resolving",
+        "ambient"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/TangGee/aiopsterm",
+    "https://github.com/wavetermdev/waveterm",
+    "https://github.com/jumpserver/jumpserver",
+    "https://aiopsterm.com/download/",
+    "https://github.com/TangGee/aiopsterm/releases"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "AI sửa lỗi VPS qua SSH mà không cần cài agent nào, anh em thử chưa? [curious]",
+      "headline": "AI sửa lỗi VPS không cần agent",
+      "lines": [
+        "Quản trị từ xa qua SSH",
+        "Không cần daemon giám sát"
+      ],
+      "commands": [],
+      "repos": [
+        "TangGee/aiopsterm"
+      ],
+      "footage": "developer working on server terminal"
+    },
+    {
+      "id": "s2",
+      "text": "Thường thì muốn AI can thiệp server, anh em phải cài thêm daemon riêng hoặc phụ thuộc các terminal đóng mã nguồn như Warp. [thoughtful]",
+      "headline": "Cách quản trị thông thường",
+      "lines": [
+        "Thường phải cài thêm daemon lên máy chủ",
+        "Hoặc dùng terminal phụ thuộc máy chủ đóng"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "Còn aiopsterm là terminal mã nguồn mở Apache-2.0 viết bằng TypeScript, gom cả SSH, Kubernetes và database vào cùng một desktop workspace. [cheerfully]",
+      "headline": "aiopsterm: Terminal AI mã nguồn mở",
+      "lines": [
+        "Mã nguồn mở Apache-2.0",
+        "Nền tảng TypeScript",
+        "Gom SSH, K8s, Database vào một app"
+      ],
+      "commands": [],
+      "repos": [
+        "TangGee/aiopsterm"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "AI nhúng sẵn sẽ gửi lệnh xử lý thẳng qua phiên SSH đang mở, tức là máy chủ chạy qua proxy hay jump host vẫn thao tác bình thường. [casually]",
+      "headline": "Thao tác qua terminal SSH liên kết",
+      "lines": [
+        "Chạy qua phiên SSH trực tiếp",
+        "Hỗ trợ máy chủ qua Proxy và Bastion"
+      ],
+      "commands": [],
+      "repos": [
+        "TangGee/aiopsterm"
+      ],
+      "footage": "modern data center server racks"
+    },
+    {
+      "id": "s5",
+      "text": "Mọi dòng lệnh AI đưa ra đều hiển thị rõ ràng trên màn hình, nên các hành động can thiệp file hay thay đổi hệ thống bắt buộc phải có anh em bấm duyệt. [warmly]",
+      "headline": "Minh bạch và an toàn",
+      "lines": [
+        "Tất cả câu lệnh đều hiển thị",
+        "Bắt buộc người dùng phê duyệt trước khi chạy"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "Nhờ vậy, nếu hạ tầng công ty đang dùng JumpServer, phần mềm này đồng bộ danh sách tài sản về máy, anh em chỉ cần nhấp đúp là kết nối ngay. [impressed]",
+      "headline": "Đồng bộ trực tiếp JumpServer",
+      "lines": [
+        "Tích hợp tài sản JumpServer",
+        "Nhấp đúp chuột để kết nối"
+      ],
+      "commands": [],
+      "repos": [
+        "jumpserver/jumpserver"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "Với Kubernetes, anh em chỉ việc nạp kubeconfig là có ngay giao diện theo dõi pod, xem logs, describe và có luôn tab kubectl tách biệt. [excited]",
+      "headline": "Quản trị cụm Kubernetes",
+      "lines": [
+        "Nhập file kubeconfig nhanh chóng",
+        "Xem tổng quan, logs, describe pod",
+        "Terminal kubectl độc lập"
+      ],
+      "commands": [],
+      "repos": [
+        "TangGee/aiopsterm"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "Kèm theo đó là console cho MySQL, PostgreSQL hay SQLite, hỗ trợ AI dịch câu hỏi tự nhiên ra SQL và tích hợp giao thức hai chiều MCP. [casually]",
+      "headline": "DB AI và kết nối MCP hai chiều",
+      "lines": [
+        "Hỗ trợ MySQL, PostgreSQL, SQLite",
+        "Dịch ngôn ngữ tự nhiên thành SQL",
+        "Hỗ trợ giao thức MCP hai chiều"
+      ],
+      "commands": [],
+      "repos": [
+        "TangGee/aiopsterm"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "Các phiên làm việc từ Claude Code, Codex hay Kimi Code đều được gom về một hộp thư chung, và phần đo kiểm nặc danh có thể tắt hoàn toàn trong cài đặt. [thoughtful]",
+      "headline": "Hộp thư phiên AI và quyền riêng tư",
+      "lines": [
+        "Gom phiên Codex, Claude Code, Kimi Code",
+        "Dữ liệu đo kiểm tắt được trong cài đặt",
+        "Không thu thập nội dung terminal hay SSH"
+      ],
+      "commands": [],
+      "repos": [
+        "TangGee/aiopsterm"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "Phần mềm đang phát hành thử nghiệm miễn phí, anh em muốn tự chạy từ mã nguồn thì chỉ cần bốn câu lệnh quen thuộc. [casually]",
+      "headline": "Chạy thử từ mã nguồn",
+      "lines": [
+        "Bản Public Beta miễn phí",
+        "Hỗ trợ macOS, Windows, Linux"
+      ],
+      "commands": [
+        "npm ci",
+        "npm run dev",
+        "npm run typecheck",
+        "npm test"
+      ],
+      "repos": [
+        "TangGee/aiopsterm"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "Anh em lưu video lại để dựng lab trải nghiệm thử, và bấm theo dõi để cập nhật thêm nhiều công cụ mã nguồn mở hữu ích nhé! [warmly]",
+      "headline": "Thử nghiệm ngay aiopsterm",
+      "lines": [
+        "Lưu lại để dựng lab",
+        "Theo dõi kênh để đón xem công cụ mới"
+      ],
+      "commands": [],
+      "repos": [
+        "TangGee/aiopsterm"
+      ],
+      "footage": "engineer closing laptop at desk"
+    }
+  ]
+}

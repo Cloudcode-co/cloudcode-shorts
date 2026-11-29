@@ -930,5 +930,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 0
+  },
+  {
+    "slug": "aiopsterm-open-source-ai-terminal",
+    "topic": "Trải nghiệm aiopsterm: Terminal AI mã nguồn mở quản lý SSH, VPS và Kubernetes thay thế Warp Terminal",
+    "format": "quiz",
+    "date": "2026-11-29",
+    "direction": "quiz-show",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 4
   }
 ]
