@@ -1,0 +1,119 @@
+{
+  "slug": "push-nham-env-discord-token",
+  "format": "meme",
+  "topic": "Push nhầm file .env bot Discord lên GitHub",
+  "title": "Khi lỡ tay push token bot Discord lên GitHub public",
+  "caption": "Bot scanner của hacker quét còn nhanh hơn người yêu cũ trở mặt. Đã ai từng dính đòn này chưa?",
+  "hashtags": [
+    "#discordbot",
+    "#laptrinhvien",
+    "#github",
+    "#cntt",
+    "#haihuoc"
+  ],
+  "musicPrompt": "Quirky lofi beat turns abruptly into chaotic dramatic meme synth with panicked tempo and comedic defeat ending, no vocals",
+  "musicSections": [
+    {
+      "name": "Chill Coding",
+      "from": "s1",
+      "styles": [
+        "lofi chill",
+        "quirky beat",
+        "laid-back groove"
+      ]
+    },
+    {
+      "name": "Careless Push",
+      "from": "s2",
+      "styles": [
+        "playful bounce",
+        "carefree rhythm"
+      ]
+    },
+    {
+      "name": "Sudden Realization",
+      "from": "s3",
+      "styles": [
+        "record scratch",
+        "rising tension",
+        "glitch"
+      ]
+    },
+    {
+      "name": "Chaos Erupts",
+      "from": "s4",
+      "styles": [
+        "fast chaos",
+        "loud dramatic drop",
+        "panic sirens"
+      ]
+    },
+    {
+      "name": "Pure Defeat",
+      "from": "s5",
+      "styles": [
+        "sad violin",
+        "comedic defeat",
+        "melodramatic outro"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Thanh niên cày bot Discord custom cho server anh em, test trên VPS mượt đét",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Tiện tay gõ git add . rồi push thẳng repo lên GitHub public cho gọn",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Quên béng chưa thêm file .env vào .gitignore, token bot phơi giữa thanh thiên bạch nhật",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "3 phút sau bot tự đổi tên thành Free Nitro rồi spam link bẩn tag everyone khắp server",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Sáng ra thấy server ban sạch bot, còn Discord trảm luôn acc chính 5 năm tuổi",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    }
+  ]
+}

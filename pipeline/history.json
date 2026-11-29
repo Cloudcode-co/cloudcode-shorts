@@ -941,5 +941,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 4
+  },
+  {
+    "slug": "push-nham-env-discord-token",
+    "topic": "Push nhầm file .env bot Discord lên GitHub",
+    "format": "chat",
+    "date": "2026-11-29",
+    "direction": "chat-thread",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 1
   }
 ]

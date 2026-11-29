@@ -1,0 +1,67 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 4.5
+    },
+    "s2": {
+      "start": 4.5,
+      "length": 4
+    },
+    "s3": {
+      "start": 8.5,
+      "length": 4.5
+    },
+    "s4": {
+      "start": 13,
+      "length": 4.8
+    },
+    "s5": {
+      "start": 17.8,
+      "length": 6
+    }
+  },
+  "total": 23.8,
+  "sections": [
+    {
+      "name": "Chill Coding",
+      "start": 0,
+      "length": 4.5,
+      "scenes": [
+        "s1"
+      ]
+    },
+    {
+      "name": "Careless Push",
+      "start": 4.5,
+      "length": 4,
+      "scenes": [
+        "s2"
+      ]
+    },
+    {
+      "name": "Sudden Realization",
+      "start": 8.5,
+      "length": 4.5,
+      "scenes": [
+        "s3"
+      ]
+    },
+    {
+      "name": "Chaos Erupts",
+      "start": 13,
+      "length": 4.8,
+      "scenes": [
+        "s4"
+      ]
+    },
+    {
+      "name": "Pure Defeat",
+      "start": 17.8,
+      "length": 6,
+      "scenes": [
+        "s5"
+      ]
+    }
+  ]
+}
