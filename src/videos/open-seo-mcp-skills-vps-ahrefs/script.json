@@ -1,0 +1,209 @@
+{
+  "slug": "open-seo-mcp-skills-vps-ahrefs",
+  "format": "explainer",
+  "topic": "Trải nghiệm open-seo-mcp-skills trên VPS: Tự động hóa SEO và audit website bằng AI qua giao thức MCP, so sánh với Ahrefs",
+  "title": "Tốn hơn $120 mỗi tháng cho Ahrefs làm gì?",
+  "caption": "Tự động hóa audit website và phân tích SEO bằng Claude qua MCP với dữ liệu thật từ Google Search Console hoàn toàn miễn phí.",
+  "hashtags": [
+    "#seomcp",
+    "#openseo",
+    "#seonaut",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Modern driving electronic tech beat with synth pulses and crisp hi-hats, building momentum, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "deep bass",
+        "intriguing"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "synths",
+        "driving"
+      ]
+    },
+    {
+      "name": "Peak",
+      "from": "s6",
+      "styles": [
+        "triumphant",
+        "punchy beat",
+        "energetic"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "warm",
+        "resolving",
+        "smooth"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills",
+    "https://github.com/StJudeWasHere/seonaut",
+    "https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Anh em vẫn tốn hơn một trăm hai mươi đô mỗi tháng cho Ahrefs à?",
+      "headline": "Tốn $120/tháng cho Ahrefs?",
+      "lines": [
+        "Ahrefs: $120+/tháng",
+        "Chỉ là dữ liệu ước tính"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "frustrated developer at desk"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì các công cụ ngoài chỉ cào dữ liệu ước tính, còn bộ open-seo-mcp-skills lấy thẳng từ Google Search Console và GA4 của chính anh em.",
+      "headline": "Dữ liệu thật từ GSC và GA4",
+      "lines": [
+        "Không dùng ước tính SERP",
+        "Dữ liệu click và thứ hạng thật"
+      ],
+      "commands": [],
+      "repos": [
+        "Ryze-AI-Adgent/open-seo-mcp-skills"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Tức là Claude được cấp quyền truy cập dữ liệu thực tế qua giao thức MCP, tự phân tích thứ hạng và đề xuất kỹ thuật luôn.",
+      "headline": "Biến Claude thành trợ lý SEO",
+      "lines": [
+        "Giao thức MCP trực tiếp",
+        "Phân tích chuẩn từng trang"
+      ],
+      "commands": [],
+      "repos": [
+        "Ryze-AI-Adgent/open-seo-mcp-skills"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[impressed] Kỹ năng seo-audit quét toàn diện trạng thái index, bắt các bất thường về CTR và lọc ra những trang đang bị sụt giảm traffic.",
+      "headline": "Kỹ năng seo-audit toàn diện",
+      "lines": [
+        "Kiểm tra trạng thái lập chỉ mục",
+        "Bắt bất thường CTR",
+        "Tìm trang suy giảm lưu lượng"
+      ],
+      "commands": [],
+      "repos": [
+        "Ryze-AI-Adgent/open-seo-mcp-skills"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[excited] Kỹ năng ai-visibility đo lượng khách từ ChatGPT hay Perplexity trích dẫn về, còn seo-vs-ads báo ngay từ khóa nào đang trả tiền oan khi đã top tự nhiên.",
+      "headline": "Đo AI referral và tối ưu Ads",
+      "lines": [
+        "ai-visibility: Khách từ ChatGPT, Perplexity",
+        "seo-vs-ads: Cắt tiền quảng cáo từ khóa đã top"
+      ],
+      "commands": [],
+      "repos": [
+        "Ryze-AI-Adgent/open-seo-mcp-skills"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[cheerfully] Để cài đặt vào Claude Code CLI, anh em chỉ cần gõ đúng một lệnh kết nối server MCP này.",
+      "headline": "Kết nối Ryze MCP server",
+      "lines": [
+        "Cấu hình giao tiếp qua HTTP"
+      ],
+      "commands": [
+        "claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp"
+      ],
+      "repos": [
+        "Ryze-AI-Adgent/open-seo-mcp-skills"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[casually] Sau đó, anh em cài bộ kỹ năng mở vào Claude bằng hai dòng lệnh ngắn từ marketplace.",
+      "headline": "Cài bộ plugin mã nguồn mở",
+      "lines": [
+        "Thêm kỹ năng vào Claude Code"
+      ],
+      "commands": [
+        "claude plugin marketplace add Ryze-AI-Adgent/open-seo-mcp-skills",
+        "claude plugin install open-seo-mcp-skills@ryze"
+      ],
+      "repos": [
+        "Ryze-AI-Adgent/open-seo-mcp-skills"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] Vì vậy nếu cần công cụ quét audit on-page tự host bằng Docker trên VPS, anh em có thể dựng thêm SEOnaut viết bằng Go và MySQL.",
+      "headline": "Tự host SEOnaut bằng Docker",
+      "lines": [
+        "Mã nguồn mở Go + MySQL",
+        "Phân loại lỗi: critical, high, low"
+      ],
+      "commands": [
+        "git clone https://github.com/stjudewashere/seonaut.git",
+        "docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build"
+      ],
+      "repos": [
+        "StJudeWasHere/seonaut"
+      ],
+      "footage": "server rack lights flashing"
+    },
+    {
+      "id": "s9",
+      "text": "[casually] Anh em nào sẵn tài khoản Ahrefs hay Semrush vẫn cắm API vào bộ kỹ năng này được, nhưng lưu ý endpoint MCP của Ryze yêu cầu xác thực tài khoản nhé.",
+      "headline": "Tích hợp linh hoạt và lưu ý token",
+      "lines": [
+        "Hỗ trợ kết nối Ahrefs & Semrush",
+        "Yêu cầu token xác thực Google"
+      ],
+      "commands": [],
+      "repos": [
+        "Ryze-AI-Adgent/open-seo-mcp-skills"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[cheerfully] Lưu video lại để setup cho website của mình và follow kênh nhé, đỡ tốn hơn một trăm hai mươi đô mỗi tháng cho Ahrefs!",
+      "headline": "Lưu video và thử ngay!",
+      "lines": [
+        "Lưu video để cấu hình",
+        "Follow kênh để nhận thêm mẹo dev"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}

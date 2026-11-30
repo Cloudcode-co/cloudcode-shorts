@@ -974,5 +974,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 1
+  },
+  {
+    "slug": "open-seo-mcp-skills-vps-ahrefs",
+    "topic": "Trải nghiệm open-seo-mcp-skills trên VPS: Tự động hóa SEO và audit website bằng AI qua giao thức MCP, so sánh với Ahrefs",
+    "format": "story",
+    "date": "2026-11-30",
+    "direction": "documentary",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 0
   }
 ]

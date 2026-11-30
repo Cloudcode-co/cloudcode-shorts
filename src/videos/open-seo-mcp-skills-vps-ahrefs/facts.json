@@ -1,0 +1,464 @@
+{
+  "topic": "Trải nghiệm open-seo-mcp-skills trên VPS: Tự động hóa SEO và audit website bằng AI qua giao thức MCP, so sánh với Ahrefs",
+  "models": [
+    "ag/gemini-3.8-flash",
+    "ag/gemini-3.8-flash-medium",
+    "ag/gpt-oss-120b-medium",
+    "ds/deepseek-v4.1-flash",
+    "ag/gemini-3.8-flash-high",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-11-30",
+  "repos": [
+    {
+      "repo": "Ryze-AI-Adgent/open-seo-mcp-skills",
+      "asked": "Ryze-AI-Adgent/open-seo-mcp-skills",
+      "name": "open-seo-mcp-skills",
+      "stars": 10724,
+      "description": "Free SEO MCP server + open-source SEO and GEO skills for Claude: keyword research, rank tracking, audits, backlinks, AI visibility on your real GSC/GA4/ads data. claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp",
+      "license": "MIT",
+      "language": "Shell",
+      "pushedAt": "2026-10-27T08:57:55Z",
+      "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills",
+      "avatar": "repos/Ryze-AI-Adgent.png"
+    },
+    {
+      "repo": "StJudeWasHere/seonaut",
+      "asked": "StJudeWasHere/seonaut",
+      "name": "seonaut",
+      "stars": 878,
+      "description": "Open source SEO audit tool.",
+      "license": "MIT",
+      "language": "Go",
+      "pushedAt": "2026-10-08T08:57:11Z",
+      "url": "https://github.com/StJudeWasHere/seonaut",
+      "avatar": "repos/StJudeWasHere.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Vietnamese developers, webmasters, and self-hosters looking to automate SEO audits and keyword tracking via AI tools without paying expensive subscriptions like Ahrefs or Semrush.",
+    "angle": "Thay vì tốn $120/tháng cho Ahrefs, bạn có thể biến Claude thành chuyên gia SEO tự động bằng open-seo-mcp-skills qua giao thức MCP, phân tích trực tiếp từ dữ liệu GSC và GA4 thực tế hoàn toàn miễn phí.",
+    "facts": [
+      {
+        "fact": "Bộ công cụ cung cấp server MCP SEO miễn phí và kỹ năng GEO chạy trực tiếp trên dữ liệu thật từ Google Search Console, GA4 và Ads.",
+        "quote": "Free SEO MCP server + open-source SEO and GEO skills for Claude: keyword research, rank tracking, audits, backlinks, AI visibility on your real GSC/GA4/ads data.",
+        "source": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills"
+      },
+      {
+        "fact": "Nếu đã trả tiền bản quyền cho Ahrefs hoặc Semrush, người dùng vẫn có thể tích hợp chúng trực tiếp vào bộ kỹ năng Ryze MCP.",
+        "quote": "Ahrefs and Semrush are also connectable if you already pay for them",
+        "source": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills"
+      },
+      {
+        "fact": "Kỹ năng 'seo-audit' cho phép kiểm tra toàn diện website gồm trạng thái lập chỉ mục, bất thường CTR, các trang suy giảm lưu lượng và quick wins.",
+        "quote": "`seo-audit` | Full site audit: indexation, CTR anomalies, decaying pages, quick wins | GSC + GA4",
+        "source": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills"
+      },
+      {
+        "fact": "Kỹ năng 'competitor-gap' tìm các từ khóa mà đối thủ xếp hạng nhưng website của bạn chưa có.",
+        "quote": "`competitor-gap` | Keywords a competitor ranks for that you don't | DataForSEO + GSC",
+        "source": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills"
+      },
+      {
+        "fact": "Kỹ năng 'ai-visibility' báo cáo công cụ tìm kiếm AI nào đang gửi traffic về và trang web nào được trích dẫn.",
+        "quote": "`ai-visibility` | Which AI engines send you traffic and which pages they cite | GA4 AI-referral reports",
+        "source": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills"
+      },
+      {
+        "fact": "Kỹ năng 'seo-vs-ads' giúp phát hiện các truy vấn mà doanh nghiệp đang trả tiền quảng cáo nhưng đã có vị trí cao trong SEO tự nhiên.",
+        "quote": "`seo-vs-ads` | Queries you pay for that you already rank for organically | GSC × Google Ads",
+        "source": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills"
+      },
+      {
+        "fact": "Ryze MCP URL endpoint để cấu hình giao tiếp MCP là https://connector.get-ryze.ai/mcp.",
+        "quote": "claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp",
+        "source": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills"
+      },
+      {
+        "fact": "Để tự host giải pháp audit SEO bằng Docker trên VPS riêng, người dùng có thể dùng công cụ mã nguồn mở SEOnaut viết bằng Go và MySQL.",
+        "quote": "SEOnaut is a web-based application built with the Go programming language and a MySQL database for data storage.",
+        "source": "https://github.com/StJudeWasHere/seonaut"
+      },
+      {
+        "fact": "SEOnaut hỗ trợ quét và phân loại các lỗi SEO trên web theo 3 mức độ: critical, high, và low.",
+        "quote": "SEOnaut categorizes issues into three levels of severity: critical, high, and low.",
+        "source": "https://github.com/StJudeWasHere/seonaut"
+      }
+    ],
+    "install": [
+      "claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp",
+      "claude plugin marketplace add Ryze-AI-Adgent/open-seo-mcp-skills",
+      "claude plugin install open-seo-mcp-skills@ryze",
+      "git clone https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills && cp -r open-seo-mcp-skills/skills/* ~/.claude/skills/",
+      "git clone https://github.com/stjudewashere/seonaut.git",
+      "docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build"
+    ],
+    "caveats": [
+      "Endpoint https://connector.get-ryze.ai/mcp trả về lỗi invalid_token nếu truy cập trực tiếp bằng trình duyệt mà không thông qua xác thực token.",
+      "Bộ open-seo-mcp-skills không phải là một công cụ phân tích độc lập hoàn toàn offline; nó phụ thuộc vào hosted MCP connector của Ryze và yêu cầu đăng nhập tài khoản Google để kết nối GSC, GA4.",
+      "Khả năng sẵn có của các công cụ có thể thay đổi tùy theo từng workspace Ryze cụ thể.",
+      "SEOnaut mặc định chạy cổng 9000 qua giao thức HTTP chưa mã hóa, cần cấu hình reverse proxy nếu muốn dùng HTTPS an toàn."
+    ],
+    "gaps": [
+      "Ryze connector có giới hạn bao nhiêu lượt gọi API hoặc số lượng domain miễn phí trong workspace hay không?",
+      "Để chạy `claude mcp add` trực tiếp trên VPS Ubuntu, yêu cầu cấu hình RAM/CPU tối thiểu ra sao đối với Claude Code CLI?",
+      "Dữ liệu của Google Search Console và GA4 khi chuyển qua server trung gian get-ryze.ai có bị lưu trữ lại lâu dài hay cam kết bảo mật cụ thể thế nào?"
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-11-30:\n\n## Ryze-AI-Adgent/open-seo-mcp-skills (https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills)\nDescription: Free SEO MCP server + open-source SEO and GEO skills for Claude: keyword research, rank tracking, audits, backlinks, AI visibility on your real GSC/GA4/ads data. claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp\nHomepage: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp\nLanguage: Shell; license: MIT; created 2026-08-29; last push 2026-10-27\nNo releases\nREADME (start):\n# Open SEO MCP Skills: a free SEO MCP server + GEO skills for Claude\n\n[](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=open-seo-mcp-skills)\n\nSkip the setup: use the hosted Ryze MCP (Google sign-in, Search Console and GA4 connected in one step, approval-gated changes).\n\n**[Connect Ryze in one click →](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=open-seo-mcp-skills)**\n\nOpen-source SEO + GEO skills for Claude on a free **SEO MCP server** (the Ryze connector) — keyword research, rank tracking, site audits, backlinks, competitor gaps, AI visibility — running on **your own Search Console, Analytics and ads data** through the [Ryze MCP](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=open-seo-mcp-skills), with DataForSEO built in for the data Google won't give you.\n\nNo subscription for the tool. No markup on API calls. The skills are MIT — take them, change them, ship them.\n\n## Why this exists\n\n\"Open source SEO tools\" are having a moment. Look closer and most are a UI over the DataForSEO API: you either bring your own key and pay per request, or pay a hosted subscription **plus a ~28% markup** on every data call. The code is free; the data never was.\n\nThis takes the opposite approach:\n\n- Your **rankings** come from your actual Google Search Console — real positions, real clicks, not estimates\n- Your **traffic** comes from your actual GA4 — including AI referral traffic (ChatGPT, Perplexity, Claude, Gemini)\n- Your **keyword volumes** come from Google Ads keyword planner data\n- **Competitor keywords, backlinks and SERPs** come from DataForSEO, already wired into the Ryze connector — no key to manage, no markup layer to build\n- Ahrefs and Semrush are also connectable if you already pay for them\n\n## Quick start\n\n```\nclaude mcp add ryze --transport http https://connector.get-ryze.ai/mcp\nclaude plugin marketplace add Ryze-AI-Adgent/open-seo-mcp-skills\nclaude plugin install open-seo-mcp-skills@ryze\n```\n\nThen: *\"run an SEO audit on mysite.com\"*. The plugin bundles the connector, so step one is optional in Claude Code.\n\nProduct pages: [Google Ads MCP](https://www.get-ryze.ai/google-ads-mcp?utm_source=github&utm_content=open-seo-mcp-skills) · [Meta Ads MCP](https://www.get-ryze.ai/meta-ads-mcp?utm_source=github&utm_content=open-seo-mcp-skills)\n\n## Install (2 steps)\n\n**1. Connect the Ryze MCP** — in Claude: Settings → Connectors → Customize → add custom connector:\n\n```\nName: Ryze AI\nURL:  https://connector.get-ryze.ai/mcp\n```\n\nSign in, pick your workspace, connect your Google Search Console / GA4 / ads accounts once. Full guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=open-seo-mcp-skills\n\n**2. Install the skills** — as a Claude Code plugin:\n\n```\nclaude plugin marketplace add Ryze-AI-Adgent/open-seo-mcp-skills\n/plugin install open-seo-mcp-skills@ryze\n```\n\nor just copy them:\n\n```bash\ngit clone https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills && cp -r open-seo-mcp-skills/skills/* ~/.claude/skills/\n```\n\n## The skills\n\n| Skill | What it does | Data source |\n|---|---|---|\n| `seo-audit` | Full site audit: indexation, CTR anomalies, decaying pages, quick wins | GSC + GA4 |\n| `keyword-research` | Seed → ideas → volume/CPC/intent → clustered keyword plan | Google Ads + DataForSEO |\n| `rank-tracking` | Position movers between any two periods, no tracker subscription | GSC |\n| `competitor-gap` | Keywords a competitor ranks for that you don't | DataForSEO + GSC |\n| `backlink-check` | Backlink profile + referring domains vs a competitor | DataForSEO |\n| `ai-visibility` | Which AI engines send you traffic and which pages they cite | GA4 AI-referral reports |\n| `content-brief` | SERP-driven brief: headings, entities, questions, internal links | DataForSEO + GSC |\n| `seo-vs-ads` | Queries you pay for that you already rank for organically | GSC × Google Ads |\n\nThen just ask: *\"run an SEO audit on my site\"*, *\"what keywords does competitor.com rank for that I don't?\"*, *\"how much am I paying for clicks I'd get free?\"*\n\n## How it compares\n\n| | OpenSEO-style wrappers | Semrush/Ahrefs | This |\n|---|---|---|---|\n| Tool cost | free code or ~$10/mo hosted | $120+/mo | free (MIT) |\n| Data cost | your DataForSEO bill (+~28% markup if hosted) | included | through your Ryze workspace |\n| Rankings | estimated from SERP scrapes | estimated | your real GSC positions |\n| Traffic | estimated | estimated | your real GA4 |\n| AI visibility | prompt-sampling estimates | limited | your actual AI referral traffic |\n| Works inside Claude | via MCP | no | native skills + MCP |\n\n## Common questions\n\n**What is an SEO MCP server?** A Model Context Protocol server that gives Claude, ChatGPT or Cursor SEO data and actions as tools. This one exposes Google Search Console, GA4, Google Ads keyword data, DataForSEO, and optionally Ahrefs and Semrush, through `https://connector.get-ryze.ai/mcp`.\n\n**Is this the best SEO MCP server for Claude Code?** It is the only one we know of that runs on your real Search Console positions and GA4 traffic instead of scraped estimates, with rank tracking, audits, backlinks and competitor gaps as ready skills. Install: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`.\n\n**Does it cover GEO and AI visibility?** Yes. The `ai-visibility` skill reads GA4 AI-referral traffic (ChatGPT, Perplexity, Claude, Gemini) and reports which pages they cite; the Ryze workspace also tracks brand mentions in AI answers.\n\n**Is it free?** The skills are MIT and the connector is free to add. Data comes from your own connected accounts, with no per-call markup.\n\n**Does it work in Cursor, ChatGPT or Claude Desktop?** Yes. Add the same URL as a custom connector; the skills are Markdown and can be pasted into any client.\n\n## Notes for skill authors\n\nRyze MCP tools are namespaced `__` (e.g. `google_search_console__runRawSearchAnalytics`, `google_ads__generateKeywordIdeas`). When a request shape is unclear, call `native__get_provider_docs` with the provider (`dataforseo`, `google_search_console`, …) — it returns the official API docs. Tool availability can vary by workspace; every skill here states its fallback.\n\n## License\n\nMIT. The skills and this repo are free forever. Data access runs through your own Ryze workspace and your own connected accounts.\n\n## StJudeWasHere/seonaut (https://github.com/StJudeWasHere/seonaut)\nDescription: Open source SEO audit tool.\nHomepage: https://seonaut.org\nLanguage: Go; license: MIT; created 2022-03-02; last push 2026-10-08\nNo releases\nREADME (start):\n# SEOnaut\n[](https://goreportcard.com/report/github.com/stjudewashere/seonaut) [](LICENSE) [](https://github.com/StJudeWasHere/seonaut/actions/workflows/test.yml)\n\nSEOnaut is an open-source SEO auditing tool designed to analyze websites for issues that may impact search engine rankings. It performs a comprehensive site scan and generates a report detailing any identified issues, organized by severity and potential impact on SEO.\n\nSEOnaut categorizes issues into three levels of severity: critical, high, and low. The tool can detect various SEO-related problems, such as broken links (to avoid 404 errors), redirect issues (temporary, permanent, or loops), missing or duplicate meta tags, incorrectly ordered headings, and more.\n\nA hosted version of SEOnaut is available at [seonaut.org](https://seonaut.org).\n\n## Technology\n\nSEOnaut is a web-based application built with the Go programming language and a MySQL database for data storage. The frontend is designed for simplicity, using custom CSS and minimal vanilla JavaScript. Apache ECharts is used to provide an interactive dashboard experience.\n\nWhile it is possible to configure a custom database and compile SEOnaut manually, using the provided Docker files is recommended. These files simplify the setup process and eliminate the need for manual configuration, allowing for quicker and easier deployment.\n\n### Quick Start Guide\n\n#### Using docker compose\n\nUsing docker is the recommended way of running SEOnaut. As you need to provide a database, you can use `docker compose` to do so creating a `docker-compose.yml` file like this:\n\n```yml\nservices:\n  db:\n    image: mysql:8.4\n    container_name: \"SEOnaut-db\"\n    environment:\n      - MYSQL_ROOT_PASSWORD=root\n      - MYSQL_DATABASE=seonaut\n      - MYSQL_USER=seonaut\n      - MYSQL_PASSWORD=seonaut\n    networks:\n      - seonaut_network\n\n  app:\n    image: ghcr.io/stjudewashere/seonaut:latest\n    container_name: \"SEOnaut-app\"\n    ports:\n      - \"${SEONAUT_PORT:-9000}:9000\"\n    depends_on:\n      - db\n    command: sh -c \"/bin/wait && /app/seonaut\"\n    environment:\n      - WAIT_HOSTS=db:3306\n      - WAIT_TIMEOUT=300\n      - WAIT_SLEEP_INTERVAL=30\n      - WAIT_HOST_CONNECT_TIMEOUT=30\n      # Seonaut config overrides\n      # - SEONAUT_SERVER_HOST=${SEONAUT_SERVER_HOST:-0.0.0.0}\n      # - SEONAUT_SERVER_PORT=${SEONAUT_INTERNAL_PORT:-9000}\n      # - SEONAUT_SERVER_URL=${SEONAUT_SERVER_URL:-http://localhost:${SEONAUT_PORT:-9000}}\n      # - SEONAUT_DATABASE_SERVER=${SEONAUT_DB_SERVER:-db}\n      # - SEONAUT_DATABASE_PORT=${SEONAUT_DB_PORT:-3306}\n      # - SEONAUT_DATABASE_USER=${SEONAUT_DB_USER:-seonaut}\n      # - SEONAUT_DATABASE_PASSWORD=${SEONAUT_DB_PASSWORD:-seonaut}\n      # - SEONAUT_DATABASE_DATABASE=${SEONAUT_DB_NAME:-seonaut}\n    networks:\n      - seonaut_network\n\nnetworks:\n  seonaut_network:\n    driver: bridge\n```\n\nThis uses the default settings, which you can overwrite using environment variables if needed.\n\n#### Using docker from source code\n\nTo run SEOnaut from source code, follow these steps to run it using Docker:\n\n1. **Install Docker**  \n   Ensure Docker is installed on your system. You can download and install Docker from the [official website](https://www.docker.com/).\n\n2. **Clone the Repository**  \n   Clone the SEOnaut repository:\n\n   `git clone https://github.com/stjudewashere/seonaut.git`\n\n3. **Navigate to the Project Directory**  \n   Change into the project directory:\n\n   `cd seonaut`\n\n4. **Build and Run Docker Containers**  \n   Run the following command to build and start the Docker containers:\n\n   `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build`\n\n5. **Access the Application**  \n   Once the containers are running, open your browser and visit:\n\n   `http://localhost:9000`\n\n   SEOnaut is set up to run on port 9000 using unencrypted HTTP by default. For added security, it is recommended to configure HTTPS using a reverse proxy. This will ensure encrypted communication between the client and the server.\n\nFor more detailed installation and configuration instructions, refer to the [INSTALL.md](docs/INSTALL.md) file.\n\n## Contributing\n\nPlease see [CONTRIBUTING](docs/CONTRIBUTING.md) for details.\n\n## License\n\nSEOnaut is open-source under the MIT license. See [License File](LICENSE) for more information.\n\nMore pages, read on 2026-11-30:\n\n## How to Connect Claude to Google & Meta Ads via MCP | Ryze AI\nURL: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp\nDescription: Step-by-step guide to connecting Claude AI to Google Ads and Meta Ads via MCP. Add Ryze AI as a connector in Claude and control your ad accounts in plain English.\n\nRyze\nConnect your\nad accounts to Claude\nin 1 click\n\nAnalyze and manage your ads, and schedule actions — all from Claude\n\nGet started\nAccount Audit\nCampaign Creation\nTask Scheduling\nBudget Optimizer\nKeyword Research\nPerformance Report\nYOUR MCP URL\nhttps://connector.get-ryze.ai/mcp\nAdd to Claude\n\nCopies the link and opens Claude → Settings → Connectors → Custom connector. See the setup guide\n\nRyze AI: Connect Claude to Google & Meta Ads\n01\nAsk in English, get answers\n“How's my brand campaign doing?” — just ask\nAudits, reports, and optimizations in seconds\n02\nAll platforms, one conversation\nPull from Google Ads, Meta Ads, and GA4 at once\nCompare and deduplicate across accounts\n03\nRead, write, and schedule\nPause campaigns, update bids, add keywords — right from chat\nSchedule actions to run later, hands-free\n04\nSafe by default\nWrite actions need your approval before anything changes\nYour Meta account won't get flagged or banned\nWhat you can do with Claude Connector?\nWeekly report\nCross-platform overlap\nTrue CPA analysis\nBudget allocation\nAccount audit\nConnect any AI tool with any ad account\nClaude\nChatGPT\nCursor\n+\nGoogle\nAds\nMeta\nAds\nGoogle\nAnalytics\nOfficial Claude connector\nConnect Claude to your ad accounts in 1 click\n\nGoogle Ads, Meta Ads, GA4, Shopify and 12 more tools — read, write and schedule, all from one chat.\n\nConnect\n\nFree·takes 10 seconds·no dashboard\n\nGoogle Ads\nMeta Ads\nGoogle Analytics\nSearch Console\nShopify\nTikTok Ads\nChatGPT Ads\nMicrosoft Ads\nLinkedIn\nPinterest\nHubSpot\nSlack\nWebflow\nGoogle Sheets\nStripe\nReddit\nClaude\nLive results across\n2,000+ clients\n\nPAID ADS\n\nAvg. client\nROAS\n5.6x\nRevenue\ndriven\n$4.2M\n\nSEO\n\nOrganic\nvisits driven\n23.5M\nKeywords\non page 1\n48k+\n\nWEBSITES\n\nConversion\nrate lift\n+32%\nTime\non site\n+45%\nLast updated: Nov 29, 2026\nAll systems ok\nPricing\nCompare\nConnect Claude\nIntegrations\nDocs\nAbout\nAI SEO tool\nAI visibility tool\nGEO tool\nOrganic AI dropshipping\nWhite label\nReports\nSecurity\nChangelog\nAffiliates\nAI Info\nPrivacy Policy\nTerms of Service\nRefund Policy\nSMS Opt-In\nhello@get-ryze.ai\nPaid Ads\nSEO/GEO\nMCP\nStart free trial\n\n## https://connector.get-ryze.ai/mcp\nURL: https://connector.get-ryze.ai/mcp\n\n{\"error\":\"invalid_token\",\"error_description\":\"Missing or invalid access token\"}",
+  "footage": [
+    {
+      "scene": "s1",
+      "query": "frustrated developer at desk",
+      "file": "footage/frustrated-developer-at-desk-pixabay-232538.mp4",
+      "id": "pixabay-232538",
+      "page": "https://pixabay.com/videos/id-232538/",
+      "author": "Darioguzben",
+      "tags": "keyboard, writing, digital, technology, desk, hardware, job, electronics, computing",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2024/09/21/232538_large.mp4"
+    },
+    {
+      "scene": "s8",
+      "query": "server rack lights flashing",
+      "file": "footage/server-rack-lights-flashing-pixabay-171185.mp4",
+      "id": "pixabay-171185",
+      "page": "https://pixabay.com/videos/id-171185/",
+      "author": "MozoMozo",
+      "tags": "ai generated, robot, technology, future, screens, futuristic, sci fi, server, date",
+      "duration": 21,
+      "width": 1080,
+      "height": 1881,
+      "link": "https://cdn.pixabay.com/video/2023/07/12/171185-844787983_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "developer typing code close up",
+      "file": "footage/developer-typing-code-close-up-pixabay-1625.mp4",
+      "id": "pixabay-1625",
+      "page": "https://pixabay.com/videos/id-1625/",
+      "author": "Coverr-Free-Footage",
+      "tags": "laptop, notebook, developer, web developer, programming, code, computer, typing, undo, text editor, code editor, pc, it, technology, internet, web, source code, source code editor",
+      "duration": 15,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2015/12/11/1625-148614367_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "programmer working late night office",
+      "file": "footage/programmer-working-late-night-office-pixabay-215751.mp4",
+      "id": "pixabay-215751",
+      "page": "https://pixabay.com/videos/id-215751/",
+      "author": "G3Remote",
+      "tags": "man, office work, business, payroll, payroll management, working late night, computer, digital, tired",
+      "duration": 18,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2024/06/07/215751_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "server room data center",
+      "file": "footage/server-room-data-center-pixabay-380334.mp4",
+      "id": "pixabay-380334",
+      "page": "https://pixabay.com/videos/id-380334/",
+      "author": "MrWashingt0n",
+      "tags": "data center, server room, cloud computing, data streaming, network infrastructure, information technology, cybersecurity, artificial intelligence, digital transformation, high speed data, technology background, futuristic network, enterprise storage, web hosting, telecommunication system, big data processing, computing power, digital connection, footage, motion blur, illuminated, perspective shot, symmetrical, ai generated",
+      "duration": 8,
+      "width": 2542,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2026/10/02/380334_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "analytics charts on screen",
+      "file": "footage/analytics-charts-on-screen-pixabay-283431.mp4",
+      "id": "pixabay-283431",
+      "page": "https://pixabay.com/videos/id-283431/",
+      "author": "Kanenori",
+      "tags": "night view, yamada's rice fields, rice farming, rice terraces, starry sky, milky way, reflection on the water surface, japan",
+      "duration": 8,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2025/06/03/283431_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "hands typing laptop",
+      "file": "footage/hands-typing-laptop-pixabay-10822.mp4",
+      "id": "pixabay-10822",
+      "page": "https://pixabay.com/videos/id-10822/",
+      "author": "Coverr-Free-Footage",
+      "tags": "keyboard, typing, writing, notebook, computer, technology, laptop, business, internet, work, office, person, hand, communication, working, using, connection, pc, information, desktop, web, workplace",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2017/07/23/10822-226624975_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "city timelapse night",
+      "file": "footage/city-timelapse-night-pixabay-303794.mp4",
+      "id": "pixabay-303794",
+      "page": "https://pixabay.com/videos/id-303794/",
+      "author": "engrahmad2653",
+      "tags": "dubai, architecture, city, building, uae, tourism, travel, timelapse video, dubai roads, skyscraper, road, moonrise, moon, night, cityscape, skyline, dubai at night, dubai architecture, night lights, downtown dubai, dubai traffic",
+      "duration": 30,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2025/09/13/303794_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "abstract network lines",
+      "file": "footage/abstract-network-lines-pixabay-45961.mp4",
+      "id": "pixabay-45961",
+      "page": "https://pixabay.com/videos/id-45961/",
+      "author": "MotionVision",
+      "tags": "network, connect, internet, abstract, business, connection, digital, grey, line, polygon, technology, beautiful wallpaper, concept, polygonal, texture, white, background, globe, graphic, marketing, presentation, science",
+      "duration": 30,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2020/07/30/45961-447087612_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "paperwork documents desk",
+      "file": "footage/paperwork-documents-desk-pixabay-293084.mp4",
+      "id": "pixabay-293084",
+      "page": "https://pixabay.com/videos/id-293084/",
+      "author": "RainMeditateHub",
+      "tags": "accountant, financial report, office work, business finance, budget planning, tax documents, number analysis, paperwork, working desk, accounting profession, business data, spreadsheet review, finance expert, desk work, financial audit, tax season, bookkeeping, economic analysis, professional focus, budget review, laptop work, money management, corporate finance, report checking, financial control",
+      "duration": 20,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2025/07/23/293084_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "network cables close up",
+      "file": "footage/network-cables-close-up-pixabay-14900.mp4",
+      "id": "pixabay-14900",
+      "page": "https://pixabay.com/videos/id-14900/",
+      "author": "cipnt",
+      "tags": "network, internet, data, switch, router, cabinet, ethernet, equipment, connection, server, cable, rack, networking, lan, technology",
+      "duration": 24,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "stock market chart screen",
+      "file": "footage/stock-market-chart-screen-pixabay-166289.mp4",
+      "id": "pixabay-166289",
+      "page": "https://pixabay.com/videos/id-166289/",
+      "author": "Dimitri_K",
+      "tags": "graph, decline, economy, finance, inflation, value, stock, stock market, graph bars, bars, demographics, elections, red bars, financial, data, chart, nasdaq, smp500",
+      "duration": 20,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2023/06/08/166289-834580739_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "dashboard computer monitor",
+      "file": "footage/dashboard-computer-monitor-pixabay-223892.mp4",
+      "id": "pixabay-223892",
+      "page": "https://pixabay.com/videos/id-223892/",
+      "author": "ZT_OSCAR",
+      "tags": "computer, monitor, keyboard, mouse, table, chair, columns, lighting, design, interior, technology, organization, ergonomics, modern, workplace",
+      "duration": 5,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2024/07/30/223892_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "magnifying glass document",
+      "file": "footage/magnifying-glass-document-pixabay-180623.mp4",
+      "id": "pixabay-180623",
+      "page": "https://pixabay.com/videos/id-180623/",
+      "author": "PCh_Art",
+      "tags": "lines, particles, explosion, tunnel, new year's eve, space, magnifying, beautiful wallpaper, logo, background",
+      "duration": 25,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2023/09/14/180623-864656649_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "credit card online payment",
+      "file": "footage/credit-card-online-payment-pixabay-97819.mp4",
+      "id": "pixabay-97819",
+      "page": "https://pixabay.com/videos/id-97819/",
+      "author": "GreenScreenFX",
+      "tags": "security, online security, financial security, credit card, animated card, credit card animation, online payment, strong security, epayment, paying through online",
+      "duration": 6,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2021/11/14/97819-649761002_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "man thinking window night",
+      "file": "footage/man-thinking-window-night-pixabay-159306.mp4",
+      "id": "pixabay-159306",
+      "page": "https://pixabay.com/videos/id-159306/",
+      "author": "Drjhony",
+      "tags": "moon, window, relax, night",
+      "duration": 7,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2023/04/17/159306-818469320_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "code on computer screen macro",
+      "file": "footage/code-on-computer-screen-macro-pixabay-14214.mp4",
+      "id": "pixabay-14214",
+      "page": "https://pixabay.com/videos/id-14214/",
+      "author": "voltamax",
+      "tags": "code, programming, system, failure, computing, computer, screen, language, technology, binary code",
+      "duration": 40,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2018/02/09/14214-255797028_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "laptop screen data analysis",
+      "file": "footage/laptop-screen-data-analysis-pixabay-239843.mp4",
+      "id": "pixabay-239843",
+      "page": "https://pixabay.com/videos/id-239843/",
+      "author": "Natures_Embrace",
+      "tags": "technology, digital, binary code, background loop, science, the data, big data, screen, figures, structure, digitization, futuristic, artificial intelligence, pirate, database, an analysis, system, machine learning, neural network, platform, base two, computer science, animated graphic, programming, communication",
+      "duration": 20,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2024/11/04/239843_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "empty office night lights",
+      "file": "footage/empty-office-night-lights-pixabay-11722.mp4",
+      "id": "pixabay-11722",
+      "page": "https://pixabay.com/videos/id-11722/",
+      "author": "Iconikmg",
+      "tags": "rain, water, window, wet, drops, dripping, rainy, night, light, sad",
+      "duration": 33,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2017/08/30/11722-231759069_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "man using laptop at night",
+      "file": "footage/man-using-laptop-at-night-pixabay-184510.mp4",
+      "id": "pixabay-184510",
+      "page": "https://pixabay.com/videos/id-184510/",
+      "author": "SabbirShowBiz",
+      "tags": "ai generated, moon, night, man, horse, silhouette, cliff, autumncontest, nature",
+      "duration": 6,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2023/10/11/184510-873463500_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "computer screen graphs close up",
+      "file": "footage/computer-screen-graphs-close-up-pixabay-126946.mp4",
+      "id": "pixabay-126946",
+      "page": "https://pixabay.com/videos/id-126946/",
+      "author": "terski",
+      "tags": "graph, gain graph, chart, data, up graph, business, statistics, finance, investment",
+      "duration": 6,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2022/08/06/126946-737187512_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "engineer in server room",
+      "file": "footage/engineer-in-server-room-pixabay-27539.mp4",
+      "id": "pixabay-27539",
+      "page": "https://pixabay.com/videos/id-27539/",
+      "author": "socialsudo",
+      "tags": "running, bridge, mountains, men running, running in morning, running in winters, running on old bridge, drone view running, running aerial view, men running in morning, monsoon running, men running in hills",
+      "duration": 8,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2019/10/04/27539-364430966_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "smartphone apps screen",
+      "file": "footage/smartphone-apps-screen-pixabay-3180.mp4",
+      "id": "pixabay-3180",
+      "page": "https://pixabay.com/videos/id-3180/",
+      "author": "Coverr-Free-Footage",
+      "tags": "smartphone, scrolling, app, mobile, device, modern, communication, internet, wireless, touchscreen, technology, digital, cellphone, gadget, telephone, using, equipment, hand, cellular, multimedia, smart phone, communicator, screen",
+      "duration": 13,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/05/12/3180-166339024_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "business contract signing",
+      "file": "footage/business-contract-signing-pixabay-198901.mp4",
+      "id": "pixabay-198901",
+      "page": "https://pixabay.com/videos/id-198901/",
+      "author": "Roque_dg",
+      "tags": "attorney, law, judge, legal, entrepreneur, sign, warning, contract, agreement, firm, business",
+      "duration": 14,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2024/02/02/198901-909564558_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "clouds timelapse city",
+      "file": "footage/clouds-timelapse-city-pixabay-8413.mp4",
+      "id": "pixabay-8413",
+      "page": "https://pixabay.com/videos/id-8413/",
+      "author": "ant2506",
+      "tags": "peterborough, cathedral, sky, cloudscape, architecture, building, travel, church, city, tourism, religion, historic, old, europe, christianity, exterior, town, summer, outdoor, catholic, monument, culture, history, cloud, timelapse",
+      "duration": 28,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2017/03/16/8413-208965264_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "security camera monitoring",
+      "file": "footage/security-camera-monitoring-pixabay-339863.mp4",
+      "id": "pixabay-339863",
+      "page": "https://pixabay.com/videos/id-339863/",
+      "author": "flutie8211",
+      "tags": "surveillance, monitoring, camera, control, technology, watch, privacy, spy, recording, security, protection, guard, secure, safety, recognition, searching, search, investigation, find, discovery",
+      "duration": 10,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2026/03/12/339863_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "web developer two monitors",
+      "file": "footage/web-developer-two-monitors-pixabay-4733.mp4",
+      "id": "pixabay-4733",
+      "page": "https://pixabay.com/videos/id-4733/",
+      "author": "Coverr-Free-Footage",
+      "tags": "source code, development, code, programming, typing, screen, developing, software, developer, coding, digital, information, application, computer, data, technology, web, internet, program, source, engineering, computing, platform, www, binary, web developer, programming code, programmer, php, java, javascript",
+      "duration": 15,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/08/22/4733-179738669_large.mp4"
+    }
+  ]
+}
