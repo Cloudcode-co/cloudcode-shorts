@@ -1,0 +1,218 @@
+{
+  "slug": "gpui-linux-rust-slint-iced",
+  "format": "explainer",
+  "topic": "Trải nghiệm GPUI trên Linux: Framework GUI bằng Rust siêu tốc tách từ Zed, so sánh với Slint và Iced",
+  "title": "Khung GUI tách từ Zed có hạ được Slint và Iced?",
+  "caption": "Trải nghiệm GPUI trên Linux và so sánh trực tiếp với Slint và Iced cho anh em lập trình Rust.",
+  "hashtags": [
+    "#rustlang",
+    "#linuxvn",
+    "#laptrinhrust",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "fast-paced modern electronic tech beat with synth pulses and crisp percussion, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "minimal",
+        "rising tension",
+        "synth bass"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "driving electronic",
+        "upbeat arpeggio",
+        "focused rhythm"
+      ]
+    },
+    {
+      "name": "Comparison",
+      "from": "s7",
+      "styles": [
+        "dynamic synth",
+        "punchy beat",
+        "confident"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "smooth fade",
+        "warm synth",
+        "ambient"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/zed-industries/gpui",
+    "https://github.com/slint-ui/slint",
+    "https://github.com/iced-rs/iced",
+    "https://gpui.rs/",
+    "https://crates.io/crates/gpui"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Khung giao diện tách từ Zed có đủ sức hạ Slint và Iced trên Linux?",
+      "headline": "GPUI đối đầu Slint và Iced",
+      "lines": [
+        "Khung GUI Rust từ Zed",
+        "Hiệu năng trên Linux ra sao?"
+      ],
+      "commands": [],
+      "repos": [
+        "zed-industries/gpui"
+      ],
+      "footage": "developer typing linux terminal"
+    },
+    {
+      "id": "s2",
+      "text": "Nó tên là GPUI, framework do đội ngũ tạo ra Zed và Delta phát triển bằng Rust. [excited] Thay vì chọn một cơ chế, GPUI kết hợp cả immediate mode lẫn retained mode rồi tăng tốc trực tiếp bằng GPU.",
+      "headline": "GPUI là gì?",
+      "lines": [
+        "Từ đội ngũ Zed và Delta",
+        "Lai giữa Immediate và Retained mode",
+        "Tăng tốc trực tiếp bằng GPU"
+      ],
+      "commands": [],
+      "repos": [
+        "zed-industries/gpui"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[impressed] Thường thì viết GUI Rust khá rườm rà. Còn GPUI cho phép anh em dựng cây phần tử và chỉnh giao diện bằng cú pháp lấy cảm hứng thẳng từ Tailwind CSS.",
+      "headline": "Định kiểu giao diện kiểu Tailwind",
+      "lines": [
+        "Dựng view bằng cây phần tử",
+        "API định kiểu như Tailwind CSS",
+        "Biến cây phần tử thành pixel mượt mà"
+      ],
+      "commands": [],
+      "repos": [
+        "zed-industries/gpui"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[casually] Trạng thái ứng dụng được quản lý qua Entities do GPUI sở hữu. Tức là anh em chỉ thao tác qua con trỏ thông minh tương tự Rc, nên kiểm soát dữ liệu rất chặt.",
+      "headline": "Quản lý trạng thái qua Entities",
+      "lines": [
+        "GPUI sở hữu toàn bộ Entities",
+        "Truy cập qua con trỏ thông minh như Rc",
+        "Kiểm soát luồng dữ liệu an toàn"
+      ],
+      "commands": [],
+      "repos": [
+        "zed-industries/gpui"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "Để chạy thử trên Linux, anh em cần cài Rust stable mới nhất, rồi thêm crate vào dự án bằng một lệnh duy nhất.",
+      "headline": "Cài đặt GPUI",
+      "lines": [
+        "Yêu cầu Rust stable mới nhất",
+        "Hỗ trợ macOS và Linux"
+      ],
+      "commands": [
+        "cargo add gpui"
+      ],
+      "repos": [
+        "zed-industries/gpui"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[thoughtful] Nhưng có một điểm anh em cần chú ý: GPUI vẫn đang ở giai đoạn tiền 1.0 nên thường xuyên thay đổi API. Vì vậy mọi đóng góp mã nguồn hiện vẫn nằm trực tiếp trong repo của Zed.",
+      "headline": "Giai đoạn Pre-1.0",
+      "lines": [
+        "Thường xuyên có breaking changes",
+        "Mã nguồn vẫn gắn chặt với repo Zed"
+      ],
+      "commands": [],
+      "repos": [
+        "zed-industries/gpui"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "Nếu cần độ ổn định lâu dài, anh em có Slint. Slint cam kết API 1.x ổn định, dùng file chấm slint riêng và chạy từ vi điều khiển như ESP32, STM32 cho tới desktop.",
+      "headline": "Lựa chọn ổn định với Slint",
+      "lines": [
+        "Cam kết API ổn định bản 1.x",
+        "File thiết kế .slint riêng biệt",
+        "Hỗ trợ cả vi điều khiển nhúng"
+      ],
+      "commands": [],
+      "repos": [
+        "slint-ui/slint"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[curious] Còn Iced thì sao? Iced đi theo kiến trúc Elm với State, Messages, View và Update. Framework này dùng wgpu hỗ trợ Vulkan và đang dựng nên desktop COSMIC của Pop!_OS.",
+      "headline": "Iced và kiến trúc The Elm",
+      "lines": [
+        "Mô hình State, Messages, View, Update",
+        "Renderer wgpu hỗ trợ Vulkan trên Linux",
+        "Nền tảng của desktop COSMIC"
+      ],
+      "commands": [],
+      "repos": [
+        "iced-rs/iced"
+      ],
+      "footage": "linux desktop setup workspace"
+    },
+    {
+      "id": "s9",
+      "text": "Tức là Slint thắng ở độ phủ đa nền tảng và ổn định, Iced có hệ sinh thái thực tế trên Linux, còn GPUI tập trung tối đa vào tốc độ render của trình biên tập Zed.",
+      "headline": "Bức tranh toàn cảnh",
+      "lines": [
+        "Slint: Ổn định và đa nền tảng",
+        "Iced: Hệ sinh thái thực tế trên Linux",
+        "GPUI: Tốc độ dựng hình GPU"
+      ],
+      "commands": [],
+      "repos": [
+        "zed-industries/gpui",
+        "slint-ui/slint",
+        "iced-rs/iced"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[warmly] Anh em lưu video lại để thử viết app Rust trên Linux nhé, và bấm follow kênh. [curious] Liệu GPUI có đủ sức hạ Slint và Iced trên máy của anh em?",
+      "headline": "Lưu lại và trải nghiệm",
+      "lines": [
+        "Lưu video để thử nghiệm",
+        "Follow kênh để xem thêm công nghệ mới"
+      ],
+      "commands": [],
+      "repos": [
+        "zed-industries/gpui"
+      ],
+      "footage": ""
+    }
+  ]
+}

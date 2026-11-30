@@ -963,5 +963,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 2
+  },
+  {
+    "slug": "gpui-linux-rust-slint-iced",
+    "topic": "Trải nghiệm GPUI trên Linux: Framework GUI bằng Rust siêu tốc tách từ Zed, so sánh với Slint và Iced",
+    "format": "news",
+    "date": "2026-11-30",
+    "direction": "news-desk",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 1
   }
 ]

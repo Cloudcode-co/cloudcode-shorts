@@ -1,0 +1,280 @@
+{
+  "topic": "Trải nghiệm GPUI trên Linux: Framework GUI bằng Rust siêu tốc tách từ Zed, so sánh với Slint và Iced",
+  "models": [
+    "ag/gemini-3.8-flash",
+    "ag/gemini-3.8-flash-medium",
+    "ag/gpt-oss-120b-medium",
+    "ds/deepseek-v4.1-flash",
+    "ag/gemini-3.8-flash-high",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-11-30",
+  "repos": [
+    {
+      "repo": "zed-industries/gpui",
+      "asked": "zed-industries/gpui",
+      "name": "GPUI",
+      "stars": 2718,
+      "description": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+      "license": null,
+      "language": null,
+      "pushedAt": "2026-11-23T19:17:45Z",
+      "url": "https://github.com/zed-industries/gpui",
+      "avatar": "repos/zed-industries.png"
+    },
+    {
+      "repo": "slint-ui/slint",
+      "asked": "slint-ui/slint",
+      "name": "Slint",
+      "stars": 24770,
+      "description": "Slint is an open-source declarative GUI toolkit to build native user interfaces for Rust, C++, JavaScript, or Python apps.",
+      "license": "NOASSERTION",
+      "language": "Rust",
+      "pushedAt": "2026-11-30T01:15:50Z",
+      "url": "https://github.com/slint-ui/slint",
+      "avatar": "repos/slint-ui.png"
+    },
+    {
+      "repo": "iced-rs/iced",
+      "asked": "iced-rs/iced",
+      "name": "Iced",
+      "stars": 32166,
+      "description": "A cross-platform GUI library for Rust, inspired by Elm",
+      "license": "MIT",
+      "language": "Rust",
+      "pushedAt": "2026-11-19T12:06:29Z",
+      "url": "https://github.com/iced-rs/iced",
+      "avatar": "repos/iced-rs.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Các lập trình viên Rust và người dùng Linux/tự host muốn tìm kiếm framework GUI hiệu năng cao cho ứng dụng desktop trên Linux.",
+    "angle": "GPUI mang lại tốc độ vượt trội từ trình biên tập Zed với mô hình lai immediate/retained và styling kiểu Tailwind, nhưng khi so với Slint và Iced, nó vẫn đang ở giai đoạn sơ khai và gắn liền với dự án Zed.",
+    "facts": [
+      {
+        "fact": "GPUI là framework UI tăng tốc bằng GPU kết hợp cả immediate mode và retained mode cho Rust, phát triển bởi nhóm tạo ra Zed và Delta.",
+        "quote": "A fast, hybrid immediate and retained mode, GPU-accelerated UI framework for Rust. From the creators of Zed & Delta.",
+        "source": "https://gpui.rs/"
+      },
+      {
+        "fact": "GPUI hiện vẫn ở giai đoạn phát triển tiền 1.0 (pre-1.0) và thường xuyên có breaking changes giữa các phiên bản.",
+        "quote": "GPUI is still in active development as we work on the Zed code editor, and is still pre-1.0. There will often be breaking changes between versions.",
+        "source": "https://crates.io/crates/gpui"
+      },
+      {
+        "fact": "Để chạy GPUI, lập trình viên cần phiên bản Rust stable mới nhất và hệ điều hành phải là macOS hoặc Linux.",
+        "quote": "You'll also need to use the latest version of stable Rust and be on macOS or Linux.",
+        "source": "https://crates.io/crates/gpui"
+      },
+      {
+        "fact": "Quy trình đóng góp mã nguồn cho GPUI vẫn phụ thuộc trực tiếp vào repo của Zed và cần đồng bộ với nó.",
+        "quote": "For the near future, GPUI is tied to Zed, so contributions will need to be made there and kept in sync with it.",
+        "source": "https://gpui.rs/"
+      },
+      {
+        "fact": "GPUI cho phép dựng cây phần tử và định kiểu giao diện bằng cú pháp lấy cảm hứng trực tiếp từ Tailwind CSS.",
+        "quote": "Views build a tree of elements, lay them out and style them with a tailwind-style API, and then give them to GPUI to turn into pixels.",
+        "source": "https://crates.io/crates/gpui"
+      },
+      {
+        "fact": "Trạng thái trong GPUI được quản lý thông qua Entities, được sở hữu bởi framework và truy cập qua con trỏ thông minh tương tự Rc.",
+        "quote": "Entities are owned by GPUI and are only accessible through an owned smart pointer similar to an Rc.",
+        "source": "https://crates.io/crates/gpui"
+      },
+      {
+        "fact": "Bản phát hành gpui trên crates.io đạt mốc v0.2.2 và sử dụng giấy phép Apache-2.0.",
+        "quote": "License:\nApache-2.0",
+        "source": "https://crates.io/crates/gpui"
+      },
+      {
+        "fact": "Slint định nghĩa giao diện qua ngôn ngữ markup riêng (.slint) và tách biệt logic nghiệp vụ hỗ trợ Rust, C++, JavaScript và Python.",
+        "quote": "Write your UI in `.slint`, a simple markup language, and connect it to business logic written in Rust, C++, JavaScript, or Python.",
+        "source": "https://github.com/slint-ui/slint"
+      },
+      {
+        "fact": "Slint có cam kết API ổn định ở phiên bản 1.x và mở rộng từ desktop, mobile xuống vi điều khiển nhúng như STM32, ESP32, RP2040.",
+        "quote": "Slint follows a stable 1.x API. We evolve carefully without breaking your code.",
+        "source": "https://github.com/slint-ui/slint"
+      },
+      {
+        "fact": "Slint cung cấp ba backend dựng hình gồm femtovg (OpenGL ES 2.0), skia và software renderer chạy thuần bằng CPU.",
+        "quote": "The `femtovg` renderer uses OpenGL ES 2.0 for rendering.\n- The `skia` renderer uses [Skia](https://skia.org) for rendering.\n- The `software` renderer uses the CPU with no additional dependencies.",
+        "source": "https://github.com/slint-ui/slint"
+      },
+      {
+        "fact": "Slint cung cấp tùy chọn giấy phép miễn phí bản quyền (Royalty-free) cho ứng dụng desktop/mobile độc quyền hoặc GPLv3 cho mã nguồn mở.",
+        "quote": "Build proprietary desktop, mobile, or web applications for free with the [Royalty-free License]",
+        "source": "https://github.com/slint-ui/slint"
+      },
+      {
+        "fact": "Iced là thư viện GUI thuần Rust đa nền tảng lấy cảm hứng từ kiến trúc The Elm Architecture với 4 thành phần: State, Messages, View và Update.",
+        "quote": "Inspired by [The Elm Architecture], Iced expects you to split user interfaces\ninto four different concepts:\n\n* __State__",
+        "source": "https://github.com/iced-rs/iced"
+      },
+      {
+        "fact": "Iced vẫn được đánh dấu là phần mềm đang trong giai đoạn thử nghiệm (experimental).",
+        "quote": "__Iced is currently experimental software.__",
+        "source": "https://github.com/iced-rs/iced"
+      },
+      {
+        "fact": "Iced hỗ trợ hai bộ renderer tích hợp gồm iced_wgpu (hỗ trợ Vulkan, Metal, DX12) và iced_tiny_skia dùng làm phương án dự phòng bằng phần mềm.",
+        "quote": "Two built-in renderers leveraging [`wgpu`] and [`tiny-skia`]\n    * [`iced_wgpu`] supporting Vulkan, Metal and DX12\n    * [`iced_tiny_skia`] offering a software alternative as a fallback",
+        "source": "https://github.com/iced-rs/iced"
+      },
+      {
+        "fact": "Iced được sử dụng trong các dự án thực tế trên Linux bao gồm COSMIC desktop environment của Pop!_OS.",
+        "quote": "COSMIC\nA new desktop environment for Pop!_OS and other Linux distributions.",
+        "source": "https://iced.rs/"
+      }
+    ],
+    "install": [
+      "cargo add gpui",
+      "xcode-select --install",
+      "sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer"
+    ],
+    "caveats": [
+      "GPUI vẫn đang ở giai đoạn tiền 1.0 (pre-1.0) và thường xuyên xảy ra breaking change giữa các phiên bản.",
+      "GPUI hiện chỉ hỗ trợ macOS và Linux (chưa hỗ trợ Windows trong tài liệu crates.io), yêu cầu Rust stable mới nhất.",
+      "Kho mã nguồn zed-industries/gpui trên GitHub hiện tại chỉ để thông báo 'See you in a few weeks.' và không có release riêng; mọi đóng góp mã nguồn vẫn phải đi qua repo của Zed.",
+      "Tài liệu chi tiết về Linux dependencies cho GPUI chưa được liệt kê đầy đủ trên trang crates.io (chỉ mô tả chi tiết Xcode/Metal cho macOS)."
+    ],
+    "gaps": [
+      "Tài liệu không nêu các gói thư viện hệ thống cụ thể (như Wayland, X11, Vulkan, libxkbcommon) cần cài đặt qua apt/dnf khi build GPUI trên Linux.",
+      "Tài liệu không đưa ra số liệu benchmark cụ thể so sánh FPS hay mức tiêu thụ RAM giữa GPUI, Slint và Iced trên Linux.",
+      "Tài liệu không nêu thời điểm GPUI sẽ tách hoàn toàn khỏi kho mã nguồn của Zed thành dự án độc lập có release riêng."
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-11-30:\n\n## zed-industries/gpui (https://github.com/zed-industries/gpui)\nDescription: A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀\nHomepage: https://gpui.rs/\nLanguage: -; license: none; created 2022-06-20; last push 2026-11-23\nNo releases\nREADME (start):\n# gpui\n\nSee you in a few weeks.\n\n- [Website](https://gpui.rs/)\n- [crates.io](https://crates.io/crates/gpui)\n\n## slint-ui/slint (https://github.com/slint-ui/slint)\nDescription: Slint is an open-source declarative GUI toolkit to build native user interfaces for Rust, C++, JavaScript, or Python apps.\nHomepage: https://slint.dev\nLanguage: Rust; license: NOASSERTION; created 2020-05-04; last push 2026-11-30\nLatest release: v1.19.1 (2026-11-24)\nREADME (start):\n[](https://github.com/slint-ui/slint/actions/workflows/ci.yaml)\n[](https://api.reuse.software/info/github.com/slint-ui/slint)\n[](https://github.com/slint-ui/slint/discussions)\n\n**Slint** is an open-source declarative GUI toolkit to build native user interfaces for any device.\nWrite your UI in `.slint`, a simple markup language, and connect it to business logic written in Rust, C++, JavaScript, or Python.\nSlint scales from desktop apps to mobile apps on Android and iOS,\nand down to embedded Linux and microcontrollers such as STM32, ESP32, and RP2040.\n\n## Why Slint?\n\nThe name *Slint* is derived from our design goals:\n\n- **Scalable**: Slint should support responsive UI design, allow cross-platform\n    usage across operating systems and processor architectures and support\n    multiple programming languages.\n- **Lightweight**: Slint should require minimal resources, in terms of memory\n    and processing power, and yet deliver a smooth, smartphone-like user\n    experience on any device.\n- **Intuitive**: Designers and developers should feel productive while enjoying\n    the GUI design and development process. The design creation tools should be\n    intuitive to use for the designers. Similarly for the developers, the APIs\n    should be consistent and easy to use, no matter which programming language\n    they choose.\n- **Native**: GUI built with Slint should match the end users' expectations of a\n    native application irrespective of the platform - desktop, mobile, web or\n    embedded system. The UI design should be compiled to machine code and provide\n    flexibility that only a native application can offer: Access full operating\n    system APIs, utilize all CPU and GPU cores, connect to any peripheral.\n\nBeyond the design goals, here’s what makes Slint stand out:\n\n- **Independent UI Design**: Use a declarative language to separate your UI from business logic. Designers can work in parallel with developers.\n- **Tooling**: Iterate quickly with our Live Preview & editor integrations. Integrate from Figma with the [Figma to Slint plugin](https://www.figma.com/community/plugin/1474418299182276871/figma-to-slint).\n- **Stable APIs**: Slint follows a stable 1.x API. We evolve carefully without breaking your code.\n\nSee what others have built: [#MadeWithSlint](https://madewithslint.com)\n\n## Examples\n\n### Embedded\n\n| RaspberryPi                          | STM32                         | RP2040                         |\n| ------------------------------------ | ----------------------------- | ------------------------------ |\n| [Video of Slint on Raspberry Pi][#1] | [Video of Slint on STM32][#2] | [Video of Slint on RP2040][#3] |\n\n### Desktop\n\n| Windows                                     | macOS                                     | Linux                                     |\n| ------------------------------------------- | ----------------------------------------- | ----------------------------------------- |\n| ![Screenshot of the Gallery on Windows][#4] | ![Screenshot of the Gallery on macOS][#5] | ![Screenshot of the Gallery on Linux][#6] |\n\n### Web using WebAssembly\n\n| Printer Demo                                | Slide Puzzle                                 | Energy Monitor                                       | Widget Gallery                                | Weather demo                                  |\n| ------------------------------------------- | -------------------------------------------- | ---------------------------------------------------- | --------------------------------------------- | --------------------------------------------- |\n| [![Screenshot of the Printer Demo][#7]][#8] | [![Screenshot of the Slide Puzzle][#9]][#10] | [![Screenshot of the Energy Monitor Demo][#11]][#12] | [![Screenshot of the Gallery Demo][#13]][#14] | [![Screenshot of the weather Demo][#29]][#30] |\n\nMore examples and demos in the [examples folder](examples#examples)\n\n## Get Started\n\n### Hello World\n\nThe UI is defined in a Domain Specific Language that is declarative, easy to use,\nintuitive, and provides a powerful way to describe graphical elements, their\nplacement, their hierarchy, property bindings, and the flow of data through the\ndifferent states.\n\nHere's the obligatory \"Hello World\":\n\n```slint\nexport component HelloWorld inherits Window {\n    width: 400px;\n    height: 400px;\n\n    Text {\n       y: parent.width / 2;\n       x: parent.x + 200px;\n       text: \"Hello, world\";\n       color: blue;\n    }\n}\n```\n\n### Documentation\n\nFor more details, check out the [Slint Documentation](https://docs.slint.dev).\n\nThe [examples](examples) folder contains examples and demos, showing how to\nuse the Slint markup language and how to interact with a Slint user interface\nfrom supported programming languages.\n\nThe `docs` folder contains a lot more information, including\n[build instructions](docs/building.md), and\n[internal developer docs](docs/development.md).\n\nRefer to the README of each language directory in the `api` folder:\n\n- [C++](api/cpp) ([Documentation][#15] | [Getting Started Template][#17])\n- [Rust](api/rs/slint) [![Crates.io][#18]][#19] ([Documentation][#20] | [Tutorial Video][#22] | [Getting Started Template][#23])\n- [JavaScript/NodeJS (Beta)](api/node) [![npm][#24]][#25] ([Documentation][#26] | [Getting Started Template][#28])\n- [Python (Beta)](api/python/slint) [![pypi][#31]][#32] ([Documentation][#33] | [Getting Started Template][#34])\n\n## Architecture\n\nAn application is composed of the business logic written in Rust, C++, Python, or\nJavaScript and the `.slint` user interface design markup, which is compiled to\nnative code.\n\n### Compiler\n\nThe `.slint` files are compiled ahead of time. The expressions in the `.slint`\nare pure functions that the compiler can optimize. For example, the compiler\ncould choose to \"inline\" properties and remove those that are constant or\nunchanged.\n\nThe compiler uses the typical compiler phases of lexing, parsing, optimization,\nand finally code generation. It provides different back-ends for code generation\nin the target language. The C++ code generator produces a C++ header file, the\nRust generator produces Rust code, and so on. An interpreter for dynamic\nlanguages is also included.\n\n### Runtime\n\nThe runtime library consists of an engine that supports properties declared in\nthe `.slint` language. Components with their elements, items, and properties are\nlaid out in a single memory region, to reduce memory allocations.\n\nRendering backends and styles are configurable at compile time:\n\n- The `femtovg` renderer uses OpenGL ES 2.0 for rendering.\n- The `skia` renderer uses [Skia](https://skia.org) for rendering.\n- The `software` renderer uses the CPU with no additional dependencies.\n\nNOTE: When Qt is installed on the system, the `qt` style becomes available,\nusing Qt's QStyle to achieve native looking widgets.\n\n### Tooling\n\nWe have a few tools to help with the development of .slint files:\n\n- A [**LSP Server**](./tools/lsp) that adds features like auto-complete and live\n  preview of the .slint files to many editors.\n- It is bundled in a [**Visual Studio Code Extension**](./editors/vscode)\n  available from the market place.\n- A [**slint-viewer**](./tools/viewer) tool which displays the .slint files. The\n  `--auto-reload` argument makes it easy to preview your UI while you are\n  working on it (when using the LSP preview is not possible).\n- [**SlintPad**](https://slintpad.com/), an online editor to try out .slint syntax\n  without installing anything ([sources](./tools/slintpad)).\n- A [**Figma to Slint**](https://www.figma.com/community/plugin/1474418299182276871/figma-to-slint) plugin.\n\nPlease check our [Editors README](./editors/README.md) for tips on how to\nconfigure your favorite editor to work well with Slint.\n\n## License\n\nSee [LICENSE.md](LICENSE.md) for the licensing terms of the whole repository, including documentation and examples.\n\nYou can use Slint under ***any*** of the following licenses, at your choice:\n\n1. Build proprietary desktop, mobile, or web applications for free with the [Royalty-free License](LICENSES/LicenseRef-Slint-Royalty-free-2.0.md),\n2. Build open source embedded, desktop, mobile, or web applications for free with the [GNU GPLv3](LICENSES/GPL-3.0-only.txt),\n3. Build proprietary embedded, desktop, mobile, or web applications with the [Commercial license](LICENSES/LicenseRef-Slint-Software-3.0.md).\n\nSee the [Slint licensing options on the website](https://slint.dev/pricing) and the [Licensing FAQ](FAQ.md#licensing).\n\n## Contributions\n\nWe welcome your contributions: in the form of code, bug reports or feedback.\nFor contribution guidelines see [CONTRIBUTING.md](CONTRIBUTING.md).\n\n## Frequently Asked Questions\n\nPlease see our separate [FAQ](FAQ.md).\n\n## About us (SixtyFPS GmbH)\n\nWe are passionate about software - API design, cross-platform software\ndevelopment and user interface components. Our aim is to make developing user\ninterfaces fun for everyone: from Python, JavaScript, C++, or Rust developers all the\nway to UI/UX designers. We believe that software grows organically and keeping\nit open source is the best way to sustain that growth. Our team members are\nlocated remotely in Germany, Finland, and US.\n\n### Stay up to date\n\n- Follow [@slint_ui](https://twitter.com/slint_ui) on X/Twitter.\n- Follow [@slint@fosstodon.org](https://fosstodon.org/@slint) on Mastodon.\n- Follow [@slint-ui](https://www.linkedin.com/company/slint-ui/) on LinkedIn.\n- Follow [@slint.dev](https://bsky.app/profile/slint.dev) on Bluesky\n- Subscribe to our [YouTube channel](https://www.youtube.com/@Slint-UI)\n\n### Contact us\n\nFeel free to join [Github discussions](https://github.com/slint-ui/slint/discussions)\nfor general chat or questions. Use [Github issues](https://github.com/slint-ui/slint/issues)\nto report public suggestions or bugs.\n\nWe chat in [our Mattermost instance](https://chat.slint.dev) where you are\nwelcome to listen in or ask your questions.\n\nYou can of course also contact us privately via email to [info@slint.dev](mailto:info@slint.dev).\n\n[#1]: https://www.youtube.com/watch?v=_BDbNHrjK7g\n[#2]: https://www.youtube.com/watch?v=NNNOJJsOAis\n[#3]: https://www.youtube.com/watch?v=dkBwNocItGs\n[#4]: https://slint.dev/resources/gallery_win_screenshot.png \"Gallery\"\n[#5]: https://slint.dev/resources/gallery_mac_screenshot.png \"Gallery\"\n[#6]: https://slint.dev/resources/gallery_linux_screenshot.png \"Gallery\"\n[#7]: https://slint.dev/resources/printerdemo_screenshot.png \"Printer Demo\"\n[#8]: https://slint.dev/demos/printerdemo/\n[#9]: https://slint.dev/resources/puzzle_screenshot.png \"Slide Puzzle\"\n[#10]: https://slint.dev/demos/slide_puzzle/\n[#11]: https://slint.dev/resources/energy-monitor-screenshot.png \"Energy Monitor Demo\"\n[#12]: https://slint.dev/demos/energy-monitor/\n[#13]: https://slint.dev/resources/gallery_screenshot.png \"Gallery Demo\"\n[#14]: https://slint.dev/demos/gallery/\n[#15]: https://docs.slint.dev/latest/docs/cpp/\n[#17]: https://github.com/slint-ui/slint-cpp-template\n[#18]: https://img.shields.io/crates/v/slint\n[#19]: https://crates.io/crates/slint\n[#20]: https://docs.slint.dev/latest/docs/rust/slint/\n[#22]: https://youtu.be/WBcv4V-whHk\n[#23]: https://github.com/slint-ui/slint-rust-template\n[#24]: https://img.shields.io/npm/v/slint-ui\n[#25]: https://www.npmjs.com/package/slint-ui\n[#26]: https://docs.slint.dev/latest/docs/node/\n[#28]: https://github.com/slint-ui/slint-nodejs-template\n[#29]: ./demos/weather-demo/docs/img/desktop-preview.png \"Weather Demo\"\n[#30]: https://slint.dev/demos/weather-demo/\n[#31]: https://img.shields.io/pypi/v/slint\n[#32]: https://pypi.org/project/slint/\n[#33]: https://docs.slint.dev/latest/docs/python/slint/\n[#34]: https://github.com/slint-ui/slint-python-template\n\n## iced-rs/iced (https://github.com/iced-rs/iced)\nDescription: A cross-platform GUI library for Rust, inspired by Elm\nHomepage: https://iced.rs\nLanguage: Rust; license: MIT; created 2019-07-15; last push 2026-11-19\nLatest release: 0.14.0 (2025-12-07)\nREADME (start):\n# Iced\n\n[][documentation]\n[](https://crates.io/crates/iced)\n[](https://github.com/iced-rs/iced/blob/master/LICENSE)\n[](https://crates.io/crates/iced)\n[](https://github.com/iced-rs/iced/actions)\n[](https://iced.zulipchat.com/)\n[](https://discord.gg/3xZJ65GAhd)\n\nA cross-platform GUI library for Rust focused on simplicity and type-safety.\nInspired by [Elm].\n\n  \n\n  \n\n## Features\n\n* Simple, easy-to-use, batteries-included API\n* Type-safe, reactive programming model\n* [Cross-platform support] (Windows, macOS, Linux, and the Web)\n* Responsive layout\n* Built-in widgets (including [text inputs], [scrollables], and more!)\n* Custom widget support (create your own!)\n* [Debug tooling with performance metrics and time traveling]\n* First-class support for async actions (use futures!)\n* Modular ecosystem split into reusable parts:\n  * A [renderer-agnostic native runtime] enabling integration with existing systems\n  * Two built-in renderers leveraging [`wgpu`] and [`tiny-skia`]\n    * [`iced_wgpu`] supporting Vulkan, Metal and DX12\n    * [`iced_tiny_skia`] offering a software alternative as a fallback\n  * A [windowing shell]\n\n__Iced is currently experimental software.__ [Take a look at the roadmap] and\n[check out the issues].\n\n[Cross-platform support]: https://raw.githubusercontent.com/iced-rs/iced/master/docs/images/todos_desktop.jpg\n[text inputs]: https://iced.rs/examples/text_input.mp4\n[scrollables]: https://iced.rs/examples/scrollable.mp4\n[Debug tooling with performance metrics and time traveling]: https://github.com/user-attachments/assets/2e49695c-0261-4b43-ac2e-8d7da5454c4b\n[renderer-agnostic native runtime]: runtime/\n[`wgpu`]: https://github.com/gfx-rs/wgpu\n[`tiny-skia`]: https://github.com/RazrFalcon/tiny-skia\n[`iced_wgpu`]: wgpu/\n[`iced_tiny_skia`]: tiny_skia/\n[windowing shell]: winit/\n[Take a look at the roadmap]: ROADMAP.md\n[check out the issues]: https://github.com/iced-rs/iced/issues\n\n## Overview\n\nInspired by [The Elm Architecture], Iced expects you to split user interfaces\ninto four different concepts:\n\n* __State__ — the state of your application\n* __Messages__ — user interactions or meaningful events that you care\n  about\n* __View logic__ — a way to display your __state__ as widgets that\n  may produce __messages__ on user interaction\n* __Update logic__ — a way to react to __messages__ and update your\n  __state__\n\nWe can build something to see how this works! Let's say we want a simple counter\nthat can be incremented and decremented using two buttons.\n\nWe start by modelling the __state__ of our application:\n\n```rust\n#[derive(Default)]\nstruct Counter {\n    value: i32,\n}\n```\n\nNext, we need to define the possible user interactions of our counter:\nthe button presses. These interactions are our __messages__:\n\n```rust\n#[derive(Debug, Clone, Copy)]\npub enum Message {\n    Increment,\n    Decrement,\n}\n```\n\nNow, let's show the actual counter by putting it all together in our\n__view logic__:\n\n```rust\nuse iced::widget::{button, column, text, Widget};\n\nimpl Counter {\n    pub fn view(&self) -> impl Widget {\n        // We use a column: a simple vertical layout\n        column![\n            // The increment button. We tell it to produce an\n            // `Increment` message when pressed\n            button(\"+\").on_press(Message::Increment),\n\n            // We show the value of the counter here\n            text(self.value).size(50),\n\n            // The decrement button. We tell it to produce a\n            // `Decrement` message when pressed\n            button(\"-\").on_press(Message::Decrement),\n        ]\n    }\n}\n```\n\nFinally, we need to be able to react to any produced __messages__ and change our\n__state__ accordingly in our __update logic__:\n\n```rust\nimpl Counter {\n    // ...\n\n    pub fn update(&mut self, message: Message) {\n        match message {\n            Message::Increment => {\n                self.value += 1;\n            }\n            Message::Decrement => {\n                self.value -= 1;\n            }\n        }\n    }\n}\n```\n\nAnd that's everything! We just wrote a whole user interface. Let's run it:\n\n```rust\nfn main() -> iced::Result {\n    iced::run(Counter::update, Counter::view)\n}\n```\n\nIced will automatically:\n\n  1. Take the result of our __view logic__ and layout its widgets.\n  1. Process events from our system and produce __messages__ for our\n     __update logic__.\n  1. Draw the resulting user interface.\n\nRead the [book], the [documentation], and the [examples] to learn more!\n\n## Implementation details\n\nIced was originally born as an attempt at bringing the simplicity of [Elm] and\n[The Elm Architecture] into [Coffee], a 2D game library I am working on.\n\nThe core of the library was implemented during May 2019 in [this pull request].\n[The first alpha version] was eventually released as\n[a renderer-agnostic GUI library]. The library did not provide a renderer and\nimplemented the current [tour example] on top of [`ggez`], a game library.\n\nSince then, the focus has shifted towards providing a batteries-included,\nend-user-o\n\nMore pages, read on 2026-11-30:\n\n## GPUI\nURL: https://gpui.rs/\nDescription: A fast, hybrid immediate and retained mode, GPU-accelerated UI framework for Rust from the creators of Zed and Delta.\n\nGPUI\nExamples\nGitHub\nDelta\nZed\nGPUI\nA fast, hybrid immediate and retained mode, GPU-accelerated UI framework for Rust.\nFrom the creators of Zed & Delta.\nView Docs →\nuse gpui::{\n    div, prelude::*, px, rgb, size, App, Application, Bounds, Context, SharedString, Window,\n    WindowBounds, WindowOptions,\n};\n \nstruct HelloWorld {\n    text: SharedString,\n}\n \nimpl Render for HelloWorld {\n    fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {\n        div()\n            .flex()\n            .flex_col()\n            .gap_3()\n            .bg(rgb(0x505050))\n            .size(px(500.0))\n            .justify_center()\n            .items_center()\n            .shadow_lg()\n            .border_1()\n            .border_color(rgb(0x0000ff))\n            .text_xl()\n            .text_color(rgb(0xffffff))\n            .child(format!(\"Hello, {}!\", &self.text))\n            .child(\n                div()\n                    .flex()\n                    .gap_2()\n                    .child(div().size_8().bg(gpui::red()))\n                    .child(div().size_8().bg(gpui::green()))\n                    .child(div().size_8().bg(gpui::blue()))\n                    .child(div().size_8().bg(gpui::yellow()))\n                    .child(div().size_8().bg(gpui::black()))\n                    .child(div().size_8().bg(gpui::white())),\n            )\n    }\n}\n \nfn main() {\n    Application::new().run(|cx: &mut App| {\n        let bounds = Bounds::centered(None, size(px(500.), px(500.0)), cx);\n        cx.open_window(\n            WindowOptions {\n                window_bounds: Some(WindowBounds::Windowed(bounds)),\n                ..Default::default()\n            },\n            |_, cx| {\n                cx.new(|_| HelloWorld {\n                    text: \"World\".into(),\n                })\n            },\n        )\n        .unwrap();\n    });\n}\nDocs\n\t\nREADME\tIntro to GPUI (GPUI’s README)\ngpui.rs\tCore functionality and API of GPUI (GPUI’s crate root)\nExamples\tPractical GPUI patterns, from Rust UI fundamentals to CSS-inspired layouts and more.\nContexts\tExplanation of different contexts in GPUI\nKey Dispatch\tDetails on key event dispatching in GPUI\n\nMore docs & examples can be found throughout Zed’s crates, and in Zed’s UI crate.\n\nGPUI is made possible by\nContributing to GPUI\n\nGPUI is an open source project, and we’d love your help making it better. For the near future, GPUI is tied to Zed, so contributions will need to be made there and kept in sync with it.\n\nHow to contribute →\n\n## gpui - crates.io: Rust Package Registry\nURL: https://crates.io/crates/gpui\nDescription: Zed's GPU-accelerated UI framework\n\ncrates.io\nSearch\nChange color scheme. Current: system\nMenu\ngpui\nv0.2.2\nZed's GPU-accelerated UI framework\n#\ndesktop\n#\ngui\n#\nimmediate\nReadme\nCode\n7 Versions\nDependencies\nDependents\nSecurity\nWelcome to GPUI!\n\nGPUI is a hybrid immediate and retained mode, GPU accelerated, UI framework for Rust, designed to support a wide variety of applications.\n\nGetting Started\n\nGPUI is still in active development as we work on the Zed code editor, and is still pre-1.0. There will often be breaking changes between versions. You'll also need to use the latest version of stable Rust and be on macOS or Linux. Add the following to your Cargo.toml:\n\ngpui = { version = \"*\" }\n\nOwnership and data flow\n\nEverything in GPUI starts with an Application. You can create one with Application::new(), and kick off your application by passing a callback to Application::run(). Inside this callback, you can create a new window with App::open_window(), and register your first root view. See gpui.rs for a complete example.\n\nDependencies\n\nGPUI has various system dependencies that it needs in order to work.\n\nmacOS\n\nOn macOS, GPUI uses Metal for rendering. In order to use Metal, you need to do the following:\n\nInstall Xcode from the macOS App Store, or from the Apple Developer website. Note this requires a developer account.\n\nEnsure you launch Xcode after installing, and install the macOS components, which is the default option.\n\nInstall Xcode command line tools\n\nxcode-select --install\n\nEnsure that the Xcode command line tools are using your newly installed copy of Xcode:\n\nsudo xcode-select --switch /Applications/Xcode.app/Contents/Developer\n\nThe Big Picture\n\nGPUI offers three different registers depending on your needs:\n\nState management and communication with Entity's. Whenever you need to store application state that communicates between different parts of your application, you'll want to use GPUI's entities. Entities are owned by GPUI and are only accessible through an owned smart pointer similar to an Rc. See the app::context module for more information.\n\nHigh level, declarative UI with views. All UI in GPUI starts with a view. A view is simply an Entity that can be rendered, by implementing the Render trait. At the start of each frame, GPUI will call this render method on the root view of a given window. Views build a tree of elements, lay them out and style them with a tailwind-style API, and then give them to GPUI to turn into pixels. See the div element for an all purpose swiss-army knife of rendering.\n\nLow level, imperative UI with Elements. Elements are the building blocks of UI in GPUI, and they provide a nice wrapper around an imperative API that provides as much flexibility and control as you need. Elements have total control over how they and their child elements are rendered and can be used for making efficient views into large lists, implement custom layouting for a code editor, and anything else you can think of. See the element module for more information.\n\nEach of these registers has one or more corresponding contexts that can be accessed from all GPUI services. This context is your main interface to GPUI, and is used extensively throughout the framework.\n\nOther Resources\n\nIn addition to the systems above, GPUI provides a range of smaller services that are useful for building complex applications:\n\nActions are user-defined structs that are used for converting keystrokes into logical operations in your UI. Use this for implementing keyboard shortcuts, such as cmd-q. See the action module for more information.\n\nPlatform services, such as quit the app or open a URL are available as methods on the app::App.\n\nAn async executor that is integrated with the platform's event loop. See the executor module for more information.,\n\nThe [gpui::test] macro provides a convenient way to write tests for your GPUI applications. Tests also have their own kind of context, a TestAppContext which provides ways of simulating common platform input. See app::test_context and test modules for more details.\n\nCurrently, the best way to learn about these APIs is to read the Zed source code, ask us about it at a fireside hack, or drop a question in the Zed Discord. We're working on improving the documentation, creating more examples, and will be publishing more guides to GPUI on our blog.\n\nMetadata\nRelease date:\nabout 1 year ago\n2024 edition\nLicense:\nApache-2.0\n66K SLoC\nSize:\n5.05 MiB\nPackage URL:\npkg:cargo/gpui@0.2.2\nInstall\n\nRun the following Cargo command in your project directory:\n\ncargo add gpui\n\nOr add the following line to your Cargo.toml:\n\ngpui = \"0.2.2\"\nDownload source code\nHomepage\ngpui.rs\nDocumentation\ndocs.rs/gpui/0.2.2\nRepository\ngithub.com/zed-industries/zed\nOwners\nMax Brunsfeld\nMikayla Maki\nFinn Evers\nzed-industries/crates-io\nCategories\nGUI\nStats Overview\n 369,277\nRecent downloads\n 614,628\nDownloads all time\n 7\nVersions published\nDownloads over the last 90 days\nDisplay as \nStacked\nRust\nrust-lang.org\nRust Foundation\nThe crates.io team\nGet Help\nThe Cargo Book\nSupport\nSystem Status\nReport a bug\nPolicies\nUsage Policy\nSecurity\nPrivacy Policy\nCode of Conduct\nData Access\nRate Limits\nSocial\nGitHub:\nrust-lang/crates.io\nZulip:\n#t-crates-io\nX:\n@cratesiostatus\n\n## Overview | Slint Docs\nURL: https://docs.slint.dev/latest/docs/slint/\n\nSkip to content\nSlint Docs\nSearch\nMenu\nOn this page\nOverview\nWelcome to Slint\nSeamlessly build elegant GUIs for Embedded, Desktop, and Mobile\n\nEvery page of the Slint documentation has a Markdown version, ~10x smaller. Replace a link's trailing slash with .md: this page is /latest/docs/slint/index.md. /latest/docs/slint/llms.txt lists all pages.\n\nPlay\nGet Started\n\nThe documentation is split into several sections:\n\nGuideGet up and running with the tooling for Slint development including the IDE integration via the Slint Language Server (LSP) and Slint Viewer.\n\nLearn all the key concepts of Slint to understand and use the Slint language.\nReferenceBrowse the API reference for all aspects of the Slint language: The elements, properties, functions, callbacks, namespaces, as well as the std-widgets library. A set of cross platform components that can be used to build desktop applications.\nTutorialLearn by example and see how to structure a simple application via a step-by-step tutorial that walks you through the creation of a simple memory game example.\nLanguage IntegrationsAPI reference for the Rust, C++, JavaScript, and Python versions of Slint.\nDocumentation features\nSection titled “Documentation features”\n\nThe documentation includes a lot of code snippets. The language hint lets you know what language the snippet is written in.\n\nSome snippets of Slint code are interactive. You can click the run button to run the snippet in a web based live-editing tool called SlintPad↗.\n\nTo easily copy the text of a snippet use the copy button.\n\nExamples that want to help focus on a specific part of the code will have highlights. They are only a documentation feature and you won’t see this kind of highlight when writing your own code.\n\nGet in touch\nSection titled “Get in touch”\nChat\nDiscussions\nReport Bugs\nEmail\nNext\nGet Started\n\n© 2026 SixtyFPS GmbH\n\n## iced - A cross-platform GUI library for Rust\nURL: https://iced.rs/\nDescription: A cross-platform GUI library for Rust focused on simplicity and type-safety.\n\nDocumentation\niced\n\nA cross-platform GUI library for Rust focused on simplicity and type-safety.\n\nGet started\nContribute\n# Showcase\nCOSMIC\nA new desktop environment for Pop!_OS and other Linux distributions.\nHalloy\nAn open-source IRC client written in Rust that aims to be fast and simple.\nKraken Desktop\nA super-charged trading station. Fully customizable. Fully powered by Kraken.\nSniffnet\nA network monitoring tool to help you easily keep track of your Internet traffic.\nOpen CAD Studio\n2D drafting and 3D modeling for desktop and web.\nShaderland\nA creative-programming puzzle game.\nChilen\nFully offline, blazingly fast music player for your library.\nLapiz\nA GPU powered digital painting application.\nGriasdi\nVoice and chat for your crew, encrypted on your device.\nashell\nA ready to go Wayland status bar for Hyprland.\nSitter\nA magnetostatics field simulator and a field-coupled circuit co-simulator.\nIcebreaker\nA local AI chat app powered by Rust, iced, Hugging Face and llama.cpp\nMadamiru\nA media player that can dynamically shuffle multiple media in a grid layout.\nImpactor\nFeature rich iOS/tvOS sideloading application written in Rust.\ncargo-tools\nA VSCode extension for easy configuration of Rust projects.\nOneTalker\nA desktop app for Augmentative and Alternative Communication.\nKeroberos\nAn application to track, manage, and visualize your Pokémon TCG collection\nXMODITS\nA tool to bulk extract samples from various tracker modules with ease.\nPumpBin\nA flexible Implant Generation Platform for cybersecurity researchers.\nHalo\nA program for editing .wgsl shaders in real time!\nSeries Troxide\nA simple and modern series tracker.\nStableView\nEasy, fast and efficient Head Tracking application using only webcam.\nVimini\nA desktop gemini browser inspired by qutebrowser and Vim.\nUniversal Android Debloater NG\nCross-platform GUI written in Rust using ADB to debloat non-rooted android devices.\nNuhxBoard\nA cross-platform alternative to NohBoard.\nBorderlands 3 Save Editor\nA tool to help you modify your Borderlands 3 saves and profiles.\nOctaSine\nA free and open source frequency modulation synthesizer plugin (VST2, CLAP).\nTöörö Editor\nCross-platform sound editor for the Fred's Lab Töörö hardware synthesizer.\njstation-controller\nA cross-platform interface to control the J-Station guitar and bass modeling and effect processing system.\nOffline Chess Puzzles\nTool to view and solve puzzles from the lichess puzzle database.\nLinkage\nA desktop typing tutor, written in Rust.\nLudusavi\nA tool for backing up your PC video game save data.\nENSnano\nA 3D graphical application for DNA nanostructures.\nenclone visual\nA cross-platform graphical user interface (GUI) for enclone.\niced_term\nTerminal emulator widget powered by iced and alacritty.\nGame of Life\nAn interactive version of the Game of Life, invented by John Horton Conway.\nTodos\nA todos tracker inspired by TodoMVC.\nTuffous\nA to-do manager, highly inspired by Things3.\nPWDuck\nA little duck 🦆 protecting your passwords.\nSpectrogram\nA .WAV spectrogram visualizer.\nFastOTP\nSimple and secure TOTP token generator application.\nSMMDB Client\nSave file editor for Super Mario Maker 2.",
+  "footage": [
+    {
+      "scene": "s1",
+      "query": "developer typing linux terminal",
+      "file": "footage/developer-typing-linux-terminal-pixabay-3593.mp4",
+      "id": "pixabay-3593",
+      "page": "https://pixabay.com/videos/id-3593/",
+      "author": "Life-Of-Vids",
+      "tags": "escalator, airport, terminal, moving, transport, technology, modern, walkway, perspective",
+      "duration": 20,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/06/27/3593-172488287_large.mp4"
+    },
+    {
+      "scene": "s8",
+      "query": "linux desktop setup workspace",
+      "file": "footage/linux-desktop-setup-workspace-pixabay-154384.mp4",
+      "id": "pixabay-154384",
+      "page": "https://pixabay.com/videos/id-154384/",
+      "author": "IamFOSNA",
+      "tags": "camera, lens, photography, technology, equipment, setup, fujifilm, xpro, digital",
+      "duration": 15,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2023/03/12/154384-807362369_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "programming code on computer screen",
+      "file": "footage/programming-code-on-computer-screen-pixabay-14214.mp4",
+      "id": "pixabay-14214",
+      "page": "https://pixabay.com/videos/id-14214/",
+      "author": "voltamax",
+      "tags": "code, programming, system, failure, computing, computer, screen, language, technology, binary code",
+      "duration": 40,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2018/02/09/14214-255797028_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "circuit board electronics close up",
+      "file": "footage/circuit-board-electronics-close-up-pixabay-267058.mp4",
+      "id": "pixabay-267058",
+      "page": "https://pixabay.com/videos/id-267058/",
+      "author": "Chandreshuike",
+      "tags": "gpu, electrical brain, microchip, circuit board, background, abstract cyberspace, active compile, circuitry connect, cloud computing, ai networking, analysis information, artificial intelligence, big data, component close-up, computer processor, computing equipment, connection motherboard, binary code, cyber system, chip illustration, digital concept, electric part, electronic software",
+      "duration": 20,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2025/03/24/267058_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "computer setup desk dark room",
+      "file": "footage/computer-setup-desk-dark-room-pixabay-130878.mp4",
+      "id": "pixabay-130878",
+      "page": "https://pixabay.com/videos/id-130878/",
+      "author": "Joe_hackney",
+      "tags": "room, desk, vintage, old, candle, window, snow, winter, clock, dark, quiet, office, antique, meditation, soothing, peaceful",
+      "duration": 60,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2022/09/11/130878-748595919_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "laptop computer programming desk",
+      "file": "footage/laptop-computer-programming-desk-pixabay-3160.mp4",
+      "id": "pixabay-3160",
+      "page": "https://pixabay.com/videos/id-3160/",
+      "author": "Coverr-Free-Footage",
+      "tags": "laptop, keyboard, typing, writing, notebook, computer, work, business, technology, office, communication, working, education, desk, programmer, computer keyboard, programming, hands, fingers",
+      "duration": 13,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/05/12/3160-166338886_large.mp4"
+    }
+  ],
+  "images": [
+    {
+      "scene": null,
+      "query": "source code on computer screen",
+      "file": "images/source-code-on-computer-screen-pixabay-1568556.jpg",
+      "sticker": false,
+      "id": "pixabay-1568556",
+      "page": "https://pixabay.com/photos/code-program-programming-language-1568556/",
+      "author": "markusspiske",
+      "tags": "code, program, programming language, web, source code, networking, screen, system, one, numbers, crash, zero, scripting language, functional, hacker, binary, information superhighway, monitor, file type, programming, binary code, keyboard, network, code, code, code, program, programming language, hacker, hacker, hacker, programming, programming, programming, programming, programming",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "computer monitor desk setup dark",
+      "file": "images/computer-monitor-desk-setup-dark-pixabay-2568270.jpg",
+      "sticker": false,
+      "id": "pixabay-2568270",
+      "page": "https://pixabay.com/photos/imac-keyboard-mouse-computer-2568270/",
+      "author": "StockSnap",
+      "tags": "imac, keyboard, mouse, computer, speakers, desk, white, technology, digital, imac, imac, imac, imac, imac, computer, computer",
+      "width": 1025,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "microcontroller circuit board close up",
+      "file": "images/microcontroller-circuit-board-close-up-pixabay-4079919.jpg",
+      "sticker": false,
+      "id": "pixabay-4079919",
+      "page": "https://pixabay.com/photos/robot-small-kit-model-build-cute-4079919/",
+      "author": "juancb",
+      "tags": "robot, small, kit, model, build, cute, toy, figure, technology, robot, robot, robot, robot, robot",
+      "width": 905,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "electronic circuit board",
+      "file": "images/electronic-circuit-board-pixabay-5501656.jpg",
+      "sticker": false,
+      "id": "pixabay-5501656",
+      "page": "https://pixabay.com/photos/microprocessor-processor-technology-5501656/",
+      "author": "ds_30",
+      "tags": "microprocessor, processor, technology, board, bobbin, capacitors, card, chip, chipset, circuit, complex, components, computer, condensers, electrical, electronics, inductance, microcircuits, motherboard, microprocessor, microprocessor, capacitors, inductance, motherboard, motherboard, motherboard, motherboard, motherboard",
+      "width": 851,
+      "height": 1280
+    }
+  ]
+}
