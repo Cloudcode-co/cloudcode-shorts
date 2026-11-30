@@ -1,0 +1,221 @@
+{
+  "topic": "Tự host homelab-diagram trên VPS: Vẽ sơ đồ mạng Homelab và quản lý VLAN bằng AI thay thế draw.io",
+  "models": [
+    "ag/gemini-3.8-flash",
+    "ag/gemini-3.8-flash-medium",
+    "ag/gpt-oss-120b-medium",
+    "ds/deepseek-v4.1-flash",
+    "ag/gemini-3.8-flash-high",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-11-30",
+  "repos": [
+    {
+      "repo": "Goblinmine/homelab-diagram",
+      "asked": "Goblinmine/homelab-diagram",
+      "name": "homelab-diagram",
+      "stars": 2121,
+      "description": "Browser editor for homelab network diagrams that knows switch ports, VLANs, servers and VMs. Describe your lab or let an AI do it, then fine-tune by drag and drop. C#/Blazor.",
+      "license": "MIT",
+      "language": "C#",
+      "pushedAt": "2026-11-29T18:43:44Z",
+      "url": "https://github.com/Goblinmine/homelab-diagram",
+      "avatar": "repos/Goblinmine.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Các lập trình viên, sysadmin và người tự vận hành homelab hoặc VPS muốn có công cụ trực quan hóa sơ đồ mạng hiểu rõ switch port và VLAN mà không phải căn chỉnh thủ công từng pixel trên draw.io.",
+    "angle": "Bỏ qua draw.io vẽ tay vất vả: homelab-diagram tự động layout switch port, VLAN và Proxmox VM, cho phép dùng AI phỏng vấn tạo file sơ đồ ngay trên trình duyệt mà không lộ dữ liệu mạng nội bộ.",
+    "facts": [
+      {
+        "fact": "homelab-diagram được xây dựng bằng ngôn ngữ C# và nền tảng Blazor, phát hành dưới giấy phép mã nguồn mở MIT.",
+        "quote": "Language: C#; license: MIT; created 2026-11-07; last push 2026-11-29",
+        "source": "https://github.com/Goblinmine/homelab-diagram"
+      },
+      {
+        "fact": "Công cụ hiểu cấu trúc switch port, VLAN và Proxmox container chứ không chỉ là các khối hình hộp và mũi tên thông thường.",
+        "quote": "Network diagrams for your homelab that know what a switch port, a VLAN and a Proxmox container are.",
+        "source": "https://github.com/Goblinmine/homelab-diagram"
+      },
+      {
+        "fact": "AI có thể phỏng vấn người dùng về hệ thống lab và tự động viết file cấu hình dự án dựa trên tài liệu CLAUDE.md.",
+        "quote": "An AI interviews you about your lab and writes the project file (CLAUDE.md tells it how). Open the file and the editor arranges everything.",
+        "source": "https://github.com/Goblinmine/homelab-diagram"
+      },
+      {
+        "fact": "Hàng port trên switch hiển thị mạng tương ứng, độ dày dây biểu thị tốc độ link, và phân biệt rõ trunk link với access link.",
+        "quote": "Switches have real port rows with the networks of every port. Line width shows the link speed, trunks look different from access links",
+        "source": "https://github.com/Goblinmine/homelab-diagram"
+      },
+      {
+        "fact": "Dây cáp nối tự động tìm đường đi tránh đè lên các khối card nhưng người dùng vẫn có thể kéo đổi đường đi thủ công.",
+        "quote": "Cables go from port to port and route themselves around cards. You can drag a cable into a different path.",
+        "source": "https://github.com/Goblinmine/homelab-diagram/discussions/8"
+      },
+      {
+        "fact": "Các máy ảo và container tự động xếp theo cột bên trong server, giúp thêm container thứ 40 không cần sắp xếp lại 39 container trước.",
+        "quote": "VMs and containers flow into columns inside their server, so the 40th container doesn't mean tidying up the other 39.",
+        "source": "https://github.com/Goblinmine/homelab-diagram"
+      },
+      {
+        "fact": "Server local tự động tắt sau khoảng 10 giây khi người dùng đóng tab trình duyệt.",
+        "quote": "When you close the tab, the server stops by itself after about 10 seconds.",
+        "source": "https://github.com/Goblinmine/homelab-diagram"
+      },
+      {
+        "fact": "Hỗ trợ xuất ảnh PNG hoặc SVG với tính năng tự động ẩn/thay thế tên miền thật và tên Wi-Fi (SSID) để an toàn chia sẻ công khai.",
+        "quote": "Export a PNG or SVG with your real domain and Wi-Fi names replaced, ready for Reddit, a wiki or your docs.",
+        "source": "https://github.com/Goblinmine/homelab-diagram"
+      },
+      {
+        "fact": "Dự án có lộ trình phát triển kết nối MCP để trợ lý AI có thể chỉnh sửa trực tiếp sơ đồ đang mở.",
+        "quote": "An MCP connection, so an AI assistant can edit the open diagram live",
+        "source": "https://github.com/Goblinmine/homelab-diagram"
+      },
+      {
+        "fact": "Hỗ trợ đọc lại file inventory.yaml cũ từ script Python ban đầu của tác giả.",
+        "quote": "Coming from the original Python script? Open reads your old inventory.yaml.",
+        "source": "https://github.com/Goblinmine/homelab-diagram"
+      }
+    ],
+    "install": [
+      "git clone https://github.com/Goblinmine/homelab-diagram.git",
+      "cd homelab-diagram",
+      "dotnet run --project src/HomelabDiagram.Server",
+      "dotnet run --project src/HomelabDiagram.Server -- --port 4799 --no-browser"
+    ],
+    "caveats": [
+      "Hiện chưa có bản release tải sẵn dạng file zip thực thi; người dùng phải tự chạy từ source code bằng .NET 11 SDK.",
+      "Bản local server mặc định chỉ lắng nghe trên localhost (127.0.0.1) và sẽ tự tắt sau 10 giây nếu đóng tab trình duyệt.",
+      "Khả năng tùy biến giao diện còn bị gò bó do thiết kế cố định (các chip VM/container luôn tự động dàn thành cột, chưa linh hoạt hoàn toàn như draw.io).",
+      "Một số tính năng cũ như bảng port forwards, cloud services, storage pools và flow explainer vẫn chưa hoàn thiện mà đang nằm trên roadmap."
+    ],
+    "gaps": [
+      "Cách cấu hình cụ thể để public server này chạy nền 24/7 trên VPS (bind 0.0.0.0 thay vì 127.0.0.1 và tắt tính năng tự thoát sau 10 giây).",
+      "Chưa có Dockerfile hay file docker-compose.yml chính thức từ tác giả trong tài liệu.",
+      "Câu lệnh prompt mẫu chi tiết khi dùng AI tương tác với CLAUDE.md để tạo file json chưa được liệt kê trong README."
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-11-30:\n\n## Goblinmine/homelab-diagram (https://github.com/Goblinmine/homelab-diagram)\nDescription: Browser editor for homelab network diagrams that knows switch ports, VLANs, servers and VMs. Describe your lab or let an AI do it, then fine-tune by drag and drop. C#/Blazor.\nHomepage: https://goblinmine.github.io/homelab-diagram/\nLanguage: C#; license: MIT; created 2026-11-07; last push 2026-11-29\nNo releases\nREADME (start):\n# homelab-diagram\n\n**Network diagrams for your homelab that know what a switch port, a VLAN and a Proxmox container are.**\n\nDescribe your lab (or let an AI do it), then fine-tune the diagram by drag and drop. Runs in your browser, your data stays with you.\n\n  \n  \n  \n  \n  \n  \n\n**[Try it online](https://goblinmine.github.io/homelab-diagram/)** · [Get started](#get-started) · [Three ways to your diagram](#three-ways-to-your-diagram) · [Your data](#your-data-stays-with-you) · [Roadmap](#roadmap) · [Using the editor](docs/usage.md) · [Contributing](CONTRIBUTING.md)\n\nThree ways to your diagram\n\n  \n    \n      By hand\n      Drag switches, routers, servers and VMs from the palette, connect ports, set networks and VLANs. Cables route themselves.\n    \n    \n      With an AI\n      An AI interviews you about your lab and writes the project file (CLAUDE.md tells it how). Open the file and the editor arranges everything.\n    \n    \n      From the old tool\n      Coming from the original Python script? Open reads your old inventory.yaml.\n    \n  \n\nMade for networks, not just boxes and arrows\n\n  Switches have real port rows with the networks of every port. Line width shows the link speed, trunks look different from access links,\n  and cards take the colour of their network. Servers hold hardware, VMs, containers and zones such as a DMZ.\n\n  \n\nStructure where it helps, freedom where you want it\n\n  Cards go wherever you drag them. VMs and containers flow into columns inside their server, so the 40th container doesn't mean tidying up the other 39.\n  Double-click to rename, right-click for actions, copy and paste, undo everything. Notes, areas and custom values cover what the built-in parts don't.\n\n  \n\nSafe to share\n\n  Export a PNG or SVG with your real domain and Wi-Fi names replaced, ready for Reddit, a wiki or your docs.\n\n  \n\n## Get started\n\n**In your browser:** open **[goblinmine.github.io/homelab-diagram](https://goblinmine.github.io/homelab-diagram/)**. Nothing to install; everything runs in your browser and your diagram is saved there.\n\n**On your computer:** there is no ready-made download yet. Until the first release, run it from source with the [.NET 11 SDK](https://dotnet.microsoft.com/download):\n\n```bash\ngit clone https://github.com/Goblinmine/homelab-diagram.git\ncd homelab-diagram\ndotnet run --project src/HomelabDiagram.Server\n```\n\nA small local server starts on `http://127.0.0.1:4780` and opens the editor in your browser. Click **Load example lab** to see how a finished diagram is built, or start with an empty one. When you close the tab, the server stops by itself after about 10 seconds.\n\n**Coming with the first release:** a zip per OS. Extract it and start `start.bat` (Windows), `start.sh` (Linux) or `start.command` (macOS); no .NET installation needed.\n\n**Options:** `--port 5000` uses a fixed port, `--no-browser` doesn't open the browser.\n\nHow to work in the editor (adding devices, connecting ports, keyboard shortcuts) is in **[Using the editor](docs/usage.md)**. In the app, press ? for the keyboard overview.\n\n## Your data stays with you\n\n- The editor runs in your browser, also on the online version. Your diagram is autosaved in the browser and in the `.homelab.json` files you save; it is not uploaded anywhere.\n- The local version's server only serves the app on `127.0.0.1` and stops when you close the tab.\n- The only outside requests are service icons, fetched from the [dashboard-icons](https://github.com/homarr-labs/dashboard-icons) CDN when you pick them. They are then stored in your project file.\n- Exports can hide your domain and Wi-Fi names (on by default).\n\n## Roadmap\n\n- The panels the original diagram had: port forwards (\"open to the internet\"), cloud services, storage pools, a flow explainer\n- An MCP connection, so an AI assistant can edit the open diagram live\n- Ready-made downloads for Windows, Linux and macOS, a light theme, a hosted version\n\nIdeas and feedback are welcome in [Discussions](https://github.com/Goblinmine/homelab-diagram/discussions). The direction of the editor is discussed in [#8](https://github.com/Goblinmine/homelab-diagram/discussions/8), and the project's logo and name in [#10](https://github.com/Goblinmine/homelab-diagram/discussions/10). Issues are for bugs, with steps to reproduce.\n\nThe original Python script (`build.py` + `inventory.yaml`) is still available on the [`legacy`](https://github.com/Goblinmine/homelab-diagram/tree/legacy) branch.\n\nDevelopment\n\n```bash\ndotnet test                                        # all tests\ndotnet run --project src/HomelabDiagram.Server -- --port 4799 --no-browser\nscripts/publish.sh linux-x64                       # → dist/homelab-diagram--linux-x64.zip\n```\n\nHow the code is organised, the rules for changes, and how to add a translation: [CONTRIBUTING.md](CONTRIBUTING.md).\n\n## Background\n\nThis started as the script behind the network diagram of my own homelab, which I posted on r/homelab. It was built together with Claude in Claude Code. After the post got a lot of interest, the script became this editor, so that other labs work without editing code.\n\n## License\n\nThe code and the built-in icons are MIT licensed, see [LICENSE](LICENSE).\n\n- Service icons come from [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) and are downloaded on demand. The logos belong to their projects.\n- The fonts [Fira Sans and Fira Code](https://github.com/mozilla/Fira) are bundled under the SIL Open Font License (licences in `src/HomelabDiagram.App/wwwroot/fonts/`).\n\n## CodingFeng101/CanvasAnvil (https://github.com/CodingFeng101/CanvasAnvil)\nDescription: CanvasAnvil is an open source AI diagram maker and flowchart generator - an infinite-canvas diagram editor and self-hosted drawio alternative that writes editable .drawio files. Text to diagram, then fix nodes, layout and labels in place. Also AI presentations, interior design CAD/BOM, posters and infographics. \nHomepage: https://canvasanvil.codingfgd.asia\nLanguage: TypeScript; license: MIT; created 2026-01-24; last push 2026-11-23\nNo releases\nREADME (start):\nCanvasAnvil\n\n  AI-powered multi-canvas creation for diagrams, interior design, presentations and images.\n\n  \n  \n  \n  \n  \n  \n  \n\n  Canvases |\n  PPT Showcase |\n  Video Tutorial |\n  Skills |\n  Quick Start |\n  Recent Updates |\n  Chinese\n\nhttps://github.com/user-attachments/assets/582c70ae-38df-4949-913c-c3f4369a7c8c\n\n  ⭐ If CanvasAnvil helps your workflow, please star the repo and fork it for your own canvas experiments.\n\n> CanvasAnvil brings diagramming, interior design, presentation production and free-form image work into one workspace, in Chinese or English.\n\n## 🔷 Diagram Canvas\n\nTurn structured prompts into clear diagrams for research, systems, delivery plans, and teaching maps, then keep refining layout, labels, and node relationships in one place.\n\n### Showcase\n\n  \n    Academic Research Framework\n    Intelligent Q&A System Architecture\n  \n  \n    Project Implementation Roadmap\n    Course Design Mind Map\n  \n\n## 🏠 Interior Design Canvas\n\nDescribe the home you want, settle the plan with clickable decisions, and get an editable floorplan in a full house designer (2D, 3D, furniture, MEP, ceilings), checked and audited, with the quote, drawing set, DXF, colour plan and renders exported from it. You can also start from your own floorplan.\n\n### Showcase\n\n  \n    2D + 3D Split View\n  \n  \n    Editable Floorplan & Furniture\n    3D Walkthrough\n  \n  \n    MEP Layout & Routing\n    Ceiling & Lighting Plan\n  \n  \n    Quantity Takeoff & Quote\n    Construction Drawing Exports\n  \n\n## 📑 PPT Canvas\n\nGenerate full presentations through a controlled pipeline: outline first, visual production second, then export as PDF or image-based PPT. The deck template sets the style and colour palette; each slide gets a layout of its own.\n\n### Showcase\n\n  \n    \n      \n      AI Content Creation Workflow\n    \n    \n      \n      Intelligent Collaboration Growth\n    \n  \n  \n    \n      \n      AI-Driven Business Innovation\n    \n    \n      \n      Low-Carbon Smart Campus Transformation\n    \n  \n\n## 🖌️ Free Canvas\n\nA whiteboard for images: describe a picture in one sentence and it lands on the board. Circle what to change, write a note beside it, press the wand, and a new version appears next to the original. Every version is kept, and the version strip shows what each one changed and when.\n\n### Showcase\n\n  \n    An Image from One Sentence\n    Mark It Up on the Board\n  \n  \n    A New Version from the Marks\n    Compare the Versions\n  \n\n## 🎨 Creative Canvases\n\n| Workspace | Focus | Typical output |\n| --- | --- | --- |\n| `Diagram` | structured diagram generation and partial editing | flowcharts, architecture diagrams, logic diagrams |\n| `Interior Design` | interior planning, drawing coordination, and delivery packaging | concept boards, 2D drawings, render briefs, material lists |\n| `PPT` | structured presentation generation and export | presentations, pitch decks, report slides |\n| `Free Canvas` | text-to-image and edit-by-annotation on a whiteboard | posters, illustrations, revised versions of an image |\n\n## 🌐 Online Access\n\nCurrent online access URL:\n\n- 🔗 CanvasAnvil: [https://canvasanvil.codingfgd.asia](https://canvasanvil.codingfgd.asia)\n\n## Video Tutorial\n\nOne walkthrough per canvas on Bilibili (narrated in Chinese). In the app, the **Tutorials** button at the top of the home page plays them in place.\n\n  \n    🔷 Diagram · A whole architecture diagram from one sentence, and edits that touch only what you name\n    🏠 Interior Design · A full set of renovation drawings from one request, plus a 3D walkthrough\n  \n  \n    📑 PPT · An 8-slide deck from one sentence, with 200+ templates to choose from\n    🖌️ Free Canvas · Circle a spot and only that changes; the rest of the image stays put\n  \n\n## 🧰 Skills\n\nCanvasAnvil includes dedicated local skills for each canvas so workflows stay opinionated, repeatable, and easier to maintain.\n\n- `diagram-skill` · Diagram generation and packaging\n  Opens the existing draw.io editor inside Codex. Chat-driven XML updates, manual edits and drawio/SVG/PNG exports synchronize through MCP. State lives under the project’s `diagram/` directory. The online draw.io editor requires network access.\n- `cad-skill` · Interior-delivery workflow\n  Opens the existing house designer inside Codex, with chat-driven designs, operations and spec patches, synchronized manual edits, checks and exports. State lives under `cad/`. The existing offline reconstruction and delivery scripts remain available.\n- `ppt-skill` · Full presentation production\n  The website's flow: a bundled template library, idea / outline / beautify modes, outline review with the user before anything is drawn, all slides drawn concurrently with retries, single-slide edits, and PDF, image PPTX or editable PPTX export. Prompts and templates are synced from the website with `node scripts/sync-ppt-skill.mjs`.\n- `canvas-skill` · Image creation on a local whiteboard\n  A native Codex canvas plugin reusing the website's Excalidraw board, annotation compositor, image placement and version strip. Give instructions directly in the Codex conversation. Codex captures selected images and annotations through MCP, then uses the host image tool and inserts results. Data lives in the project's `canvas/` directory.\n  Install straight from GitHub, no clone needed:\n\n  ```bash\n  codex plugin marketplace add CodingFeng101/CanvasAnvil --ref main --sparse .agents/plugins --sparse skill/canvas-skill\n  codex plugin add canvasanvil-canvas@canvasanvil\n  ```\n\n  For Claude Code (in a terminal):\n\n  ```bash\n  claude plugin marketplace add CodingFeng101/CanvasAnvil --sparse .claude-plugin skill/canvas-skill\n  claude plugin install canvasanvil-canvas@canvasanvil\n  ```\n\n  `--sparse` makes the host download only the marketplace file and the plugin folder, not the whole repository.\n\n  Then restart the host and invoke `$canvas-skill`, `$diagram-skill` or `$cad-skill` to open that canvas. `$ppt-skill` opens no editor: the assistant runs the deck flow itself (outline for your review, slides, export); fill `skills/ppt-skill/config/image-provider.json` in the installed plugin, or give its scripts a config path with `--config-file`. Node 20+ is required. The release includes the MCP and widget bundles with no runtime npm installation. If you installed earlier from the `canvasanvil-local` marketplace, add the marketplace again with the first command, since its name changed. You can also copy any `skill/` folder into a project and use it on its own.\n\nAll skills use the host text model by default. Only image generation requires explicit provider configuration.\nEditable PPTX export uses the host model too: the agent rebuilds the slides step by step following `skill/ppt-skill/references/editable-pptx-workflow.md`, with the scripts in the skill's `editable/` folder; its previews use PowerPoint on Windows and LibreOffice elsewhere, plus the Python packages in `editable/requirements.txt`.\n\n## 🚀 Quick Start\n\nTo skip the setup, download the [Windows desktop app](https://github.com/CodingFeng101/CanvasAnvil/releases/latest): install it and go; works and keys stay on your computer. The steps below run it from source.\n\n1. Install dependencies\n\n```bash\nnpm install\n```\n\nThe install also downloads draw.io (about 50 MB) into `public/drawio/`; the diagram canvas uses it first, so it opens offline. If the download fails the install still succeeds and the canvas uses the online draw.io; run `npm run drawio` to try again.\n\n2. Start local development\n\n```bash\nnpm run dev\n```\n\nDefault URL: `http://127.0.0.1:8001`\n\nCanvasAnvil deploys as a single service. See [deploy/README.md](deploy/README.md) for detailed deployment configuration.\n\n3. Run type checks\n\n```bash\nnpm run check\n```\n\n4. Build for production\n\n```bash\nnpm run build\n```\n\n## 🧪 Common Commands\n\n- `npm run dev`: start the app on `8001`\n- `npm run check`: run TypeScript checks\n- `npm run lint`: run ESLint\n- `npm test`: run the test suite\n- `npm run build`: build the production bundle\n\n## 📝 Development Notes\n\n- Every model call uses the OpenAI HTTP protocol. To use another vendor, point the base URL in Settings at their OpenAI-compatible endpoint — there is no provider list to pick from.\n- AI configuration is read from local app settings; the text and image channels are configured separately.\n- Local development depends on the API service for `/api/chat` and `/api/ppt-ai`.\n- After changing local API route wiring in `vite.config.ts`, restart the dev server.\n- `server/**` uses relative imports: `vite.config.ts` imports the dev middleware so `npm run dev` serves the API in-process, and Vite loads its own config through plain Node, which does not know the `@/` alias.\n- Set `PROMPT_LOG_DIR` to write assembled prompts to disk; it is off by default because the log contains the user's content.\n\n## 📚 Docs\n\n- Architecture overview: [docs/architecture.md](docs/architecture.md)\n- Deployment guide: [deploy/README.md](deploy/README.md)\n\n## 🧭 Future plans\n\n| Plan | Description |\n| --- | --- |\n| 🎬 PPT to narrated video | Voice each slide from its speaker notes, switch visuals with the narration, export as a video with subtitles |\n| 🧠 Design memory | Learn your preferences during the conversation, such as what you say outright or keep changing, and apply them to later works; you can review and delete what it remembers |\n| 🔗 Smoother cross-canvas flow | Make referencing and passing work between the four canvases feel natural, with fewer steps |\n| 🖥️ Desktop app polish | Make the Windows desktop app more stable and easier to use |\n\n## 🗓️ Recent updates\n\n### 2026-11-22\n\n**✨ New**\n\n- Works reference each other: PPT takes diagrams, free-drawing pictures and interior designs; the free canvas takes slides and diagrams.\n- You pick the diagram layout: each arrangement shows its score, and Confirm makes later edits build on it.\n- PPT asks first when it gets only a PDF: a new deck, or a page-by-page restyle. Exported PPTX files carry speaker notes.\n- Settings gain concurrency controls (slides drawn at once, file pieces summarized at once) and a Windows desktop download.\n- A pencil traces diagrams and floor plans as they stream; three pen sketches take turns while pictures generate.\n\n**🛠️ Fixed**\n\n- Interior auto-repair fixes errors and accepts warnings, shrinking a piece that cannot move; furniture appears piece by piece.\n- Diagram attachment tiles, what copy takes, files read twice; a duplicated shortcut row in Settings.\n\n### 2026-11-20\n\n**✨ New**\n\n- **A new home page and a detail page for each canvas**: a long, quiet page in a warm, literary style, with real screenshots of each canvas and the prompts that made them. \"Start creating\" carries a prompt typed on the home page into the canvas.\n- **Workspaces laid out like Claude**: a sidebar with New work, Search (`Ctrl K`), My works, the four canvases and recent works (pin, rename, delete). A new work opens on a greeting with three example cards, each a request this canvas really ran, shown with what it made; click one to send it.\n- **Saved automatically**: every work is kept as you go, with no Save button. \"New work\" starts a fresh one and the old one stays in My works, so the clear-chat button and its setting are gone.\n- **Built-in docs** (`#/docs`): 22 pages in Chinese and English covering getting started, each canvas, My works, Settings, skills, development, the FAQ and the changelog, plus a \"How it works\" group that explains the algorithms and why each was chosen (diagram layout correction, the generate-check-revise loop, the interior layout engine, the PPT pipeline, canvas edits, how works are stored). Search, an outline of the page, and copy buttons on code blocks.\n- **More in Settings**:\n  - **Usage stats**: a year heatmap; daily, monthly, hourly and weekday charts; generation time, models, images, works and tokens. Token counts are the provider's real usage, shown per turn and counted per canvas.\n  - **Skills & plugins**: one-click install on localhost, `npx` and `git` commands, and zip downloads.\n  - **\n\n## Kobii-git/rackpad (https://github.com/Kobii-git/rackpad)\nDescription: Self-hosted infrastructure inventory and operations for homelabs and labs: racks, devices, ports, cables, IPAM, VLANs, WiFi, compute, discovery, monitoring, reports, and topology visualization.\nHomepage: https://rackpad.net\nLanguage: TypeScript; license: MIT; created 2026-05-01; last push 2026-11-23\nLatest release: v1.9.0 (2026-11-23)\nREADME (start):\n# Rackpad\n\nMCP inventory proposals are available as an opt-in beta feature. See [MCP operator guidance](docs/MCP.md).\n\n[](https://github.com/Kobii-git/rackpad/tags)\n[](https://github.com/Kobii-git/rackpad/actions/workflows/docker-publish.yml)\n[](https://github.com/Kobii-git/rackpad/pkgs/container/rackpad)\n[](./LICENSE)\n[](https://github.com/Kobii-git/rackpad/stargazers)\n[](https://discord.gg/g25tEafYDX)\n\n> [!IMPORTANT]\n> **Help shape Rackpad’s next phase**\n>\n> We have published a proposed automation roadmap covering the public API,\n> optional agents, deeper infrastructure integrations, network and IPAM\n> automation, major provider support, and carefully controlled infrastructure\n> management.\n>\n> These are proposed directions rather than shipped features or fixed delivery\n> dates. We would like community feedback before implementation begins.\n>\n> **[Read the roadmap and share your feedback →](https://github.com/Kobii-git/rackpad/discussions/132)**\n>\n> [View the detailed engineering roadmap](./docs/AUTOMATION_ROADMAP.md)\n\nRackpad is a self-hosted infrastructure inventory and operations workspace for\nhomelabs, small racks, network rooms, and lab environments. It brings racks,\ndevices, ports, cables, Networks/IPAM, storage, Wi-Fi, compute, discovery,\nmonitoring, documentation, images, integrations, reports, labs, and\nadministration into one clean app.\n\nThis source targets stable release **v1.9.0**.\nUse [GitHub Releases](https://github.com/Kobii-git/rackpad/releases) to confirm published artifacts.\nSee the [release and upgrade notes](docs/releases/v1.9.0.md).\n\nDocker is the supported deployment; native Proxmox LXC remains experimental.\nSee the [changelog](./CHANGELOG.md); the latest-tag badge may show a prerelease.\n\nBuilt with:\n\n- React + Vite frontend\n- Fastify API\n- SQLite persistence through `better-sqlite3`\n- session-based authentication with admin/editor/viewer roles\n- per-device health checks with ICMP, TCP, HTTP/HTTPS, and SNMP (v1/v2c/v3) monitor targets; optional trap receiver and VLAN/subnet sync (see [SNMP guide](./docs/SNMP.md))\n- Docker support for a single-container deployment; first-party native Proxmox\n  LXC support is in staged validation\n\n[Stacked switches](docs/STACKED_SWITCHES.md) support ordered members, labelled MACs, port assignments and independent member templates.\n\n## Highlights\n\n- **Visual topology** — a movable React Flow network map with cable routes, health overlays, and rack/pyramid layouts\n- **Racks, devices, ports & cables** — dense rack elevations, switch-panel port maps, and full cable patching\n- **Networks and IPAM** — VLANs, subnets, DHCP zones and reservations, gateway/DNS protection, and multi-IP device records\n- **Storage topology** — drive inventory, physical bays and enclosures, cross-device pools, missing members, and reusable templates\n- **Monitoring** — per-device ICMP, TCP, HTTP/HTTPS, and SNMP health checks with email/Discord/Telegram alerting\n- **Discovery** — IPAM-subnet, all-subnet, and manual-CIDR scanning with import reconciliation\n- **Wi-Fi, compute & docs** — controller/SSID/AP/radio/client inventory, virtualization hosts, and markdown docs with images\n- **Light & dark themes**, self-hosted fonts (works offline / air-gapped), and multilingual support across 24 interface languages\n- **Self-hosted** — single Docker container, SQLite persistence, session auth with admin/editor/viewer roles, optional OIDC\n\nSee the [changelog](./CHANGELOG.md) for what landed in each release.\n\n## Quick links\n\nRackpad's public website is [rackpad.net](https://rackpad.net). The repo also\ncontains the core material you need:\n\n- [Installation guide](./INSTALL.md)\n- [Docker bind mounts and custom users](./INSTALL.md#bind-mounts-and-container-users)\n- [Proxmox install notes](./docs/PROXMOX.md)\n- [Proxmox native LXC operations (pre-release)](./docs/PROXMOX_NATIVE_LXC.md)\n- [Hyper-V import guide](./docs/HYPERV_IMPORT.md)\n- [Proxmox import guide](./docs/PROXMOX_IMPORT.md)\n- [Networks, VLANs, DHCP, and IPAM guide](./docs/NETWORKS_IPAM.md)\n- [Controller integrations guide (Proxmox/UniFi/Omada/OPNsense/Dockhand)](./docs/INTEGRATIONS.md)\n- [Discovery guide](./docs/DISCOVERY.md)\n- [Reports guide](./docs/REPORTS.md)\n- [Storage topology guide](./docs/STORAGE.md)\n- [Visualizer guide](./docs/VISUALIZER.md)\n- [OIDC login guide](./docs/OIDC.md)\n- [Service inventory and email alerts](./docs/SERVICES_AND_ALERTS.md)\n- [SNMP monitoring, traps & sync guide](./docs/SNMP.md)\n- [Discovery deployment (Proxmox/LXC/host networking)](./docs/DISCOVERY_DEPLOYMENT.md)\n- [Documentation and images guide](./docs/DOCUMENTATION.md)\n- [Automation roadmap (proposed)](./docs/AUTOMATION_ROADMAP.md)\n- [Proxmox native LXC roadmap (proposed)](./docs/PROXMOX_LXC_ROADMAP.md)\n- [Security policy](./SECURITY.md)\n- [Community Discord](https://discord.gg/g25tEafYDX)\n- [Changelog](./CHANGELOG.md)\n- [MIT license](./LICENSE)\n- [Support notes](./SUPPORT.md)\n\n## Preview\n\nRackpad ships **light and dark themes**. This preview is generated f\n\nMore pages, read on 2026-11-30:\n\n## The new editor: design direction, features and feedback · Goblinmine/homelab-diagram · Discussion #8 · GitHub\nURL: https://github.com/Goblinmine/homelab-diagram/discussions/8\nDescription: The new editor: design direction, features and feedback\n\nSkip to content\nNavigation Menu\nSign in\nGoblinmine\nhomelab-diagram\nRepository navigation\nCode\nIssues\nPull requests\n1\n (1)\nMore\nitems\nThe new editor: design direction, features and feedback #8\nGoblinmine started this conversation in Ideas\nGoblinmine\n\nThe new editor is now on main and replaces the Python script. Here's where it stands, what's next, and the main decision I'd like feedback on.\n\nThe approach: structure where it helps, free placement where you want it\n\nI could have made it like draw.io, where you place everything freely. Instead it's a mix:\n\nTop-level cards (internet, routers, switches, servers, panels) are placed freely, with snapping and alignment guides. If a file has no positions (for example one an AI wrote), the editor arranges it automatically.\nInside a server, VMs and containers flow into columns by themselves. You drag them to reorder or move them between groups, but you don't place them pixel by pixel, so adding the 40th container doesn't mean tidying up the other 39.\nCables go from port to port and route themselves around cards. You can drag a cable into a different path.\n\nThe idea is that a clean diagram is easy to get, without fiddling with pixels. The trade-off: the look is still close to my original diagram, and some things only work one way (chips always flow in columns, for example). I'm honestly not sure yet where the line between \"structure\" and \"freedom\" should be, which is why I'm asking.\n\nWhat works today\nDevices with real port rows, networks and VLANs per port (untagged and tagged), line width = link speed\nPlain networks without VLANs, for labs that don't use them\nServers with hardware tiles, VMs/containers, zones such as a DMZ, optional groups\nNotes and areas (labelled frames) for anything the built-in parts don't cover, and \"Custom…\" values for roles, link speeds, hardware and VM/container kinds\nUndo/redo, copy/paste/duplicate, box select, rename by double-click, right-click menu, resizable side panels\nTheme colours you can change per project, and a legend that only shows what your diagram uses\nExport to PNG or SVG with redaction (your domain and SSID names hidden), so it's safe to post\nProject files are plain JSON with a published JSON Schema, so an AI can write one for you (CLAUDE.md explains how)\nRuns locally in your browser, your data stays on your machine. For now you run it from source; ready-made downloads for Windows, Linux and macOS are coming.\nWhat's next\nThe panels the old diagram had: port forwards (\"open to the internet\"), cloud services, storage pools, a flow explainer like the media pipeline\nAn MCP connection, so an AI assistant can edit the open diagram live\nAn importer for the old inventory.yaml\nA light theme, ready-made downloads, and a hosted version\nWhat I'd like to hear\nDoes the mix of structure and free placement work for your lab? Where does it get in your way?\nWhat would you want to customise first: colours/themes, layout, card styles, which panels exist…?\nWhat does your lab have that the editor can't show yet? For example several switches, a cluster, no separate firewall, a different ISP setup.\n\nFeature ideas are welcome here too, or as their own thread in Ideas. Agreed features become issues once I start working on them.\n\n1\nReplies:\n0 comments\nSign up for free to join this conversation on GitHub. Already have an account? Sign in to comment\nCategory\nIdeas\nLabels\nNone yet\n1 participant\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information\n\n## Goblinmine/homelab-diagram · Discussions · GitHub\nURL: https://github.com/Goblinmine/homelab-diagram/discussions\nDescription: Explore the GitHub Discussions forum for Goblinmine homelab-diagram. Discuss code, ask questions & collaborate with the developer community.\n\nSkip to content\nNavigation Menu\nSign in\nGoblinmine\nhomelab-diagram\nRepository navigation\nCode\nIssues\nPull requests\n1\n (1)\nMore\nitems\nGoblinmine homelab-diagram Discussions\nSearch all discussions\nis:open \n \nClear\nSort by: Latest activity\nLabel\nFilter: Open\nCategories, most helpful, and community links\nCategories\nView all discussions\nAnnouncements\nGeneral\nIdeas\nPolls\nQ&A\nShow and tell\nMost helpful\n\nBe sure to mark someone’s comment as an answer if it helps you resolve your question — they deserve the credit! \n\nCommunity links\nCommunity guidelines\ngoblinmine.github.io/homelab-diagram\nDiscussions\n1\nProject logo and name\nGoblinmine started  in Ideas\n 0\n1\nWelcome to homelab-diagram Discussions\nGoblinmine announced  in Announcements\n 0\n1\nThe new editor: design direction, features and feedback\nGoblinmine started  in Ideas\n 0\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information",
+  "footage": [
+    {
+      "scene": "s1",
+      "query": "frustrated developer at desk",
+      "file": "footage/frustrated-developer-at-desk-pixabay-232538.mp4",
+      "id": "pixabay-232538",
+      "page": "https://pixabay.com/videos/id-232538/",
+      "author": "Darioguzben",
+      "tags": "keyboard, writing, digital, technology, desk, hardware, job, electronics, computing",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2024/09/21/232538_large.mp4"
+    },
+    {
+      "scene": "s6",
+      "query": "person typing on laptop",
+      "file": "footage/person-typing-on-laptop-pixabay-10822.mp4",
+      "id": "pixabay-10822",
+      "page": "https://pixabay.com/videos/id-10822/",
+      "author": "Coverr-Free-Footage",
+      "tags": "keyboard, typing, writing, notebook, computer, technology, laptop, business, internet, work, office, person, hand, communication, working, using, connection, pc, information, desktop, web, workplace",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2017/07/23/10822-226624975_large.mp4"
+    },
+    {
+      "scene": "s7",
+      "query": "server room datacenter",
+      "file": "footage/server-room-datacenter-pixabay-171185.mp4",
+      "id": "pixabay-171185",
+      "page": "https://pixabay.com/videos/id-171185/",
+      "author": "MozoMozo",
+      "tags": "ai generated, robot, technology, future, screens, futuristic, sci fi, server, date",
+      "duration": 21,
+      "width": 1080,
+      "height": 1881,
+      "link": "https://cdn.pixabay.com/video/2023/07/12/171185-844787983_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "network switch ethernet ports",
+      "file": "footage/network-switch-ethernet-ports-pixabay-378976.mp4",
+      "id": "pixabay-378976",
+      "page": "https://pixabay.com/videos/id-378976/",
+      "author": "computergottyt",
+      "tags": "network, cable, switch, unifi, light, technology, it, network switch, server rack, cable management, ethernet, led, hardware, computer network, network infrastructure, electronics, rack cabinet, equipment, network port, network card, fiber optic, fiber, glass fiber, connect, connection",
+      "duration": 20,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2026/09/26/378976_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "drawing diagram on paper",
+      "file": "footage/drawing-diagram-on-paper-pixabay-283431.mp4",
+      "id": "pixabay-283431",
+      "page": "https://pixabay.com/videos/id-283431/",
+      "author": "Kanenori",
+      "tags": "night view, yamada's rice fields, rice farming, rice terraces, starry sky, milky way, reflection on the water surface, japan",
+      "duration": 8,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2025/06/03/283431_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "server rack network cables",
+      "file": "footage/server-rack-network-cables-pixabay-14900.mp4",
+      "id": "pixabay-14900",
+      "page": "https://pixabay.com/videos/id-14900/",
+      "author": "cipnt",
+      "tags": "network, internet, data, switch, router, cabinet, ethernet, equipment, connection, server, cable, rack, networking, lan, technology",
+      "duration": 24,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "whiteboard diagram drawing",
+      "file": "footage/whiteboard-diagram-drawing-pixabay-2303.mp4",
+      "id": "pixabay-2303",
+      "page": "https://pixabay.com/videos/id-2303/",
+      "author": "Coverr-Free-Footage",
+      "tags": "whiteboard, sketch, planning, business, strategy, plan, office, people, development, idea, hand drawing, vision, drawing, solution, creative, project, brainstorming, marketing, chalkboard, businessman, creativity, diagram, bokeh, blur",
+      "duration": 15,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/02/29/2303-157183648_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "network cables close up",
+      "file": "footage/network-cables-close-up-pixabay-189018.mp4",
+      "id": "pixabay-189018",
+      "page": "https://pixabay.com/videos/id-189018/",
+      "author": "choxyltd",
+      "tags": "lipstick, make up, bride, woman, fashion, wedding, close up, texture",
+      "duration": 14,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2023/11/13/189018-884234917_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "closing laptop",
+      "file": "footage/closing-laptop-pixabay-368623.mp4",
+      "id": "pixabay-368623",
+      "page": "https://pixabay.com/videos/id-368623/",
+      "author": "gulshari_jamil",
+      "tags": "writing, notebook, journaling, desk, remote work, hand close up, laptop, planning, aesthetic, natural light, faceless, workspace, productivity, candid, coffee, morning routine, b-roll, social media, reels, 4k, vertical, minimalist, business, ai generated",
+      "duration": 6,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2026/08/04/368623_large.mp4"
+    }
+  ]
+}

@@ -952,5 +952,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 1
+  },
+  {
+    "slug": "homelab-diagram-ve-mang-ai-thay-drawio",
+    "topic": "Tự host homelab-diagram trên VPS: Vẽ sơ đồ mạng Homelab và quản lý VLAN bằng AI thay thế draw.io",
+    "format": "brief",
+    "date": "2026-11-30",
+    "direction": "news-desk",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 2
   }
 ]
