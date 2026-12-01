@@ -1,0 +1,86 @@
+{
+  "style": "chiptune",
+  "bpm": 126,
+  "key": "C",
+  "mode": "major",
+  "sections": [
+    {
+      "name": "Hook",
+      "energy": 0.45,
+      "chords": [
+        1,
+        5,
+        6,
+        4
+      ],
+      "drums": "light",
+      "lead": false
+    },
+    {
+      "name": "Build",
+      "energy": 0.65,
+      "chords": [
+        4,
+        5,
+        3,
+        6
+      ],
+      "drums": "full",
+      "lead": false
+    },
+    {
+      "name": "Punchline",
+      "energy": 0.9,
+      "chords": [
+        6,
+        4,
+        1,
+        5
+      ],
+      "drums": "full",
+      "lead": true
+    }
+  ],
+  "motif": [
+    {
+      "beat": 0,
+      "length": 1,
+      "degree": 5
+    },
+    {
+      "beat": 1,
+      "length": 0.5,
+      "degree": 6
+    },
+    {
+      "beat": 2,
+      "length": 0.5,
+      "degree": 5
+    },
+    {
+      "beat": 3,
+      "length": 0.5,
+      "degree": 3
+    },
+    {
+      "beat": 4,
+      "length": 1,
+      "degree": 1
+    },
+    {
+      "beat": 5,
+      "length": 0.5,
+      "degree": 2
+    },
+    {
+      "beat": 6,
+      "length": 1,
+      "degree": 3
+    },
+    {
+      "beat": 7,
+      "length": 1,
+      "degree": 5
+    }
+  ]
+}

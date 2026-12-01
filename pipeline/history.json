@@ -1007,5 +1007,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 3
+  },
+  {
+    "slug": "bot-brute-force-port-22",
+    "topic": "Mở port 22 một đêm, sáng ra log toàn bot brute force",
+    "format": "meme",
+    "date": "2026-12-01",
+    "direction": "meme-skit",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 4
   }
 ]

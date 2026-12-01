@@ -1,0 +1,105 @@
+{
+  "slug": "bot-brute-force-port-22",
+  "format": "meme",
+  "topic": "Mở port 22 một đêm, sáng ra log toàn bot brute force",
+  "title": "Mở port 22 đúng một đêm, sáng ra log toàn bot lạ",
+  "caption": "VPS mới mua chưa cài gì mà log đã đầy. Anh em thường chặn bot bằng gì?",
+  "hashtags": [
+    "#homelab",
+    "#vps",
+    "#ssh",
+    "#congnghe",
+    "#hoclaptrinh"
+  ],
+  "musicPrompt": "Playful bouncy meme skit track: plucky ukulele, chiptune blips, ticking clock percussion building goofy tension, sudden dramatic violin sting on the reveal, light lo-fi drums and a soft comedic outro, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful",
+        "lo-fi drums",
+        "quirky"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "ticking percussion",
+        "comedy suspense",
+        "chiptune blips"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s5",
+      "styles": [
+        "dramatic violin sting",
+        "sad violin",
+        "comedic drop",
+        "soft outro"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "VPS 50k mới mua, vừa mở port 22 xong đi ngủ",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "2 tiếng sau mở log ra: 4000 lần đăng nhập thất bại",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Thủ phạm: bot từ khắp nơi, chưa cần biết mình là ai",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "server room"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Tắt mật khẩu, bật SSH key, cài fail2ban trong 10 phút",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "server room"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Sáng hôm sau log im re, tự nhiên thấy hơi cô đơn",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
