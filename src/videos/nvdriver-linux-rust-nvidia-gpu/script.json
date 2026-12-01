@@ -1,0 +1,215 @@
+{
+  "slug": "nvdriver-linux-rust-nvidia-gpu",
+  "format": "explainer",
+  "topic": "Trải nghiệm nvdriver trên Linux: Driver GPU Nvidia mã nguồn mở viết bằng Rust, so sánh với Nouveau và nvidia-open",
+  "title": "GPU Nvidia chạy CUDA không cần driver đóng?",
+  "caption": "nvdriver: Driver nhân Linux viết bằng Rust cho GPU Nvidia, mở khóa giới hạn phần cứng và tương thích thẳng với CUDA.",
+  "hashtags": [
+    "#nvdriver",
+    "#linuxkernel",
+    "#rustlang",
+    "#nvidia",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Energetic modern electronic synth beat with subtle tech pulse and bass groove, driving tempo, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "rising tension",
+        "mysterious synth"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "driving beat",
+        "electronic tech groove",
+        "steady bass"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s6",
+      "styles": [
+        "energetic",
+        "punchy rhythm",
+        "triumphant synth"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "cool down",
+        "smooth groove",
+        "clean finish"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/QuixiAI/nvdriver",
+    "https://github.com/NVIDIA/open-gpu-kernel-modules",
+    "https://us.download.nvidia.com/XFree86/Linux-x86_64/620.73.04/README/kernel_open.html"
+  ],
+  "voiceId": "ueSxRO0nLF1bj93J2hVt",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] GPU Nvidia chạy mượt PyTorch trên Linux mà không cần driver đóng của hãng?",
+      "headline": "Chạy CUDA không cần driver đóng?",
+      "lines": [
+        "GPU Nvidia trên Linux",
+        "Không dùng driver đóng độc quyền"
+      ],
+      "commands": [],
+      "repos": [
+        "QuixiAI/nvdriver"
+      ],
+      "footage": "server room racks datacenter"
+    },
+    {
+      "id": "s2",
+      "text": "Thường thì anh em phải dùng driver nhân độc quyền, [casually] còn driver mở chính thức của Nvidia thì lại chỉ hỗ trợ từ kiến trúc Turing trở lên.",
+      "headline": "Rào cản từ driver chính thức",
+      "lines": [
+        "Driver đóng: mã nguồn khép kín",
+        "open-gpu-kernel-modules: chỉ hỗ trợ từ Turing"
+      ],
+      "commands": [],
+      "repos": [
+        "NVIDIA/open-gpu-kernel-modules"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "Nouveau thì lại thiếu hỗ trợ CUDA đầy đủ, nên dự án nvdriver xuất hiện để thay thế trực tiếp driver nhân đóng bằng mã nguồn mở.",
+      "headline": "Giải pháp thay thế trực tiếp",
+      "lines": [
+        "Nouveau: thiếu hỗ trợ CUDA",
+        "nvdriver: thay thế trực tiếp nvidia.ko"
+      ],
+      "commands": [],
+      "repos": [
+        "QuixiAI/nvdriver"
+      ],
+      "footage": "developer typing on keyboard at night"
+    },
+    {
+      "id": "s4",
+      "text": "[excited] Dự án này viết hoàn toàn bằng Rust không dùng thư viện chuẩn, tạo ra module nvidia gạch dưới rs chấm ko chạy thẳng trong nhân Linux.",
+      "headline": "Mã nguồn thuần Rust no_std",
+      "lines": [
+        "Viết bằng Rust #![no_std]",
+        "Tạo module nvidia_rs.ko",
+        "Đạt chuẩn kiểm toán kernel ABI"
+      ],
+      "commands": [],
+      "repos": [
+        "QuixiAI/nvdriver"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "Tức là anh em vẫn dùng nguyên userspace gốc của Nvidia gồm CUDA, PyTorch, llama chấm cpp và nvidia-smi mà không cần chỉnh sửa thư viện nào.",
+      "headline": "Tương thích nguyên bản userspace",
+      "lines": [
+        "CUDA, cuDNN, PyTorch, NCCL",
+        "llama.cpp, nvidia-smi, NVENC",
+        "Không cần vá thư viện"
+      ],
+      "commands": [],
+      "repos": [
+        "QuixiAI/nvdriver"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[impressed] Trên card Tesla V100, driver tự mở khóa xung HBM2 lên 1107 MHz, tăng 26.2 phần trăm băng thông bộ nhớ lên hơn 1041 gigabyte mỗi giây.",
+      "headline": "Mở khóa băng thông Tesla V100",
+      "lines": [
+        "Xung HBM2: 1107 MHz (chuẩn V100S)",
+        "Băng thông bộ nhớ: +26.2%",
+        "Đạt 1,041.7 GB/s mỗi card"
+      ],
+      "commands": [],
+      "repos": [
+        "QuixiAI/nvdriver"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "Nó cũng gỡ bỏ giới hạn phần mềm, bật sẵn Resizable BAR1 và cho phép kết nối P2P giữa card người dùng với card trung tâm dữ liệu.",
+      "headline": "Gỡ bỏ rào cản phần mềm",
+      "lines": [
+        "Bật Resizable BAR1 mặc định",
+        "Kích hoạt PCIe & Dynamic BAR1 P2P",
+        "Hỗ trợ tính toán cho card CMP đào coin"
+      ],
+      "commands": [],
+      "repos": [
+        "QuixiAI/nvdriver"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "Cảm biến nhiệt độ và điện năng phơi trực tiếp ra thư mục hwmon của hệ thống, nên btop hay Prometheus đọc thẳng mà không cần gọi qua thư viện độc quyền.",
+      "headline": "Cảm biến phần cứng chuẩn Linux",
+      "lines": [
+        "Xuất qua /sys/class/hwmon",
+        "Đọc bởi btop, nvtop, Prometheus",
+        "Không phụ thuộc libnvidia-ml.so"
+      ],
+      "commands": [],
+      "repos": [
+        "QuixiAI/nvdriver"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[casually] Anh em có thể biên dịch và kiểm tra tính tương thích qua máy ảo cách ly trước khi cài đặt trực tiếp vào máy chủ.",
+      "headline": "Kiểm thử và cài đặt",
+      "lines": [
+        "Kiểm thử máy ảo VFIO",
+        "Hỗ trợ x86_64 và ARM64"
+      ],
+      "commands": [
+        "sh tools/validate_all.sh",
+        "sudo python3 tools/vm/run_vfio_guest.py --bdf 0000:b3:00.0 --driver rust",
+        "./install.sh"
+      ],
+      "repos": [
+        "QuixiAI/nvdriver"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "Lưu ý là dự án mới chỉ xác thực thực tế trên silicon V100. [cheerfully] Anh em lưu video lại để thử nghiệm và bấm theo dõi để cập nhật thêm nhé!",
+      "headline": "Lưu lại để thử nghiệm",
+      "lines": [
+        "Hiện đã xác thực silicon GV100",
+        "Lưu video và theo dõi kênh"
+      ],
+      "commands": [],
+      "repos": [
+        "QuixiAI/nvdriver"
+      ],
+      "footage": ""
+    }
+  ]
+}

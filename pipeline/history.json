@@ -985,5 +985,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 0
+  },
+  {
+    "slug": "nvdriver-linux-rust-nvidia-gpu",
+    "topic": "Trải nghiệm nvdriver trên Linux: Driver GPU Nvidia mã nguồn mở viết bằng Rust, so sánh với Nouveau và nvidia-open",
+    "format": "brief",
+    "date": "2026-12-01",
+    "direction": "news-desk",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 3
   }
 ]

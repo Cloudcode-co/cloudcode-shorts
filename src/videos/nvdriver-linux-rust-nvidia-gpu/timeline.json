@@ -1,0 +1,85 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 5.498
+    },
+    "s2": {
+      "start": 5.498,
+      "length": 8.136
+    },
+    "s3": {
+      "start": 13.634,
+      "length": 8.711
+    },
+    "s4": {
+      "start": 22.345,
+      "length": 8.449
+    },
+    "s5": {
+      "start": 30.794,
+      "length": 11.009
+    },
+    "s6": {
+      "start": 41.803,
+      "length": 12.629
+    },
+    "s7": {
+      "start": 54.432,
+      "length": 8.946
+    },
+    "s8": {
+      "start": 63.378,
+      "length": 9.573
+    },
+    "s9": {
+      "start": 72.951,
+      "length": 7.9
+    },
+    "s10": {
+      "start": 80.851,
+      "length": 10.211
+    }
+  },
+  "total": 91.062,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 13.63,
+      "scenes": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 13.63,
+      "length": 28.17,
+      "scenes": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "start": 41.8,
+      "length": 39.05,
+      "scenes": [
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 80.85,
+      "length": 10.21,
+      "scenes": [
+        "s10"
+      ]
+    }
+  ]
+}
