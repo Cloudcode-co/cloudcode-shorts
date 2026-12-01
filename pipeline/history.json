@@ -996,5 +996,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 3
+  },
+  {
+    "slug": "antigravity-cli-tren-vps-linux",
+    "topic": "Trải nghiệm Antigravity CLI trên VPS Linux: AI Agent dòng lệnh từ Google cho terminal, so sánh với Claude Code và Aider",
+    "format": "tutorial",
+    "date": "2026-12-01",
+    "direction": "terminal-tutorial",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 3
   }
 ]

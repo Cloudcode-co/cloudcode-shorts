@@ -1,0 +1,202 @@
+{
+  "slug": "antigravity-cli-tren-vps-linux",
+  "format": "explainer",
+  "topic": "Trải nghiệm Antigravity CLI trên VPS Linux: AI Agent dòng lệnh từ Google cho terminal, so sánh với Claude Code và Aider",
+  "title": "SSH vào VPS Linux đã thử để AI tự sửa code chưa?",
+  "caption": "Trải nghiệm Antigravity CLI từ Google trên VPS Linux: AI agent dòng lệnh hỗ trợ đa luồng và những lưu ý dữ liệu.",
+  "hashtags": [
+    "#antigravity",
+    "#linuxvps",
+    "#aider",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Fast minimal electronic beat with deep sub-bass and crisp hi-hats for coding terminal, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "tight kick",
+        "minimal synths"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "steady rhythm",
+        "techy arpeggio"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s7",
+      "styles": [
+        "punchy bassline",
+        "focused groove",
+        "driving hats"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s9",
+      "styles": [
+        "warm finish",
+        "calm synthesizer",
+        "decaying echo"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/google-antigravity/antigravity-cli",
+    "https://github.com/morluto/rea",
+    "https://github.com/Aider-AI/aider",
+    "https://antigravity.google/docs/overview?tab=cli",
+    "https://antigravity.google/product/antigravity-cli",
+    "https://antigravity.google/terms"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Anh em SSH vào VPS Linux đã thử để AI tự sửa code chưa?",
+      "headline": "AI agent ngay trong terminal VPS",
+      "lines": [
+        "Chạy trực tiếp qua SSH",
+        "Tối ưu cho dòng lệnh"
+      ],
+      "commands": [],
+      "repos": [
+        "google-antigravity/antigravity-cli"
+      ],
+      "footage": "developer working on linux terminal late at night"
+    },
+    {
+      "id": "s2",
+      "text": "Thường thì phải cấu hình mở cổng hoặc tải mã về máy cục bộ. [curious] Còn Antigravity CLI từ Google chạy thẳng trên phiên SSH với tài nguyên tối thiểu.",
+      "headline": "Tối ưu cho phiên làm việc từ xa",
+      "lines": [
+        "Thao tác phím chuyên sâu",
+        "Tiêu thụ tài nguyên tối thiểu"
+      ],
+      "commands": [],
+      "repos": [
+        "google-antigravity/antigravity-cli"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[casually] Cài đặt trên Linux rất gọn, anh em chỉ cần dán đúng một dòng lệnh vào terminal rồi gõ agy để bắt đầu.",
+      "headline": "Cài đặt và khởi chạy",
+      "lines": [
+        "Một lệnh cài đặt duy nhất",
+        "Lệnh gọi: agy"
+      ],
+      "commands": [
+        "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+        "agy"
+      ],
+      "repos": [
+        "google-antigravity/antigravity-cli"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[impressed] Điểm tiện là công cụ tự nhận diện phiên SSH từ xa, tức là nó sẽ in sẵn một đường URL xác thực để anh em đăng nhập tài khoản Google trên máy cá nhân.",
+      "headline": "Xác thực Google qua SSH",
+      "lines": [
+        "Tự động nhận diện kết nối SSH",
+        "Xác thực qua URL trên trình duyệt"
+      ],
+      "commands": [],
+      "repos": [
+        "google-antigravity/antigravity-cli"
+      ],
+      "footage": "typing keyboard close up server room"
+    },
+    {
+      "id": "s5",
+      "text": "[excited] Nó tích hợp sẵn các model như Gemini 4 Neon, Carbon, hoặc Claude Sonnet 5.5 Thinking, với gói khởi điểm từ không đồng một tháng.",
+      "headline": "Hệ thống model hỗ trợ",
+      "lines": [
+        "Gemini 4 Neon, Carbon, Hydrogen",
+        "Claude Sonnet 5.5 Thinking",
+        "Gói Free bắt đầu từ $0/tháng"
+      ],
+      "commands": [],
+      "repos": [
+        "google-antigravity/antigravity-cli"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[thoughtful] Tính năng Subagents cho phép phân việc chạy nền song song qua các Git worktree tách biệt, nên terminal chính không bao giờ bị khóa cứng khi AI đang suy luận.",
+      "headline": "Đa luồng với Subagents",
+      "lines": [
+        "Phân nhánh trên Git worktree",
+        "Quản lý bằng lệnh /agents",
+        "Duyệt công cụ nhanh bằng ctrl+k"
+      ],
+      "commands": [],
+      "repos": [
+        "google-antigravity/antigravity-cli"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[casually] So với Aider, Aider tập trung quét repo map toàn dự án, tự commit Git và chạy linter sửa lỗi; còn Antigravity CLI lại hướng tới luồng subagents và đồng bộ giao diện.",
+      "headline": "So sánh Antigravity CLI và Aider",
+      "lines": [
+        "Aider: Repo map, auto commit, linter",
+        "Antigravity CLI: Subagents nền, export GUI"
+      ],
+      "commands": [],
+      "repos": [
+        "google-antigravity/antigravity-cli",
+        "Aider-AI/aider"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] Nhưng có điểm anh em cần chú ý: Google mặc định có thể thu thập tương tác để huấn luyện mô hình, vì vậy nên gõ lệnh config để chủ động tắt telemetry trước khi làm việc.",
+      "headline": "Chính sách dữ liệu và bảo mật",
+      "lines": [
+        "Dữ liệu tương tác mặc định được thu thập",
+        "Cần chủ động tắt Telemetry trong /config",
+        "Cấm dùng client bên thứ ba qua OAuth"
+      ],
+      "commands": [],
+      "repos": [
+        "google-antigravity/antigravity-cli"
+      ],
+      "footage": "datacenter server racks flashing blue lights"
+    },
+    {
+      "id": "s9",
+      "text": "[warmly] Anh em lưu video này lại để thử trên VPS và bấm theo dõi kênh nhé. SSH vào VPS Linux đã thử để AI tự sửa code chưa?",
+      "headline": "Lưu lại và trải nghiệm ngay",
+      "lines": [
+        "Thử nghiệm trên VPS Linux",
+        "Bấm theo dõi để cập nhật thêm"
+      ],
+      "commands": [],
+      "repos": [
+        "google-antigravity/antigravity-cli"
+      ],
+      "footage": ""
+    }
+  ]
+}
