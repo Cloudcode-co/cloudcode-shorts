@@ -1018,5 +1018,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 4
+  },
+  {
+    "slug": "openssl-cve-kiem-tra-truoc-khi-hoang",
+    "topic": "OpenSSL dính lỗ hổng CVE-2026-121481 (CVSS 9.8) trong EVP_EncodeBlock: cách kiểm tra và vá ngay trên VPS Linux, so sánh OpenSSL với LibreSSL và rustls",
+    "format": "brief",
+    "date": "2026-12-02",
+    "direction": "news-desk",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 15
   }
 ]
