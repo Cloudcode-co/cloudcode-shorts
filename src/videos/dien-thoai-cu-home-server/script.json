@@ -1,0 +1,272 @@
+{
+  "slug": "dien-thoai-cu-home-server",
+  "format": "explainer",
+  "topic": "Tự host homedroid trên chiếc điện thoại Android cũ: Biến máy cũ thành home server chạy SSH, web, Jellyfin transcoding phần cứng và Immich không cần root — so sánh với Raspberry Pi và CasaOS",
+  "title": "Điện thoại Android cũ hay Raspberry Pi làm home server?",
+  "caption": "Một APK 50 MB, không root, không Termux: điện thoại cũ chạy SSH, Jellyfin, Immich. Nhưng transcode chỉ là encode, và bản 0.9.6.8 vẫn là beta.",
+  "hashtags": [
+    "#homedroid",
+    "#selfhosting",
+    "#homeserver",
+    "#congnghe",
+    "#devviet"
+  ],
+  "musicPrompt": "Upbeat lo-fi tech beat with warm analog bass, soft vinyl crackle, light plucked synth arpeggios and crisp hi-hats, curious and friendly mood, gradually building energy, instrumental bed for a fast explainer video, no vocals",
+  "musicSections": [
+    {
+      "from": "s1",
+      "name": "Hook",
+      "styles": [
+        "sparse",
+        "lo-fi beat",
+        "curious",
+        "single synth motif"
+      ]
+    },
+    {
+      "from": "s3",
+      "name": "Build",
+      "styles": [
+        "steady groove",
+        "warm bass",
+        "rising energy",
+        "light percussion"
+      ]
+    },
+    {
+      "from": "s6",
+      "name": "Drop",
+      "styles": [
+        "full beat",
+        "bright arpeggio",
+        "confident",
+        "forward momentum"
+      ]
+    },
+    {
+      "from": "s9",
+      "name": "Punchline",
+      "styles": [
+        "stripped back",
+        "tension",
+        "subtle bass pulse",
+        "thoughtful"
+      ]
+    },
+    {
+      "from": "s12",
+      "name": "Outro",
+      "styles": [
+        "warm",
+        "resolving chords",
+        "soft fade",
+        "hopeful"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/sudiptacmd/homedroid",
+    "https://github.com/mayukh4/linux-android",
+    "https://github.com/huzefdev/pocket-cloud",
+    "https://github.com/doctor-io/homeio",
+    "https://github.com/SeleiXi/CodexOnAnyDevices",
+    "https://github.com/gumslone/GumCP",
+    "https://homedroid.seltiv.com/",
+    "https://github.com/sudiptacmd/homedroid/releases",
+    "https://github.com/sudiptacmd/homedroid/issues/31"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Một APK là đủ",
+      "id": "s1",
+      "lines": [
+        "Không root",
+        "Không Termux",
+        "Không PRoot"
+      ],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[excited] Một APK 50 MB là đủ biến điện thoại cũ thành server, không root, không Termux."
+    },
+    {
+      "commands": [],
+      "footage": "developer typing laptop night",
+      "headline": "Thường thì phải làm nặng hơn",
+      "id": "s2",
+      "lines": [
+        "Termux từ F-Droid",
+        "Thêm Termux-X11",
+        "10–30 phút"
+      ],
+      "repos": [
+        "mayukh4/linux-android",
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[casually] Thường thì muốn self-host trên điện thoại, anh em phải cài Termux, dựng proot, mất 10 đến 30 phút. [cheerfully] Còn Homedroid thì cài một APK rồi bấm Start server."
+    },
+    {
+      "commands": [
+        "adb install homedroid-0.9.6.5-beta-arm64-v8a.apk"
+      ],
+      "footage": "",
+      "headline": "Start server là chạy",
+      "id": "s3",
+      "lines": [
+        "Android 10+",
+        "arm64 cho Immich",
+        "Dashboard: 8800",
+        "App ăn ~75 MB RAM"
+      ],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[impressed] Bấm Start server, app hiện địa chỉ dạng http://192.168.1.20:8800 và mật khẩu ngay trên màn hình. Bản thân app chỉ ăn khoảng 75 MB RAM."
+    },
+    {
+      "commands": [
+        "ssh -p 8022                      # shell; `alpine` enters Alpine Linux",
+        "sftp -P 8022                     # files; put a website in www/"
+      ],
+      "footage": "",
+      "headline": "SSH 8022, web 8080",
+      "id": "s4",
+      "lines": [
+        "Gõ alpine = Alpine Linux",
+        "Caddy phục vụ ~/www",
+        "apk add thêm gói"
+      ],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[curious] SSH ở cổng 8022, gõ alpine là vào Alpine Linux. Caddy phục vụ thư mục www ở cổng 8080, nên chỉ cần đẩy file qua SFTP là có web."
+    },
+    {
+      "commands": [],
+      "footage": "family watching movie living room",
+      "headline": "Transcode: chỉ encode",
+      "id": "s5",
+      "lines": [
+        "Jellyfin: 8096",
+        "Encode bằng MediaCodec",
+        "Convert = decode phần mềm"
+      ],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[thoughtful] Jellyfin ở cổng 8096, encode bằng MediaCodec của điện thoại. Nhưng chỉ encode thôi: lúc phải convert, decode chạy phần mềm và ăn hết core."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Bao nhiêu RAM mới đủ",
+      "id": "s6",
+      "lines": [
+        "3 GB: file server + Jellyfin",
+        "4 GB: cả bộ Radarr/Sonarr",
+        "6 GB: Immich hoặc AI"
+      ],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[casually] 3 GB RAM đủ chạy file server, Jellyfin, qBittorrent; cả bộ Radarr, Sonarr, Prowlarr, Jellyseerr cần 4 GB; Immich một mình đã ngốn 0,8 đến 1,5 GB."
+    },
+    {
+      "commands": [],
+      "footage": "server room network cables",
+      "headline": "Ra ngoài LAN thì sao",
+      "id": "s7",
+      "lines": [
+        "Tailscale hoặc Cloudflare Tunnel",
+        "Chạy sau CGNAT",
+        "LAN là HTTP thuần"
+      ],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[warmly] Ra khỏi nhà thì dùng Tailscale hoặc Cloudflare Tunnel, cả hai chạy sau CGNAT, không phải mở port. Nhưng địa chỉ LAN là HTTP thuần, nên chỉ dùng trong mạng tin cậy."
+    },
+    {
+      "commands": [],
+      "footage": "phone charging on desk",
+      "headline": "Pin là chỗ dễ chết nhất",
+      "id": "s8",
+      "lines": [
+        "Battery settings → allow",
+        "Samsung: Never sleeping apps",
+        "Để thoáng, giới hạn sạc"
+      ],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[casually] Nhớ cho app chạy nền: Settings, Battery settings, allow; Samsung thì thêm vào Never sleeping apps. Và để máy thoáng, bật giới hạn sạc, đừng để pin phồng."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Bug thật, không phải demo",
+      "id": "s9",
+      "lines": [
+        "Android 11: setsid fork rồi thoát",
+        "10 bản Caddy sau 4 phút",
+        "0.9.6.6 sửa bằng setsid -w"
+      ],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[laughs] Bản 0.9.6.4 từng có bug thật trên Android 11: setsid fork rồi thoát, supervisor restart vòng lặp, sinh 10 bản Caddy sau 4 phút. 0.9.6.6 sửa bằng setsid -w."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Vẫn là beta",
+      "id": "s10",
+      "lines": [
+        "0.9.6.8: pre-release",
+        "Số đo trên emulator",
+        "Dashboard dùng mock data"
+      ],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "text": "[thoughtful] 0.9.6.8 vẫn là beta, chưa test trên máy khác; số RAM đo trên emulator, ảnh dashboard là dữ liệu mock. Nên đây là máy để nghịch trước."
+    },
+    {
+      "commands": [],
+      "footage": "hands assembling raspberry pi",
+      "headline": "Còn Pi và CasaOS",
+      "id": "s11",
+      "lines": [
+        "Homeio: 1 user, Linux",
+        "Terminal = shell trên host",
+        "GumCP: GPIO, undervoltage"
+      ],
+      "repos": [
+        "doctor-io/homeio",
+        "gumslone/GumCP",
+        "huzefdev/pocket-cloud"
+      ],
+      "text": "[casually] Còn CasaOS hay Homeio cần một máy Linux thật, terminal của Homeio là shell thật trên host. Raspberry Pi thì có GumCP lo GPIO và cảnh báo undervoltage."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Lưu lại, cuối tuần thử",
+      "id": "s12",
+      "lines": [
+        "Lưu video",
+        "Follow để xem tiếp"
+      ],
+      "repos": [],
+      "text": "[cheerfully] Lưu video lại để cuối tuần thử, follow để xem tiếp mấy vụ self-host. [warmly] Điện thoại cũ trong ngăn kéo vẫn còn việc để làm."
+    }
+  ]
+}

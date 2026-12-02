@@ -1040,5 +1040,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 4
+  },
+  {
+    "slug": "dien-thoai-cu-home-server",
+    "topic": "Tự host homedroid trên chiếc điện thoại Android cũ: Biến máy cũ thành home server chạy SSH, web, Jellyfin transcoding phần cứng và Immich không cần root — so sánh với Raspberry Pi và CasaOS",
+    "format": "whatif",
+    "date": "2026-12-02",
+    "direction": "what-if-sim",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "fallback",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]
