@@ -1,0 +1,243 @@
+{
+  "slug": "java4shell-openjdk-temurin-graalvm",
+  "format": "explainer",
+  "topic": "Java4Shell trên VPS Linux: cách kiểm tra và vá lỗ hổng OpenJDK, so sánh OpenJDK với Eclipse Temurin và GraalVM",
+  "title": "JDK của bạn đã vá java4shell chưa?",
+  "caption": "JDK trên VPS đã vá java4shell chưa? So số build trong java -version với 8u514, 11.0.33.1, 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1.",
+  "hashtags": [
+    "#java4shell",
+    "#openjdk",
+    "#temurin",
+    "#congnghe",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Minimal tense tech underscore, pulsing analog synth arpeggio, soft kick and click percussion, rising filter tension into a confident clean drop, sparse outro, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "pulsing synth",
+        "tense",
+        "clean percussion"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "steady pulse",
+        "digital clicks",
+        "focused"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s6",
+      "styles": [
+        "big drop",
+        "confident bass",
+        "bright synth",
+        "driving"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s11",
+      "styles": [
+        "calm",
+        "warm pad",
+        "sparse",
+        "resolving"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/openjdk/jdk",
+    "https://github.com/adoptium/temurin-build",
+    "https://github.com/lysine-dev/okhttp",
+    "https://github.com/corretto/corretto-8",
+    "https://github.com/mdogan/homebrew-zulu",
+    "https://adoptium.net/",
+    "https://openjdk.org/projects/jdk"
+  ],
+  "voiceId": "ueSxRO0nLF1bj93J2hVt",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Vá java4shell không cần build lại. Chỉ cần so số build trong java -version.",
+      "headline": "Vá java4shell: so số build",
+      "lines": [
+        "Không cần build lại",
+        "Nhìn số build trong java -version"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer coding laptop at night"
+    },
+    {
+      "id": "s2",
+      "text": "[thoughtful] Adoptium công bố bản vá ngày 27/11: Temurin 8u514, 11.0.33.1, 17.0.21.1, 21.0.13.1, 25.0.5.1 và 27.0.1.1. [casually] Kèm siết CA gốc bị distrust trong cacerts.",
+      "headline": "Bộ số đã vá",
+      "lines": [
+        "8u514",
+        "11.0.33.1",
+        "17.0.21.1 / 21.0.13.1",
+        "25.0.5.1 / 27.0.1.1"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[casually] Gõ java -version, nhìn số build. [thoughtful] Không có bản vá rời nào cả, fix nằm trong build mới, nên số build là thứ duy nhất cần so.",
+      "headline": "java -version là đủ",
+      "lines": [
+        "So số build với danh sách trên",
+        "Fix nằm trong build, không phải file vá"
+      ],
+      "commands": [
+        "java -version"
+      ],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[thoughtful] Còn openjdk/jdk trên GitHub? Repo đó phát triển main-line, không phát hành binary. [casually] Tải về là tự build.",
+      "headline": "GitHub không phát hành binary",
+      "lines": [
+        "openjdk/jdk = main-line dev",
+        "Không có release công khai",
+        "Tải về là phải tự build"
+      ],
+      "commands": [],
+      "repos": [
+        "openjdk/jdk"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[cheerfully] Temurin là binary OpenJDK dựng sẵn, miễn phí. [impressed] Mỗi bản được kiểm thử bằng AQAvit, và ngày 26/11 đạt OpenSSF Baseline Level 2.",
+      "headline": "Temurin: binary dựng sẵn",
+      "lines": [
+        "Binary OpenJDK dựng sẵn, miễn phí",
+        "Kiểm thử bằng AQAvit",
+        "OpenSSF Baseline Level 2 (26/11)"
+      ],
+      "commands": [],
+      "repos": [
+        "adoptium/temurin-build"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[thoughtful] Corretto 8 ra 8.514.01.1 từ 18/11, sớm hơn Temurin 9 ngày. [casually] Adoptium cũng đăng guidance CVE từ 18/11, nhưng 9 ngày sau mới lên trang chủ.",
+      "headline": "Corretto: cùng số, sớm 9 ngày",
+      "lines": [
+        "Corretto 8: 8.514.01.1 – 18/11",
+        "Temurin công bố 27/11",
+        "Corretto dùng trong hạ tầng Amazon"
+      ],
+      "commands": [],
+      "repos": [
+        "corretto/corretto-8"
+      ],
+      "footage": "data center server room racks"
+    },
+    {
+      "id": "s7",
+      "text": "[curious] Zulu khớp đúng bộ số: 21.0.13.1, 17.0.21.1, 8.0.514. [casually] Nên so số build dùng được cho nhiều vendor, không riêng Temurin.",
+      "headline": "Zulu khớp cùng bộ số",
+      "lines": [
+        "21.0.13.1",
+        "17.0.21.1",
+        "8.0.514",
+        "Bảng này là cask macOS, chỉ để đối chiếu số"
+      ],
+      "commands": [],
+      "repos": [
+        "mdogan/homebrew-zulu"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] GraalVM thì nguồn chỉ nhắc tới nó như một nền tảng okhttp hỗ trợ, không có số bản vá. Nên hiện chưa có gì để đối chiếu.",
+      "headline": "GraalVM: chưa có dữ liệu",
+      "lines": [
+        "Nguồn chỉ nhắc GraalVM như nền tảng okhttp hỗ trợ",
+        "Không có số bản vá"
+      ],
+      "commands": [],
+      "repos": [
+        "lysine-dev/okhttp"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[casually] Muốn tự build thì clone repo temurin-build, rồi chạy bằng Docker, không cần cài dependency lên VPS.",
+      "headline": "Tự build trong Docker",
+      "lines": [
+        "Clone repo",
+        "Build trong container"
+      ],
+      "commands": [
+        "git clone https://github.com/adoptium/temurin-build",
+        "./makejdk-any-platform.sh --docker --clean-docker-build jdk8u"
+      ],
+      "repos": [
+        "adoptium/temurin-build"
+      ],
+      "footage": "engineer working in server room"
+    },
+    {
+      "id": "s10",
+      "text": "[thoughtful] Đừng nhìn tag release v2023.01.03 mà đoán bản phát hành, tag đó cũ từ 2023. Build native thì cần boot JDK lùi một major.",
+      "headline": "Đừng đoán theo tag",
+      "lines": [
+        "Tag mới nhất: v2023.01.03",
+        "Boot JDK lùi 1 major khi build native"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[casually] Còn openjdk.org và tài liệu build trên GitHub đều đang lỗi, nên lưu sẵn bộ số đã vá ở chỗ khác.",
+      "headline": "Nguồn cũng sập",
+      "lines": [
+        "openjdk.org đang lỗi",
+        "GitHub trả trang Unicorn",
+        "Lưu số version ở chỗ khác"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[warmly] Lưu video lại để thử sau, và follow để xem tiếp. [curious] JDK của anh em đang ở số build nào?",
+      "headline": "Lưu lại, thử ngay",
+      "lines": [
+        "So số build trong java -version",
+        "Follow để xem tiếp"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer smiling at laptop"
+    }
+  ]
+}

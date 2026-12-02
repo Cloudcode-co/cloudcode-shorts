@@ -1029,5 +1029,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 15
+  },
+  {
+    "slug": "java4shell-openjdk-temurin-graalvm",
+    "topic": "Java4Shell trên VPS Linux: cách kiểm tra và vá lỗ hổng OpenJDK, so sánh OpenJDK với Eclipse Temurin và GraalVM",
+    "format": "explainer",
+    "date": "2026-12-02",
+    "direction": "ops-console",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 4
   }
 ]

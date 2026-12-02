@@ -1,0 +1,285 @@
+{
+  "topic": "Java4Shell trên VPS Linux: cách kiểm tra và vá lỗ hổng OpenJDK, so sánh OpenJDK với Eclipse Temurin và GraalVM",
+  "models": [
+    "ag/gemini-3.8-flash",
+    "ag/gemini-3.8-flash-medium",
+    "ag/gpt-oss-120b-medium",
+    "ds/deepseek-v4.1-flash",
+    "ag/gemini-3.8-flash-high",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-12-02",
+  "repos": [
+    {
+      "repo": "openjdk/jdk",
+      "asked": "openjdk/jdk",
+      "name": "OpenJDK JDK",
+      "stars": 23601,
+      "description": "JDK main-line development https://openjdk.org/projects/jdk",
+      "license": "GPL-2.0",
+      "language": "Java",
+      "pushedAt": "2026-12-02T02:03:59Z",
+      "url": "https://github.com/openjdk/jdk",
+      "avatar": "repos/openjdk.png"
+    },
+    {
+      "repo": "adoptium/temurin-build",
+      "asked": "adoptium/temurin-build",
+      "name": "Temurin build scripts",
+      "stars": 1189,
+      "description": "Eclipse Temurin™ build scripts - common across all releases/versions",
+      "license": "Apache-2.0",
+      "language": "Shell",
+      "pushedAt": "2026-11-30T21:14:21Z",
+      "url": "https://github.com/adoptium/temurin-build",
+      "avatar": "repos/adoptium.png"
+    },
+    {
+      "repo": "corretto/corretto-8",
+      "asked": "corretto/corretto-8",
+      "name": "Amazon Corretto 8",
+      "stars": 2128,
+      "description": "Amazon Corretto 8 is a no-cost, multi-platform, production-ready distribution of OpenJDK 8",
+      "license": "GPL-2.0",
+      "language": "Java",
+      "pushedAt": "2026-12-01T08:07:47Z",
+      "url": "https://github.com/corretto/corretto-8",
+      "avatar": "repos/corretto.png"
+    },
+    {
+      "repo": "mdogan/homebrew-zulu",
+      "asked": "mdogan/homebrew-zulu",
+      "name": "Zulu Homebrew Casks",
+      "stars": 236,
+      "description": "Homebrew Casks for Azul Zulu OpenJDK & Mission Control",
+      "license": "Unlicense",
+      "language": "Ruby",
+      "pushedAt": "2026-11-18T20:29:30Z",
+      "url": "https://github.com/mdogan/homebrew-zulu",
+      "avatar": "repos/mdogan.png"
+    },
+    {
+      "repo": "lysine-dev/okhttp",
+      "asked": "lysine-dev/okhttp",
+      "name": "OkHttp",
+      "stars": 47126,
+      "description": "A meticulous HTTP client for the JVM, Android, and GraalVM.",
+      "license": "Apache-2.0",
+      "language": "Kotlin",
+      "pushedAt": "2026-12-01T06:40:13Z",
+      "url": "https://github.com/lysine-dev/okhttp",
+      "avatar": "repos/lysine-dev.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Dev và self-hoster Việt Nam chạy app Java hoặc game server (Minecraft, Paper…) trên VPS Linux, cần biết JDK đang cài đã được vá Java4Shell chưa và nên dùng bản JDK nào.",
+    "angle": "Không có cách 'vá' OpenJDK tại chỗ — bạn vá bằng cách đổi sang bản build đã có fix; Temurin/Zulu/Corretto đã phát hành đúng bộ số hiệu 8u514, 11.0.33.1, 17.0.21.1, 21.0.13.1, 25.0.5.1 và 27.0.1.1, nên chỉ cần so số build trong `java -version` là biết đã vá hay chưa.",
+    "facts": [
+      {
+        "fact": "Adoptium phát hành bản Temurin vá lỗ hổng CVE-2026-114938 tên 'java4shell' (kèm siết chặt CA gốc bị distrust trong cacerts), công bố ngày 27/11/2026.",
+        "quote": "This release includes the fix for CVE-2026-114938 \"java4shell\" and stricter handling of distrusted CA roots in the cacerts truststore.",
+        "source": "https://adoptium.net/"
+      },
+      {
+        "fact": "Danh sách phiên bản Temurin đã có fix, theo đúng từng dòng JDK: 8u514, 11.0.33.1, 17.0.21.1, 21.0.13.1, 25.0.5.1 và 27.0.1.1 — đây là các mốc để đối chiếu.",
+        "quote": "Adoptium is happy to announce the immediate availability of Eclipse Temurin 8u514, 11.0.33.1, 17.0.21.1, 21.0.13.1, 25.0.5.1 and 27.0.1.1.",
+        "source": "https://adoptium.net/"
+      },
+      {
+        "fact": "Adoptium đã đăng bài hướng dẫn riêng cho CVE-2026-114938 từ ngày 18/11/2026, tức 9 ngày trước khi bản vá lên trang chủ.",
+        "quote": "Eclipse Temurin guidance for CVE-2026-114938 \"java4shell\"",
+        "source": "https://adoptium.net/"
+      },
+      {
+        "fact": "Bản mặc định được adoptium.net chào cho người tải là JDK 25 LTS cho Linux x64 — LTS hiện hành, không phải 17 hay 21.",
+        "quote": "JDK 25 LTS / Linux / x64",
+        "source": "https://adoptium.net/"
+      },
+      {
+        "fact": "Temurin là binary OpenJDK dựng sẵn và miễn phí, không phải bản thương mại phải mua.",
+        "quote": "Prebuilt OpenJDK Binaries for Free!",
+        "source": "https://adoptium.net/"
+      },
+      {
+        "fact": "Temurin được quảng cáo là kiểm thử bằng bộ AQAvit trước khi phát hành — lý do chọn Temurin thay vì build tay từ source.",
+        "quote": "Thoroughly tested using AQAvit to guarantee performance, reliability, and security in every build.",
+        "source": "https://adoptium.net/"
+      },
+      {
+        "fact": "Adoptium định vị Temurin theo tiêu chí chuỗi cung ứng an toàn, minh bạch.",
+        "quote": "Built with robust security standards, ensuring a trusted, transparent, and vulnerability-free supply chain.",
+        "source": "https://adoptium.net/"
+      },
+      {
+        "fact": "Ngày 26/11/2026 Temurin đạt chứng nhận OpenSSF Baseline Level 2 — thêm một điểm so sánh với các distribution khác.",
+        "quote": "OpenSSF Baseline Level 2 compliance for Eclipse Temurin",
+        "source": "https://adoptium.net/"
+      },
+      {
+        "fact": "Repo openjdk/jdk là nơi phát triển main-line, không phát hành binary nào — tải từ đây là phải tự build.",
+        "quote": "JDK main-line development https://openjdk.org/projects/jdk",
+        "source": "https://github.com/openjdk/jdk"
+      },
+      {
+        "fact": "Repo openjdk/jdk không có release công khai; giấy phép GPL-2.0, tạo 2018-09-17, push cuối 2026-12-02.",
+        "quote": "No releases",
+        "source": "https://github.com/openjdk/jdk"
+      },
+      {
+        "fact": "Bộ script build của Temurin (temurin-build) viết bằng Shell, giấy phép Apache-2.0, tạo 2017-03-17 — đây là thứ các vendor dùng để đóng gói binary.",
+        "quote": "These scripts can be used to build OpenJDK anywhere but are primarily used by Eclipse Adoptium members (vendors) to build binaries.",
+        "source": "https://github.com/adoptium/temurin-build"
+      },
+      {
+        "fact": "Có thể build trong container chỉ với một lệnh, không cần cài dependency lên VPS.",
+        "quote": "./makejdk-any-platform.sh --docker --clean-docker-build jdk8u",
+        "source": "https://github.com/adoptium/temurin-build"
+      },
+      {
+        "fact": "Biến thể OpenJ9 cũng build được bằng podman với cùng script.",
+        "quote": "./makejdk-any-platform.sh --podman --clean-docker-build --build-variant openj9 jdk11u",
+        "source": "https://github.com/adoptium/temurin-build"
+      },
+      {
+        "fact": "Khi build native phải có 'boot JDK' lùi một major version so với bản đang build.",
+        "quote": "the \"boot JDK\" which should generally be one major version prior to the one you are building",
+        "source": "https://github.com/adoptium/temurin-build"
+      },
+      {
+        "fact": "Script tự nhận diện platform/kiến trúc và tự tải dependency (ALSA, FreeType) — nhưng đó là build từ source, không phải cách vá nhanh trên VPS production.",
+        "quote": "The scripts will auto detect the platform and architecture it is running on and configure the OpenJDK build accordingly.",
+        "source": "https://github.com/adoptium/temurin-build"
+      },
+      {
+        "fact": "Tag release mới nhất của temurin-build là v2023.01.03 (13/01/2023) — đừng nhìn tag repo mà đoán bản Temurin đang phát hành.",
+        "quote": "Latest release: v2023.01.03 (2023-01-13)",
+        "source": "https://github.com/adoptium/temurin-build"
+      },
+      {
+        "fact": "Amazon Corretto 8 phát hành 8.514.01.1 ngày 18/11/2026 — cùng số update 8u514 và sớm hơn thông báo của Temurin 9 ngày.",
+        "quote": "Latest release: 8.514.01.1 (2026-11-18)",
+        "source": "https://github.com/corretto/corretto-8"
+      },
+      {
+        "fact": "Corretto là distribution OpenJDK miễn phí, đa nền tảng, dùng chính thức trong hạ tầng Amazon.",
+        "quote": "Corretto is used internally at Amazon for production services.",
+        "source": "https://github.com/corretto/corretto-8"
+      },
+      {
+        "fact": "Bảng cask Zulu cho thấy các vendor khác cũng phát hành cùng bộ số hiệu với Temurin, ví dụ JDK 21 = 21.0.13.1.",
+        "quote": "| OpenJDK 21 | `zulu-jdk21` | 21.0.13.1 |",
+        "source": "https://github.com/mdogan/homebrew-zulu"
+      },
+      {
+        "fact": "Zulu cũng khớp ở các dòng khác: 8.0.514, 11.0.33.1, 17.0.21.1, 25.0.5.1, 27.0.1.1 — nghĩa là kiểm tra theo số build dùng được cho nhiều vendor, không chỉ Temurin.",
+        "quote": "| OpenJDK 17 | `zulu-jdk17` | 17.0.21.1 |",
+        "source": "https://github.com/mdogan/homebrew-zulu"
+      },
+      {
+        "fact": "Trang chính thức openjdk.org/projects/jdk đang lỗi khi truy cập — đừng dựa vào một nguồn duy nhất khi tra CVE.",
+        "quote": "The site is experiencing technical difficulty.",
+        "source": "https://openjdk.org/projects/jdk"
+      },
+      {
+        "fact": "Ngay cả tài liệu build trên GitHub cũng có lúc sập (trang lỗi 'Unicorn'), nên cần lưu sẵn số version đã vá ở nơi khác.",
+        "quote": "We're having a really bad day.",
+        "source": "https://github.com/openjdk/jdk/blob/master/doc/building.md"
+      },
+      {
+        "fact": "Adoptium vẫn đang mở issue về việc làm sao lấy thông tin lỗ hổng OpenJDK ở dạng dễ tiêu thụ — tức chưa có feed CVE tiện dụng cho người self-host.",
+        "quote": "Obtaining consumable OpenJDK vulnerability information",
+        "source": "https://github.com/adoptium/adoptium/issues"
+      },
+      {
+        "fact": "GraalVM chỉ xuất hiện trong nguồn với tư cách nền tảng được một HTTP client hỗ trợ, không có thông tin phiên bản hay bản vá.",
+        "quote": "A meticulous HTTP client for the JVM, Android, and GraalVM.",
+        "source": "https://github.com/lysine-dev/okhttp"
+      }
+    ],
+    "install": [
+      "./makejdk-any-platform.sh -J /usr/lib/jvm/jdk-10.0.2 --build-variant hotspot jdk11u",
+      "./makejdk-any-platform.sh --docker --clean-docker-build jdk8u",
+      "./makejdk-any-platform.sh --podman --clean-docker-build --build-variant openj9 jdk11u",
+      "git clone https://github.com/adoptium/temurin-build"
+    ],
+    "caveats": [
+      "Không có lệnh apt/dnf/yum nào trong nguồn — không được bịa lệnh cập nhật gói cho VPS Linux.",
+      "Nguồn không nêu mức độ nghiêm trọng, CVSS, vector tấn công hay khoảng phiên bản bị ảnh hưởng của CVE-2026-114938.",
+      "Không có thông tin nào về GraalVM: không bản vá, không số phiên bản, không cách kiểm tra.",
+      "Repo openjdk/jdk không phát hành binary, nên 'tải OpenJDK từ GitHub' không phải cách vá.",
+      "Tag release trong temurin-build đã cũ từ 2023, dùng nó để đoán bản phát hành là sai.",
+      "Danh sách VERSIONS trong README temurin-build chỉ nhắc jdk8u, jdk11u, jdk16u và jdk mới nhất — thiếu các dòng 17/21/25.",
+      "Cask Zulu trong nguồn là cho macOS (Homebrew), không dùng cho VPS Linux.",
+      "Lệnh cài Zulu trong README bị cắt cụt (`brew install ` không có tên cask).",
+      "Trang openjdk.org và tài liệu build trên GitHub đều lỗi tại thời điểm lấy nguồn — mọi số liệu nên đối chiếu lại trước khi quay.",
+      "Corretto (18/11) và Temurin (27/11) công bố lệch nhau 9 ngày, nên thời điểm có bản vá tùy vendor."
+    ],
+    "gaps": [
+      "Java4Shell khai thác qua đường nào (RMI, JNDI, deserialization?) và có cần xác thực không?",
+      "Chính xác những phiên bản/build OpenJDK nào bị ảnh hưởng, có bản nào trước 8u514/11.0.33.1 vẫn an toàn?",
+      "Lệnh cụ thể để nâng cấp JDK trên Ubuntu/Debian/CentOS VPS (apt, dnf, SDKMAN) là gì?",
+      "Cách kiểm tra sau khi vá: xuất ra định dạng `java -version` nào là đúng, kiểm tra file nào trong JAVA_HOME?",
+      "GraalVM (CE/EE) có bị ảnh hưởng không và bản vá tương ứng là phiên bản nào?",
+      "Có PoC/khai thác ngoài thực tế chưa, và dấu hiệu nhận biết server đã bị xâm nhập?",
+      "Có công cụ scan offline (script, SBOM) để phát hiện JDK lỗi thời trên nhiều VPS không?",
+      "Corretto/Zulu có advisory chính thức cho cùng CVE không, hay chỉ Temurin có bài hướng dẫn?"
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-12-02:\n\n## openjdk/jdk (https://github.com/openjdk/jdk)\nDescription: JDK main-line development https://openjdk.org/projects/jdk\nHomepage: -\nLanguage: Java; license: GPL-2.0; created 2018-09-17; last push 2026-12-02\nNo releases\nREADME (start):\n# Welcome to the JDK!\n\nFor build instructions please see the\n[online documentation](https://git.openjdk.org/jdk/blob/master/doc/building.md),\nor either of these files:\n\n- [doc/building.html](doc/building.html) (html version)\n- [doc/building.md](doc/building.md) (markdown version)\n\nSee  for more information about the OpenJDK\nCommunity and the JDK and see  for JDK issue\ntracking.\n\n## adoptium/temurin-build (https://github.com/adoptium/temurin-build)\nDescription: Eclipse Temurin™ build scripts - common across all releases/versions\nHomepage: -\nLanguage: Shell; license: Apache-2.0; created 2017-03-17; last push 2026-11-30\nLatest release: v2023.01.03 (2023-01-13)\nREADME (start):\n# Repository for code and instructions for building OpenJDK binaries, defaulting to Eclipse Temurin™\n\nThese scripts can be used to build OpenJDK anywhere but are primarily used by Eclipse Adoptium members (vendors) to build binaries. The scripts default to the use case of building Eclipse Temurin binaries which occurs on the build farm at . Those binaries are then made available for consumption at  and via the API .\n\n**NOTE** In the future, adoptium.net will transition to being a marketplace for other qualifying vendors as well Eclipse Temurin.\n\n## Where can I find the release status of Eclipse Temurin™ binaries?\n\nGo to the [Eclipse Adoptium Top Level Project repository](https://www.github.com/adoptium/adoptium/issues) for release tracking.\n\n## TL;DR: I want to build a JDK NOW\n\n### Build jdk natively on your system\n\nTo do this you will need to have your machine set up with a suitable\ncompiler and various other tools available. We set up our machines using\nansible playbooks from the [openjdk-infrastructure](https://github.com/adoptopenjdk/openjdk-infrastructure) repository.\nYou can also look at the [dockerfile generator](https://github.com/adoptium/temurin-build/blob/master/docker/dockerfile-generator.sh) for a list of required packages for Ubuntu.\n\nOnce you've got all of the prerequisites installed, clone this openjdk-build\nrepository (`git clone https://github.com/adoptium/temurin-build` and\nkick off a build a follows with this script. The `-J` parameter specifies\nthe \"boot JDK\" which should generally be one major version prior to the one\nyou are building (although one of the same major version will also work).\nNote that the build variant defaults to HotSpot if omitted which builds from the same repositories as Temurin.\n\nIf you're using wsl, use the `--wsl` flag (ie: `./makejdk-any-platform.sh -J /usr/lib/jvm/java-21-openjdk-amd64 --wsl --create-sbom jdk21`).\n\n```bash\n./makejdk-any-platform.sh (-J /usr/lib/jvm/jdk-xx) (--build-variant ) \n```\n\ne.g.\n\n```bash\n./makejdk-any-platform.sh -J /usr/lib/jvm/jdk-10.0.2 --build-variant hotspot jdk11u\n```\n\n## How do I build OpenJDK in a docker image?\n\nIf you do not want to set up your machine with all the prerequisites for\nbuilding OpenJDK, you can use our docker images under the [docker]\ndirectory as follows (first version builds HotSpot, second builds J9 - the\nfinal parameter can be adjusted to build whichever version you want as long\nas we can generate valid dockerfile for it):\n\n```bash\n./makejdk-any-platform.sh --docker --clean-docker-build jdk8u\n./makejdk-any-platform.sh --podman --clean-docker-build --build-variant openj9 jdk11u\n```\n\nWe test these dockerfiles on a regular basis in the\n[Dockerfilecheck](https://ci.adoptium.net/job/DockerfileCheck/) job\nto ensure they continue to work in a stable fashion.\n\n## Repository contents\n\nThis repository contains several useful scripts in order to build OpenJDK\npersonally or at build farm scale.\n\n1. The `build-farm` folder contains shell scripts for multi configuration Jenkins\nbuild jobs used for building Adoptium OpenJDK binaries.\n1. The `docker` folder contains tools for generating dockerfiles which can be used as part of building\nOpenJDK inside a Docker container.\n1. The `git-hg` folder has now been moved to it's own separate repository. See [openjdk-mirror-scripts](https://github.com/adoptium/mirror-scripts).\n1. The `pipelines` folder has now been moved to a separate repo: .\n1. The `sbin` folder contains the scripts that actually build (Temurin).\n`build.sh` is the entry point which can be used stand alone but is typically\ncalled by the `native-build.sh` or `docker-build.sh` scripts (which themselves\nare typically called by `makejdk-any-platform.sh`).\n1. The `security` folder contains a script and `cacerts` file that is bundled\nwith the JDK and used when building OpenJDK: the `cacerts` file is an important\nfile that's used to enable SSL connections.\n\n## The makejdk-any-platform.sh script\n\n`makejdk-any-platform.sh` is the entry point for building (Adoptium) OpenJDK binaries.\nBuilding natively or in a docker container are both supported. This script (and\nits supporting scripts) have defaults, but you can override these as needed.\nThe scripts will auto detect the platform and architecture it is running on and\nconfigure the OpenJDK build accordingly.  The supporting scripts will also\ndownload and locally install any required dependencies for the OpenJDK build,\ne.g. The ALSA sound and Freetype font libraries.\n\nMany of the configuration options are passed through to the `configure` and\n`make` commands that OpenJDK uses to build binaries.  Please see the appropriate\n_README-builds.html_ file for the OpenJDK source repository that you are building.\n\n**NOTE:** Usage can be found via `makejdk-any-platform.sh --help`. Here is the\nman page re-formatted for convenience.\n\n```bash\nUSAGE\n\n./makejdk-any-platform [options] version\n\nPlease visit https://www.adoptium.net for further support.\n\nVERSIONS\n\njdk8u - Build Java 8, defaults to https://github.com/adoptium/jdk8u\njdk11u - Build Java 11, defaults to https://github.com/adoptium/jdk11u\njdk16u - Build Java 16, defaults to https://github.com/adoptium/jdk16u\njdk - Build Latest Java (Alpha/Beta), defaults to https://github.com/adoptium/jdk\n\nOPTIONS\n\n-b, --branch \nspecify a custom branch to build from, e.g. dev.\nFor reference, Adoptium GitHub source repositories default to the dev\nbranch which may contain a very small diff set to the master branch\n(which is a clone from the OpenJDK mercurial forest).\n\n-B, --build-number \nspecify the OpenJDK build number to build from, e.g. b12.\nFor reference, OpenJDK version numbers look like 1.8.0_162-b12 (for Java 8) or\n9.0.4+11 (for Java 9+) with the build number being the suffix at the end.\n\n--build-variant \nspecify a OpenJDK build variant, e.g. openj9.\nFor reference, the default variant is hotspot and does not need to be specified.\n\n-c, --clean-docker-build\nremoves the existing docker container and persistent volume before starting\na new docker based build.\n\n-C, --configure-args \nspecify any custom user configuration arguments, using\ntemporary_speech_mark_placeholder in the place of any speech marks.\n\n--clean-git-repo\nclean out any 'bad' local git repository you already have.\n\n--create-debug-image\ncreate a debug-image archive with the debug symbols.\n\n--create-jre-image\ncreate the legacy JRE image in addition to the JDK image.\n\n--create-sbom\ncreate the CycloneDX System Bill of Materials (JSON artifact).\n\n-d, --destination \nspecify the location for the built binary, e.g. /path/.\nThis is typically used in conjunction with -T to create a custom path\n/ file name for the resulting binary.\n\n-D, --docker, --podman\nbuild OpenJDK in a docker/podman container. -D will autodetect, using podman if found, docker otherwise.\n\n--cross-compile\nuse this if you are cross compiling - it will skip the java -version checks at the end\n\n--debug-docker\ndebug OpenJDK build script in a docker container. Only valid if -D is selected.\n\n--disable-shallow-git-clone\ndisable the default fB--depth=1 shallow cloning of git repo(s).\n\n-f, --freetype-dir\nspecify the location of an existing FreeType library.\nDo not use with -F, as it would invalidate this switch.\nDEPRECATED: Only makes sense for JDKs without a bundled freetype\n\n--freetype-build-param \nspecify any special freetype build parameters (required for some Operating Systems).\nDEPRECATED: Only makes sense for JDKs without a bundled freetype\n\n--freetype-version \nspecify the version of freetype you are building.\nDEPRECATED: Only makes sense for JDKs without a bundled freetype\n\n-F, --skip-freetype\nset JDK to link against system freetype,\ninstead of building bundled version\n\n-h, --help\nprint the man page.\n\n-i, --ignore-container\nignore the existing docker container if you have one already.\n\n-J, --jdk-boot-dir \nspecify the JDK boot dir.\nFor reference, OpenJDK needs the previous version of a JDK in order to build\nitself. You should select the path to a JDK install that is N-1 versions below\nthe one you are trying to build.\n\n-k, --keep\nif using docker, keep the container after the build.\n\n--local-dependency-cache-dir \nspecify the location of a local cache of required build dependency jars. If not specified\nthe following default locations are searched\nWindows: c:/dependency_cache\nMacOS: ${HOME}/dependency_cache\nUnix: /usr/local/dependency_cache\n\n--make-exploded-image\ncreates an exploded image (useful for codesigning jmods). Use --assemble-exploded-image once you have signed the jmods to complete the packaging steps.\n\n--custom-cacerts \nIf true (default), a custom cacerts file will be generated based on the Mozilla list of CA certificates (see folder security/). If false, the file shipped by OpenJDK will be used.\n\n-n, --no-colour\ndisable colour output.\n\n-p, --processors \nspecify the number of processors to use for the docker build.\n\n-r, --repository \nspecify the repository to clone OpenJDK source from,\ne.g. https://github.com/karianna/openjdk-jdk8u.\n\n-s, --source \nspecify the location to clone the OpenJDK source (and dependencies) to.\n\n-S, --ssh\nuse ssh when cloning git.\nIn case of docker build add github.com to ~/.ssh/known_hosts (e.g.: ssh github.com)\nif your ssh key has a passphrase, add it to ssh-agent (e.g.: ssh-add ~/.ssh/id_rsa)\n\n--sign\nsign the OpenJDK binary that you build.\n\n--sudo\nrun the docker container as root.\n\n-t, --tag \nspecify the repository tag that you want to build OpenJDK from.\n\n-T, --target-file-name \nspecify the final name of the OpenJDK binary.\nThis is typically used in conjunction with -D to create a custom file\nname for the resulting binary.\n\n--tmp-space-build\nuse the temp directory for performing the build\n\n-u, --update-version \nspecify the update version to build OpenJDK from, e.g. 162.\nFor reference, OpenJDK version numbers look like 1.8.0_162-b12 (for Java 8) or\n9.0.4+11 (for Java 9+) with the update number being the number after the '_'\n(162) or the 3rd position in the semVer version string (4).\nThis is typically used in conjunction with -b.\n\n--use-adoptium-devkit \nDownload and use the given DevKit from https://github.com/adoptium/devkit-binaries/releases.\nThe DevKit is downloaded and unpacked to WORKSPACE_DIR/WORKING_DIR/devkit\nand will add the configure arg --with-devkit=WORKSPACE_DIR/WORKING_DIR/devkit.\n\n--use-jep319-certs\nUse certs defined in JEP319 in Java 8/9. Deprecated, has no effect.\n\n--user-openjdk-build-root-directory \nUse a user specified openjdk build root directory, rather than the OpenJDK git source directory.\nThe directory must be empty, or not exist (in which case it gets created).\n\n-v, --version\nspecify the OpenJDK version to build e.g. jdk8u.  Left for backwards compatibility.\n\n-V, --jvm-variant \nspecify the JVM variant (server or client), defaults to server.\n\nExample usage:\n\n./makejdk-any-platform -D jdk8u\n./makejdk-any-platform -T MyOpenJDK10.tar.gz jdk10\n\n```\n\n### Script Relationships\n\nThe main script to build OpenJDK is `makejdk-any-platform.sh`, which itself uses\nand/or calls `configureBuild.sh`, `docker-build.sh` and/or `native-build.sh`.\n\nThe structure of a build is:\n\n 1. Configuration phase determines what the configuration of the build is based on your current\nplatform and and optional arguments provided\n 1. Configuration is written out to `config/built_config.cfg`\n 1. Build is kicked off by either creating a docker container or running the native build script\n 1. Build reads in configuration from `built_config.cfg`\n 1. Downloads source, dependencies and prepares build workspace\n 1. Invoke OpenJDK build via `make`\n 1. Package up built artifacts\n\n- Configuration phase is primarily performed by [configureBuild.sh](https://github.com/adoptium/temurin-build/blob/master/configureBuild.sh) and [makejdk-any-platform.sh](https://github.com/adoptium/temurin-build/blob/master/makejdk-any-platform.sh).\n- If a docker container is required it is built by [docker-build.sh](https://github.com/adoptium/temurin-build/blob/master/docker-build.sh) otherwise [native-bui\n\n## lysine-dev/okhttp (https://github.com/lysine-dev/okhttp)\nDescription: A meticulous HTTP client for the JVM, Android, and GraalVM.\nHomepage: https://lysine.dev/okhttp/\nLanguage: Kotlin; license: Apache-2.0; created 2012-07-23; last push 2026-12-01\nNo releases\nREADME (start):\nOkHttp\n======\n\nSee the [project website][okhttp] for documentation and APIs.\n\nHTTP is the way modern applications network. It’s how we exchange data & media. Doing HTTP\nefficiently makes your stuff load faster and saves bandwidth.\n\nOkHttp is an HTTP client that’s efficient by default:\n\n * HTTP/2 support allows all requests to the same host to share a socket.\n * Connection pooling reduces request latency (if HTTP/2 isn’t available).\n * Transparent GZIP shrinks download sizes.\n * Response caching avoids the network completely for repeat requests.\n\nOkHttp perseveres when the network is troublesome: it will silently recover from common connection\nproblems. If your service has multiple IP addresses, OkHttp will attempt alternate addresses if the\nfirst connect fails. This is necessary for IPv4+IPv6 and services hosted in redundant data\ncenters. OkHttp supports modern TLS features (TLS 1.3, ALPN, certificate pinning). It can be\nconfigured to fall back for broad connectivity.\n\nUsing OkHttp is easy. Its request/response API is designed with fluent builders and immutability. It\nsupports both synchronous blocking calls and async calls with callbacks.\n\nA well behaved user agent\n-------------------------\n\nOkHttp follows modern HTTP specifications such as\n\n* HTTP Semantics - [RFC 9110](https://datatracker.ietf.org/doc/html/rfc9110)\n* HTTP Caching- [RFC 9111](https://datatracker.ietf.org/doc/html/rfc9111)\n* HTTP/1.1 - [RFC 9112](https://datatracker.ietf.org/doc/html/rfc9112)\n* HTTP/2 - [RFC 9113](https://datatracker.ietf.org/doc/html/rfc9113)\n* Websockets - [RFC 6455](https://datatracker.ietf.org/doc/html/rfc6455)\n* SSE - [Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events)\n\nWhere the spec is ambiguous, OkHttp follows modern user agents such as popular Browsers or common HTTP Libraries.\n\nOkHttp is principled and avoids being overly configurable, especially when such configuration is\nto workaround a buggy server, test invalid scenarios or that contradict the relevant RFC.\nOther HTTP libraries exist that fill that gap allowing extensive customisation including potentially\ninvalid requests.\n\nExample Limitations\n\n* Does not allow GET with a body.\n* Cache is not an interface with alternative implementations.\n\nGet a URL\n---------\n\nThis program downloads a URL and prints its contents as a string. [Full source][get_example].\n\n```java\nOkHttpClient client = new OkHttpClient();\n\nString run(String url) throws IOException {\n  Request request = new Request.Builder()\n      .url(url)\n      .build();\n\n  try (Response response = client.newCall(request).execute()) {\n    return response.body().string();\n  }\n}\n```\n\nPost to a Server\n----------------\n\nThis program posts data to a service. [Full source][post_example].\n\n```java\npublic static final MediaType JSON = MediaType.get(\"application/json\");\n\nOkHttpClient client = new OkHttpClient();\n\nString post(String url, String json) throws IOException {\n  RequestBody body = RequestBody.create(json, JSON);\n  Request request = new Request.Builder()\n      .url(url)\n      .post(body)\n      .build();\n  try (Response response = client.newCall(request).execute()) {\n    return response.body().string();\n  }\n}\n```\n\nFurther examples are on the [OkHttp Recipes page][recipes].\n\nRequirements\n------------\n\nOkHttp works on Android 5.0+ (API level 21+) and Java 8+.\n\nOn Android, OkHttp uses [AndroidX Startup][androidx_startup]. If you disable the initializer in the manifest,\nthen apps are responsible for calling `OkHttp.initialize(applicationContext)` in `Application.onCreate`.\n\nOkHttp depends on [Okio][okio] for high-performance I/O and the [Kotlin standard library][kotlin]. Both are small libraries with strong backward-compatibility.\n\nWe highly recommend you keep OkHttp up-to-date. As with auto-updating web browsers, staying current\nwith HTTPS clients is an important defense against potential security problems. [We\ntrack][tls_history] the dynamic TLS ecosystem and adjust OkHttp to improve connectivity and\nsecurity.\n\nOkHttp uses your platform's built-in TLS implementation. On Java platforms OkHttp also supports\n[Conscrypt][conscrypt], which integrates [BoringSSL](https://github.com/google/boringssl) with Java. OkHttp will use Conscrypt if it is\nthe first security provider:\n\n```java\nSecurity.insertProviderAt(Conscrypt.newProvider(), 1);\n```\n\nThe OkHttp `3.12.x` branch supports Android 2.3+ (API level 9+) and Java 7+. These platforms lack\nsupport for TLS 1.2 and should not be used.\n\nReleases\n--------\n\nOur [change log][changelog] has release history.\n\nThe latest release is available on [Maven Central](https://search.maven.org/artifact/com.squareup.okhttp3/okhttp/5.5.1/jar).\n\n```kotlin\nimplementation(\"com.squareup.okhttp3:okhttp:5.5.1\")\n```\n\nSnapshot builds are [available][snap]. [R8 and ProGuard][r8_proguard] rules are available.\n\nAlso, we have a [bill of materials (BOM)][bom] available to help you keep OkHttp artifacts up to date and be sure about version compatibility.\n\n## corretto/corretto-8 (https://github.com/corretto/corretto-8)\nDescription: Amazon Corretto 8 is a no-cost, multi-platform, production-ready distribution of OpenJDK 8\nHomepage: -\nLanguage: Java; license: GPL-2.0; created 2018-11-07; last push 2026-12-01\nLatest release: 8.514.01.1 (2026-11-18)\nREADME (start):\n## Corretto 8\n\nAmazon Corretto is a no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK). Corretto is used internally at Amazon for production services. With Corretto, you can develop and run Java applications on operating systems such as Amazon Linux 2, Windows, and macOS.\n\nThe latest binary Corretto 8 release builds can be downloaded from [https://github.com/corretto/corretto-8/releases](https://github.com/corretto/corretto-8/releases).\n\nDocumentation is available at [https://docs.aws.amazon.com/corretto](https://docs.aws.amazon.com/corretto).\n\n### Licenses and Trademarks\n\nPlease read these files: \"LICENSE\", \"THIRD_PARTY_README\", \"ASSEMBLY_EXCEPTION\", \"TRADEMARKS.md\".\n\n### Branches\n\n_develop_\n: The default branch. It absorbs active development contributions from forks or topic branches via pull requests that pass smoke testing and are accepted.\n\n_master_\n: The stable branch. Starting point for the release process. It absorbs contributions from the develop branch that pass more thorough testing and are selected for releasing.\n\n_ga-release_\n: The source code of the GA release on 01/31/2019.\n\n_preview-release_\n: The source code of the preview release on 11/14/2018.\n\n_release-8.XXX.YY.Z_\n: The source code for each release is recorded by a branch or a tag with a name of this form. XXX stands for the OpenJDK 8 update number, YY for the OpenJDK 8 build number, and Z for the Corretto-specific revision number. The latter starts at 1 and is incremented in subsequent releases as long as the update and build number remain constant.\n\n### Download Links\nCorretto 8 release builds can be found on the github [release page](https://github.com/corretto/corretto-8/releases) and are also available at [downloads.corretto.aws](https://downloads.corretto.aws/#/downloads?build=production&version=8). \n\nCorretto 8 nightly builds can be found on our [download page](https://downloads.corretto.aws/#/downloads?build=nightly&version=8).\n\nProduction and nightly builds for all Corretto versions can be found at [downloads.corretto.aws/#/overview](https://downloads.corretto.aws/#/overview).\n\n### OpenJDK Readme\n```\n\nWelcome to the JDK!\n===================\n\nFor build instructions please see https://openjdk.java.net/groups/build/doc/building.html,\nor either of these files:\n\n- doc/building.html (html version)\n- doc/building.md (markdown version)\n\nSee https://openjdk.java.net for more information about the OpenJDK Community and the JDK.\n```\n\n## mdogan/homebrew-zulu (https://github.com/mdogan/homebrew-zulu)\nDescription: Homebrew Casks for Azul Zulu OpenJDK & Mission Control\nHomepage: -\nLanguage: Ruby; license: Unlicense; created 2019-04-02; last push 2026-11-18\nNo releases\nREADME (start):\n# Zulu JDK Homebrew Casks\n\nhttps://www.azul.com/downloads/?os=macos&package=jdk#zulu\n\nhttps://www.azul.com/products/components/azul-mission-control/\n\n## Installation:\n\n```bash\nbrew tap mdogan/zulu\nbrew install \n```\n\n> :information_source: You can use the [`updater`](updater) app to prepare new & updated Casks, instead of manually editing the files.\n\n## Versions\n\n| JDK | Cask Name | Version | Build Status |\n|--|--|--|--|\n| OpenJDK 7 | `zulu-jdk7` | 7.0.352 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk7.yml) |\n| OpenJDK 8 | `zulu-jdk8` | 8.0.514 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk8.yml) |\n| OpenJDK 9 | `zulu-jdk9` | 9.0.7 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk9.yml) |\n| OpenJDK 10 | `zulu-jdk10` | 10.0.2 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk10.yml) |\n| OpenJDK 11 | `zulu-jdk11` | 11.0.33.1 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk11.yml) |\n| OpenJDK 12 | `zulu-jdk12` | 12.0.2 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk12.yml) |\n| OpenJDK 13 | `zulu-jdk13` | 13.0.14 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk13.yml) |\n| OpenJDK 14 | `zulu-jdk14` | 14.0.2 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk14.yml) |\n| OpenJDK 15 | `zulu-jdk15` | 15.0.10 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk15.yml) |\n| OpenJDK 16 | `zulu-jdk16` | 16.0.2 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk16.yml) |\n| OpenJDK 17 | `zulu-jdk17` | 17.0.21.1 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk17.yml) |\n| OpenJDK 18 | `zulu-jdk18` | 18.0.2.1 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk18.yml) |\n| OpenJDK 19 | `zulu-jdk19` | 19.0.2 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk19.yml) |\n| OpenJDK 20 | `zulu-jdk20` | 20.0.2 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk20.yml) |\n| OpenJDK 21 | `zulu-jdk21` | 21.0.13.1 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk21.yml) |\n| OpenJDK 22 | `zulu-jdk22` | 22.0.2 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk22.yml) |\n| OpenJDK 23 | `zulu-jdk23` | 23.0.2 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk23.yml) |\n| OpenJDK 24 | `zulu-jdk24` | 24.0.2 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk24.yml) |\n| OpenJDK 25 | `zulu-jdk25` | 25.0.5.1 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk25.yml) |\n| OpenJDK 26 | `zulu-jdk26` | 26.0.2.1 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk26.yml) |\n| OpenJDK 27 | `zulu-jdk27` | 27.0.1.1 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/jdk27.yml) |\n| Mission Control | `zulu-mc` | 9.1.0.25 | [](https://github.com/mdogan/homebrew-zulu/actions/workflows/mc.yml) |\n\nMore pages, read on 2026-12-02:\n\n## OpenJDK Error\nURL: https://openjdk.org/projects/jdk\n\nThe site is experiencing technical difficulty. We are aware of the problem and are working to correct the issue. We apologize for any inconvenience.\n\nIf you need assistance, please email ops@openjdk.org and provide this incident number:\n\n0.8c6d3e17.1796177167.a98dd93b\n\n## Unicorn! · GitHub\nURL: https://github.com/openjdk/jdk/blob/master/doc/building.md\n\nWe're having a really bad day.\n\nThe Unicorns have taken over. We're doing our best to get them under control and get GitHub back up and running.\n\nContact Support — GitHub Status — @githubstatus\n\n## Home | Adoptium\nURL: https://adoptium.net/\nDescription: Eclipse Adoptium provides prebuilt OpenJDK binaries from a fully open source set of build scripts and infrastructure.\n\nSome Eclipse Foundation pages use cookies to better serve you when you return to the site. You can set your browser to notify you before you receive a cookie or turn off cookies. If you do so, however, some areas of some sites may not function properly. To read Eclipse Foundation Privacy Policy click here.\nDeny\nAllow\n1\nOpen main menu\nEclipse Adoptium\n/\nOpenJDK\nEclipse\nTemurin®\n\nPrebuilt OpenJDK Binaries for Free!\n\njava\nJDK 25 LTS\nDownload Temurin®\nJDK 25 LTS / Linux / x64\nOther Downloads\nDocumentation\nInstall Temurin\nTemurin is trusted by millions, including these leading adopters:\nPowering Millions Worldwide with Eclipse Temurin\n0\nTotal Downloads/Docker pulls ever\n\nECLIPSE TEMURIN\n\nThe Power of Eclipse Temurin\nBusiness Benefits\n01\nSecure Supply Chain\n\nBuilt with robust security standards, ensuring a trusted, transparent, and vulnerability-free supply chain.\n\n02\nAQAvit Verification\n\nThoroughly tested using AQAvit to guarantee performance, reliability, and security in every build.\n\n03\nPerformance Optimization\n\nEngineered for optimal performance, delivering speed, efficiency, and stability across diverse environments.\n\n04\nCross-Platform Consistency\n\nConsistent behavior and builds across all major operating systems and hardware architectures.\n\n05\nCommunity Driven Development\n\nEclipse Adoptium projects are shaped by a vibrant, global community that is continuously improving and innovating.\n\n06\nEnterprise Ready Support\n\nBacked by enterprise-grade commercial supporters, ensuring seamless integration, scalability, and long-term sustainability.\n\nECLIPSE ADOPTIUM\n\nDiscover all our projects\n\nFrom your first build to production insights. Meet the open source projects behind the Java experience.\n\n01\n\nRun\n\nEclipse Temurin®\n\nProduction-ready OpenJDK builds. Free to use, rigorously tested, and trusted by millions.\n\nExplore project\n02\n\nVerify\n\nEclipse AQAvit\n\nOpen source quality testing that puts Java runtimes through their paces.\n\nExplore project\n03\n\nUnderstand\n\nEclipse Mission Control\n\nProfile, monitor, and understand your Java applications with powerful diagnostic tools.\n\nExplore project\n\nECLIPSE ADOPTIUM\n\nBuilt together. Trusted worldwide.\n\n“Microsoft is proud to be a Strategic Member of the Eclipse Adoptium Working Group, collaborating closely with industry partners to contribute to and benefit from a vibrant open-source ecosystem. Together, we are dedicated to delivering high-quality, secure, and performant Java runtimes that empower our customers and the developer community.”\n\nMartijn Verburg\n\nPrincipal Group Manager - Java & Go @ Microsoft\n\nECLIPSE ADOPTIUM\n\nLatest news and updates\n\nFollow the latest updates from the Eclipse Adoptium Project\n\nSee all news\nNovember 27, 2026\nEclipse Temurin 8u514, 11.0.33.1, 17.0.21.1, 21.0.13.1, 25.0.5.1 and 27.0.1.1 Available\n\nAdoptium is happy to announce the immediate availability of Eclipse Temurin 8u514, 11.0.33.1, 17.0.21.1, 21.0.13.1, 25.0.5.1 and 27.0.1.1. This release includes the fix for CVE-2026-114938 \"java4shell\" and stricter handling of distrusted CA roots in the cacerts truststore.\n\nRead More\nNovember 26, 2026\nOpenSSF Baseline Level 2 compliance for Eclipse Temurin\nNovember 18, 2026\nEclipse Temurin guidance for CVE-2026-114938 \"java4shell\"\nOctober 30, 2026\nEclipse Temurin 17.0.21, 21.0.13, 25.0.5 and 27.0.1 Available\n\nECLIPSE ADOPTIUM\n\nBecome an Adoptium member\n\nJoin the Adoptium Working Group and support the future of open source Java. Explore our membership options and benefits.\n\nLearn more\nThank you to our 300+ contributors\nBecome a Contributor\nEclipse Foundation\nAbout Us\nContact Us\nDonate\nMembers\nGovernance\nCode of Conduct\nLogo and Artwork\nBoard of Directors\nLegal\nPrivacy Policy\nTerms of Use\nCopyright Agent\nEclipse Public License\nLegal Resources\nUseful Links\nReport a Bug\nDocumentation\nHow to Contribute\nMailing Lists\nMarketplace\nSitemap\nSwag Store\nOther\nIDE and Tools\nProjects\nWorking Groups\nResearch@Eclipse\nReport a Vulnerability\nService Status\nX.com\nLinkedIn\nYouTube\nGitHub\nSlack\nMastodon\nBluesky\n\nCopyright © Eclipse Foundation. All Rights Reserved.\n\nJava and OpenJDK are trademarks or registered trademarks of Oracle and/or its affiliates. Other names may be trademarks of their respective owners.\n\n## Issues · adoptium/adoptium · GitHub\nURL: https://github.com/adoptium/adoptium/issues\nDescription: Contribute to adoptium/adoptium development by creating an account on GitHub.\n\nSkip to content\nNavigation Menu\nSign in\nadoptium\nadoptium\nRepository navigation\nCode\nIssues\n42\n (42)\nPull requests\nMore\nitems\nIssues\nChange the issues type filter\nNew issue\nTracker: Adoptium Secure Software Development Framework (SSDF)\n#120 · jiekang opened \n7\nAdoptium SLSA Levels\n#160 · jiekang opened \n8\nEPIC: Evaluate and align with the OpenSSF Baseline secure development framework\n#267 · sxa opened \n1\nSearch issues\nis:issue\n \nstate:open\n \nIssues\nOpen\n42\n (42)\nActive\n0\n (0)\nClosed\n253\n (253)\nAuthor\nLabels\nProjects\n[aw] Adoptium FAQ Review failed\nagentic-workflows\nUnread\nadoptium/adoptium#380\n· \nFilter by author\ngithub-actions opened \n[aw] Adoptium FAQ Review failed\nagentic-workflows\nUnread\nadoptium/adoptium#377\n· \nFilter by author\ngithub-actions opened \nRevisit EF request to join VG\nSC-agenda\nUnread\nadoptium/adoptium#376\n· \nFilter by author\nsmlambert opened \n5\n[aw] Adoptium FAQ Review failed\nagentic-workflows\nUnread\nadoptium/adoptium#374\n· \nFilter by author\ngithub-actions opened \n[aw] Adoptium FAQ Review failed\nagentic-workflows\nUnread\nadoptium/adoptium#371\n· \nFilter by author\ngithub-actions opened \n[adoptium-status] Weekly Status Report: 2026-10-19 to 2026-10-26\nreport\nweekly-status\nUnread\nadoptium/adoptium#363\n· \nFilter by author\ngithub-actions opened \n[faq-review] Adoptium FAQ Review: 2026-10-16 to 2026-10-23\ndocumentation\nfaq\nUnread\nadoptium/adoptium#362\n· \nFilter by author\ngithub-actions opened \nUpdate FAQ review with some enhancements\nsoc_26_committerSupport\nUnread\nadoptium/adoptium#321\n· \nFilter by author\nsmlambert opened \nNo-op workflows should not leave open issues\nsoc_26_committerSupport\nUnread\nadoptium/adoptium#313\n· \nFilter by author\nsmlambert opened \nProposal: Require PRs to be accompanied by an issue\nUnread\nFeature\nadoptium/adoptium#272\n· \nFilter by author\njiekang opened \n8\nShift Temurin Compliance to using dynamic test agents\nSC-agenda\nUnread\nadoptium/adoptium#270\n· \nFilter by author\nsmlambert opened \n3\nEPIC: Evaluate and align with the OpenSSF Baseline secure development framework\nEpic\nsecure-dev\nUnread\nadoptium/adoptium#267\n· \nFilter by author\nsxa opened \n1\nEPIC: Trestle Initiative\nEpic\nUnread\nadoptium/adoptium#265\n· \nFilter by author\nsmlambert opened \n13\nEnhancement Proposal: Create an Adoptium Documentation Index that covers all projects\nUnread\nadoptium/adoptium#253\n· \nFilter by author\nadamfarley opened \n1\nUpdate release docs to cover precise scmReference format\nUnread\nadoptium/adoptium#243\n· \nFilter by author\nadamfarley opened \nPlease include hsdis in Adoptium builds\nenhancement\nUnread\nadoptium/adoptium#213\n· \nFilter by author\ntheRealAph opened \n23\nDocument: How Are Release Champions Nominated/Named?\nUnread\nadoptium/adoptium#212\n· \nFilter by author\nsteelhead31 opened \n1\nObtaining consumable OpenJDK vulnerability information\nUnread\nadoptium/adoptium#209\n· \nFilter by author\ntellison opened \n6\nReview all active Adoptium repositories for the Merge default settings\nUnread\nadoptium/adoptium#204\n· \nFilter by author\nsmlambert opened \nEncourage users to migrate from AdoptOpenJDK API to Adoptium API\nUnread\nadoptium/adoptium#196\n· \nFilter by author\ngdams opened \n19\nDiscussion: Code and security position scanning tools for Adoptium repos\nUnread\nadoptium/adoptium#195\n· \nFilter by author\ntellison opened \n2\nEncourage users to move from adoptopenjdk to adoptium package repository service\nUnread\nadoptium/adoptium#194\n· \nFilter by author\ntellison opened \n7\nPin all GitHub actions dependencies using hash rather than version\nsecure-dev\nUnread\nadoptium/adoptium#187\n· \nFilter by author\ngdams opened \n27\nCreate a checklist for how to decommission old jdk version when we do not support any more\ndocumentation\ntemurin-release\nUnread\nadoptium/adoptium#178\n· \nFilter by author\nzdtsw opened \n1\nArticulating Interactions with JBS\ndocumentation\nUnread\nadoptium/adoptium#176\n· \nFilter by author\nsmlambert opened \nPrevious12Next\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information",
+  "footage": [
+    {
+      "scene": "s1",
+      "query": "developer coding laptop at night",
+      "file": "footage/developer-coding-laptop-at-night-pixabay-1625.mp4",
+      "id": "pixabay-1625",
+      "page": "https://pixabay.com/videos/id-1625/",
+      "author": "Coverr-Free-Footage",
+      "tags": "laptop, notebook, developer, web developer, programming, code, computer, typing, undo, text editor, code editor, pc, it, technology, internet, web, source code, source code editor",
+      "duration": 15,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2015/12/11/1625-148614367_medium.mp4"
+    },
+    {
+      "scene": "s6",
+      "query": "data center server room racks",
+      "file": "footage/data-center-server-room-racks-pixabay-171185.mp4",
+      "id": "pixabay-171185",
+      "page": "https://pixabay.com/videos/id-171185/",
+      "author": "MozoMozo",
+      "tags": "ai generated, robot, technology, future, screens, futuristic, sci fi, server, date",
+      "duration": 21,
+      "width": 1080,
+      "height": 1881,
+      "link": "https://cdn.pixabay.com/video/2023/07/12/171185-844787983_large.mp4"
+    },
+    {
+      "scene": "s9",
+      "query": "engineer working in server room",
+      "file": "footage/engineer-working-in-server-room-pixabay-86867.mp4",
+      "id": "pixabay-86867",
+      "page": "https://pixabay.com/videos/id-86867/",
+      "author": "atiqurrahman0047",
+      "tags": "woman, coffe, tea, drink, room, comfortable, working, business",
+      "duration": 12,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2021/08/30/86867-594991237_medium.mp4"
+    },
+    {
+      "scene": "s12",
+      "query": "developer smiling at laptop",
+      "file": "footage/developer-smiling-at-laptop-pixabay-3145.mp4",
+      "id": "pixabay-3145",
+      "page": "https://pixabay.com/videos/id-3145/",
+      "author": "Life-Of-Vids",
+      "tags": "laptop, keyboard, typing, writing, notebook, developer, user, using, study, work, top view, working, computer, technology, communication",
+      "duration": 43,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/05/12/3145-166335957_large.mp4"
+    }
+  ]
+}
