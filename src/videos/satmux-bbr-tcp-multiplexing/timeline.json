@@ -1,0 +1,102 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 6.542
+    },
+    "s2": {
+      "start": 6.542,
+      "length": 11.506
+    },
+    "s3": {
+      "start": 18.048,
+      "length": 12.629
+    },
+    "s4": {
+      "start": 30.677,
+      "length": 9.259
+    },
+    "s5": {
+      "start": 39.936,
+      "length": 13.726
+    },
+    "s6": {
+      "start": 53.662,
+      "length": 10.382
+    },
+    "s7": {
+      "start": 64.044,
+      "length": 12.054
+    },
+    "s8": {
+      "start": 76.098,
+      "length": 23.55
+    },
+    "s9": {
+      "start": 99.648,
+      "length": 10.617
+    },
+    "s10": {
+      "start": 110.265,
+      "length": 11.3
+    },
+    "s11": {
+      "start": 121.565,
+      "length": 6.229
+    },
+    "s12": {
+      "start": 127.794,
+      "length": 15.148
+    }
+  },
+  "total": 142.942,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 18.05,
+      "scenes": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 18.05,
+      "length": 35.61,
+      "scenes": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "start": 53.66,
+      "length": 45.99,
+      "scenes": [
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "start": 99.65,
+      "length": 28.15,
+      "scenes": [
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 127.79,
+      "length": 15.15,
+      "scenes": [
+        "s12"
+      ]
+    }
+  ]
+}

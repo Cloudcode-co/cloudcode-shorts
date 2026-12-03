@@ -1051,5 +1051,16 @@
     "built": "fallback",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "satmux-bbr-tcp-multiplexing",
+    "topic": "Tự dựng satmux trên VPS Linux: Dùng BBR TCP multiplexing để tăng tốc mạng Wi-Fi yếu và độ trễ cao, so sánh với MPTCP và udp2raw",
+    "format": "brief",
+    "date": "2026-12-03",
+    "direction": "news-desk",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "fallback",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]

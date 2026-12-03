@@ -1,0 +1,271 @@
+{
+  "slug": "satmux-bbr-tcp-multiplexing",
+  "format": "explainer",
+  "topic": "Tự dựng satmux trên VPS Linux: Dùng BBR TCP multiplexing để tăng tốc mạng Wi-Fi yếu và độ trễ cao, so sánh với MPTCP và udp2raw",
+  "title": "19,13 giây còn 5,35 giây nhờ 12 ống TCP?",
+  "caption": "Wi-Fi máy bay 620 ms RTT: satmux giữ 12 ống TCP :8444 + BBR để bỏ round-trip thừa. udp2raw giải bài UDP bị chặn, MPTCP không có trong nguồn.",
+  "hashtags": [
+    "#satmux",
+    "#bbr",
+    "#udp2raw",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "Instrumental electronic bed for a technical demo video: steady pulsing synth arpeggio, tight minimal kick, airy rising pads, faint server-room hum, clean confident build through the install steps, bright resolve at the end, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse synth pulse",
+        "low sub bass",
+        "curious tension",
+        "clean minimal percussion"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "steady arpeggio",
+        "rising pads",
+        "tight kick",
+        "analytical mood"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s6",
+      "styles": [
+        "confident groove",
+        "brighter leads",
+        "layered percussion",
+        "forward momentum"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s9",
+      "styles": [
+        "stripped back",
+        "dry ticking hats",
+        "thoughtful minor chord",
+        "restrained energy"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s12",
+      "styles": [
+        "warm resolve",
+        "soft pad swell",
+        "gentle fade",
+        "clean ending"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/Th0rgal/satmux",
+    "https://github.com/wangyu-/udp2raw",
+    "https://github.com/ginuerzh/gost",
+    "https://github.com/Yanstart/Quick-",
+    "https://github.com/dndx/phantun",
+    "https://github.com/wangyu-/udp2raw/wiki/Notes-on-encryption"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] 19,13 giây, 3 trên 6 trang timeout. Vì sao 12 ống TCP cứu được?",
+      "headline": "3 trên 6 trang chết",
+      "lines": [
+        "Cabin Wi-Fi raw :443: 19,13s · 3/6 lỗi",
+        "12 ống TCP :8444: 5,35s · 0/6 lỗi"
+      ],
+      "commands": [],
+      "repos": [
+        "Th0rgal/satmux"
+      ],
+      "footage": "airplane cabin passenger laptop"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Satmux là TCP multiplexer cho Wi-Fi máy bay địa tĩnh — Inmarsat GX, Viasat, Panasonic, SITA. [impressed] Đúng một file Python 3, chỉ stdlib.",
+      "headline": "Một file Python, không pip",
+      "lines": [
+        "TCP multiplexer + 1-RTT HTTP/TLS relay",
+        "GEO: Inmarsat GX · Viasat · Panasonic · SITA",
+        "Python 3.9+ · zero external dependencies"
+      ],
+      "commands": [],
+      "repos": [
+        "Th0rgal/satmux"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Thường thì gateway cabin chặn :53 DNS và dựng proxy :443 trong suốt. [excited] Nên GitHub API ăn TCP RESET, còn port ngoài :443 đi nguyên vẹn.",
+      "headline": "Proxy :443 trong cabin",
+      "lines": [
+        "Chặn :53 DNS",
+        ":443 proxy chia TCP, bảng state rớt khi tải cao",
+        "Port khác :443: đi nguyên vẹn"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[casually] Vấn đề thứ hai là round-trip bắt tay: DNS, TCP, TLS, mỗi chặng GEO 620 ms, trước khi có byte nào.",
+      "headline": "620 ms mỗi chặng",
+      "lines": [
+        "Mỗi origin mới: DNS + TCP + TLS",
+        "~620 ms / chặng GEO"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[thoughtful] Thứ ba, mất gói làm Cubic cắt cwnd liên tục, nên gói ghế 4–5 Mbps chưa bao giờ đầy. [excited] Satmux chỉ bật TCP_CONGESTION=bbr và TCP_MAXSEG=1280.",
+      "headline": "Cubic vs BBR",
+      "lines": [
+        "Mất gói → cwnd giảm một nửa",
+        "TCP_CONGESTION=bbr",
+        "TCP_MAXSEG=1280"
+      ],
+      "commands": [],
+      "repos": [
+        "Th0rgal/satmux"
+      ],
+      "footage": "server room network cables"
+    },
+    {
+      "id": "s6",
+      "text": "[impressed] Nên nó giữ 12 ống TCP ấm trên port 8444 tới VPS Linux gần trạm mặt đất. [casually] Luồng vào ống đang ít byte nhất, không chờ nhau.",
+      "headline": "12 ống TCP ấm ở :8444",
+      "lines": [
+        "12 carrier TCP :8444 pre-warmed",
+        "Bỏ qua proxy :443 và DNS cabin"
+      ],
+      "commands": [],
+      "repos": [
+        "Th0rgal/satmux"
+      ],
+      "footage": "server room blinking lights"
+    },
+    {
+      "id": "s7",
+      "text": "[excited] Mở stream trả OK tại máy dưới 1 ms, ClientHello đi cùng gói luôn. [thoughtful] Còn fetch thì VPS làm DNS, TLS 1.3 trên fiber, rồi zlib nén trước khi qua vệ tinh.",
+      "headline": "0-RTT mở stream",
+      "lines": [
+        "SOCKS5 127.0.0.1:1080 · HTTP CONNECT 127.0.0.1:8080",
+        "OK trả về < 1 ms, giữ TLS đầu-cuối",
+        "Fetch 127.0.0.1:8081 · BLAKE2b-512 + HMAC-SHA256",
+        "Ground: DNS, TLS 1.3, redirect → ~2–5 ms trên fiber"
+      ],
+      "commands": [],
+      "repos": [
+        "Th0rgal/satmux"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[casually] Làm thật thì bốn bước: tạo PSK, ném lên VPS, chạy server, rồi client 12 carrier.",
+      "headline": "Bốn bước dựng",
+      "lines": [
+        "PSK 32 byte hex, chmod 600",
+        "VPS: Python 3.9+, mở TCP 8444",
+        "Chọn region: curl ipinfo.io trên Wi-Fi cabin"
+      ],
+      "commands": [
+        "git clone https://github.com/Th0rgal/satmux.git && cd satmux",
+        "openssl rand -hex 32 > mux.psk && chmod 600 mux.psk",
+        "scp satmux.py mux.psk root@<SERVER_IP>:/root/",
+        "ssh root@<SERVER_IP> 'nohup env SATMUX_PSK=$(cat /root/mux.psk) python3 /root/satmux.py server --port 8444 >/var/log/satmux.log 2>&1 &'",
+        "SATMUX_PSK=$(cat mux.psk) python3 satmux.py client --host <SERVER_IP> --port 8444 --carriers 12 &",
+        "./bin/satmux-macos on <SERVER_IP>"
+      ],
+      "repos": [
+        "Th0rgal/satmux"
+      ],
+      "footage": "developer typing laptop night"
+    },
+    {
+      "id": "s9",
+      "text": "[excited] Đo bằng satmux-bench: MDN 12,01 xuống 2,30 giây. [thoughtful] Nhưng client trong repo chỉ có macOS, VPS Linux, laptop Mac.",
+      "headline": "Client chỉ có macOS",
+      "lines": [
+        "MDN 12,01s → 2,30s · PyPI 7,09s → 2,64s",
+        "GitHub Repo, GitHub API, Hacker News: TIMEOUT / TCP RESET → chạy được",
+        "bin/satmux-macos · scutil · launchctl",
+        "Repo tạo 2026-11-07, chưa có release"
+      ],
+      "commands": [
+        "./bin/satmux-bench"
+      ],
+      "repos": [
+        "Th0rgal/satmux"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[casually] Udp2raw giải bài khác: UDP bị chặn. Nó giả bắt tay TCP bằng raw socket, không congestion control, nên cần root và iptables.",
+      "headline": "udp2raw: UDP bị chặn",
+      "lines": [
+        "FakeTCP: giả 3-way handshake, MSS, sackOk, TS, wscale",
+        "Không congestion control, không retransmission",
+        "Thiếu -a là lỗi phổ biến: kernel bắn RST",
+        "Một mình chỉ tunnel UDP · crypto chống DPI, không phải TLS"
+      ],
+      "commands": [
+        "./udp2raw_amd64 -s -l0.0.0.0:4096 -r 127.0.0.1:7777    -k \"passwd\" --raw-mode faketcp -a",
+        "./udp2raw_amd64 -c -l0.0.0.0:3333  -r44.55.66.77:4096  -k \"passwd\" --raw-mode faketcp -a"
+      ],
+      "repos": [
+        "wangyu-/udp2raw"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[thoughtful] Còn MPTCP? Nguồn của satmux không nhắc một chữ, nên đừng chờ số so sánh.",
+      "headline": "MPTCP: không có trong nguồn",
+      "lines": [
+        "Không kernel config, không số đo",
+        "Satmux: 1 đường cabin, nhiều ống TCP ấm"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[warmly] Sàn 580–650 ms là tốc độ ánh sáng tới 35.786 km, không xoá được, 12 ống TCP chỉ bớt round-trip thừa. Lưu video để thử, theo dõi kênh nhé.",
+      "headline": "Sàn 580–650 ms",
+      "lines": [
+        "35.786 km: vật lý không đổi",
+        "Gói ghế ~4–5 Mbps: zlib cứu HTML/JSON, không cứu .mp4/.zip",
+        "Tắt Tailscale/WireGuard khi bay",
+        "./bin/satmux-macos off khi hạ cánh"
+      ],
+      "commands": [
+        "./bin/satmux-macos off"
+      ],
+      "repos": [
+        "Th0rgal/satmux"
+      ],
+      "footage": "airplane window above clouds"
+    }
+  ]
+}
