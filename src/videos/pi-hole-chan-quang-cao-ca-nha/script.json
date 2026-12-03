@@ -1,0 +1,126 @@
+{
+  "slug": "pi-hole-chan-quang-cao-ca-nha",
+  "format": "meme",
+  "topic": "Dựng Pi-hole chặn quảng cáo cho cả nhà rồi bị cả nhà phản đối",
+  "title": "Dựng Pi-hole chặn quảng cáo cho cả nhà",
+  "caption": "Dựng Pi-hole cả đêm để cả nhà sạch quảng cáo, cuối cùng mẹ phải bật 4G xem cải lương. Nhà anh em có ai từng chặn nhầm cả nhà chưa?",
+  "hashtags": [
+    "#pihole",
+    "#homelab",
+    "#selfhosted",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "catchy comedic meme track, bouncy plucky synth riff, playful bass, light claps, sudden dramatic pause then sad violin sting, triumphant lo-fi outro, funny and chaotic energy, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful synth",
+        "upbeat",
+        "quirky"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "nervous plucks",
+        "awkward comedy",
+        "building drums"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s4",
+      "styles": [
+        "dramatic sting",
+        "dark drop",
+        "shocked energy",
+        "heavy bass"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s6",
+      "styles": [
+        "sad violin",
+        "defeated",
+        "slow tempo",
+        "self-mocking outro"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev dựng Pi-hole chặn quảng cáo cho cả nhà, khoe DNS sạch 100%",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Mẹ mở YouTube xem cải lương, video quay mãi không chạy",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Mẹ gọi: mạng nhà mình bị sao rồi con",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Log Pi-hole: 3 giờ sáng, 40 nghìn request bị chặn",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Cả nhà chuyển sang 4G, riêng em vẫn khoe uptime 99,9%",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s6",
+      "text": "",
+      "headline": "Tắt Pi-hole, cả nhà xem quảng cáo vui vẻ như xưa",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    }
+  ]
+}

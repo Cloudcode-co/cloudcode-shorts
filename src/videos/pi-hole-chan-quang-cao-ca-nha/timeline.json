@@ -1,0 +1,65 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 5
+    },
+    "s2": {
+      "start": 5,
+      "length": 4.2
+    },
+    "s3": {
+      "start": 9.2,
+      "length": 3.9
+    },
+    "s4": {
+      "start": 13.1,
+      "length": 4.2
+    },
+    "s5": {
+      "start": 17.3,
+      "length": 4.8
+    },
+    "s6": {
+      "start": 22.1,
+      "length": 6
+    }
+  },
+  "total": 28.1,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 5,
+      "scenes": [
+        "s1"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 5,
+      "length": 8.1,
+      "scenes": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "start": 13.1,
+      "length": 9,
+      "scenes": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "start": 22.1,
+      "length": 6,
+      "scenes": [
+        "s6"
+      ]
+    }
+  ]
+}

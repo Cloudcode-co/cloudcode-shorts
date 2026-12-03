@@ -1062,5 +1062,16 @@
     "built": "fallback",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "pi-hole-chan-quang-cao-ca-nha",
+    "topic": "Dựng Pi-hole chặn quảng cáo cho cả nhà rồi bị cả nhà phản đối",
+    "format": "meme",
+    "date": "2026-12-03",
+    "direction": "meme-skit",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "fallback",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]
