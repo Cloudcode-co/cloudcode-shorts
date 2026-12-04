@@ -1,0 +1,107 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 5.106
+    },
+    "s2": {
+      "start": 5.106,
+      "length": 10.539
+    },
+    "s3": {
+      "start": 15.645,
+      "length": 7.091
+    },
+    "s4": {
+      "start": 22.736,
+      "length": 10.147
+    },
+    "s5": {
+      "start": 32.883,
+      "length": 8.867
+    },
+    "s6": {
+      "start": 41.75,
+      "length": 6.046
+    },
+    "s7": {
+      "start": 47.796,
+      "length": 10.226
+    },
+    "s8": {
+      "start": 58.022,
+      "length": 6.6
+    },
+    "s9": {
+      "start": 64.622,
+      "length": 9.181
+    },
+    "s10": {
+      "start": 73.803,
+      "length": 6.699
+    },
+    "s11": {
+      "start": 80.502,
+      "length": 7.744
+    },
+    "s12": {
+      "start": 88.246,
+      "length": 10.304
+    },
+    "s13": {
+      "start": 98.55,
+      "length": 9.793
+    }
+  },
+  "total": 108.343,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 5.11,
+      "scenes": [
+        "s1"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 5.11,
+      "length": 36.64,
+      "scenes": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "name": "Turn",
+      "start": 41.75,
+      "length": 22.87,
+      "scenes": [
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "name": "Resolve",
+      "start": 64.62,
+      "length": 33.93,
+      "scenes": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 98.55,
+      "length": 9.79,
+      "scenes": [
+        "s13"
+      ]
+    }
+  ]
+}

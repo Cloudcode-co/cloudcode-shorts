@@ -1,0 +1,281 @@
+{
+  "slug": "minimax-m4-vs-qwen3-vl-vllm",
+  "format": "explainer",
+  "topic": "Tự host MiniMax-M4 trên VPS GPU Linux bằng vLLM: model MoE đa phương thức open-weight mới, so sánh với Qwen3-VL",
+  "title": "2,74 nghìn tỷ tham số mà chưa tải được weight nào?",
+  "caption": "M4 có 2,74 nghìn tỷ tham số nhưng chưa phát hành weight. Qwen3-VL-30B-A3B thì cài bằng vLLM trong một lệnh.",
+  "hashtags": [
+    "#vllm",
+    "#selfhost",
+    "#qwen3vl",
+    "#ai",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Instrumental electronic tech bed for a fast explainer: muted synth arpeggio, tight kick, tense pads, steady pulse, subtle builds and drops, clean mix, forward motion, no vocals",
+  "musicSections": [
+    {
+      "from": "s1",
+      "name": "Hook",
+      "styles": [
+        "sparse synth pulse",
+        "low sub bass",
+        "curious tension",
+        "minimal percussion"
+      ]
+    },
+    {
+      "from": "s2",
+      "name": "Build",
+      "styles": [
+        "rising arpeggio",
+        "steady kick",
+        "thoughtful pads",
+        "building tension"
+      ]
+    },
+    {
+      "from": "s6",
+      "name": "Turn",
+      "styles": [
+        "drums drop out",
+        "warm keys",
+        "open space",
+        "honest tone"
+      ]
+    },
+    {
+      "from": "s9",
+      "name": "Resolve",
+      "styles": [
+        "groovy bassline",
+        "bright plucks",
+        "confident beat",
+        "forward motion"
+      ]
+    },
+    {
+      "from": "s13",
+      "name": "Outro",
+      "styles": [
+        "soft fade",
+        "warm chords",
+        "gentle pulse",
+        "reflective"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/MiniMax-AI/MiniMax-M4",
+    "https://github.com/QwenLM/Qwen3-VL",
+    "https://github.com/OpenGVLab/InternGPT",
+    "https://github.com/vllm-project/vllm",
+    "https://github.com/sgl-project/sglang",
+    "https://github.com/awelist/awesome-open-source-ai-models",
+    "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
+    "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "commands": [],
+      "footage": "developer late night desk",
+      "headline": "2,74 nghìn tỷ tham số, chưa có weight",
+      "id": "s1",
+      "lines": [
+        "2.74T tham số",
+        "0 weight"
+      ],
+      "repos": [
+        "MiniMax-AI/MiniMax-M4"
+      ],
+      "text": "[curious] 2,74 nghìn tỷ tham số, mà chưa tải được một byte weight nào."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Chỉ 66 tỷ tham số chạy mỗi token",
+      "id": "s2",
+      "lines": [
+        "MoE đa phương thức",
+        "66B active / token",
+        "context 1M token"
+      ],
+      "repos": [
+        "MiniMax-AI/MiniMax-M4"
+      ],
+      "text": "[excited] MiniMax-M4 vừa mở repo: MoE đa phương thức, context 1M token. Tức là mỗi token chỉ đánh thức 66 tỷ trong 2,74 nghìn tỷ."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "KV cache đẩy xuống SSD",
+      "id": "s3",
+      "lines": [
+        "MSA2 + MFlashKV",
+        "KV cache runtime → SSD",
+        "không mất độ trễ"
+      ],
+      "repos": [
+        "MiniMax-AI/MiniMax-M4"
+      ],
+      "text": "[thoughtful] HBM không đủ chỗ, nên MSA2 với MFlashKV đẩy KV cache xuống SSD mà không mất độ trễ."
+    },
+    {
+      "commands": [],
+      "footage": "data center server room",
+      "headline": "Đo trên Ascend 950DT",
+      "id": "s4",
+      "lines": [
+        "Ascend 950DT vs GB300",
+        "Không có số trên GPU NVIDIA"
+      ],
+      "repos": [
+        "MiniMax-AI/MiniMax-M4"
+      ],
+      "text": "[casually] Nhưng họ đo trên Ascend 950DT, so với model nhỏ hơn chạy GB300. Chưa có số nào trên GPU NVIDIA của VPS."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "755 star, 0 release",
+      "id": "s5",
+      "lines": [
+        "repo 1 ngày tuổi",
+        "755 star · 28 fork",
+        "không license"
+      ],
+      "repos": [
+        "MiniMax-AI/MiniMax-M4"
+      ],
+      "text": "[laughs] Repo mới một ngày tuổi đã 755 star, 28 fork. Nhưng không có release nào, không license, không description."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "M4 chưa cài được, Qwen3-VL thì được",
+      "id": "s6",
+      "lines": [
+        "M4: \"We will release the weights soon.\"",
+        "Qwen3-VL: cài ngay"
+      ],
+      "repos": [
+        "MiniMax-AI/MiniMax-M4",
+        "QwenLM/Qwen3-VL"
+      ],
+      "text": "[warmly] Nên hôm nay cài M4 lên VPS là chưa được. Còn Qwen3-VL thì cài ngay bằng vLLM."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "vLLM: 200+ kiến trúc, không có M4",
+      "id": "s7",
+      "lines": [
+        "Qwen-VL, LLaVA, Pixtral",
+        "expert parallelism cho MoE",
+        "FP8, NVFP4, AWQ, GGUF"
+      ],
+      "repos": [
+        "vllm-project/vllm"
+      ],
+      "text": "[curious] vLLM 0.34.0 nhận hơn 200 kiến trúc. Model đa phương thức mẫu có Qwen-VL, LLaVA, Pixtral, không có M4."
+    },
+    {
+      "commands": [
+        "uv pip install vllm",
+        "vllm download-kernels  # precompiled kernels for faster startup"
+      ],
+      "footage": "",
+      "headline": "Cài vLLM bằng uv",
+      "id": "s8",
+      "lines": [
+        "uv là cách khuyến nghị",
+        "tải kernel biên dịch sẵn"
+      ],
+      "repos": [
+        "vllm-project/vllm"
+      ],
+      "text": "[casually] Cài bằng uv, thêm bước tải kernel biên dịch sẵn để khởi động nhanh hơn."
+    },
+    {
+      "commands": [
+        "vllm serve \"Qwen/Qwen3-VL-30B-A3B-Instruct\""
+      ],
+      "footage": "",
+      "headline": "Một lệnh là có API",
+      "id": "s9",
+      "lines": [
+        "31B tham số · Apache-2.0",
+        "API tương thích OpenAI"
+      ],
+      "repos": [
+        "QwenLM/Qwen3-VL"
+      ],
+      "text": "[cheerfully] Qwen3-VL-30B-A3B: 31 tỷ tham số, Apache-2.0. Một lệnh serve là có API tương thích OpenAI."
+    },
+    {
+      "commands": [
+        "pip install git+https://github.com/huggingface/transformers"
+      ],
+      "footage": "",
+      "headline": "Transformers phải cài từ git",
+      "id": "s10",
+      "lines": [
+        "cần transformers >= 4.57.0",
+        "4.57.0 chưa phát hành"
+      ],
+      "repos": [
+        "QwenLM/Qwen3-VL"
+      ],
+      "text": "[thoughtful] Còn nếu dùng Transformers thì phải cài từ git, vì 4.57.0 chưa phát hành."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "266.874 lượt tải, có bản FP8",
+      "id": "s11",
+      "lines": [
+        "266.874 downloads / tháng",
+        "FP8 chính thức"
+      ],
+      "repos": [
+        "QwenLM/Qwen3-VL"
+      ],
+      "text": "[impressed] Model này đã có 266.874 lượt tải tháng trước, và Qwen phát hành cả bản FP8 chính thức."
+    },
+    {
+      "commands": [],
+      "footage": "gpu server rack closeup",
+      "headline": "236 tỷ vẫn nhỏ hơn M4 gần 12 lần",
+      "id": "s12",
+      "lines": [
+        "Qwen3-VL-235B-A22B: 236B",
+        "gpt-oss-120b: vừa 1 GPU 80GB"
+      ],
+      "repos": [
+        "MiniMax-AI/MiniMax-M4",
+        "QwenLM/Qwen3-VL"
+      ],
+      "text": "[casually] Bản lớn nhất của Qwen3-VL là 236 tỷ tham số, vẫn nhỏ hơn M4 gần 12 lần. Chuẩn cộng đồng chỉ là vừa một GPU 80GB."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Lưu lại để thử",
+      "id": "s13",
+      "lines": [
+        "lưu video",
+        "follow để xem tiếp"
+      ],
+      "repos": [
+        "vllm-project/vllm",
+        "QwenLM/Qwen3-VL"
+      ],
+      "text": "[warmly] Lưu video lại để thử Qwen3-VL. Còn M4, 2,74 nghìn tỷ tham số, vẫn chờ một byte weight. Follow nhé."
+    }
+  ]
+}

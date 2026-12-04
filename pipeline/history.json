@@ -1095,5 +1095,16 @@
     "built": "fallback",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "minimax-m4-vs-qwen3-vl-vllm",
+    "topic": "Tự host MiniMax-M4 trên VPS GPU Linux bằng vLLM: model MoE đa phương thức open-weight mới, so sánh với Qwen3-VL",
+    "format": "story",
+    "date": "2026-12-04",
+    "direction": "documentary",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "fallback",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]
