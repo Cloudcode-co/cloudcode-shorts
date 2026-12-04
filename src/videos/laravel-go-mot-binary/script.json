@@ -1,0 +1,316 @@
+{
+  "slug": "laravel-go-mot-binary",
+  "format": "explainer",
+  "topic": "Laravel Go trên VPS Linux: Framework full-stack viết bằng Go, deploy đúng một file binary không cần PHP-FPM và Nginx — so sánh trực tiếp với Laravel PHP và các framework Go như Gin, Fiber",
+  "title": "Laravel Go: một binary, bỏ luôn Nginx?",
+  "caption": "Laravel có bản viết bằng Go: build ra một binary, chạy ./app, không PHP-FPM. Nhưng frontend vẫn cần Node và repo mới v0.2.0.",
+  "hashtags": [
+    "#laravel",
+    "#golang",
+    "#devops",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Modern tech explainer instrumental, steady mid-tempo electronic pulse with clean synth arpeggios, soft kick and light percussion, subtle bass movement under spoken voice, bright but not aggressive, cinematic build into a confident drop, then a relaxed resolve at the end, no vocals",
+  "musicSections": [
+    {
+      "from": "s1",
+      "name": "Hook",
+      "styles": [
+        "sparse synth pulse",
+        "clean arpeggio",
+        "minimal percussion",
+        "curious mood"
+      ]
+    },
+    {
+      "from": "s4",
+      "name": "Build",
+      "styles": [
+        "rising tension",
+        "steady kick",
+        "layered synths",
+        "focused energy"
+      ]
+    },
+    {
+      "from": "s8",
+      "name": "Drop",
+      "styles": [
+        "big drop",
+        "confident bass",
+        "wide synth chords",
+        "driving rhythm"
+      ]
+    },
+    {
+      "from": "s12",
+      "name": "Reflect",
+      "styles": [
+        "thinner texture",
+        "thoughtful piano",
+        "low pulse",
+        "honest tone"
+      ]
+    },
+    {
+      "from": "s14",
+      "name": "Outro",
+      "styles": [
+        "warm resolve",
+        "soft synth tail",
+        "gentle fade",
+        "loopable ending"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/laravel/go",
+    "https://github.com/laravel/laravel",
+    "https://github.com/revel/revel",
+    "https://github.com/iksaku/laravel-tack",
+    "https://github.com/cirosantilli/china-dictatorship",
+    "https://github.com/goflash/flash",
+    "https://laravel.com/go/docs/installation",
+    "https://laravel.com/go/docs/queues",
+    "https://laravel.com/go/docs/models"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "commands": [],
+      "footage": "developer coding at desk night",
+      "headline": "Không PHP, không Nginx",
+      "id": "s1",
+      "lines": [
+        "laravel/go",
+        "v0.2.0 · MIT license"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[curious] Laravel giờ có bản viết bằng Go. Không PHP, không Nginx. Mới v0.2.0.",
+      "rank": "hook"
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Thường thì PHP-FPM. Còn đây là net/http",
+      "id": "s2",
+      "lines": [
+        "app của bạn là một http.Handler",
+        "middleware Go dùng lại được"
+      ],
+      "repos": [],
+      "text": "[casually] Thường thì Laravel là PHP, chạy sau Nginx với PHP-FPM. Bản Go build thẳng trên net/http, app chỉ là một http.Handler.",
+      "rank": "hook"
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Chưa đầy 30 ngày, đã v0.2.0",
+      "id": "s3",
+      "lines": [
+        "created 2026-11-10",
+        "last push 2026-12-04",
+        "bản trước 1.0 có thể breaking changes"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[thoughtful] Repo laravel/go mới tạo 10/11, push 04/12. Chưa đầy một tháng, đã v0.2.0. Bản trước 1.0 vẫn có thể breaking changes.",
+      "rank": "hook"
+    },
+    {
+      "commands": [
+        "curl -fsSL https://laravel.com/install.sh | sh",
+        "laravel new example-app",
+        "cd example-app"
+      ],
+      "footage": "",
+      "headline": "Một dòng là có CLI",
+      "id": "s4",
+      "lines": [
+        "installer đặt binary vào ~/.laravel/bin",
+        "mở terminal mới rồi mới dùng"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[cheerfully] Cài bằng một dòng. Xong tạo app, chọn Go hoặc thêm --go cho khỏi bị hỏi.",
+      "rank": "build"
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Go 1.27, Node và Git",
+      "id": "s5",
+      "lines": [
+        "module luôn tên là app",
+        "import: app/models"
+      ],
+      "repos": [],
+      "text": "[casually] Cần Go 1.27 trở lên, Node và Git. Module luôn tên là app, nên import là app/models.",
+      "rank": "build"
+    },
+    {
+      "commands": [
+        "DATABASE_URL=postgres://postgres@127.0.0.1/laravel",
+        "laravel migrate"
+      ],
+      "footage": "",
+      "headline": "Mặc định là PostgreSQL",
+      "id": "s6",
+      "lines": [
+        "go.sum chỉ có driver Postgres",
+        "đổi DB: sửa bootstrap/app.go rồi go mod tidy"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[thoughtful] Mặc định là PostgreSQL. Muốn MySQL hay SQLite thì sửa bootstrap/app.go rồi go mod tidy, vì go.sum chỉ có driver Postgres.",
+      "rank": "build"
+    },
+    {
+      "commands": [
+        "laravel dev"
+      ],
+      "footage": "",
+      "headline": "Một lệnh bật cả ba",
+      "id": "s7",
+      "lines": [
+        "http://127.0.0.1:8000",
+        "app + queue worker + Vite Plus",
+        "sửa .go hay .env là tự build lại"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[excited] laravel dev bật app, queue worker và Vite cùng lúc, ở cổng 8000. Sửa file .go là nó tự build lại.",
+      "rank": "build"
+    },
+    {
+      "commands": [
+        "npm run build",
+        "go build -o app .",
+        "./app"
+      ],
+      "footage": "server room data center",
+      "headline": "Deploy đúng một file binary",
+      "id": "s8",
+      "lines": [
+        "không PHP-FPM",
+        "tài liệu không nhắc Nginx",
+        "frontend vẫn cần Node"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[impressed] Lên production: build frontend, rồi build ra một binary. Chạy ./app là app sống, không PHP-FPM, tài liệu cũng không nhắc Nginx.",
+      "rank": "drop"
+    },
+    {
+      "commands": [
+        "node bootstrap/ssr/app.js"
+      ],
+      "footage": "",
+      "headline": "Một binary, nhưng còn Node",
+      "id": "s9",
+      "lines": [
+        "Inertia, React, TypeScript, Tailwind, Vite Plus",
+        "INERTIA_SSR=true → npm run build:ssr"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[thoughtful] Nhưng frontend vẫn build bằng Node. Bật Inertia SSR thì phải chạy node bootstrap/ssr/app.js bên cạnh binary.",
+      "rank": "drop"
+    },
+    {
+      "commands": [
+        "laravel queue:work --queue=high,default"
+      ],
+      "footage": "",
+      "headline": "Queue vẫn là process riêng",
+      "id": "s10",
+      "lines": [
+        "job nằm trong bảng jobs",
+        "failed_jobs giữ job lỗi"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[casually] Queue vẫn là process riêng: laravel queue:work --queue=high,default. Mặc định job nằm trong bảng jobs ở database, nên phải laravel migrate trước.",
+      "rank": "drop"
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Tắt debug trước khi mở cổng",
+      "id": "s11",
+      "lines": [
+        "APP_ENV=production",
+        "APP_DEBUG=false",
+        "/up trả 200 khi app đã chạy"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[warmly] Trước khi mở cổng: APP_ENV=production, APP_DEBUG=false. Để debug, trang lỗi phơi cả stack trace panic cho bất kỳ ai.",
+      "rank": "drop"
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Mười lăm năm so với v0.2.0",
+      "id": "s12",
+      "lines": [
+        "laravel/laravel · v13.11.0",
+        "README PHP có DI container",
+        "README Go chưa liệt kê"
+      ],
+      "repos": [
+        "laravel/laravel",
+        "laravel/go"
+      ],
+      "text": "[casually] Laravel PHP là repo từ 2011, giờ v13.11.0, mười lăm năm. Bản Go v0.2.0, README còn thiếu dependency injection container mà bản PHP có.",
+      "rank": "reflect"
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Không có một con số benchmark nào",
+      "id": "s13",
+      "lines": [
+        "Flash: Gin-level reliability, vẫn beta",
+        "Revel: last push 2023-10-28"
+      ],
+      "repos": [
+        "goflash/flash",
+        "revel/revel"
+      ],
+      "text": "[thoughtful] Còn Gin với Fiber thì tài liệu không có một con số benchmark nào. Flash tự nhận Gin-level reliability mà vẫn beta, Revel push cuối 2023.",
+      "rank": "reflect"
+    },
+    {
+      "commands": [],
+      "footage": "developer smiling at laptop",
+      "headline": "Lưu lại để thử",
+      "id": "s14",
+      "lines": [
+        "v0.2.0 · beta",
+        "một binary + Node cho frontend"
+      ],
+      "repos": [
+        "laravel/go"
+      ],
+      "text": "[warmly] Lưu video lại để thử. Laravel Go mới v0.2.0, không PHP, không Nginx, nhưng vẫn cần Node.",
+      "rank": "outro"
+    }
+  ]
+}

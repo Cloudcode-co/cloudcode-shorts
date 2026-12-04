@@ -1084,5 +1084,16 @@
     "built": "fallback",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "laravel-go-mot-binary",
+    "topic": "Laravel Go trên VPS Linux: Framework full-stack viết bằng Go, deploy đúng một file binary không cần PHP-FPM và Nginx — so sánh trực tiếp với Laravel PHP và các framework Go như Gin, Fiber",
+    "format": "top5",
+    "date": "2026-12-04",
+    "direction": "countdown",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "fallback",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]

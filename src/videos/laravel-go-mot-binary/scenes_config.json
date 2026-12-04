@@ -1,0 +1,16 @@
+{
+  "Scene1": {
+    "id": "s1",
+    "rank": "hook",
+    "rankNumber": 14,
+    "headline": "Không PHP, không Nginx",
+    "lines": [
+      "laravel/go",
+      "v0.2.0 · MIT license"
+    ],
+    "repos": [
+      "laravel/go"
+    ],
+    "text": "[curious] Laravel giờ có bản viết bằng Go. Không PHP, không Nginx. Mới v0.2.0."
+  }
+}
