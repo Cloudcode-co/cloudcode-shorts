@@ -1,0 +1,265 @@
+{
+  "slug": "misa77-giai-nen-nhanh-gap-3-zstd",
+  "format": "explainer",
+  "topic": "Trải nghiệm misa77 trên VPS Linux: Thư viện nén ưu tiên tốc độ giải nén, nhanh gấp 3 lần zstd mà tỉ lệ nén vẫn tốt hơn — so sánh trực tiếp với zstd và LZ4 khi backup log game server và nén Docker image",
+  "title": "Giải nén nhanh gấp 3 lần zstd mà file vẫn nhỏ hơn?",
+  "caption": "misa77 giải nén nhanh gấp 3 lần zstd -19 mà tỉ lệ vẫn nhích hơn, nhưng chỉ đúng ở level 11–13. Đo trên VPS trước khi tin.",
+  "hashtags": [
+    "#misa77",
+    "#nendulieu",
+    "#backuplog",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "Instrumental tech explainer bed, tight electronic pulse, soft synth arpeggio, subtle percussive build, clean modern mix, mid tempo, focused and curious mood, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse synth pulse",
+        "low sub bass",
+        "curious tension",
+        "clean electronic"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "steady electronic groove",
+        "light percussion",
+        "rising arpeggio",
+        "focused"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s5",
+      "styles": [
+        "tightening rhythm",
+        "filtered synth",
+        "rising tension",
+        "minimal drums"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s7",
+      "styles": [
+        "big synth drop",
+        "driving beat",
+        "bright lead",
+        "confident energy"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s12",
+      "styles": [
+        "warm synth pad",
+        "soft fade",
+        "resolved",
+        "minimal percussion"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/welcome-to-the-sunny-side/misa77",
+    "https://github.com/meta/zstd",
+    "https://github.com/lz4/lz4",
+    "https://github.com/NVIDIA/nvcomp",
+    "https://github.com/google/brotli",
+    "https://github.com/inikep/lzbench",
+    "https://lz4.org/#benchmarks"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Giải nén nhanh gấp 3 lần zstd -19, mà tỉ lệ nén vẫn tốt hơn. Sao được?",
+      "headline": "Nhanh gấp 3 mà vẫn nhỏ hơn",
+      "lines": [
+        "misa77ec -13: 2633 MB/s, tỉ lệ 24.82",
+        "zstd -19: 870 MB/s, tỉ lệ 24.93"
+      ],
+      "commands": [],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77"
+      ],
+      "footage": "server room racks blue light"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì chọn codec theo tốc độ nén. Còn misa77 chọn theo tốc độ đọc: ghi một lần, đọc nhiều lần.",
+      "headline": "Ghi một lần, đọc nhiều lần",
+      "lines": [
+        "mục tiêu số 1: giải nén cực nhanh, đơn luồng, trong RAM",
+        "đúng kiểu file backup, log archive, image tĩnh"
+      ],
+      "commands": [],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Cái giá là lúc nén: level 13 chỉ 1.39 MB/s. Nhưng giải nén 2633 MB/s, gấp 3 lần zstd -19. Đáng không?",
+      "headline": "Nén chậm đổi lấy đọc nhanh",
+      "lines": [
+        "misa77ec -13: nén 1.39 MB/s",
+        "giải nén 2633 MB/s · zstd -19: 870 MB/s"
+      ],
+      "commands": [],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[casually] Hai họ codec trong một thư viện: level 1 đến 6 là LZ thuần, level 11 đến 13 thêm entropy. Nên lzbench tách thành misa77 và misa77ec.",
+      "headline": "Hai họ codec, một thư viện",
+      "lines": [
+        "level 1–6: LZ, không entropy coding",
+        "level 11–13: LZ + entropy, delta coding"
+      ],
+      "commands": [],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77",
+        "inikep/lzbench"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[thoughtful] Nhưng phải so đúng cặp level. Level 3 tỉ lệ 42.59, zstd -1 là 34.54, tức là tệ hơn. Nên \"nhanh gấp 3\" chỉ đúng ở nhóm 11 đến 13.",
+      "headline": "So sai level là sai hết",
+      "lines": [
+        "misa77 -3: tỉ lệ 42.59",
+        "zstd -1: tỉ lệ 34.54",
+        "level 3 kém hơn zstd -1"
+      ],
+      "commands": [],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77",
+        "meta/zstd"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[impressed] Với LZ4: nén 383 MB/s, giải nén 2551. misa77 -3 giải nén 5909, tỉ lệ 42.59 so với 47.32, nhanh hơn 2.3 lần, file lại nhỏ hơn. Đổi lại nén chậm gấp 5.",
+      "headline": "Hơn LZ4 2.3 lần khi giải nén",
+      "lines": [
+        "lz4 1.11.0: 383 MB/s nén · 2551 MB/s giải nén · 47.32",
+        "misa77 -3: 71.9 MB/s nén · 5909 MB/s giải nén · 42.59"
+      ],
+      "commands": [],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77",
+        "lz4/lz4"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[excited] Chỗ thắng rõ nhất là corpus game asset: 14 game, 12 engine, 263 MB, block 256 và 64 KiB. Level 12, 13 tỉ lệ tốt hơn zstd, giải nén 2279 so với 590 MB/s.",
+      "headline": "Game asset: level 12–13 ăn zstd",
+      "lines": [
+        "misa77ec -13: 86.023.726 byte (32.67) · 2279 MB/s",
+        "zstd -22: 91.643.641 byte (34.81) · 590 MB/s"
+      ],
+      "commands": [],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77",
+        "meta/zstd"
+      ],
+      "footage": "friends playing video games couch"
+    },
+    {
+      "id": "s8",
+      "text": "[cheerfully] Muốn thử thì tự build, chưa có package. Cần C++20, CMake 3.20 trở lên, hệ 64-bit little-endian. Ba lệnh, xong.",
+      "headline": "Tự build, ba lệnh",
+      "lines": [
+        "C++20 · CMake ≥ 3.20 · 64-bit little-endian",
+        "thêm -DMISA77_MARCH=native để tối ưu cho CPU"
+      ],
+      "commands": [
+        "cmake -B build -DCMAKE_BUILD_TYPE=Release",
+        "cmake --build build",
+        "ctest --test-dir build"
+      ],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77"
+      ],
+      "footage": "developer typing terminal at night"
+    },
+    {
+      "id": "s9",
+      "text": "[casually] CLI chỉ nhận một file: không thư mục, không pipe, nên phải tar trước. Level mặc định là 3, tác giả khuyên dùng 3, 11, 12 hoặc 13.",
+      "headline": "Một file một lần, tar trước",
+      "lines": [
+        "không hỗ trợ thư mục hay pipe → tar trước",
+        "level mặc định 3, đổi bằng -l N"
+      ],
+      "commands": [
+        "misa compress -l 12 enwik8",
+        "misa decompress enwik8.misa77"
+      ],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77"
+      ],
+      "footage": "server room technician cables"
+    },
+    {
+      "id": "s10",
+      "text": "[excited] Có sẵn misa bench chạy trong RAM, in tỉ lệ và tốc độ từng level. Số của tác giả là trên i7-14650HX turbo tắt, không phải vCPU VPS, nên tự đo trên máy mình.",
+      "headline": "Đo trên VPS của mình trước",
+      "lines": [
+        "bench chạy in-memory, không ghi gì xuống đĩa",
+        "số tham khảo: i7-14650HX, turbo tắt, đơn luồng"
+      ],
+      "commands": [
+        "misa bench -l 1:3 silesia.tar"
+      ],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[thoughtful] Giải nén level 1 đến 6 không cần working memory, level 11 đến 13 cấp 1.4 MB scratch. Nhưng định dạng còn 0.9.0, có thể đổi bất ngờ, đừng để nó là backup duy nhất.",
+      "headline": "Nhẹ RAM, nhưng format còn đổi",
+      "lines": [
+        "decode level 1–6: không cần working memory",
+        "decode level 11–13: 1.4 MB scratch mỗi lần gọi",
+        "nén: bộ nhớ cố định, không phụ thuộc input"
+      ],
+      "commands": [],
+      "repos": [
+        "welcome-to-the-sunny-side/misa77"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[warmly] Lưu video để thử sau. Nhanh gấp 3, nhưng chỉ khi chọn đúng level. Theo dõi để xem tiếp.",
+      "headline": "Lưu lại, chọn đúng level",
+      "lines": [
+        "lưu video để thử sau",
+        "theo dõi để xem tiếp"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}
