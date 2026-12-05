@@ -1106,5 +1106,16 @@
     "built": "fallback",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "weavon-vs-pandoc-rust",
+    "topic": "Weavon vs Pandoc: Cài công cụ chuyển đổi tài liệu bằng Rust trên VPS Linux, nhanh gấp 15–50 lần và xuất PDF không cần TeX",
+    "format": "whatif",
+    "date": "2026-12-05",
+    "direction": "what-if-sim",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "fallback",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]

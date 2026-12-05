@@ -1,0 +1,267 @@
+{
+  "slug": "weavon-vs-pandoc-rust",
+  "format": "explainer",
+  "topic": "Weavon vs Pandoc: Cài công cụ chuyển đổi tài liệu bằng Rust trên VPS Linux, nhanh gấp 15–50 lần và xuất PDF không cần TeX",
+  "title": "Pandoc 2.300 ms, Weavon 62 ms: vì đâu?",
+  "caption": "Weavon: bản Pandoc viết lại bằng Rust, binary 9,26 MB, benchmark 15,3–49,7 lần nhanh hơn, xuất PDF không cần TeX. Cài một dòng trên VPS.",
+  "hashtags": [
+    "#pandoc",
+    "#rustlang",
+    "#devops",
+    "#congnghe",
+    "#hoclaptrinh"
+  ],
+  "musicPrompt": "Minimal instrumental tech beat, muted synth bass pulse, soft hats, clean plucks building through the middle, warm analog pad at the end, modern and light, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "minimal synth pulse",
+        "dry percussion",
+        "curious tension"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "steady groove",
+        "rising arpeggio",
+        "crisp hats",
+        "curious momentum"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s9",
+      "styles": [
+        "bright synth stab",
+        "big drop",
+        "energetic bass",
+        "confident groove"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s12",
+      "styles": [
+        "warm pad",
+        "mellow keys",
+        "soft fade",
+        "friendly close"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/weavon/weavon",
+    "https://github.com/jgm/pandoc",
+    "https://github.com/sergiocorreia/panflute",
+    "https://github.com/alanshaw/markdown-pdf",
+    "https://github.com/gastongouron/ironpress",
+    "https://weavon.org/",
+    "https://pandoc.org/"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Markdown 1 MB: Pandoc 2.300 ms, Weavon 62,61 ms. [curious] Chênh 36,7 lần, vì đâu?",
+      "headline": "2.300 ms xuống 62 ms",
+      "lines": [
+        "Pandoc: 2.300,01 ms",
+        "Weavon: 62,61 ms",
+        "36,7 lần"
+      ],
+      "commands": [],
+      "repos": [
+        "jgm/pandoc",
+        "weavon/weavon"
+      ],
+      "footage": "developer typing terminal at night"
+    },
+    {
+      "id": "s2",
+      "text": "Weavon là bản viết lại Pandoc bằng Rust, độc lập, không phải fork. [casually] Thường thì Pandoc là Haskell; còn Weavon là một binary Rust 9,26 MB.",
+      "headline": "Viết lại Pandoc bằng Rust",
+      "lines": [
+        "Pandoc: Haskell",
+        "Weavon: Rust",
+        "9,26 MB"
+      ],
+      "commands": [],
+      "repos": [
+        "weavon/weavon"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "Nó nhận luôn cái tên pandoc. [excited] Chạy dưới tên đó là vào chế độ tương thích 3.13, nên script và filter cũ chạy y nguyên.",
+      "headline": "Nhận luôn cái tên pandoc",
+      "lines": [
+        "dòng 1: pandoc 3.13",
+        "dòng 2: Weavon",
+        "script cũ chạy nguyên"
+      ],
+      "commands": [
+        "pandoc --version"
+      ],
+      "repos": [
+        "weavon/weavon"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[impressed] 65.937 unit test, khớp 65.891, 99,93%. Trong đó 65.776 cái ra byte y hệt, 46 cái khác có chủ đích.",
+      "headline": "99,93% khớp Pandoc",
+      "lines": [
+        "65.891 / 65.937",
+        "65.776 byte y hệt",
+        "46 khác có chủ đích"
+      ],
+      "commands": [],
+      "repos": [
+        "weavon/weavon"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "Bộ test gốc của Pandoc: 2.228 trên 2.231. [thoughtful] Ba cái trượt là test shell completion, vì script của Pandoc là văn bản GPL.",
+      "headline": "3 lỗi, tất cả vì GPL",
+      "lines": [
+        "2.228 / 2.231",
+        "3 lỗi: shell completion",
+        "script Pandoc là GPL"
+      ],
+      "commands": [],
+      "repos": [
+        "jgm/pandoc",
+        "weavon/weavon"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "Ca nhanh nhất: 44,82 ms so với 2.227,26 ms, tắt syntax highlight, 49,7 lần. [casually] Ca chậm nhất vẫn 15,3 lần.",
+      "headline": "49,7 lần ở ca nhanh nhất",
+      "lines": [
+        "44,82 ms vs 2.227,26 ms",
+        "49,7 lần",
+        "chậm nhất: 15,3 lần"
+      ],
+      "commands": [],
+      "repos": [
+        "weavon/weavon",
+        "jgm/pandoc"
+      ],
+      "footage": "hands typing keyboard close up"
+    },
+    {
+      "id": "s7",
+      "text": "[thoughtful] Nhưng các số đó đo trên Apple Silicon macOS, máy êm. Chưa có số nào trên VPS Linux, nên 15–50 lần không phải lời hứa cho VPS rẻ.",
+      "headline": "Số đo trên Mac, không phải VPS",
+      "lines": [
+        "Apple Silicon ARM64",
+        "macOS, máy êm",
+        "chưa có số VPS Linux"
+      ],
+      "commands": [],
+      "repos": [
+        "weavon/weavon"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "Cài trên VPS: một dòng. [cheerfully] Bản Linux có sẵn cho x86_64 và arm64; installer tải về, kiểm SHA-256 rồi mới cài.",
+      "headline": "Một dòng trên VPS",
+      "lines": [
+        "vào ~/.local/bin",
+        "có luôn lệnh pandoc",
+        "kiểm SHA-256 trước"
+      ],
+      "commands": [
+        "curl -fsSL https://weavon.org/install.sh | sh -s -- --as-pandoc"
+      ],
+      "repos": [
+        "weavon/weavon"
+      ],
+      "footage": "server room blinking lights"
+    },
+    {
+      "id": "s9",
+      "text": "PDF thì khác hẳn. [excited] Pandoc không có engine PDF riêng, nó gọi pdflatex, xelatex, tectonic. Weavon render chữ, math, SVG ngay trong binary Rust, không cần TeX.",
+      "headline": "PDF không cần TeX",
+      "lines": [
+        "Pandoc gọi pdflatex, xelatex...",
+        "Weavon: engine Rust",
+        "chữ, math, SVG"
+      ],
+      "commands": [
+        "weavon notes.md -o notes.pdf --pdf-engine=embedded"
+      ],
+      "repos": [
+        "weavon/weavon",
+        "jgm/pandoc"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "Không muốn cài gì lên máy? [casually] Image ghcr.io/weavon/weavon không có shell, không có TeX, mà vẫn ra PDF.",
+      "headline": "Container không shell, không TeX",
+      "lines": [
+        "ghcr.io/weavon/weavon",
+        "không shell",
+        "vẫn ra PDF"
+      ],
+      "commands": [
+        "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/data\" ghcr.io/weavon/weavon notes.md -o notes.html"
+      ],
+      "repos": [
+        "weavon/weavon"
+      ],
+      "footage": "data center server racks"
+    },
+    {
+      "id": "s11",
+      "text": "Hai điều phải biết: compat không đọc file config nào, [thoughtful] nên defaults file trong pipeline bị bỏ qua; và PDF là format duy nhất không có bản gốc để so sánh.",
+      "headline": "Hai điều phải biết trước",
+      "lines": [
+        "không đọc config file",
+        "PDF không có bản gốc để so",
+        "bản 0.2.0, rất mới"
+      ],
+      "commands": [],
+      "repos": [
+        "weavon/weavon"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "Lưu video lại để mai cài thử, [warmly] follow để xem tiếp. [cheerfully] 2.300 ms hay 62 ms, anh em chọn cái nào?",
+      "headline": "Lưu lại, mai cài thử",
+      "lines": [
+        "lưu video",
+        "follow để xem tiếp",
+        "2.300 ms hay 62 ms?"
+      ],
+      "commands": [],
+      "repos": [
+        "weavon/weavon",
+        "jgm/pandoc"
+      ],
+      "footage": ""
+    }
+  ]
+}
