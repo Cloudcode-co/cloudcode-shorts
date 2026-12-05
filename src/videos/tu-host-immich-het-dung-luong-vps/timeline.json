@@ -1,0 +1,60 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 4.2
+    },
+    "s2": {
+      "start": 4.2,
+      "length": 4.2
+    },
+    "s3": {
+      "start": 8.4,
+      "length": 5
+    },
+    "s4": {
+      "start": 13.4,
+      "length": 4.8
+    },
+    "s5": {
+      "start": 18.2,
+      "length": 6
+    }
+  },
+  "total": 24.2,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 4.2,
+      "scenes": [
+        "s1"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 4.2,
+      "length": 9.2,
+      "scenes": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "name": "Drop",
+      "start": 13.4,
+      "length": 4.8,
+      "scenes": [
+        "s4"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 18.2,
+      "length": 6,
+      "scenes": [
+        "s5"
+      ]
+    }
+  ]
+}

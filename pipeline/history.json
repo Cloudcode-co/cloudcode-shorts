@@ -1117,5 +1117,16 @@
     "built": "fallback",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "tu-host-immich-het-dung-luong-vps",
+    "topic": "Tự host Immich bỏ Google Photos rồi hết dung lượng VPS",
+    "format": "meme",
+    "date": "2026-12-05",
+    "direction": "meme-skit",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 6
   }
 ]

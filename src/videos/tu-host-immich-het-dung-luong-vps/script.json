@@ -1,0 +1,115 @@
+{
+  "slug": "tu-host-immich-het-dung-luong-vps",
+  "format": "meme",
+  "topic": "Tự host Immich bỏ Google Photos rồi hết dung lượng VPS",
+  "title": "Bỏ Google Photos để tự host Immich trên VPS 4GB",
+  "caption": "Tự host Immich để bỏ Google Photos, cuối cùng còn tốn hơn. Anh em đang để ảnh ở đâu?",
+  "hashtags": [
+    "#selfhost",
+    "#immich",
+    "#vps",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "Bouncy Vietnamese meme skit track: playful plucked synth loop, light trap drums, comedic 808 slide, sudden dramatic silence then a sad violin sting on the punchline, warm lo-fi texture, 112 BPM, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful synth",
+        "light trap drums",
+        "lo-fi warmth"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising energy",
+        "fast arpeggio",
+        "comedic tension",
+        "punchy claps"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s4",
+      "styles": [
+        "dramatic pause",
+        "big drop",
+        "distorted bass",
+        "panic energy"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s5",
+      "styles": [
+        "sad violin",
+        "self-mocking",
+        "slow tempo",
+        "fade out"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev bỏ Google Photos, tự dựng Immich trên VPS 4GB",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Đêm đầu upload 400GB ảnh cũ, meme và video mèo",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Sáng ra VPS báo hết dung lượng, ảnh mới nhất là screenshot lỗi",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Mua thêm ổ 200GB, migrate ảnh xong mới nhớ chưa bật backup",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Giờ trả tiền VPS một năm bằng ba năm Google One",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "coffee shop laptop"
+    }
+  ]
+}
