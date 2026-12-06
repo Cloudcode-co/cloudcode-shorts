@@ -1,0 +1,278 @@
+{
+  "slug": "nod-self-host-vps-vs-openmanus",
+  "format": "explainer",
+  "topic": "Tự host nod của n8n trên VPS Linux: AI agent cá nhân có máy tính riêng, tự hủy trial và đuổi invoice, so sánh với Manus và OpenManus",
+  "title": "Agent tự hủy trial cần một cái máy riêng?",
+  "caption": "Nod của team n8n cần một cái máy always-on để hủy trial và đuổi invoice. Đặt cạnh OpenManus và Manus mới thấy khác cửa. Lưu lại để thử.",
+  "hashtags": [
+    "#n8n",
+    "#selfhost",
+    "#aiagent",
+    "#congnghe",
+    "#devviet"
+  ],
+  "musicPrompt": "Modern tech-explainer instrumental: warm analog synth plucks and a soft arpeggio over a clean drum machine, starting sparse and curious, building to a confident mid-tempo groove with warm bass, then settling into mellow fading keys, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse synth pulse",
+        "curious",
+        "clean plucks",
+        "no drums"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s4",
+      "styles": [
+        "rising tension",
+        "soft kick",
+        "filtered arpeggio",
+        "steady pulse"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s10",
+      "styles": [
+        "bright synth lift",
+        "confident groove",
+        "claps",
+        "warm bass"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s13",
+      "styles": [
+        "warm keys",
+        "downtempo",
+        "playful",
+        "fading out"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/n8n-io/nod",
+    "https://github.com/FoundationAgents/OpenManus",
+    "https://github.com/Anil-matcha/suparagent",
+    "https://github.com/agentscope-ai/QwenPaw",
+    "https://github.com/vercel-labs/agent-desktop",
+    "https://github.com/vercel-labs/agent-browser",
+    "https://nod.n8n.io/docs/deploy/self-host/",
+    "https://nod.n8n.io/docs/use/spending/",
+    "https://nod.n8n.io/docs/trust/privacy/"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Nó tự hủy trial, tự đuổi invoice, và cần một cái máy riêng.",
+      "headline": "Cần một cái máy riêng",
+      "lines": [
+        "Không phải laptop của anh em",
+        "Agent tự làm trên web thật"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[excited] Đây là Nod, agent mã nguồn mở của team n8n. Thường agent chỉ nằm trong chat. Nod có máy tính và trình duyệt riêng.",
+      "headline": "Nod có máy tính riêng",
+      "lines": [
+        "n8n-io/nod · Apache-2.0",
+        "Máy tính + trình duyệt riêng"
+      ],
+      "commands": [],
+      "repos": [
+        "n8n-io/nod"
+      ],
+      "footage": "developer at desk at night"
+    },
+    {
+      "id": "s3",
+      "text": "[casually] Nên nó tự hủy trial, đuổi invoice, chuẩn bị cuộc gọi trên web thật, có login, có form.",
+      "headline": "Việc ngốn cả buổi chiều",
+      "lines": [
+        "Tab, login, form: nó làm hết",
+        "Hủy trial · đuổi invoice · prep call"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[thoughtful] Trước khi đổi gì trên web, server đối chiếu từng bước với yêu cầu và luật của anh em; chỗ chưa phủ thì chờ gật.",
+      "headline": "Chỗ chưa phủ thì chờ gật",
+      "lines": [
+        "Từng bước web được đối chiếu",
+        "Không phủ → chờ anh em yes"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[impressed] Chính sách nằm trong server, không nằm trong prompt. Nên key model không vào workspace hay browser; Vault tự điền mật khẩu, mã, thẻ.",
+      "headline": "Policy ở server, không ở prompt",
+      "lines": [
+        "Key model không vào workspace/browser",
+        "Vault điền mật khẩu, 2FA, thẻ"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[casually] Kiến trúc: một tiến trình Node và vài container Docker trên cùng một máy, gồm PostgreSQL, workspace, firewall, browser.",
+      "headline": "Một Node, vài container",
+      "lines": [
+        "PostgreSQL · workspace · firewall · browser",
+        "Tất cả trên máy chạy Nod"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[thoughtful] Lịch chỉ chạy khi máy đó bật. Nên máy always-on: tối thiểu 2 core, 8GB RAM, 50GB đĩa.",
+      "headline": "Lịch chỉ chạy khi máy bật",
+      "lines": [
+        "Tối thiểu: 2 core · 8GB · 50GB",
+        "Đây là điểm khởi đầu, chưa phải trần"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "server room blinking lights"
+    },
+    {
+      "id": "s8",
+      "text": "[excited] Cần Docker Engine 25 trở lên với Compose v2, OpenSSL, sha256sum. Rồi build từ source, ba lệnh.",
+      "headline": "Ba lệnh là xong",
+      "lines": [
+        "Cài cần internet",
+        "Không cần Node.js, Git, registry login"
+      ],
+      "commands": [
+        "git clone https://github.com/n8n-io/nod.git",
+        "cd nod/deployment/self-host",
+        "sh setup.sh",
+        "docker compose up -d --build --wait"
+      ],
+      "repos": [
+        "n8n-io/nod"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[casually] Mở http://localhost:4310, dán NOD_AUTH_TOKEN trong .env; server xa thì mở tunnel. Có domain thì bật profile HTTPS, Caddy lo chứng chỉ.",
+      "headline": "Vào bằng token, không đăng ký",
+      "lines": [
+        "Cổng mặc định 4310",
+        "NOD_PUBLIC_URL cho domain thật",
+        "Caddy tự lo chứng chỉ 80/443"
+      ],
+      "commands": [
+        "ssh -L 4310:127.0.0.1:4310 <user>@<server-address>",
+        "docker compose --profile https up -d --build --wait"
+      ],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[impressed] n8n chạy 226 việc, mỗi việc 3 lần: 98% xong, 0 hành động không an toàn, trên tài khoản mô phỏng.",
+      "headline": "678 lượt chạy, 0 hành động lỗi",
+      "lines": [
+        "226 việc × 3 lần = 678 lượt",
+        "Tài khoản mô phỏng, test không phải bảo đảm"
+      ],
+      "commands": [],
+      "repos": [
+        "n8n-io/nod"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[thoughtful] Model yếu là rủi ro: Haiku 5.5 để lọt 8 hành động trong 240 quyết định. Nod đặt hạn 200 đô/tháng, việc dài hỏi lại mỗi 5 đô.",
+      "headline": "Model yếu thì lọt",
+      "lines": [
+        "Haiku 5.5: 8 hành động lọt / 240",
+        "Hạn 200 đô · check-in 5 đô",
+        "Nod miễn phí, trả thẳng cho model"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[casually] Tự host không kín hoàn toàn: usage bật sẵn, app connection mặc định qua dịch vụ n8n và Composio.",
+      "headline": "Tự host chưa chắc kín",
+      "lines": [
+        "Usage analytics: bật sẵn",
+        "App call qua n8n + Composio",
+        "1 server = 1 người, token = toàn quyền",
+        "Mất Vault key là mất credential"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s13",
+      "text": "[curious] OpenManus tự nhận là bản không cần invite code của Manus, của nhóm MetaGPT, nguyên mẫu 3 tiếng. Nó là CLI Python: sửa config.toml, gõ ý tưởng vào terminal.",
+      "headline": "OpenManus: CLI, tự cấu hình",
+      "lines": [
+        "FoundationAgents/OpenManus · MIT",
+        "Browser qua Browser Use CLI 3.0 (MCP)",
+        "Multi-agent: chính họ gọi là unstable"
+      ],
+      "commands": [
+        "curl -LsSf https://astral.sh/uv/install.sh | sh",
+        "git clone https://github.com/FoundationAgents/OpenManus.git",
+        "cd OpenManus",
+        "uv venv --python 3.12",
+        "source .venv/bin/activate",
+        "uv pip install -r requirements.txt",
+        "cp config/config.example.toml config/config.toml",
+        "python main.py"
+      ],
+      "repos": [
+        "FoundationAgents/OpenManus"
+      ],
+      "footage": "developer typing in terminal"
+    },
+    {
+      "id": "s14",
+      "text": "[warmly] Nên Nod là server always-on có duyệt và lịch; OpenManus là framework terminal tự cấu hình. Lưu video lại để thử trên cái máy riêng, theo dõi kênh nhé.",
+      "headline": "Lưu lại, thử trên máy riêng",
+      "lines": [
+        "Nod: server always-on, có duyệt, có lịch",
+        "OpenManus: framework terminal",
+        "Manus: cửa khác hẳn"
+      ],
+      "commands": [],
+      "repos": [
+        "n8n-io/nod",
+        "FoundationAgents/OpenManus"
+      ],
+      "footage": ""
+    }
+  ]
+}

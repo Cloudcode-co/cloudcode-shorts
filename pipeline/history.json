@@ -1128,5 +1128,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 6
+  },
+  {
+    "slug": "nod-self-host-vps-vs-openmanus",
+    "topic": "Tự host nod của n8n trên VPS Linux: AI agent cá nhân có máy tính riêng, tự hủy trial và đuổi invoice, so sánh với Manus và OpenManus",
+    "format": "quiz",
+    "date": "2026-12-06",
+    "direction": "quiz-show",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "fallback",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]
