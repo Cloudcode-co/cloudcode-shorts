@@ -1,0 +1,29 @@
+{
+  "notes": [
+    {
+      "fact": "Self-hosted server control panel, one Go binary, installs empty, AGPL-3.0, in beta",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "README says it has had no outside security review",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "Panel and helper use a few dozen megabytes at idle; 256 MB enough for panel plus a small site, 512 MB or more for WordPress",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "Debian 12 or 13, or Ubuntu 24.04, amd64 or arm64, root SSH access required",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "Sign-in needs password plus authenticator code, or a passkey; no sign-up page; refuses to listen on a public address, reached via SSH tunnel or private network",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "Root component runs only a fixed list of checked actions and writes a tamper-evident audit log; firewall change reverts unless confirmed; backups encrypted, optional S3-compatible storage",
+      "source": "https://github.com/mroyyan/josjis"
+    }
+  ],
+  "research": "Written ahead by Claude from the repo's README (pipeline/queue)."
+}
