@@ -1139,5 +1139,16 @@
     "built": "fallback",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "josjis-panel-vps-bao-mat",
+    "topic": "josjis: panel quản lý VPS tự host, một binary Go, bảo mật trước, không mở cổng public",
+    "format": "explainer",
+    "date": "2026-12-11",
+    "direction": "ops-console",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 8
   }
 ]

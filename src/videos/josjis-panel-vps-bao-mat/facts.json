@@ -1,0 +1,77 @@
+{
+  "notes": [
+    {
+      "fact": "Self-hosted server control panel, one Go binary, installs empty, AGPL-3.0, in beta",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "README says it has had no outside security review",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "Panel and helper use a few dozen megabytes at idle; 256 MB enough for panel plus a small site, 512 MB or more for WordPress",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "Debian 12 or 13, or Ubuntu 24.04, amd64 or arm64, root SSH access required",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "Sign-in needs password plus authenticator code, or a passkey; no sign-up page; refuses to listen on a public address, reached via SSH tunnel or private network",
+      "source": "https://github.com/mroyyan/josjis"
+    },
+    {
+      "fact": "Root component runs only a fixed list of checked actions and writes a tamper-evident audit log; firewall change reverts unless confirmed; backups encrypted, optional S3-compatible storage",
+      "source": "https://github.com/mroyyan/josjis"
+    }
+  ],
+  "research": "Written ahead by Claude from the repo's README (pipeline/queue).",
+  "topic": "josjis: panel quản lý VPS tự host, một binary Go, bảo mật trước, không mở cổng public",
+  "models": [
+    "queued script"
+  ],
+  "date": "2026-12-11",
+  "repos": [
+    {
+      "repo": "mroyyan/josjis",
+      "asked": "mroyyan/josjis",
+      "name": "josjis",
+      "stars": 88,
+      "description": "Blazingly light, security-first server panel that installs empty. One Go binary, 2FA, tamper-evident audit log, runs on a 256 MB VPS.",
+      "license": "AGPL-3.0",
+      "language": "Go",
+      "pushedAt": "2026-12-04T09:52:11Z",
+      "url": "https://github.com/mroyyan/josjis",
+      "avatar": "repos/mroyyan.png"
+    }
+  ],
+  "queued": "2026-12-11-17-josjis-panel-vps-bao-mat",
+  "footage": [
+    {
+      "scene": "s4",
+      "query": "server room blinking lights",
+      "file": "footage/server-room-blinking-lights-pixabay-14900.mp4",
+      "id": "pixabay-14900",
+      "page": "https://pixabay.com/videos/id-14900/",
+      "author": "cipnt",
+      "tags": "network, ethernet cable, network switch, data center, server rack, internet, data, connection, hardware, port, LED, indicator light, blue light, close-up, network infrastructure, communication, digital, wiring, LAN, networking technology, status light",
+      "duration": 24,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4"
+    },
+    {
+      "scene": "s8",
+      "query": "developer typing in terminal",
+      "file": "footage/developer-typing-in-terminal-pixabay-4733.mp4",
+      "id": "pixabay-4733",
+      "page": "https://pixabay.com/videos/id-4733/",
+      "author": "Coverr-Free-Footage",
+      "tags": "source code, development, code, programming, typing, screen, developing, software, developer, coding, digital, information, application, computer, data, technology, web, internet, program, source, engineering, computing, platform, www, binary, web developer, programming code, programmer, php, java, javascript",
+      "duration": 15,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/08/22/4733-179738669_large.mp4"
+    }
+  ]
+}
