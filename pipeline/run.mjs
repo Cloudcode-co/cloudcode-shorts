@@ -24,6 +24,7 @@ import { restoreImages } from "./images.mjs";
 import { restoreMemes } from "./memes.mjs";
 import { restoreSatellite } from "./satellite.mjs";
 import { glFor } from "../scripts/gl.mjs";
+import { nextQueued } from "./use-queued.mjs";
 
 const args = process.argv.slice(2);
 const topic = (args.filter((a) => !a.startsWith("--")).join(" ") || process.env.TOPIC || "").trim();
@@ -48,8 +49,14 @@ const scheduled = () => {
   console.log(pick ? `Schedule: ${day} ${slot} → ${pick}` : `Schedule: nothing for ${day} ${slot}`);
   return pick;
 };
-const pick = process.env.FORMAT?.trim() || scheduled();
-if (slot && !pick) process.exit(0);
+const scheduledPick = process.env.FORMAT?.trim() || scheduled();
+if (slot && !scheduledPick) process.exit(0);
+// A script written ahead in pipeline/queue/ (pipeline/use-queued.mjs) is used
+// by any new video run that names no topic and no source link, before the LLM
+// writes one; its own format wins over the schedule's.
+const queued = !revise && !topic && !(process.env.SOURCE ?? "").trim() ? nextQueued() : null;
+if (queued) console.log(`Using the queued script ${queued.name}`);
+const pick = queued ? queued.script.format || "explainer" : scheduledPick;
 const format = formatOf(pick);
 // The format's own look, unless the run asked for one.
 if (!revise && !style && FORMATS[format].style) process.env.STYLE = FORMATS[format].style;
@@ -84,7 +91,11 @@ const beatmap = (slug) => spawnSync("node", ["scripts/beatmap.mjs", slug], { std
 // A new video: script, voice, music, Claude's build.
 const makeNew = () => {
   const voiced = FORMATS[format].voiced;
-  const slug = setSlug(nodeResult(voiced ? "pipeline/write-script.mjs" : "pipeline/write-meme.mjs", topic ? [topic] : []));
+  const slug = setSlug(
+    queued
+      ? nodeResult("pipeline/use-queued.mjs", [queued.name])
+      : nodeResult(voiced ? "pipeline/write-script.mjs" : "pipeline/write-meme.mjs", topic ? [topic] : []),
+  );
   if (voiced) run("node", ["scripts/voiceover.mjs", slug]);
   run("node", ["scripts/music.mjs", slug]);
   beatmap(slug);
@@ -145,7 +156,7 @@ try {
     await sendMessage(
       (revise
         ? `Bắt đầu sửa video ${revise}: ${asked || "chỉ xuất lại"}`
-        : `Bắt đầu làm ${format === "explainer" ? "video" : FORMATS[format].label}: ${topic || "(Gemini tự chọn đề tài)"}${asked ? `\nYêu cầu: ${asked}` : ""}`) +
+        : `Bắt đầu làm ${format === "explainer" ? "video" : FORMATS[format].label}: ${topic || (queued ? `(kịch bản viết sẵn: ${queued.name})` : "(Gemini tự chọn đề tài)")}${asked ? `\nYêu cầu: ${asked}` : ""}`) +
         (runUrl ? `\n<${runUrl}>` : ""),
     );
   }

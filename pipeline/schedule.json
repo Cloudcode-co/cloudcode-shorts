@@ -1,28 +1,23 @@
 {
-  "note": "What the scheduled runs make, by weekday in Vietnam time: 'early' is the 07:00 weekday run, 'morning' the 09:00 one, 'afternoon' the 17:30 one (worker/wrangler.toml crons). Values are format ids from pipeline/formats.mjs; a slot a day leaves out makes nothing. A run asked for by hand (Discord, the Actions page) is not affected.",
+  "note": "What the scheduled runs make, by weekday in Vietnam time: 'morning' is the 09:00 run, 'afternoon' the 17:30 one, so 2 videos a day (worker/wrangler.toml crons). The worker's 07:00 weekday cron still fires as 'early', but no day lists it, so that run stops before making anything; add an 'early' entry to a day to bring it back. Values are format ids from pipeline/formats.mjs; a slot a day leaves out makes nothing. A script waiting in pipeline/queue/ is used first, with its own format. A run asked for by hand (Discord, the Actions page) is not affected.",
   "days": {
     "monday": {
-      "early": "brief",
       "morning": "news",
       "afternoon": "story"
     },
     "tuesday": {
-      "early": "brief",
       "morning": "tutorial",
       "afternoon": "meme"
     },
     "wednesday": {
-      "early": "brief",
       "morning": "explainer",
       "afternoon": "whatif"
     },
     "thursday": {
-      "early": "brief",
       "morning": "quiz",
       "afternoon": "meme"
     },
     "friday": {
-      "early": "brief",
       "morning": "top5",
       "afternoon": "story"
     },

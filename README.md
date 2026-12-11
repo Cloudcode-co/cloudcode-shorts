@@ -58,6 +58,14 @@ runs it on GitHub Actions, so nothing runs on the dev machine or Cloudcode's ser
    Discord and/or Telegram get the stills, a link to the video and the caption.
    The workflow commits the video's source back to the repo.
 
+Scripts written ahead: a folder in `pipeline/queue/` (see its README) is used
+instead of step 1 by the next run that names no topic and no source link, so a
+video still gets made when the LLM gateway is down. Claude can write and push
+these on a schedule; the rest of the run is the same.
+
+The daily runs are 09:00 and 17:30 (`pipeline/schedule.json`); the 07:00
+weekday cron still fires but makes nothing.
+
 Run locally (no render unless `--render`):
 
 ```bash

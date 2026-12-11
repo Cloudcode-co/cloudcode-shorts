@@ -36,6 +36,13 @@ for attempt in 1 2 3; do
   ' pipeline/history.json "$mine"
   node scripts/register.mjs
 
+  # A video made from a queued script (pipeline/use-queued.mjs) takes that
+  # script out of pipeline/queue/, so the next run doesn't use it again.
+  queued="$(node -e 'const f=process.argv[1];try{process.stdout.write(require("fs").existsSync(f)?String(JSON.parse(require("fs").readFileSync(f,"utf8")).queued??""):"")}catch{}' "src/videos/$SLUG/facts.json")"
+  if [[ "$queued" =~ ^[A-Za-z0-9._-]+$ ]]; then
+    git rm -r --quiet --ignore-unmatch "pipeline/queue/$queued"
+  fi
+
   git add "src/videos/$SLUG" "public/videos/$SLUG" src/videos/index.ts pipeline/history.json
   git diff --cached --quiet && exit 0
   git commit --quiet -m "Video $SLUG"
