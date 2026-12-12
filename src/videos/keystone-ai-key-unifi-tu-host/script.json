@@ -52,18 +52,23 @@
     "https://github.com/seeARMS/keystone"
   ],
   "voiceId": "ueSxRO0nLF1bj93J2hVt",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
   "scenes": [
     {
       "commands": [],
       "repos": [],
       "footage": "",
-      "id": "s1",
-      "text": "[curious] Camera UniFi muốn tìm kiếm bằng câu chữ, mà không mua thêm phần cứng AI?",
-      "headline": "AI cho UniFi, không mua phần cứng?",
       "lines": [
         "Gõ câu, tìm ra đúng đoạn",
         "Không thêm hộp nào"
-      ]
+      ],
+      "id": "s1",
+      "text": "[curious] Camera UniFi muốn tìm kiếm bằng câu chữ, mà không mua thêm phần cứng AI?",
+      "headline": "AI cho UniFi, không mua phần cứng?"
     },
     {
       "commands": [],
@@ -71,85 +76,85 @@
         "seeARMS/keystone"
       ],
       "footage": "",
-      "id": "s2",
-      "text": "[excited] Đây là Keystone, mã nguồn mở. Nó giả làm AI Key và AI Port của Ubiquiti, theo README là hai món giá 799 và 199 đô.",
-      "headline": "Keystone: AI Key ảo",
       "lines": [
         "seeARMS/keystone · Apache-2.0",
         "Thay AI Key 799$ · AI Port 199$ (theo README)"
-      ]
+      ],
+      "id": "s2",
+      "text": "[excited] Đây là Keystone, mã nguồn mở. Nó giả làm AI Key và AI Port của Ubiquiti, theo README là hai món giá 799 và 199 đô.",
+      "headline": "Keystone: AI Key ảo"
     },
     {
       "commands": [],
       "repos": [],
       "footage": "security camera on house wall",
-      "id": "s3",
-      "text": "[casually] Protect tự thấy nó trong mạng LAN rồi adopt như thiết bị thật. Không phải hàng chính hãng, là dự án cộng đồng.",
-      "headline": "Protect adopt như đồ thật",
       "lines": [
         "Tự phát hiện trong LAN",
         "Dự án cộng đồng, không của Ubiquiti"
-      ]
+      ],
+      "id": "s3",
+      "text": "[casually] Protect tự thấy nó trong mạng LAN rồi adopt như thiết bị thật. Không phải hàng chính hãng, là dự án cộng đồng.",
+      "headline": "Protect adopt như đồ thật"
     },
     {
       "commands": [],
       "repos": [],
       "footage": "",
-      "id": "s4",
-      "text": "[impressed] Người, xe, thú cưng được CLIP đánh chỉ mục để gõ câu tìm. Mỗi sự kiện lấy ba khung hình cho model vision viết mô tả.",
-      "headline": "Gõ câu là tìm ra",
       "lines": [
         "CLIP ViT-L/14 đánh chỉ mục",
         "3 khung hình mỗi sự kiện"
-      ]
+      ],
+      "id": "s4",
+      "text": "[impressed] Người, xe, thú cưng được CLIP đánh chỉ mục để gõ câu tìm. Mỗi sự kiện lấy ba khung hình cho model vision viết mô tả.",
+      "headline": "Gõ câu là tìm ra"
     },
     {
       "commands": [],
       "repos": [],
       "footage": "",
-      "id": "s5",
-      "text": "[thoughtful] AI Port ảo chạy YOLOX trên luồng camera ONVIF, ghép được tối đa mười camera HD. Camera Nest thì cần thêm Scrypted làm cầu.",
-      "headline": "Tối đa 10 camera HD",
       "lines": [
         "YOLOX trên luồng ONVIF",
         "Nest cần Scrypted làm cầu"
-      ]
+      ],
+      "id": "s5",
+      "text": "[thoughtful] AI Port ảo chạy YOLOX trên luồng camera ONVIF, ghép được tối đa mười camera HD. Camera Nest thì cần thêm Scrypted làm cầu.",
+      "headline": "Tối đa 10 camera HD"
     },
     {
       "commands": [],
       "repos": [],
       "footage": "",
-      "id": "s6",
-      "text": "[casually] Còn có đọc biển số, nhận diện gói hàng, âm thanh, và Whisper chuyển giọng nói ra chữ, đều chạy trên máy.",
-      "headline": "Biển số, gói hàng, âm thanh",
       "lines": [
         "Đọc biển số trên CPU",
         "Whisper chạy local"
-      ]
+      ],
+      "id": "s6",
+      "text": "[casually] Còn có đọc biển số, nhận diện gói hàng, âm thanh, và Whisper chuyển giọng nói ra chữ, đều chạy trên máy.",
+      "headline": "Biển số, gói hàng, âm thanh"
     },
     {
       "commands": [],
       "repos": [],
       "footage": "",
-      "id": "s7",
-      "text": "[impressed] Mặc định mọi thứ nằm trong LAN với Ollama. Muốn gửi khung hình lên API ngoài thì phải tự cấu hình.",
-      "headline": "Mặc định ở lại trong LAN",
       "lines": [
         "Ollama + CLIP + YOLOX local",
         "API ngoài: tự bật mới gửi"
-      ]
+      ],
+      "id": "s7",
+      "text": "[impressed] Mặc định mọi thứ nằm trong LAN với Ollama. Muốn gửi khung hình lên API ngoài thì phải tự cấu hình.",
+      "headline": "Mặc định ở lại trong LAN"
     },
     {
       "commands": [],
       "repos": [],
       "footage": "server room blinking lights",
-      "id": "s8",
-      "text": "[thoughtful] Chạy CPU vẫn được. Bảy camera tốn khoảng ba rưỡi đến bốn rưỡi GB RAM, lần đầu tải gần 1,6 GB model.",
-      "headline": "CPU chạy được",
       "lines": [
         "7 camera: ~3,5–4,5 GiB RAM",
         "Lần đầu tải ~1,6 GB model"
-      ]
+      ],
+      "id": "s8",
+      "text": "[thoughtful] Chạy CPU vẫn được. Bảy camera tốn khoảng ba rưỡi đến bốn rưỡi GB RAM, lần đầu tải gần 1,6 GB model.",
+      "headline": "CPU chạy được"
     },
     {
       "commands": [
@@ -163,25 +168,25 @@
         "seeARMS/keystone"
       ],
       "footage": "developer typing in terminal",
-      "id": "s9",
-      "text": "[excited] Có Proxmox thì một dòng lệnh dựng LXC Debian 13. Không thì clone repo, chạy script setup, rồi Docker Compose.",
-      "headline": "Proxmox: một dòng",
       "lines": [
         "LXC Debian 13",
         "Hoặc Docker Compose"
-      ]
+      ],
+      "id": "s9",
+      "text": "[excited] Có Proxmox thì một dòng lệnh dựng LXC Debian 13. Không thì clone repo, chạy script setup, rồi Docker Compose.",
+      "headline": "Proxmox: một dòng"
     },
     {
       "commands": [],
       "repos": [],
       "footage": "",
-      "id": "s10",
-      "text": "[thoughtful] Lưu ý: mới thử trên Protect 7.3 và 7.4, cần host networking, và trọng số nhận diện mặt chỉ cho nghiên cứu phi thương mại.",
-      "headline": "Đọc kỹ trước khi cài",
       "lines": [
         "Mới thử Protect 7.3.74 · 7.4.112",
         "Trọng số mặt: phi thương mại"
-      ]
+      ],
+      "id": "s10",
+      "text": "[thoughtful] Lưu ý: mới thử trên Protect 7.3 và 7.4, cần host networking, và trọng số nhận diện mặt chỉ cho nghiên cứu phi thương mại.",
+      "headline": "Đọc kỹ trước khi cài"
     },
     {
       "commands": [],
@@ -189,13 +194,13 @@
         "seeARMS/keystone"
       ],
       "footage": "",
-      "id": "s11",
-      "text": "[warmly] Nhà nào đang chạy UniFi Protect thì lưu video lại để thử cuối tuần, và theo dõi kênh để xem thêm nhé.",
-      "headline": "Lưu lại, thử cuối tuần",
       "lines": [
         "AI cho camera, chạy tại nhà",
         "Theo dõi kênh nhé"
-      ]
+      ],
+      "id": "s11",
+      "text": "[warmly] Nhà nào đang chạy UniFi Protect thì lưu video lại để thử cuối tuần, và theo dõi kênh để xem thêm nhé.",
+      "headline": "Lưu lại, thử cuối tuần"
     }
   ]
 }

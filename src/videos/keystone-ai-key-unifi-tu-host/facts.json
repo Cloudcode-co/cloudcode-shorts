@@ -1,0 +1,90 @@
+{
+  "research": "Written ahead by Claude from the repo README (stored copy read Dec 12).",
+  "notes": [
+    {
+      "fact": "Unofficial Apache-2.0 project standing in for Ubiquiti's AI Key ($799) and AI Port ($199) in UniFi Protect, prices as the README states",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "Protect discovers and adopts it on the LAN; CLIP ViT-L/14 indexes people, vehicles, animals; vision model samples 3 frames per event",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "Virtual AI Port runs YOLOX on ONVIF streams, pairs up to 10 HD cameras; Nest needs a Scrypted bridge",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "CPU-only supported; about 3.5-4.5 GiB RAM for 7 cameras; first start downloads about 1.6 GB of models",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "Local by default with Ollama; an OpenAI-compatible or Anthropic endpoint sends frames out",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "Tested on Protect 7.3.74 and 7.4.112; host networking required; InsightFace face weights non-commercial research only",
+      "source": "https://github.com/seeARMS/keystone"
+    }
+  ],
+  "topic": "Keystone: AI Key ảo mã nguồn mở cho UniFi Protect, tìm kiếm bằng câu chữ, chạy local trên homelab",
+  "models": [
+    "queued script"
+  ],
+  "date": "2026-12-12",
+  "repos": [
+    {
+      "repo": "seeARMS/keystone",
+      "asked": "seeARMS/keystone",
+      "name": "keystone",
+      "stars": 1471,
+      "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models. By Colin Armstrong.",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "pushedAt": "2026-12-12T01:32:47Z",
+      "url": "https://github.com/seeARMS/keystone",
+      "avatar": "repos/seeARMS.png"
+    }
+  ],
+  "queued": "2026-12-12-09-keystone-ai-key-unifi-tu-host",
+  "footage": [
+    {
+      "scene": "s3",
+      "query": "security camera on house wall",
+      "file": "footage/security-camera-on-house-wall-pixabay-241933.mp4",
+      "id": "pixabay-241933",
+      "page": "https://pixabay.com/videos/id-241933/",
+      "author": "Matthias_Groeneveld",
+      "tags": "kefalonia, greece, abandoned, house, hill, trees, stone, wall, texture, nature",
+      "duration": 50,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2024/11/17/241933_large.mp4"
+    },
+    {
+      "scene": "s8",
+      "query": "server room blinking lights",
+      "file": "footage/server-room-blinking-lights-pixabay-14900.mp4",
+      "id": "pixabay-14900",
+      "page": "https://pixabay.com/videos/id-14900/",
+      "author": "cipnt",
+      "tags": "network, ethernet cable, network switch, data center, server rack, internet, data, connection, hardware, port, LED, indicator light, blue light, close-up, network infrastructure, communication, digital, wiring, LAN, networking technology, status light",
+      "duration": 24,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4"
+    },
+    {
+      "scene": "s9",
+      "query": "developer typing in terminal",
+      "file": "footage/developer-typing-in-terminal-pixabay-232538.mp4",
+      "id": "pixabay-232538",
+      "page": "https://pixabay.com/videos/id-232538/",
+      "author": "Darioguzben",
+      "tags": "typing, hand, keyboard, computer, technology, work, office, writing, digital, hardware, electronics, close-up, white, manicure, fingernail, ring, productivity, data-entry, desk, finger, keyboard-typing",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2024/09/21/232538_large.mp4"
+    }
+  ]
+}

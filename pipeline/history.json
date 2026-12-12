@@ -1150,5 +1150,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 8
+  },
+  {
+    "slug": "keystone-ai-key-unifi-tu-host",
+    "topic": "Keystone: AI Key ảo mã nguồn mở cho UniFi Protect, tìm kiếm bằng câu chữ, chạy local trên homelab",
+    "format": "explainer",
+    "date": "2026-12-12",
+    "direction": "blueprint",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 10
   }
 ]
