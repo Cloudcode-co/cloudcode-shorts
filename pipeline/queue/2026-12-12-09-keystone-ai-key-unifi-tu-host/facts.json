@@ -1,0 +1,29 @@
+{
+  "research": "Written ahead by Claude from the repo README (stored copy read Dec 12).",
+  "notes": [
+    {
+      "fact": "Unofficial Apache-2.0 project standing in for Ubiquiti's AI Key ($799) and AI Port ($199) in UniFi Protect, prices as the README states",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "Protect discovers and adopts it on the LAN; CLIP ViT-L/14 indexes people, vehicles, animals; vision model samples 3 frames per event",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "Virtual AI Port runs YOLOX on ONVIF streams, pairs up to 10 HD cameras; Nest needs a Scrypted bridge",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "CPU-only supported; about 3.5-4.5 GiB RAM for 7 cameras; first start downloads about 1.6 GB of models",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "Local by default with Ollama; an OpenAI-compatible or Anthropic endpoint sends frames out",
+      "source": "https://github.com/seeARMS/keystone"
+    },
+    {
+      "fact": "Tested on Protect 7.3.74 and 7.4.112; host networking required; InsightFace face weights non-commercial research only",
+      "source": "https://github.com/seeARMS/keystone"
+    }
+  ]
+}
