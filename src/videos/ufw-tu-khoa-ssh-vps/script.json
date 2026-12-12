@@ -1,0 +1,115 @@
+{
+  "slug": "ufw-tu-khoa-ssh-vps",
+  "format": "meme",
+  "topic": "Bật UFW xong tự khóa SSH của chính mình",
+  "title": "Bật UFW xong tự khóa SSH khỏi VPS của mình",
+  "caption": "Bật UFW cho bảo mật rồi tự khóa SSH của chính mình, cứu bằng VNC console trong 2 phút cuối. Anh em từng tự bắn vào chân kiểu này chưa?",
+  "hashtags": [
+    "#vps",
+    "#ufw",
+    "#selfhosting",
+    "#hoclaptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Playful bouncy meme track with plucky synth lead, light trap drums and comedic suspense, sudden silence then dramatic sad violin stab on the reveal, 120 bpm, ends with no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful synth",
+        "light trap drums",
+        "confident"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "clicky percussion",
+        "mischievous",
+        "building"
+      ]
+    },
+    {
+      "name": "Twist",
+      "from": "s4",
+      "styles": [
+        "dramatic stop",
+        "sad violin",
+        "panic energy",
+        "sparse"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s5",
+      "styles": [
+        "comedic punchline",
+        "plucky synth",
+        "light",
+        "triumphant shrug"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev thuê VPS 50k, cài UFW theo đúng hướng dẫn trên mạng",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Nó hỏi có giữ kết nối SSH không, ổng bấm y luôn",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Mất SSH, terminal đứng im, gõ lại ba lần vẫn không vào",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Nhớ ra còn VNC console, mở lên cứu trong 2 phút cuối",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Bảo mật tới mức chính chủ cũng không vào được",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "bedroom at night computer"
+    }
+  ]
+}

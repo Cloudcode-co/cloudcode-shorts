@@ -1161,5 +1161,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 10
+  },
+  {
+    "slug": "ufw-tu-khoa-ssh-vps",
+    "topic": "Bật UFW xong tự khóa SSH của chính mình",
+    "format": "meme",
+    "date": "2026-12-12",
+    "direction": "meme-skit",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 1
   }
 ]
