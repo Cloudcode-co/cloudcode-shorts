@@ -1183,5 +1183,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 5
+  },
+  {
+    "slug": "fstab-reboot-ssh-chet",
+    "topic": "Sửa fstab trên VPS xong reboot mất SSH",
+    "format": "chat",
+    "date": "2026-12-13",
+    "direction": "chat-thread",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 8
   }
 ]

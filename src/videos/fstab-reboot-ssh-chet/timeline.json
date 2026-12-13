@@ -1,0 +1,60 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 5
+    },
+    "s2": {
+      "start": 5,
+      "length": 4.2
+    },
+    "s3": {
+      "start": 9.2,
+      "length": 4.5
+    },
+    "s4": {
+      "start": 13.7,
+      "length": 5
+    },
+    "s5": {
+      "start": 18.7,
+      "length": 6.5
+    }
+  },
+  "total": 25.2,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 5,
+      "scenes": [
+        "s1"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 5,
+      "length": 4.2,
+      "scenes": [
+        "s2"
+      ]
+    },
+    {
+      "name": "Panic",
+      "start": 9.2,
+      "length": 9.5,
+      "scenes": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "start": 18.7,
+      "length": 6.5,
+      "scenes": [
+        "s5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "fstab-reboot-ssh-chet",
+  "format": "meme",
+  "topic": "Sửa fstab trên VPS xong reboot mất SSH",
+  "title": "Sửa fstab xong reboot, SSH chết luôn",
+  "caption": "Sửa đúng một dòng trong fstab mà mất cả buổi tối. Ai từng reboot xong không vào được VPS thì điểm danh?",
+  "hashtags": [
+    "#fstab",
+    "#linuxvps",
+    "#selfhosting",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "bouncy comedic meme track, playful plucked synth, ticking clock percussion, sudden dramatic silence then sad violin sting, light lo-fi beat underneath, ends with no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful synth",
+        "confident",
+        "mid tempo"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "ticking percussion",
+        "nervous",
+        "sparse"
+      ]
+    },
+    {
+      "name": "Panic",
+      "from": "s3",
+      "styles": [
+        "chaotic",
+        "dramatic strings",
+        "fast pulse",
+        "dark"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s5",
+      "styles": [
+        "sad violin",
+        "comedic sting",
+        "resolved",
+        "light"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "dev 2 giờ sáng sửa /etc/fstab trên VPS để mount thêm ổ mới",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "ghi sai đúng một chữ, reboot xong SSH im re luôn",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "mở console thấy nó kẹt ở emergency mode, mặt tái mét",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "vào rescue mode mount lại, sửa một dòng, mất 40 phút cuộc đời",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "từ nay sửa fstab là bật sẵn hai tab SSH, một tab để cầu nguyện",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
