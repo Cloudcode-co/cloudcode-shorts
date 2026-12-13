@@ -1172,5 +1172,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 1
+  },
+  {
+    "slug": "sculta-vps-blender-freecad",
+    "topic": "Tự host sculta trên VPS Linux: Engine dựng hình 3D chỉ 1.2MB bằng Rust cho AI Agent (B-rep + CLI + MCP server), so sánh trực tiếp với Blender headless và FreeCAD",
+    "format": "quiz",
+    "date": "2026-12-13",
+    "direction": "quiz-show",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 5
   }
 ]

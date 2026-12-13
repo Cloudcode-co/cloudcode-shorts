@@ -1,0 +1,261 @@
+{
+  "slug": "sculta-vps-blender-freecad",
+  "format": "explainer",
+  "topic": "Tự host sculta trên VPS Linux: Engine dựng hình 3D chỉ 1.2MB bằng Rust cho AI Agent (B-rep + CLI + MCP server), so sánh trực tiếp với Blender headless và FreeCAD",
+  "title": "Engine Rust 1,3 MB thay Blender 953 MB?",
+  "caption": "Một engine Rust 1,3 MB dựng hình và xuất STEP/GLB ngay trên VPS cho AI agent, đặt cạnh Blender headless và FreeCAD để xem đâu là tool nào.",
+  "hashtags": [
+    "#sculta",
+    "#3dcad",
+    "#mcpserver",
+    "#congnghe",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Instrumental tech-explainer bed: clean electronic groove, muted synth arpeggios, tight kick and soft claps, steady sub bass pulse, short tension risers between sections, modern uncluttered production, mid tempo 100 BPM, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse synth pulse",
+        "curious arpeggio",
+        "minimal percussion",
+        "clean tech bass"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "steady electronic groove",
+        "rising tension",
+        "bright plucks",
+        "tight drums"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s9",
+      "styles": [
+        "big drop",
+        "confident synth lead",
+        "punchy kick",
+        "uplifting energy"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s13",
+      "styles": [
+        "warm pads",
+        "soft outro",
+        "gentle fade",
+        "reflective tone"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/wrong-nebula/sculta",
+    "https://github.com/openscad/openscad",
+    "https://github.com/earthtojake/text-to-cad",
+    "https://github.com/FreeCAD/FreeCAD",
+    "https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[excited] Blender headless nuốt 953 MB đĩa. [curious] Còn engine Rust này chỉ 1,3 MB.",
+      "headline": "Cái engine 1,3 MB thay Blender 953 MB",
+      "lines": [
+        "Blender headless 5.3: 953 MB",
+        "Static musl Linux: ~1,3 MB"
+      ],
+      "commands": [],
+      "repos": [
+        "wrong-nebula/sculta"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì anh em cài cả stack Blender rồi viết script bpy. [curious] Còn Sculta là binary Rust thuần, không cần GPU.",
+      "headline": "Binary Rust, không cần GPU",
+      "lines": [
+        "Repo ghi 1,2 MB; native ~1,7–1,8 MB",
+        "WASM ~0,8 MB; static musl ~1,3 MB",
+        "B-rep + CLI + MCP server"
+      ],
+      "commands": [],
+      "repos": [
+        "wrong-nebula/sculta"
+      ],
+      "footage": "developer coding at night"
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Con số quyết định là RAM. [impressed] Blender headless lúc cao nhất 223 MB, Sculta trên Linux đo 13,5 MB, tức là vừa một VPS 1 GB.",
+      "headline": "223 MB RAM xuống 13,5 MB",
+      "lines": [
+        "Peak RSS: 223 MB vs 13,5 MB Linux",
+        "Khoảng 16×–36× ít RAM hơn"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "server room network racks"
+    },
+    {
+      "id": "s4",
+      "text": "[warmly] Nên tốc độ cũng chênh. [excited] Cold start cộng xuất GLB: 1.306,8 ms cho Blender, 15,3 ms cho Sculta. Nhanh hơn 77 đến 89 lần.",
+      "headline": "1.306,8 ms thành 15,3 ms",
+      "lines": [
+        "Cold start + GLB export",
+        "Bộ 8 model: 15,3 ms, batch flange 3,9 ms"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[thoughtful] Rồi token. [impressed] 12 model: bpy tốn 294.661 token, Sculta 84.551, ít hơn 3,49 lần. Tỉ lệ chạy đúng 79,1% lên 95,5 đến 100%.",
+      "headline": "Bớt 3,49 lần token, đúng 95,5%",
+      "lines": [
+        "294.661 vs 84.551 token",
+        "Pass rate 79,1% → 95,5–100%"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[casually] Nó dựng hình bằng ngôn ngữ pipe khai báo: box, bevel, shell, cut. [curious] Chọn mặt bằng tên như top_rim, outer_rim, không dùng chỉ số đỉnh.",
+      "headline": "Gọi tên mặt, không đếm đỉnh",
+      "lines": [
+        "box | bevel | shell | cut",
+        "vertical, top_rim, outer_rim, bottom_rim"
+      ],
+      "commands": [],
+      "repos": [
+        "wrong-nebula/sculta"
+      ],
+      "footage": "hands typing on keyboard"
+    },
+    {
+      "id": "s7",
+      "text": "[cheerfully] Chỉ cần Node, không cần Rust. [excited] Một lệnh npx là ra GLB, PNG và cả SVG blueprint.",
+      "headline": "Một lệnh npx ra ba file",
+      "lines": [
+        "Node là đủ",
+        "flange.glb + flange.png + flange.svg"
+      ],
+      "commands": [],
+      "repos": [
+        "wrong-nebula/sculta"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] Nhưng mặc định là strict: boolean phải xê dịch tool là rollback, exit code 3, không ghi file. [casually] Và quên units(\"mm\") là lệch 1000 lần.",
+      "headline": "Sai một ly, không ghi file nào",
+      "lines": [
+        "SCULTA_BOOLEAN_APPROXIMATE",
+        "units(\"mm\") hoặc --unit mm"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[excited] Cắm vào agent thì chỉ một dòng npx. [impressed] Bốn tool: eval, inspect, tx, export, tổng 900 token schema.",
+      "headline": "Bốn tool MCP, 900 token",
+      "lines": [
+        "eval · inspect · tx · export",
+        "900 o200k token, native = WASM"
+      ],
+      "commands": [
+        "npx -y -p sculta-3d sculta-mcp"
+      ],
+      "repos": [
+        "wrong-nebula/sculta"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[warmly] Xuất STEP là B-rep giải tích, AP214, đối chiếu OpenCASCADE 8.0. [casually] Còn .blend thì chỉ xuất được, vẫn phải có Blender.",
+      "headline": "STEP là B-rep thật, .blend vẫn cần Blender",
+      "lines": [
+        "ISO 10303-21 AP214",
+        "Mặt phẳng, trụ, nón, cầu, xuyến",
+        "Glb có PBR + UV LSCM"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[thoughtful] FreeCAD là modeler tham số C++/Qt, lõi OpenCASCADE, có Python API. [curious] Nhưng README không có một con số headless nào để so.",
+      "headline": "FreeCAD không có số headless",
+      "lines": [
+        "C++/Qt, lõi OpenCASCADE, Coin3D",
+        "Python API, sửa tham số theo history"
+      ],
+      "commands": [],
+      "repos": [
+        "FreeCAD/FreeCAD"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[casually] OpenSCAD gần nhất về kiểu script, nhưng là compiler CSG ra mesh, chỉ STL với OFF, không STEP. [laughs] Release mới nhất vẫn 2021.01.",
+      "headline": "OpenSCAD: compiler mesh, release 2021.01",
+      "lines": [
+        "CSG + extrude 2D, DXF",
+        "openscad-2021.01 (2021-02-07)"
+      ],
+      "commands": [],
+      "repos": [
+        "openscad/openscad"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s13",
+      "text": "[thoughtful] Mà project mới mười ngày tuổi, GPL-3.0, 53 issue và 108 pull request đang mở.",
+      "headline": "Mới mười ngày tuổi",
+      "lines": [
+        "Tạo 2026-12-02, release v0.4.6",
+        "53 issue, 108 pull request mở",
+        "Giấy phép GPL-3.0"
+      ],
+      "commands": [],
+      "repos": [
+        "wrong-nebula/sculta"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s14",
+      "text": "[cheerfully] Lưu video lại để thử sau, follow để xem tiếp. [warmly] 953 MB hay 1,3 MB, anh em chọn cái nào cho VPS?",
+      "headline": "Lưu lại, thử trên VPS của anh em",
+      "lines": [
+        "Lưu video để thử sau",
+        "Follow để xem tiếp"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}
