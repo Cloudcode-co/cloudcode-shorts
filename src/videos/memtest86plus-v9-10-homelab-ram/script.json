@@ -1,0 +1,284 @@
+{
+  "slug": "memtest86plus-v9-10-homelab-ram",
+  "format": "explainer",
+  "topic": "Cài Memtest86+ v9.10 trên server Homelab Linux bằng apt và entry GRUB: test RAM hỏng khiến server game crash ngẫu nhiên, so sánh trực tiếp với memtester và MemTest86 (PassMark)",
+  "title": "Server game crash ngẫu nhiên — RAM hỏng phải không?",
+  "caption": "Crash giữa trận hay bị đổ cho code, nhưng RAM multi-rank mới là nghi phạm. Cách test ngoài OS, entry GRUB, và so với memtester.",
+  "hashtags": [
+    "#homelab",
+    "#memtest86plus",
+    "#ramddr5",
+    "#congnghe",
+    "#maytinh"
+  ],
+  "musicPrompt": "Instrumental tech-explainer bed for a Vietnamese server/homelab video: warm analog synth pulse, soft breakbeat, glassy arpeggio tension, clean low end, subtle builds and drops, no vocals",
+  "musicSections": [
+    {
+      "from": "s1",
+      "name": "Hook",
+      "styles": [
+        "sparse",
+        "muted synth pulse",
+        "curious",
+        "clean percussion"
+      ]
+    },
+    {
+      "from": "s5",
+      "name": "Build",
+      "styles": [
+        "rising tension",
+        "steady breakbeat",
+        "glassy arpeggio",
+        "layered bass"
+      ]
+    },
+    {
+      "from": "s9",
+      "name": "Drop",
+      "styles": [
+        "big drop",
+        "confident bass",
+        "driving rhythm",
+        "bright lead"
+      ]
+    },
+    {
+      "from": "s14",
+      "name": "Outro",
+      "styles": [
+        "warm resolve",
+        "soft outro",
+        "fading pulse"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/memtest86plus/memtest86plus",
+    "https://github.com/jnavila/memtester",
+    "https://github.com/alexei-led/pumba",
+    "https://github.com/zszszszsz/.config",
+    "https://memtest.org/",
+    "https://pyropus.ca/software/memtester/"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "commands": [],
+      "footage": "friends gaming late night",
+      "headline": "Crash ngẫu nhiên: nghi RAM",
+      "id": "s1",
+      "lines": [
+        "Server crash giữa trận",
+        "DDR5 multi-rank",
+        "v9.10 vá đúng lỗi đó"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "[excited] Server crash ngẫu nhiên, lỗi ở DDR5 multi-rank, và v9.10 vá đúng chỗ đó."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "BIOS test RAM quá sơ sài",
+      "id": "s2",
+      "lines": [
+        "BIOS: vài giây lúc POST",
+        "Memtest86+: chạy ngoài OS",
+        "Không nhờ UEFI"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "[casually] Thường thì BIOS test RAM vài giây lúc POST rồi cho boot. Memtest86+ test kỹ hơn hẳn, vì nó chạy ngoài OS, không nhờ UEFI."
+    },
+    {
+      "commands": [],
+      "footage": "server room rack lights",
+      "headline": "Ngoài OS nên thấy gần hết RAM",
+      "id": "s3",
+      "lines": [
+        "Gần như toàn bộ RAM",
+        "Kernel không giữ chỗ"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "Vì chạy ngoài OS nên nó với tới gần như toàn bộ RAM, không bị kernel giữ lại. [impressed] Tức là đúng vùng anh em nghi nhất."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "v9.10: nhanh gấp đôi",
+      "id": "s4",
+      "lines": [
+        "v9.10, phát hành 03/12/2026",
+        "Parallel NUMA testing ~2x",
+        "Fix DDR4/DDR5 multi-rank"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "[excited] Bản mới nhất v9.10, phát hành 3/12/2026: parallel NUMA testing nhanh gấp đôi, sửa lỗi DDR4/DDR5 multi-rank."
+    },
+    {
+      "commands": [
+        "make"
+      ],
+      "footage": "",
+      "headline": "Không apt: build từ source",
+      "id": "s5",
+      "lines": [
+        "Nguồn chính thức: source + ISO",
+        "build/x86_64 → mt86plus",
+        "Ảnh 64-bit"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "[casually] Nên khoan tìm apt: nguồn chính thức chỉ có source với ISO. Trong build/x86_64 gõ make là ra mt86plus, ảnh 64-bit."
+    },
+    {
+      "commands": [
+        "make iso"
+      ],
+      "footage": "",
+      "headline": "make iso ra memtest.iso",
+      "id": "s6",
+      "lines": [
+        "Boot legacy + UEFI",
+        "Ghi USB: dd thẳng device"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "Muốn ra ISO thì gõ make iso, được memtest.iso boot cả legacy lẫn UEFI. Ghi ra USB thì dd thẳng vào device, đừng copy file."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Entry GRUB cho mt86plus",
+      "id": "s7",
+      "lines": [
+        "Như kernel, không initrd",
+        "File mẫu trong grub/",
+        "GRUB 2.12+: 32-bit khớp 32-bit"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "[thoughtful] Entry GRUB: boot mt86plus như kernel Linux không initrd, repo có file mẫu trong grub/. GRUB 2.12+ load ảnh như EFI app, 32-bit khớp 32-bit."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Secure Boot: khoá riêng",
+      "id": "s8",
+      "lines": [
+        "Ký bằng khoá Memtest86+",
+        "Chưa được Microsoft ký",
+        "Thêm root CA vào db"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "Secure Boot thì từ v9.00 ảnh EFI đã ký bằng khoá Memtest86+, nhưng chưa được Microsoft ký. [casually] Nên thêm root CA vào db, hoặc tạm tắt."
+    },
+    {
+      "commands": [
+        "memtester <memory> [runs]"
+      ],
+      "footage": "developer desk at night",
+      "headline": "memtester chạy trong OS",
+      "id": "s9",
+      "lines": [
+        "Phải root để mlock page",
+        "Test memory subsystem"
+      ],
+      "repos": [
+        "jnavila/memtester"
+      ],
+      "text": "[curious] Thường thì anh em chạy memtester ngay trong OS đang chạy. Nó test memory subsystem, nhưng phải root để mlock page."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Không lock = kết quả nhiễu",
+      "id": "s10",
+      "lines": [
+        "Chỉ cảnh báo, vẫn chạy tiếp",
+        "Chậm và kém chính xác vì swap"
+      ],
+      "repos": [
+        "jnavila/memtester"
+      ],
+      "text": "Lock không được thì nó cảnh báo rồi chạy tiếp, mà không lock thì rất chậm và không chính xác, vì swap đi swap lại."
+    },
+    {
+      "commands": [
+        "memtester -p 0x0c0000 64k [runs]"
+      ],
+      "footage": "",
+      "headline": "-p ghi đè vùng nhớ",
+      "id": "s11",
+      "lines": [
+        "Trỏ sai là sập cả máy",
+        "Không test vùng kernel đang giữ"
+      ],
+      "repos": [
+        "jnavila/memtester"
+      ],
+      "text": "[thoughtful] Còn -p là test đúng địa chỉ vật lý: vùng đó bị ghi đè, trỏ sai là sập máy. Nó không test vùng kernel đang giữ."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "MemTest86 PassMark: đóng nguồn",
+      "id": "s12",
+      "lines": [
+        "Từ 2013: closed-source",
+        "Bán kiểu freemium",
+        "Không phải Memtest86+"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "[casually] MemTest86 của PassMark từ 2013 là đóng nguồn, bán freemium, không liên quan Memtest86+."
+    },
+    {
+      "commands": [],
+      "footage": "hands installing RAM stick",
+      "headline": "Vòng lặp vô tận, ESC để dừng",
+      "id": "s13",
+      "lines": [
+        "1 pass = test hết RAM",
+        "Dừng bằng ESC",
+        "Tìm thanh hỏng: tháo từng thanh"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "[warmly] Memtest86+ chạy vòng lặp vô tận: xong một pass là toàn bộ RAM đã test, dừng thì ESC. Có lỗi rồi, tìm đúng thanh cũng không đơn giản."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Lưu lại để lúc crash còn thử",
+      "id": "s14",
+      "lines": [
+        "Lưu video",
+        "Follow để xem tiếp"
+      ],
+      "repos": [
+        "memtest86plus/memtest86plus"
+      ],
+      "text": "[cheerfully] Lưu video lại để lúc server crash còn thử, follow để xem tiếp mấy vụ homelab. Crash giữa trận, nhiều khi chỉ vì một thanh RAM multi-rank."
+    }
+  ]
+}
