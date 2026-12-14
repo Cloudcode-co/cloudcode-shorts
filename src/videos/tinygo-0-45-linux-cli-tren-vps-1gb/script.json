@@ -1,0 +1,246 @@
+{
+  "slug": "tinygo-0-45-linux-cli-tren-vps-1gb",
+  "format": "explainer",
+  "topic": "TinyGo 0.45 trên VPS Linux: cài gói .deb, build CLI Go chỉ vài MB chạy trên VPS 1GB RAM — so sánh trực tiếp với Go chuẩn",
+  "title": "TinyGo 0.45 không có .deb, vậy cài lên VPS kiểu gì?",
+  "caption": "TinyGo 0.45 không có .deb: cài qua getting-started hoặc Docker, build bằng tinygo build. Đổi lại: GC chậm hơn, thiếu package stdlib.",
+  "hashtags": [
+    "#tinygo",
+    "#golang",
+    "#vpslinux",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Instrumental tech explainer bed: soft analog synth pulse, light minimal house beat, subtle arpeggio that rises through the middle sections, clean digital textures, gentle resolve at the end, mid tempo around 100 BPM, no vocals",
+  "musicSections": [
+    {
+      "from": "s1",
+      "name": "Hook",
+      "styles": [
+        "sparse",
+        "curious synth pulse",
+        "minimal percussion",
+        "clean digital"
+      ]
+    },
+    {
+      "from": "s3",
+      "name": "Build",
+      "styles": [
+        "rising tension",
+        "steady minimal beat",
+        "layered arpeggio",
+        "focused"
+      ]
+    },
+    {
+      "from": "s8",
+      "name": "Turn",
+      "styles": [
+        "darker",
+        "thoughtful",
+        "low synth drone",
+        "held back drums"
+      ]
+    },
+    {
+      "from": "s11",
+      "name": "Outro",
+      "styles": [
+        "warm resolve",
+        "soft chords",
+        "gentle groove",
+        "uplifting ending"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/tinygo-org/tinygo",
+    "https://github.com/golang/go",
+    "https://github.com/bytecodealliance/wasmtime",
+    "https://github.com/abulka/europi-go",
+    "https://tinygo.org/getting-started/",
+    "https://tinygo.org/docs/guides/linux/",
+    "https://tinygo.org/docs/reference/lang-support/"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Không có .deb cho TinyGo 0.45",
+      "id": "s1",
+      "lines": [
+        "TinyGo 0.45",
+        "Không có gói .deb",
+        "Vậy cài bằng gì?"
+      ],
+      "repos": [
+        "tinygo-org/tinygo"
+      ],
+      "text": "[curious] TinyGo 0.45 không có gói .deb nào, vậy trên VPS Linux, cài nó bằng cách nào?"
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Compiler thứ hai",
+      "id": "s2",
+      "lines": [
+        "Không thay Go",
+        "Nhắm chỗ nhỏ",
+        "Vi điều khiển, wasm, CLI"
+      ],
+      "repos": [
+        "tinygo-org/tinygo",
+        "golang/go"
+      ],
+      "text": "[casually] Nó không thay Go. TinyGo là compiler thứ hai, nhắm chỗ nhỏ: vi điều khiển, WebAssembly và CLI."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Vẫn thư viện Go, backend là LLVM",
+      "id": "s3",
+      "lines": [
+        "Thư viện của Go",
+        "Backend LLVM",
+        "Binary thật nhỏ"
+      ],
+      "repos": [
+        "tinygo-org/tinygo"
+      ],
+      "text": "[excited] Cách nó làm: vẫn dùng thư viện của Go, nhưng thay backend bằng LLVM. Mục tiêu đầu tiên là binary thật nhỏ."
+    },
+    {
+      "commands": [],
+      "footage": "developer coding at desk night",
+      "headline": "Thường thì go build, còn TinyGo thì…",
+      "id": "s4",
+      "lines": [
+        "Thường: go build",
+        "TinyGo: nhắm binary nhỏ",
+        "Đổi lại: trade-off"
+      ],
+      "repos": [
+        "tinygo-org/tinygo",
+        "golang/go"
+      ],
+      "text": "[thoughtful] Thường thì anh em go build rồi bê nguyên binary lên VPS. Còn TinyGo thì chỉ kéo theo phần thật sự dùng, nên footprint nhỏ hơn, đổi lại là vài thứ phải bỏ."
+    },
+    {
+      "commands": [],
+      "footage": "hands typing laptop keyboard close up",
+      "headline": "Hai đường cài: getting-started hoặc Docker",
+      "id": "s5",
+      "lines": [
+        "tinygo.org/getting-started",
+        "hoặc Docker container"
+      ],
+      "repos": [
+        "tinygo-org/tinygo"
+      ],
+      "text": "[casually] Cài thì không có apt. Tài liệu chỉ cho hai đường: trang getting-started của tinygo.org, hoặc chạy compiler bằng Docker container của họ."
+    },
+    {
+      "commands": [
+        "tinygo build -o serial examples/serial"
+      ],
+      "footage": "",
+      "headline": "Build chính CLI đó bằng tinygo build",
+      "id": "s6",
+      "lines": [
+        "Linux: 32 và 64-bit",
+        "x86 và ARM"
+      ],
+      "repos": [
+        "tinygo-org/tinygo"
+      ],
+      "text": "[cheerfully] Xong rồi thì build chính CLI anh em đã viết, bằng lệnh tinygo build. Linux là target hạng nhất: 32 lẫn 64-bit, trên cả x86 và ARM."
+    },
+    {
+      "commands": [
+        "sudo apt-get install gcc-arm-linux-gnueabihf",
+        "GOARCH=arm tinygo build -o serial examples/serial"
+      ],
+      "footage": "raspberry pi circuit board close up",
+      "headline": "Cross-compile ARM cần cross compiler C",
+      "id": "s7",
+      "lines": [
+        "GOOS/GOARCH như Go",
+        "Cần cross compiler C",
+        "Tài liệu: giới hạn tạm thời"
+      ],
+      "repos": [
+        "tinygo-org/tinygo"
+      ],
+      "text": "[curious] Muốn build cho ARM thì dùng GOOS, GOARCH y như Go. Nhưng phải có cross compiler C đúng loại, trên Debian là gói này. Tài liệu ghi đây là giới hạn tạm thời."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "GC chậm hơn, map có thể chậm",
+      "id": "s8",
+      "lines": [
+        "GC: chậm hơn nhiều",
+        "Map: có kiểu so sánh qua reflection"
+      ],
+      "repos": [
+        "tinygo-org/tinygo"
+      ],
+      "text": "[thoughtful] Cái giá nằm ở runtime. GC chạy được nhưng chậm hơn nhiều so với GC của Go chuẩn. Map cũng có thể chậm hơn, vì vài kiểu được so sánh qua reflection."
+    },
+    {
+      "commands": [],
+      "footage": "person staring at screen frustrated",
+      "headline": "Nhiều package stdlib không compile",
+      "id": "s9",
+      "lines": [
+        "Reflection: chỉ một phần",
+        "Không có checklist",
+        "Phải tự thử"
+      ],
+      "repos": [
+        "tinygo-org/tinygo"
+      ],
+      "text": "[casually] Nặng hơn: reflection chỉ hỗ trợ một phần, nên nhiều package stdlib không compile. Tài liệu nói thẳng là không có checklist, phải tự thử trên code của mình."
+    },
+    {
+      "commands": [
+        "tinygo build -buildmode=c-shared -o add.wasm -target=wasip1 add.go",
+        "curl https://wasmtime.dev/install.sh -sSf | bash"
+      ],
+      "footage": "",
+      "headline": "Nó cũng ra WebAssembly/WASI",
+      "id": "s10",
+      "lines": [
+        "WASI: -buildmode=c-shared",
+        "recover không chạy trên wasm"
+      ],
+      "repos": [
+        "tinygo-org/tinygo",
+        "bytecodealliance/wasmtime"
+      ],
+      "text": "[excited] Nó cũng build ra WebAssembly. Xuất module WASI bằng -buildmode=c-shared, rồi chạy bằng Wasmtime. Nhưng trên wasm, panic là thoát luôn, recover không cứu được."
+    },
+    {
+      "commands": [],
+      "footage": "",
+      "headline": "Go nhỏ hơn, cho chỗ nhỏ",
+      "id": "s11",
+      "lines": [
+        "Nhỏ hơn, không nhanh hơn",
+        "Không .deb: getting-started hoặc Docker",
+        "Lưu lại để thử"
+      ],
+      "repos": [
+        "tinygo-org/tinygo"
+      ],
+      "text": "[warmly] TinyGo nhỏ hơn Go, không nhanh hơn, và dành cho chỗ nhỏ. Không có .deb thì vẫn còn getting-started với Docker, lưu video lại để thử và follow để xem tiếp."
+    }
+  ]
+}

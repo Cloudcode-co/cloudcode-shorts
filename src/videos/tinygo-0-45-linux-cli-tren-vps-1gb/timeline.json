@@ -1,0 +1,90 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 7.169
+    },
+    "s2": {
+      "start": 7.169,
+      "length": 8.606
+    },
+    "s3": {
+      "start": 15.775,
+      "length": 8.136
+    },
+    "s4": {
+      "start": 23.911,
+      "length": 10.147
+    },
+    "s5": {
+      "start": 34.058,
+      "length": 9.259
+    },
+    "s6": {
+      "start": 43.317,
+      "length": 10.931
+    },
+    "s7": {
+      "start": 54.248,
+      "length": 12.133
+    },
+    "s8": {
+      "start": 66.381,
+      "length": 10.539
+    },
+    "s9": {
+      "start": 76.92,
+      "length": 9.729
+    },
+    "s10": {
+      "start": 86.649,
+      "length": 11.898
+    },
+    "s11": {
+      "start": 98.547,
+      "length": 11.726
+    }
+  },
+  "total": 110.273,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 15.77,
+      "scenes": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 15.78,
+      "length": 50.61,
+      "scenes": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "name": "Turn",
+      "start": 66.38,
+      "length": 32.17,
+      "scenes": [
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 98.55,
+      "length": 11.73,
+      "scenes": [
+        "s11"
+      ]
+    }
+  ]
+}

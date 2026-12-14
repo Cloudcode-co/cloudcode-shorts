@@ -1194,5 +1194,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 8
+  },
+  {
+    "slug": "tinygo-0-45-linux-cli-tren-vps-1gb",
+    "topic": "TinyGo 0.45 trên VPS Linux: cài gói .deb, build CLI Go chỉ vài MB chạy trên VPS 1GB RAM — so sánh trực tiếp với Go chuẩn",
+    "format": "news",
+    "date": "2026-12-14",
+    "direction": "news-desk",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 13
   }
 ]

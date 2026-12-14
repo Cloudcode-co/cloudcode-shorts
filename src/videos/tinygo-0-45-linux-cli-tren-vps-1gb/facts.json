@@ -1,0 +1,399 @@
+{
+  "topic": "TinyGo 0.45 trên VPS Linux: cài gói .deb, build CLI Go chỉ vài MB chạy trên VPS 1GB RAM — so sánh trực tiếp với Go chuẩn",
+  "models": [
+    "ag/gemini-3.8-flash",
+    "ag/gemini-3.8-flash-medium",
+    "ag/gpt-oss-120b-medium",
+    "ds/deepseek-v4.1-flash",
+    "ag/gemini-3.8-flash-high",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-12-14",
+  "repos": [
+    {
+      "repo": "tinygo-org/tinygo",
+      "asked": "tinygo-org/tinygo",
+      "name": "TinyGo",
+      "stars": 18231,
+      "description": "Go compiler for small places. Microcontrollers, WebAssembly (WASM/WASI), and command-line tools. Based on LLVM.",
+      "license": "NOASSERTION",
+      "language": "Go",
+      "pushedAt": "2026-12-14T00:27:24Z",
+      "url": "https://github.com/tinygo-org/tinygo",
+      "avatar": "repos/tinygo-org.png"
+    },
+    {
+      "repo": "golang/go",
+      "asked": "golang/go",
+      "name": "Go",
+      "stars": 139464,
+      "description": "The Go programming language",
+      "license": "BSD-3-Clause",
+      "language": "Go",
+      "pushedAt": "2026-12-12T00:26:27Z",
+      "url": "https://github.com/golang/go",
+      "avatar": "repos/golang.png"
+    },
+    {
+      "repo": "bytecodealliance/wasmtime",
+      "asked": "bytecodealliance/wasmtime",
+      "name": "Wasmtime",
+      "stars": 18978,
+      "description": "A lightweight WebAssembly runtime that is fast, secure, and standards-compliant",
+      "license": "Apache-2.0",
+      "language": "Rust",
+      "pushedAt": "2026-12-14T01:54:37Z",
+      "url": "https://github.com/bytecodealliance/wasmtime",
+      "avatar": "repos/bytecodealliance.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Vietnamese devs and self-hosters who already write Go and run small side projects, CLIs and bots on cheap 1GB-RAM Linux VPSes, and who care about binary size and deploy footprint.",
+    "angle": "TinyGo 0.45 is not a Go replacement but a second compiler aimed at 'small places': you build the CLI you already wrote with `tinygo build` for Linux x86/ARM to get minimal binaries, and the price is accepted trade-offs in GC speed, reflection, maps and stdlib coverage — so decide per-project by trying it.",
+    "facts": [
+      {
+        "fact": "Current release is TinyGo 0.45.0, published 2026-12-01.",
+        "quote": "Latest release: v0.45.0 (2026-12-01)",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "TinyGo is a Go compiler targeting 'small places': microcontrollers, WebAssembly (wasm/wasi) and command-line tools.",
+        "quote": "TinyGo is a Go compiler intended for use in small places such as microcontrollers, WebAssembly (wasm/wasi), and command-line tools.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "It reuses the libraries of the standard Go toolchain but swaps the backend for LLVM.",
+        "quote": "It reuses libraries used by the [Go language tools](https://golang.org/pkg/go/) alongside [LLVM](http://llvm.org) to provide an alternative way to compile programs written in the Go programming language.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "Its first stated project goal is very small binary size — 'don't pay for what you don't use'.",
+        "quote": "Have very small binary sizes. Don't pay for what you don't use.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "Linux is a first-class target next to macOS and Windows.",
+        "quote": "You can also compile programs for Linux, macOS, and Windows targets.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "On Linux it covers 32-bit and 64-bit, on both x86 and ARM.",
+        "quote": "TinyGo also lets you compile programs for Linux systems, both 32-bit and 64-bit, on both x86 and ARM architectures.",
+        "source": "https://tinygo.org/docs/guides/linux/"
+      },
+      {
+        "fact": "Cross-compiling uses the same GOOS/GOARCH environment variables as normal Go.",
+        "quote": "For cross compiling, you can use GOOS and GOARCH as usual.",
+        "source": "https://tinygo.org/docs/guides/linux/"
+      },
+      {
+        "fact": "The documented cross-build example compiles examples/serial for a Raspberry Pi with GOARCH=arm.",
+        "quote": "GOARCH=arm tinygo build -o serial examples/serial",
+        "source": "https://tinygo.org/docs/guides/linux/"
+      },
+      {
+        "fact": "Cross-compiling currently requires the matching cross C compiler to be installed.",
+        "quote": "This currently requires having the right cross compiler installed.",
+        "source": "https://tinygo.org/docs/guides/linux/"
+      },
+      {
+        "fact": "On Debian the ARM cross compiler is installed via the gcc-arm-linux-gnueabihf package.",
+        "quote": "sudo apt-get install gcc-arm-linux-gnueabihf",
+        "source": "https://tinygo.org/docs/guides/linux/"
+      },
+      {
+        "fact": "The cross-compiler requirement is described as a temporary limitation.",
+        "quote": "This limitation should be lifted in a future version.",
+        "source": "https://tinygo.org/docs/guides/linux/"
+      },
+      {
+        "fact": "Matching the speed of the standard Go compiler (gc) is explicitly a non-goal.",
+        "quote": "Be as fast as `gc`. However, LLVM will probably be better at optimizing certain things so TinyGo might actually turn out to be faster for number crunching.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "Compiling every Go program out there is also a non-goal.",
+        "quote": "Be able to compile every Go program out there.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "Handling huge numbers of goroutines is a non-goal, though good goroutine support is a stated goal.",
+        "quote": "Be efficient while using zillions of goroutines. However, good goroutine support is certainly a goal.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "Garbage collection works but is much slower than the standard Go collector.",
+        "quote": "It is also a lot slower than the usual Go garbage collector.",
+        "source": "https://tinygo.org/docs/reference/lang-support/"
+      },
+      {
+        "fact": "The compiler can report heap allocations with the -print-allocs=. flag so you can avoid allocations in hot loops.",
+        "quote": "You may want to compile with -print-allocs=. to find out where allocations happen and why they happen.",
+        "source": "https://tinygo.org/docs/reference/lang-support/"
+      },
+      {
+        "fact": "Many standard-library packages still do not compile under TinyGo.",
+        "quote": "Due to the above missing pieces and because parts of the standard library depend on the particular compiler/runtime in use, many packages do not yet compile.",
+        "source": "https://tinygo.org/docs/reference/lang-support/"
+      },
+      {
+        "fact": "Reflection was re-implemented and mostly works, but parts are not fully supported — this is what breaks many packages.",
+        "quote": "The reflect package has been re-implemented in TinyGo and most of it works, but some parts are not yet fully supported.",
+        "source": "https://tinygo.org/docs/reference/lang-support/"
+      },
+      {
+        "fact": "Maps work but can be slower than expected because some types are compared via reflection instead of a dedicated hash/compare function.",
+        "quote": "Maps generally work fine, but may be slower than you expect them to be.",
+        "source": "https://tinygo.org/docs/reference/lang-support/"
+      },
+      {
+        "fact": "Cgo support is incomplete: TinyGo embeds Clang to parse import \"C\", but some Cgo features behave differently.",
+        "quote": "While TinyGo embeds the Clang compiler to parse import \"C\" blocks, some features of Cgo are still unsupported or may work slightly differently.",
+        "source": "https://tinygo.org/docs/reference/lang-support/"
+      },
+      {
+        "fact": "recover() works on most architectures except WebAssembly, where a panic always exits the program.",
+        "quote": "The recover builtin is supported on most architectures, with the notable exception of WebAssembly.",
+        "source": "https://tinygo.org/docs/reference/lang-support/"
+      },
+      {
+        "fact": "The docs admit there is no reliable feature checklist — the practical answer is to test your own program.",
+        "quote": "you will just have to try for yourself to see whether a particular piece of software works with TinyGo.",
+        "source": "https://tinygo.org/docs/reference/lang-support/"
+      },
+      {
+        "fact": "Official install paths are the tinygo.org getting-started page or the project's Docker container.",
+        "quote": "See the [getting started instructions](https://tinygo.org/getting-started/) for information on how to install TinyGo, as well as how to run the TinyGo compiler using our Docker container.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "It can also emit WASI modules with -buildmode=c-shared and the wasip1 target.",
+        "quote": "tinygo build -buildmode=c-shared -o add.wasm -target=wasip1 add.go",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "Since Go 1.24-style env vars are accepted too, so GOOS=wasip1 GOARCH=wasm works the same way.",
+        "quote": "GOOS=wasip1 GOARCH=wasm tinygo build -buildmode=c-shared -o add.wasm add.go",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "Running WASI output with tinygo run grants access to the current directory and the temporary directory.",
+        "quote": "When running WASI programs with Wasmtime, `tinygo run` grants access to the current directory and the temporary directory.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "WASI tests run through tinygo test are explicitly not sandboxed.",
+        "quote": "Tests are not sandboxed. Only run tests you trust.",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "README claims BSD 3-clause (same as Go), while GitHub's metadata detector reports the license as NOASSERTION.",
+        "quote": "Language: Go; license: NOASSERTION; created 2018-06-07; last push 2026-12-14",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "The project is actively developed: repo created 2018-06-07 and last pushed 2026-12-14, the same day the sources were fetched.",
+        "quote": "created 2018-06-07; last push 2026-12-14",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "Motivation is a Rob Pike line from GopherCon 2014, quoted in the README.",
+        "quote": "We never expected Go to be an embedded language, and so it’s got serious problems...",
+        "source": "https://github.com/tinygo-org/tinygo"
+      },
+      {
+        "fact": "Compared to emgo, TinyGo deliberately keeps the Go memory model, which implies garbage collection.",
+        "quote": "a major difference is that we want to keep the Go memory model (which implies garbage collection of some sort)",
+        "source": "https://github.com/tinygo-org/tinygo"
+      }
+    ],
+    "install": [
+      "tinygo build -o serial examples/serial",
+      "GOARCH=arm tinygo build -o serial examples/serial",
+      "sudo apt-get install gcc-arm-linux-gnueabihf",
+      "tinygo build -buildmode=c-shared -o add.wasm -target=wasip1 add.go",
+      "GOOS=wasip1 GOARCH=wasm tinygo build -buildmode=c-shared -o add.wasm add.go",
+      "curl https://wasmtime.dev/install.sh -sSf | bash"
+    ],
+    "caveats": [
+      "No .deb package or apt command for TinyGo 0.45 appears anywhere in the sources — only the getting-started page and the Docker container are named.",
+      "Many standard-library packages do not compile, so an existing CLI may need its dependencies swapped.",
+      "Garbage collection works but is 'a lot slower than the usual Go garbage collector'.",
+      "Speed parity with gc is a non-goal; TinyGo may only win on number crunching thanks to LLVM.",
+      "Maps can be slower than expected because some types fall back to reflection for hashing/comparison.",
+      "Reflection is only partially supported, which is the usual cause of package build failures.",
+      "recover() is unsupported on WebAssembly, where a panic always exits without running deferred functions.",
+      "Cgo is only partially supported; #cgo statements are partially supported and some features differ.",
+      "Cross-compiling still needs a matching C cross compiler installed on the build host.",
+      "Compiling every Go program is out of scope, and the docs say you just have to try your code to know.",
+      "WASI tests launched via tinygo test are not sandboxed; only run tests you trust.",
+      "License metadata is inconsistent: README says BSD 3-clause, GitHub reports NOASSERTION."
+    ],
+    "gaps": [
+      "Does TinyGo 0.45 actually ship a .deb, and what is the exact download URL and dpkg/apt install command?",
+      "How large is the TinyGo + LLVM toolchain install itself on disk compared with the Go toolchain?",
+      "Concrete binary sizes: hello-world CLI or small HTTP CLI in Go vs TinyGo 0.45 on linux/amd64, in MB?",
+      "Measured RSS memory of a TinyGo CLI versus a standard Go binary on a 1GB RAM VPS?",
+      "Startup latency and throughput numbers, especially for a net/http or JSON-heavy CLI?",
+      "Does the current TinyGo support net/http, encoding/json, database/sql, or popular libs like cobra/viper? The package list page was last updated June 2023.",
+      "Are TinyGo Linux binaries statically linked / musl-compatible, and how do they handle CGO_ENABLED=0?",
+      "Is there a runtime performance cost measured against gc for typical VPS workloads (not just number crunching)?"
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-12-14:\n\n## tinygo-org/tinygo (https://github.com/tinygo-org/tinygo)\nDescription: Go compiler for small places. Microcontrollers, WebAssembly (WASM/WASI), and command-line tools. Based on LLVM.\nHomepage: https://tinygo.org\nLanguage: Go; license: NOASSERTION; created 2018-06-07; last push 2026-12-14\nLatest release: v0.45.0 (2026-12-01)\nREADME (start):\n# TinyGo - Go compiler for small places\n\n[](https://github.com/tinygo-org/tinygo/actions/workflows/linux.yml) [](https://github.com/tinygo-org/tinygo/actions/workflows/build-macos.yml) [](https://github.com/tinygo-org/tinygo/actions/workflows/windows.yml) [](https://github.com/tinygo-org/tinygo/actions/workflows/docker.yml) [](https://github.com/tinygo-org/tinygo/actions/workflows/nix.yml)\n\nTinyGo is a Go compiler intended for use in small places such as microcontrollers, WebAssembly (wasm/wasi), and command-line tools.\n\nIt reuses libraries used by the [Go language tools](https://golang.org/pkg/go/) alongside [LLVM](http://llvm.org) to provide an alternative way to compile programs written in the Go programming language.\n\n> [!IMPORTANT]\n> You can help TinyGo with a financial contribution using OpenCollective. Please see https://opencollective.com/tinygo for more information. Thank you!\n\n## Embedded\n\nHere is an example program that blinks the built-in LED when run directly on any supported board with onboard LED:\n\n```go\npackage main\n\nimport (\n    \"machine\"\n    \"time\"\n)\n\nfunc main() {\n    led := machine.LED\n    led.Configure(machine.PinConfig{Mode: machine.PinOutput})\n    for {\n        led.Low()\n        time.Sleep(time.Millisecond * 1000)\n\n        led.High()\n        time.Sleep(time.Millisecond * 1000)\n    }\n}\n```\n\nThe above program can be compiled and run without modification on an [Arduino Uno](https://tinygo.org/docs/reference/microcontrollers/boards/arduino-uno), an [Adafruit Circuit Playground Express](https://tinygo.org/docs/reference/microcontrollers/featured/circuitplay-express), a [Seeed Studio XIAO-ESP32S3](https://tinygo.org/docs/reference/microcontrollers/featured/xiao-esp32s3) or any of the many supported boards that have a built-in LED, just by setting the correct TinyGo compiler target. For example, this compiles and flashes an Arduino Uno:\n\n```shell\ntinygo flash -target arduino-uno examples/blinky1\n```\n\n## WebAssembly\n\nTinyGo is very useful for compiling programs both for use in browsers (WASM) as well as for use on servers and other edge devices (WASI).\n\nTinyGo programs can run in [Fastly Compute](https://www.fastly.com/documentation/guides/compute/go/), [Fermyon Spin](https://developer.fermyon.com/spin/go-components), [wazero](https://wazero.io/languages/tinygo/) and many other WebAssembly runtimes.\n\nHere is a small TinyGo program for use by a WASI host application:\n\n```go\npackage main\n\n//go:wasmexport add\nfunc add(x, y uint32) uint32 {\n\treturn x + y\n}\n```\n\nThis compiles the above TinyGo program for use on any WASI Preview 1 runtime:\n\n```shell\ntinygo build -buildmode=c-shared -o add.wasm -target=wasip1 add.go\n```\n\nYou can also use the same syntax as Go 1.24+:\n\n```shell\nGOOS=wasip1 GOARCH=wasm tinygo build -buildmode=c-shared -o add.wasm add.go\n```\n\nWhen running WASI programs with Wasmtime, `tinygo run` grants access to the\ncurrent directory and the temporary directory.\nThe current directory is also available at its absolute host path,\nwith the drive or share prefix omitted on Windows.\nThis keeps `PWD` and relative file access consistent.\n\nWASI tests run through `tinygo test` have read/write access to the host\nfilesystem, matching [Go's WASI test wrapper](https://go.dev/src/lib/wasm/go_wasip1_wasm_exec).\nOn Windows, this includes the drive or share containing the package and\nthe temporary directory.\nTests are not sandboxed. Only run tests you trust.\n\n## Installation\n\nSee the [getting started instructions](https://tinygo.org/getting-started/) for information on how to install TinyGo, as well as how to run the TinyGo compiler using our Docker container.\n\n## Supported targets\n\n### Embedded\n\nYou can compile TinyGo programs for over 150 different microcontroller boards.\nFirmware output extensions depend on the target. For example, RP2040 and\nRP2350 targets support `.elf`, `.hex`, and `.uf2` firmware outputs.\n\nFor more information, please see https://tinygo.org/docs/reference/microcontrollers/\n\n### WebAssembly\n\nTinyGo programs can be compiled for both WASM and WASI targets.\n\nFor more information, see https://tinygo.org/docs/guides/webassembly/\n\n### Operating Systems\n\nYou can also compile programs for Linux, macOS, and Windows targets.\n\nFor more information:\n\n- Linux https://tinygo.org/docs/guides/linux/\n\n- macOS https://tinygo.org/docs/guides/macos/\n\n- Windows https://tinygo.org/docs/guides/windows/\n\n## Currently supported features:\n\nFor a description of currently supported Go language features, please see [https://tinygo.org/lang-support/](https://tinygo.org/lang-support/).\n\n## Documentation\n\nDocumentation is located on our web site at [https://tinygo.org/](https://tinygo.org/).\n\nYou can find the web site code at [https://github.com/tinygo-org/tinygo-site](https://github.com/tinygo-org/tinygo-site).\n\n## Getting help\n\nIf you're looking for a more interactive way to discuss TinyGo usage or\ndevelopment, we have a [#TinyGo channel](https://gophers.slack.com/messages/CDJD3SUP6/)\non the [Gophers Slack](https://gophers.slack.com).\n\nIf you need an invitation for the Gophers Slack, you can generate one here which\nshould arrive fairly quickly (under 1 min): https://invite.slack.golangbridge.org\n\n## Contributing\n\nYour contributions are welcome!\n\nPlease take a look at our [Contributing](https://tinygo.org/docs/guides/contributing/) page on our web site for details.\n\n## Project Scope\n\nGoals:\n\n* Have very small binary sizes. Don't pay for what you don't use.\n* Support for most common microcontroller boards.\n* Be usable on the web using WebAssembly.\n* Good CGo support, with no more overhead than a regular function call.\n* Support most standard library packages and compile most Go code without modification.\n\nNon-goals:\n\n* Be efficient while using zillions of goroutines. However, good goroutine support is certainly a goal.\n* Be as fast as `gc`. However, LLVM will probably be better at optimizing certain things so TinyGo might actually turn out to be faster for number crunching.\n* Be able to compile every Go program out there.\n\n## Why this project exists\n\n> We never expected Go to be an embedded language, and so it’s got serious problems...\n\n-- Rob Pike, [GopherCon 2014 Opening Keynote](https://www.youtube.com/watch?v=VoS7DsT1rdM&feature=youtu.be&t=2799)\n\nTinyGo is a project to bring Go to microcontrollers and small systems with a single processor core. It is similar to [emgo](https://github.com/ziutek/emgo) but a major difference is that we want to keep the Go memory model (which implies garbage collection of some sort). Another difference is that TinyGo uses LLVM internally instead of emitting C, which hopefully leads to smaller and more efficient code and certainly leads to more flexibility.\n\nThe original reasoning was: if [Python](https://micropython.org/) can run on microcontrollers, then certainly [Go](https://golang.org/) should be able to run on even lower level micros.\n\n## License\n\nThis project is licensed under the BSD 3-clause license, just like the [Go project](https://golang.org/LICENSE) itself.\n\nSome code has been copied from the LLVM project and is therefore licensed under [a variant of the Apache 2.0 license](http://releases.llvm.org/11.0.0/LICENSE.TXT). This has been clearly indicated in the header of these files.\n\nSome code has been copied and/or ported from Paul Stoffregen's Teensy libraries and is therefore licensed under PJRC's license. This has been clearly indicated in the header of these files.\n\n## golang/go (https://github.com/golang/go)\nDescription: The Go programming language\nHomepage: https://go.dev\nLanguage: Go; license: BSD-3-Clause; created 2014-08-19; last push 2026-12-12\nNo releases\nREADME (start):\n# The Go Programming Language\n\nGo is an open source programming language that makes it easy to build simple,\nreliable, and efficient software.\n\n*Gopher image by [Renee French][rf], licensed under [Creative Commons 4.0 Attribution license][cc4-by].*\n\nOur canonical Git repository is located at https://go.googlesource.com/go.\nThere is a mirror of the repository at https://github.com/golang/go.\n\nUnless otherwise noted, the Go source files are distributed under the\nBSD-style license found in the LICENSE file.\n\n### Download and Install\n\n#### Binary Distributions\n\nOfficial binary distributions are available at https://go.dev/dl/.\n\nAfter downloading a binary release, visit https://go.dev/doc/install\nfor installation instructions.\n\n#### Install From Source\n\nIf a binary distribution is not available for your combination of\noperating system and architecture, visit\nhttps://go.dev/doc/install/source\nfor source installation instructions.\n\n### Contributing\n\nGo is the work of thousands of contributors. We appreciate your help!\n\nTo contribute, please read the contribution guidelines at https://go.dev/doc/contribute.\n\nNote that the Go project uses the issue tracker for bug reports and\nproposals only. See https://go.dev/wiki/Questions for a list of\nplaces to ask questions about the Go language.\n\n[rf]: https://reneefrench.blogspot.com/\n[cc4-by]: https://creativecommons.org/licenses/by/4.0/\n\n## bytecodealliance/wasmtime (https://github.com/bytecodealliance/wasmtime)\nDescription: A lightweight WebAssembly runtime that is fast, secure, and standards-compliant\nHomepage: https://wasmtime.dev/\nLanguage: Rust; license: Apache-2.0; created 2017-08-29; last push 2026-12-14\nLatest release: v48.0.11 (2026-12-04)\nREADME (start):\nwasmtime\n\n  \n    A standalone runtime for\n    WebAssembly\n  \n\n  A Bytecode Alliance project\n\n  \n    \n    \n    \n    \n  \n\n  \n    Guide\n     | \n    Contributing\n     | \n    Website\n     | \n    Chat\n  \n\n## Installation\n\nThe Wasmtime CLI can be installed on Linux and macOS (locally) with a small install\nscript:\n\n```console\ncurl https://wasmtime.dev/install.sh -sSf | bash\n```\nThis script installs into `$WASMTIME_HOME` (defaults to `$HOME/.wasmtime`), and executable is placed in `$WASMTIME_HOME/bin`.\n\nAfter running the install script above, follow the on-screen instructions.\n\nWindows or otherwise interested users can download installers and\nbinaries directly from the [GitHub\nReleases](https://github.com/bytecodealliance/wasmtime/releases) page.\n\nFor additional installation options, refer to the [online book CLI installation page](https://docs.wasmtime.dev/cli-install.html).\n\nDocumentation on Wasmtime's currently supported versions can be found [in the\nonline book\ndocumentation](https://docs.wasmtime.dev/stability-release.html#current-versions).\n\n## Example\n\nIf you've got the [Rust compiler\ninstalled](https://www.rust-lang.org/tools/install) then you can take some Rust\nsource code:\n\n```rust\nfn main() {\n    println!(\"Hello, world!\");\n}\n```\n\nand compile it into a WebAssembly component with:\n\n```console\nrustup target add wasm32-wasip2\nrustc hello.rs --target wasm32-wasip2\n```\n\nOnce compiled, you can run your component:\n\n```console\nwasmtime hello.wasm\n```\n\nYou should see the following output:\n\n```text\nHello, world!\n```\n\n(Note: make sure you installed Rust using the [`rustup`][rustup] method in the official\ninstructions above, and do not have a copy of the Rust toolchain installed on\nyour system in some other way as well (e.g. the system package manager). Otherwise, the `rustup target add...`\ncommand may not install the target for the correct copy of Rust.)\n\n[rustup]: https://rustup.rs\n\n## Features\n\n* **Fast**. Wasmtime is built on the optimizing [Cranelift] code generator to\n  quickly generate high-quality machine code either at runtime or\n  ahead-of-time. Wasmtime is optimized for efficient instantiation, low-overhead\n  calls between the embedder and wasm, and scalability of concurrent instances.\n\n* **[Secure]**. Wasmtime's development is strongly focused on correctness and\n  security. Building on top of Rust's runtime safety guarantees, each Wasmtime\n  feature goes through careful review and consideration via an [RFC\n  process]. Once features are designed and implemented, they undergo 24/7\n  fuzzing donated by [Google's OSS Fuzz]. As features stabilize they become part\n  of a [release][release policy], and when things go wrong we have a\n  well-defined [security policy] in place to quickly mitigate and patch any\n  issues. We follow best practices for defense-in-depth and integrate\n  protections and mitigations for issues like Spectre. Finally, we're working to\n  push the state-of-the-art by collaborating with academic researchers to\n  formally verify critical parts of Wasmtime and Cranelift.\n\n* **[Configurable]**. Wasmtime uses sensible defaults, but can also be\n  configured to provide more fine-grained control over things like CPU and\n  memory consumption. Whether you want to run Wasmtime in a tiny environment or\n  on massive servers with many concurrent instances, we've got you covered.\n\n* **[WASI]**. Wasmtime supports a rich set of APIs for interacting with the host\n  environment through the [WASI standard](https://wasi.dev).\n\n* **[Standards Compliant]**. Wasmtime passes the [official WebAssembly test\n  suite](https://github.com/WebAssembly/testsuite), implements the [official C\n  API of wasm](https://github.com/WebAssembly/wasm-c-api), and implements\n  [future proposals to WebAssembly](https://github.com/WebAssembly/proposals) as\n  well. Wasmtime developers are intimately engaged with the WebAssembly\n  standards process all along the way too.\n\n[Wasmtime]: https://github.com/bytecodealliance/wasmtime\n[Cranelift]: https://cranelift.dev/\n[Google's OSS Fuzz]: https://google.github.io/oss-fuzz/\n[security policy]: https://bytecodealliance.org/security\n[RFC process]: https://github.com/bytecodealliance/rfcs\n[release policy]: https://docs.wasmtime.dev/stability-release.html\n[Secure]: https://docs.wasmtime.dev/security.html\n[Configurable]: https://docs.rs/wasmtime/latest/wasmtime/struct.Config.html\n[WASI]: https://docs.rs/wasmtime-wasi/latest/wasmtime_wasi/\n[Standards Compliant]: https://docs.wasmtime.dev/stability-tiers.html\n\n## Language Support\n\nYou can use Wasmtime from a variety of different languages through embeddings of\nthe implementation.\n\nLanguages supported by the Bytecode Alliance:\n\n* **[Rust]** - the [`wasmtime` crate]\n* **[C]** - the [`wasm.h`, `wasi.h`, and `wasmtime.h` headers][c-headers], [CMake](crates/c-api/CMakeLists.txt)\n* **C++** - the [`wasmtime.hh` header][c-headers]\n* **[Python]** - the [`wasmtime` PyPI package]\n* **[.NET]** - the [`Wasmtime` NuGet package]\n* **[Go]** - the [`wasmtime-go` repository\n\n## abulka/europi-go (https://github.com/abulka/europi-go)\nDescription: An alternative implementation of EuroPi in Go, using TinyGo for embedded systems.\nHomepage: -\nLanguage: Go; license: MIT; created 2025-06-28; last push 2025-08-08\nNo releases\nREADME (start):\n# EuroPi-Go\n\nAn alternative firmware for [EuroPi](https://github.com/Allen-Synthesis/EuroPi) written in the Go language, using TinyGo for embedded systems.\n\n# Installation\nTo get started with EuroPi-Go, you need to install [TinyGo](https://tinygo.org/getting-started/).\n\nDownload this repository and navigate to the project directory and run `go mod tidy` to ensure all dependencies are installed.\n\n# Run\n\nTo flash the firmware and apps to the EuroPi, you can use the following command:\n\n```bash\ntinygo flash -target=pico --monitor ./cmd/pico\n```\n\nIf flashing fails, you may need to reset the EuroPi. \n- Unplug the Micro USB cable from the EuroPi device (the Pi Pico).\n- Run the above flash command again. Whilst it is compiling and waiting for the device to be connected, do the following:\n- Press and hold the reset button on the Pico device whilst re-connecting the Micro USB cable.\n- Release the reset button.\n\n### To build the firmware without flashing:\n\nJust to prove everything compiles, you can build the firmware without flashing it to the device:\n\n```bash\ntinygo build -target=pico ./cmd/pico\n```\n\n## Number of Display Lines\n\nThe EuroPi-Go firmware supports an easy way to write text to the display.\n\nThe default number of display lines is three, but you can change this to four by setting the `-lotslines` build tag before building or flashing the firmware:\n\n```bash\ntinygo flash -tags lotslines -target=pico --monitor ./cmd/pico\n```\nThis will set the number of display lines to four, which is useful for displaying more information on the screen, however on a 32 pixel high display, there will be no space between lines, so it may be hard to read. The default is three lines, which gives a bit of space between each line.\n\n## TinyFont Mode\n\nThis uses the TinyGo font library to write text to the screen, rather than the custom 8x8 font used in the original EuroPi firmware courtesy of MicroPython. The tinyfont mode doesn't look as good and is not recommended. However it can be tweaked to use a variety of fonts available from the [TinyGo font library](https://pkg.go.dev/tinygo.org/x/tinyfont@v0.6.0), which can be useful for displaying text in different styles.\n\n```bash\ntinygo flash -tags tinyfont -target=pico --monitor ./cmd/pico\n\n# or just build without flashing\ntinygo build -tags tinyfont -target=pico ./cmd/pico\n```\nThe `-tags tinyfont` build flag is required to build the firmware to use the Tinyfont font. This is not a runtime flag, but a build-time flag.\n\n## Mock Version\n\nTo run the mock version, which simulates the EuroPi hardware without needing the actual device, use the following command.\n\n```bash\ngo run ./cmd/mock -tea\n```\n\nThis will run the mock version of the EuroPi firmware, which simulates the hardware and allows you to interact with it as if it were a real device using a go routine which sets values on the mock hardware (see `cmd/mock/main.go`). The `-tea` flag enables a fancy bubbletea UI for the mock version.\n\nMock mode does not use build flags but rather command line flags to control the behavior of the mock UI. \n- The `-tinyfont` flag can be used to simulate the number of characters that fit on a line when using TinyFont mode on the hardware.\n- The `-lotslines` flag can be used to simulate the number of lines on the display when using the `-lotslines` build tag on the hardware. Three or four lines can be displayed, depending on this flag.\n- The `-tea` flag enables the fancy bubbletea UI, which provides a more interactive and visually appealing interface for the mock version. Otherwise the default mock behaviour is a chunk of text representing the display output emitted each time the display is updated. This is actually great for testing and debugging, as it allows you to see the output of the display without needing to run the actual hardware.\n\nExample usages of the mock version:\n```bash\ngo run ./cmd/mock\ngo run ./cmd/mock -lotslines\ngo run ./cmd/mock -tea\ngo run ./cmd/mock -tea -lotslines\ngo run ./cmd/mock -tea -tinyfont\ngo run ./cmd/mock -tea -tinyfont -lotslines\n```\n\nNote any logging will be logged to file `mock.log` in the project root directory.\n\nExample mock output:\n\n```\n┌─────────────────────────┐\n│Knob1: 0    DIN:         │\n│Knob2: 0    AIN:0.00v    │\n│B1:Down B2:Down          │\n└─────────────────────────┘\n```\n\n# Developing\n\nSet `.vscode/settings.json` to use the `tinygo` build tag for development:\n\n```bash\n{\n  \"go.buildTags\": \"tinygo\"\n}\n```\n\nWhen actively developing the firmware, so that the TinyGo build tags are set correctly. Tinygo compiler will ALWAYS use the `tinygo` build tag anyway, so its not really necessary - but it makes vscode behave better re intellisense and code navigation.\n\nYou will get squiggly lines in vscode for some lines in the other mode (tinygo or !tinygo), but they are not errors, just warnings that the code is not compatible with the standard Go compiler. You can ignore them.\n\nWhen you are in mock mode including the running of tests, you should disable the `tinygo` build tag in\n\nMore pages, read on 2026-12-14:\n\n## Linux programs | TinyGo\nURL: https://tinygo.org/docs/guides/linux/\nDescription: How to use TinyGo to create standard Linux executables.\n\nTinyGo\nGetting Started\nDocumentation\nMedia\nBlog\nDocumentation\nGuides\nLinux programs\nLinux programs\nHow to use TinyGo to create standard Linux executables.\n\nTinyGo also lets you compile programs for Linux systems, both 32-bit and 64-bit, on both x86 and ARM architectures.\n\nFor cross compiling, you can use GOOS and GOARCH as usual. For example, you can cross compile the examples/serial example from a Linux host to a Raspberry Pi with the following command:\n\nGOARCH=arm tinygo build -o serial examples/serial\n\nThis currently requires having the right cross compiler installed. On Debian you can do that with the following command:\n\nsudo apt-get install gcc-arm-linux-gnueabihf\n\nThis limitation should be lifted in a future version.\n\nLast modified April 20, 2026: guides: some reordering and small edits for clarity (23426fb)\n  \n \n© 2026 The TinyGo Authors\n\n## Getting Started | TinyGo\nURL: https://tinygo.org/getting-started/\nDescription: New to TinyGo? This is the place to get started.\n\nTinyGo\nGetting Started\nDocumentation\nMedia\nBlog\nGetting Started\nGetting Started\n\nNew to TinyGo? This is the place to get started.\n\nOverview\n\nShort introduction to TinyGo\n\nQuick install guide\n\nQuick install guide\n\nTour\n\nLast modified July 17, 2024: content: correct edit links for site github repo (a13fc16)\n  \n \n© 2026 The TinyGo Authors\n\n## Go language features | TinyGo\nURL: https://tinygo.org/docs/reference/lang-support/\nDescription: Which Go language features are supported by TinyGo and which are still a work in progress.\n\nTinyGo\nGetting Started\nDocumentation\nMedia\nBlog\nDocumentation\nReference\nGo language features\nGo language features\nWhich Go language features are supported by TinyGo and which are still a work in progress.\n\nThe TinyGo compiler implements all major Go language features, although some details are missing. Below you will find a description of some of the missing features, as of june 2023.\n\nIf you’re wondering “Does TinyGo support feature X”, we often cannot give a good answer! The rest of this page gives a good indication, but other than that you will just have to try for yourself to see whether a particular piece of software works with TinyGo. There are just way too many edge cases that are not entirely supported or work slightly differently, many of which we don’t even know about.\n\nCgo\n\nWhile TinyGo embeds the Clang compiler to parse import \"C\" blocks, some features of Cgo are still unsupported or may work slightly differently. For example, #cgo statements are only partially supported.\n\nReflection\n\nMany packages, especially in the standard library, rely on reflection to work. The reflect package has been re-implemented in TinyGo and most of it works, but some parts are not yet fully supported.\n\nMaps\n\nMaps generally work fine, but may be slower than you expect them to be. There are a few reasons for this, one of which is that some types (like structs) may internally be compared using reflection instead of using a dedicated hash/compare function.\n\nStandard library\n\nDue to the above missing pieces and because parts of the standard library depend on the particular compiler/runtime in use, many packages do not yet compile. See the list of compiling packages here (but note that “compiling” does not imply that works entirely).\n\nGarbage collection\n\nGarbage collection generally works fine, but may work not as well on very small chips (AVR) and on WebAssembly. It is also a lot slower than the usual Go garbage collector.\n\nCareful design may avoid memory allocations in main loops where they can reduce performance a lot. You may want to compile with -print-allocs=. to find out where allocations happen and why they happen. For more information, see heap allocation.\n\nrecover builtin\n\nThe recover builtin is supported on most architectures, with the notable exception of WebAssembly. For WebAssembly, we need the exception handling proposal which is implemented in browsers but is not implemented in many WASI runtimes.\n\nOn architectures where recover is not implemented, a panic will always exit the program without running any deferred functions.\n\nSome notes on recover support in TinyGo:\n\nWe don’t follow the Go language specification to the letter, in particular recover() also returns a value in functions that aren’t directly called by defer (meaning, it returns a value inside a function that is called by a deferred function). In practice, this happens very rarely. This inconsistency should eventually be fixed.\nRuntime panics can currently not be recovered from. This includes things like divide-by-zero and nil pointer dereferences, which are used in some standard library tests.\nPackages supported by TinyGo\n\nLast modified June 11, 2023: lang-support: update supported features (a197ac1)\n  \n \n© 2026 The TinyGo Authors\n\n## Linux · GitHub\nURL: https://github.com/tinygo-org/tinygo/actions/workflows/linux.yml\nDescription: Go compiler for small places. Microcontrollers, WebAssembly (WASM/WASI), and command-line tools. Based on LLVM. - Linux · tinygo-org/tinygo\n\nSkip to content\nNavigation Menu\nSign in\nLinux\nlinux.yml\nFilter workflow runs\nWorkflow runs for Linux\n2500+ workflow runs\nAuto-refresh: 30s\ncompiler: stop comparisons at the first mismatch\ncurrently running:\nLinux\n#12406:\nPull request\n#7145\nopened\nby\ndavecheney\ndavecheney:compare-first-mismatch\nIn progress\ninterp: fix addresses stored in non-pointer data\ncurrently running:\nLinux\n#12405:\nPull request\n#7103\nsynchronize\nby\ndavecheney\ndavecheney:interp-pointer-writeback\nIn progress\nexamples: add atsamd21 pins to i2s-tone\ncompleted successfully:\nLinux\n#12404:\nPull request\n#7144\nopened\nby\ndavecheney\ndavecheney:i2s-tone-samd21\n32m 31s\ntransform: do not remove maps whose key hash can panic\ncompleted successfully:\nLinux\n#12403:\nPull request\n#7143\nopened\nby\ndavecheney\ndavecheney:transform-map-key-panic\n27m 53s\nesp: update esp32-svd for the esp32s3 RTC_PAD array\ncompleted successfully:\nLinux\n#12402:\nPull request\n#7142\nopened\nby\ndavecheney\ndavecheney:esp32-svd-rtc-pad\n39m 17s\ninterp: check bounds in memcpy and memmove\ncompleted successfully:\nLinux\n#12401:\nCommit\n5252bc0\npushed\nby\ndavecheney\ndev\n32m 37s\nmachine/esp32p4: fix GPIO and UART interrupt routing\ncompleted successfully:\nLinux\n#12400:\nPull request\n#7141\nopened\nby\ndavecheney\ndavecheney:esp32p4-clic-offset\n35m 7s\nci: share the sizediff Go cache from dev with every PR\ncompleted successfully:\nLinux\n#12399:\nPull request\n#7140\nsynchronize\nby\ndavecheney\ndavecheney:ci-sizediff-gocache\n31m 28s\nci: share the sizediff Go cache from dev with every PR\ncancelled:\nLinux\n#12398:\nPull request\n#7140\nopened\nby\ndavecheney\ndavecheney:ci-sizediff-gocache\n8m 0s\nmachine/esp32s3: convert GetVoltage like ESP-IDF curve fitting\ncompleted successfully:\nLinux\n#12397:\nCommit\ncdb0ac2\npushed\nby\ndavecheney\ndev\n35m 2s\nruntime,stacksize: guard re-entrant panic printing for stack sizing\ncompleted successfully:\nLinux\n#12396:\nPull request\n#7099\nsynchronize\nby\njakebailey\njakebailey:py32-uart-stack\n31m 43s\ninterp: check bounds in memcpy and memmove\ncompleted successfully:\nLinux\n#12395:\nPull request\n#7109\nsynchronize\nby\ndavecheney\nChronoXEN:interp-memcpy-bounds\n35m 3s\ninterp: loop over basic blocks in run\ncompleted successfully:\nLinux\n#12394:\nPull request\n#7139\nopened\nby\ndavecheney\ninterp-run-blockloop\n39m 41s\ninterp: move PHI resolution out of run\ncompleted successfully:\nLinux\n#12393:\nPull request\n#7138\nopened\nby\ndavecheney\ninterp-run-phi\n34m 58s\ninterp: move alloca and GEP evaluation out of run\ncompleted successfully:\nLinux\n#12392:\nPull request\n#7137\nopened\nby\ndavecheney\ninterp-run-gep\n35m 51s\nmachine: share the ESP SPI Transfer and Tx\ncompleted successfully:\nLinux\n#12391:\nPull request\n#7134\nsynchronize\nby\ndavecheney\nesp-spi-fill-dedup\n31m 50s\ninterp: move compare evaluation out of run\ncompleted successfully:\nLinux\n#12390:\nPull request\n#7136\nopened\nby\ndavecheney\ninterp-run-compare\n39m 2s\ninterp: move cast evaluation out of run\ncompleted successfully:\nLinux\n#12389:\nPull request\n#7135\nsynchronize\nby\ndavecheney\ninterp-run-cast\n36m 6s\ninterp: move cast evaluation out of run\ncancelled:\nLinux\n#12388:\nPull request\n#7135\nopened\nby\ndavecheney\ninterp-run-cast\n5m 50s\nci: cache Go modules in the Alpine build-linux job\ncompleted successfully:\nLinux\n#12387:\nCommit\n7c2ddcd\npushed\nby\ndavecheney\ndev\n27m 33s\ninterp: move operand resolution out of run\ncompleted successfully:\nLinux\n#12386:\nPull request\n#7132\nopened\nby\ndavecheney\ninterp-run-operands\n38m 0s\nmachine/ra4m1: do not clear the receive FIFO after a short packet\ncompleted successfully:\nLinux\n#12385:\nPull request\n#7131\nopened\nby\ndgryski\ndgryski:ra4m1-usb-bclr\n31m 23s\ninterp: move integer arithmetic out of run\ncompleted successfully:\nLinux\n#12384:\nPull request\n#7129\nopened\nby\ndavecheney\ninterp-run-arith\n28m 1s\ninterp: check bounds in memcpy and memmove\nrequires action with the application:\nLinux\n#12383:\nPull request\n#7109\nsynchronize\nby\nChronoXEN\nChronoXEN:interp-memcpy-bounds\nAction required\nci: cache Go modules in the Alpine build-linux job\ncompleted successfully:\nLinux\n#12382:\nPull request\n#7128\nopened\nby\ndavecheney\ndavecheney:ci-alpine-gomodcache\n33m 36s\nPrevious1234567…101Next\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information",
+  "footage": [
+    {
+      "scene": "s4",
+      "query": "developer coding at desk night",
+      "file": "footage/developer-coding-at-desk-night-pixabay-136268.mp4",
+      "id": "pixabay-136268",
+      "page": "https://pixabay.com/videos/id-136268/",
+      "author": "blackmarketmusic",
+      "tags": "programmer, laptop, coding, typing, hand, software development, computer, source code, keyboard, computer mouse, office, workplace, desk, technology, screen, developer, programming, work, overhead view, modern interior",
+      "duration": 5,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2022/10/24/136268-764387688_medium.mp4"
+    },
+    {
+      "scene": "s5",
+      "query": "hands typing laptop keyboard close up",
+      "file": "footage/hands-typing-laptop-keyboard-close-up-pixabay-10822.mp4",
+      "id": "pixabay-10822",
+      "page": "https://pixabay.com/videos/id-10822/",
+      "author": "Coverr-Free-Footage",
+      "tags": "keyboard, typing, finger, hand, computer, laptop, close-up, technology, office, work, input, text, data, internet, communication, business, computer-keyboard, writing, digital, desktop, productivity",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2017/07/23/10822-226624975_large.mp4"
+    },
+    {
+      "scene": "s7",
+      "query": "raspberry pi circuit board close up",
+      "file": "footage/raspberry-pi-circuit-board-close-up-pixabay-5074.mp4",
+      "id": "pixabay-5074",
+      "page": "https://pixabay.com/videos/id-5074/",
+      "author": "tommyvideo",
+      "tags": "motherboard, computer-hardware, expansion-slot, circuit-board, computer, technology, electronics, blue, abstract, background, beautiful wallpaper, digital, futuristic, light-beam, glowing, close-up, macro, data, chipset, computer-component, motion-blur",
+      "duration": 8,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/09/13/5074-182666828_large.mp4"
+    },
+    {
+      "scene": "s9",
+      "query": "person staring at screen frustrated",
+      "file": "footage/person-staring-at-screen-frustrated-pixabay-61706.mp4",
+      "id": "pixabay-61706",
+      "page": "https://pixabay.com/videos/id-61706/",
+      "author": "Engin_Akyurt",
+      "tags": "woman, portrait, close-up, indoors, home, resting, crossed-arms, thoughtful, pensive, staring, off-screen, solitude, loneliness, contemplation, screen-light, colored-light, dim-light, changing-light, sweatshirt, face",
+      "duration": 27,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2021/01/11/61706-500316063_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "linux server terminal code",
+      "file": "footage/linux-server-terminal-code-pixabay-171.mp4",
+      "id": "pixabay-171",
+      "page": "https://pixabay.com/videos/id-171/",
+      "author": "Republica",
+      "tags": "computer, terminal, command-line, code, source-code, programming, software, developer, server, system-monitor, process, data, binary, digital, technology, shell, console, interface, green-text, black-background, computer-screen, text-editor, technical",
+      "duration": 16,
+      "width": 1728,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2015/08/09/171-135788231_large.mp4"
+    }
+  ],
+  "images": [
+    {
+      "scene": null,
+      "query": "code on computer screen dark",
+      "file": "images/code-on-computer-screen-dark-pixabay-1850268.jpg",
+      "sticker": false,
+      "id": "pixabay-1850268",
+      "page": "https://pixabay.com/photos/adult-annoyed-blur-burnout-1850268/",
+      "author": "Pexels",
+      "tags": "adult, annoyed, blur, burnout, concentration, facial expression, frustrated, girl, indoors, sitting, stress, stressed, woman, working, stress, stress, stress, stress, stress, stressed",
+      "width": 854,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "microprocessor chip macro",
+      "file": "images/microprocessor-chip-macro-pixabay-933192.jpg",
+      "sticker": false,
+      "id": "pixabay-933192",
+      "page": "https://pixabay.com/photos/cpu-processor-computer-hardware-933192/",
+      "author": "tookapic",
+      "tags": "cpu, processor, computer, hardware, technology, chip, circuit, digital, microchip, electronic, device, semiconductor, equipment, socket, electrical, microprocessor, transistor, connection, integrated, brown computer, brown laptop, microchip, microchip, semiconductor, semiconductor, semiconductor, semiconductor, semiconductor",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "server room data center",
+      "file": "images/server-room-data-center-pixabay-197303.jpg",
+      "sticker": false,
+      "id": "pixabay-197303",
+      "page": "https://pixabay.com/photos/network-connection-pc-web-address-197303/",
+      "author": "LoboStudioHamburg",
+      "tags": "network, connection, pc, web address, internet, computer, web, http, www, e commerce, router, switch, media, nsa, cia, monitoring, security, administration, technology, storage, cloud, connections, distributor, map, riser board, data, data processing, component, chip, cpu, science, network, router, router, router, router, router",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "abstract network technology blue",
+      "file": "images/abstract-network-technology-blue-pixabay-2749586.jpg",
+      "sticker": false,
+      "id": "pixabay-2749586",
+      "page": "https://pixabay.com/photos/technology-fiber-optic-light-cable-2749586/",
+      "author": "chaitawat",
+      "tags": "technology, fiber-optic, light, cable, network, connection, data, fiber, fiber optics, communication, internet, optic, digital, global, speed, computer, science, tech, networking, router, blue, equipment, optical, information, traffic, fibre, blue data, blue tech, blue global, network, fiber optics, fiber optics, tech, router, router, router, router, router",
+      "width": 957,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "developer working laptop night",
+      "file": "images/developer-working-laptop-night-pixabay-2583442.jpg",
+      "sticker": false,
+      "id": "pixabay-2583442",
+      "page": "https://pixabay.com/photos/girl-woman-office-work-coffee-2583442/",
+      "author": "StockSnap",
+      "tags": "girl, woman, office, work, coffee, laptop, computer, business, busy, windows, office, office, office, office, office, work, business",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "terminal command line code screen",
+      "file": "images/terminal-command-line-code-screen-pixabay-4259595.jpg",
+      "sticker": false,
+      "id": "pixabay-4259595",
+      "page": "https://pixabay.com/photos/linux-code-coding-program-computer-4259595/",
+      "author": "clarkdonald413",
+      "tags": "linux, code, coding, program, computer, space, programming, source, dos, matrix, hacking, green computer, green laptop, green code, green coding, green programming, linux, linux, linux, linux, linux",
+      "width": 1153,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "computer memory ram hardware",
+      "file": "images/computer-memory-ram-hardware-pixabay-1839080.jpg",
+      "sticker": false,
+      "id": "pixabay-1839080",
+      "page": "https://pixabay.com/photos/computer-hardware-technology-1839080/",
+      "author": "Pexels",
+      "tags": "computer, hardware, technology, blue computer, blue laptop, computer, computer, computer, computer, computer, technology",
+      "width": 720,
+      "height": 1280
+    }
+  ]
+}
