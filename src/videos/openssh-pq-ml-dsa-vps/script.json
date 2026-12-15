@@ -1,0 +1,289 @@
+{
+  "slug": "openssh-pq-ml-dsa-vps",
+  "format": "explainer",
+  "topic": "OpenSSH đổi key mặc định sang ECDSA P-384 và thêm composite ML-DSA hậu lượng tử: cách nâng cấp OpenSSH trên VPS Linux và chọn loại key cho đúng — so sánh trực tiếp ed25519, ECDSA P-384, ML-DSA và Dropbear cho VPS RAM thấp",
+  "title": "OpenSSH có đổi key mặc định sang ECDSA P-384?",
+  "caption": "ssh-keygen gõ trống vẫn ra Ed25519: chưa có chuyện mặc định sang ECDSA P-384. Cái mới là khoá lai ML-DSA, và cách thử trên VPS mà không tự khoá mình.",
+  "hashtags": [
+    "#openssh",
+    "#mldsa",
+    "#sshkey",
+    "#linuxvps",
+    "#baomat"
+  ],
+  "musicPrompt": "Minimal tech underscore for a fast explainer, soft analog synth pulse, tight hi-hats, warm sub bass, subtle arpeggio layers, curious then confident, clean mix, instrumental bed under spoken Vietnamese, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "single synth pulse",
+        "curious",
+        "clean"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "steady hi-hats",
+        "rising tension",
+        "layered arpeggio",
+        "warm bass"
+      ]
+    },
+    {
+      "name": "Switch",
+      "from": "s7",
+      "styles": [
+        "confident groove",
+        "punchy kick",
+        "bright arpeggio",
+        "forward motion"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s12",
+      "styles": [
+        "softer pads",
+        "resolving",
+        "warm",
+        "gentle fade"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/openssh/openssh-portable",
+    "https://github.com/zszszszsz/.config",
+    "https://github.com/wolfSSL/wolfssh",
+    "https://github.com/ronf/asyncssh",
+    "https://github.com/lollipopkit/flutter_server_box",
+    "https://github.com/nuved/openssh-pq",
+    "https://www.openssh.org/releasenotes.html",
+    "https://man.openbsd.org/ssh-keygen.1",
+    "https://man.openbsd.org/sshd.8",
+    "https://man.openbsd.org/ssh.1"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[casually] ssh-keygen gõ trống vẫn ra Ed25519, không có chuyện mặc định đổi sang ECDSA P-384.",
+      "headline": "Không có chuyện đổi mặc định",
+      "lines": [
+        "ssh-keygen gõ trống → Ed25519",
+        "ECDSA P-384: không phải mặc định mới"
+      ],
+      "commands": [],
+      "repos": [
+        "openssh/openssh-portable"
+      ],
+      "footage": "developer at desk night"
+    },
+    {
+      "id": "s2",
+      "text": "[excited] Cái mới thật sự là khoá lai hậu lượng tử: mldsa44-ed25519 và mldsa87-p384. Mặc định vẫn Ed25519, nhưng -t giờ nhận thêm hai loại này.",
+      "headline": "Cái mới: khoá lai ML-DSA",
+      "lines": [
+        "-t mldsa44-ed25519",
+        "-t mldsa87-p384"
+      ],
+      "commands": [],
+      "repos": [
+        "openssh/openssh-portable"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[curious] ssh-keygen -A sinh host key cho cả năm loại mặc định, còn sshd đọc bốn file host key, có cả ssh_host_mldsa44_ed25519_key, nên khoá cũ vẫn chạy.",
+      "headline": "sshd đọc thêm host key ML-DSA",
+      "lines": [
+        "-A sinh host key 5 loại",
+        "sshd mặc định đọc 4 host key"
+      ],
+      "commands": [],
+      "repos": [
+        "openssh/openssh-portable"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[thoughtful] Với ECDSA, -b chỉ nhận 256, 384 hoặc 521 bit, số khác là fail ngay. Ed25519 bỏ qua -b, nên đừng kỳ vọng tăng bit.",
+      "headline": "Chọn bit cho đúng",
+      "lines": [
+        "ECDSA: chỉ 256 / 384 / 521",
+        "Ed25519: -b bị bỏ qua"
+      ],
+      "commands": [],
+      "repos": [
+        "openssh/openssh-portable"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[casually] Thường thì anh em chờ distro nâng OpenSSH. Nhưng không bản nào trong bảng có khoá ML-DSA sẵn; Ubuntu 24.04 có sntrup761, Debian 13 có ML-KEM, cả hai vẫn thiếu.",
+      "headline": "Không distro nào có khoá ML-DSA",
+      "lines": [
+        "Ubuntu 24.04: sntrup761",
+        "Debian 13: ML-KEM",
+        "Cả hai: không có khoá ML-DSA"
+      ],
+      "commands": [],
+      "repos": [
+        "nuved/openssh-pq"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[excited] openssh-pq cài song song, không đụng cổng 22: sshd-pq dựng trên 4422 với đúng login cũ. Nhớ mở TCP 4422 trên firewall.",
+      "headline": "Cài song song, cổng 22 yên",
+      "lines": [
+        "sshd-pq trên cổng 4422",
+        "Cùng sshd_config, cùng authorized_keys",
+        "Mở TCP 4422 trên firewall"
+      ],
+      "commands": [
+        "curl -fsSL https://raw.githubusercontent.com/nuved/openssh-pq/main/deploy/install.sh | sudo sh",
+        "ssh -p 4422 you@server"
+      ],
+      "repos": [
+        "nuved/openssh-pq"
+      ],
+      "footage": "server room network cables"
+    },
+    {
+      "id": "s7",
+      "text": "[warmly] ssh-pq-switch on cho sshd-pq chiếm cổng 22, nhưng phải confirm từ một login mới. Không confirm thì sau năm phút mọi thứ tự quay về.",
+      "headline": "Bật cổng 22, tự rollback sau 5 phút",
+      "lines": [
+        "Không confirm → quay về sau 5 phút",
+        "Và sau reboot"
+      ],
+      "commands": [
+        "sudo ssh-pq-switch on",
+        "sudo ssh-pq-switch confirm"
+      ],
+      "repos": [
+        "nuved/openssh-pq"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[cheerfully] Tạo khoá bằng ssh-keygen-pq, vì mọi tool đều có hậu tố -pq. Muốn gõ tên thường thì bật client on.",
+      "headline": "Tạo khoá ML-DSA",
+      "lines": [
+        "ssh-pq, scp-pq, sftp-pq, ssh-keygen-pq",
+        "client on: tên thường chạy bản mới"
+      ],
+      "commands": [
+        "ssh-keygen-pq -t mldsa44-ed25519",
+        "sudo ssh-pq-switch client on"
+      ],
+      "repos": [
+        "nuved/openssh-pq"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[thoughtful] strict kex chỉ cho kex hậu lượng tử; strict full thì chỉ ML-DSA và CA ML-DSA, nên automation còn dùng ed25519 hay rsa sẽ bị chặn.",
+      "headline": "Chế độ strict",
+      "lines": [
+        "Mặc định strict off: ưu tiên PQ",
+        "strict full: chặn hết khoá cũ"
+      ],
+      "commands": [
+        "sudo ssh-pq-switch strict kex",
+        "sudo ssh-pq-switch strict full",
+        "sudo ssh-pq-switch strict off"
+      ],
+      "repos": [
+        "nuved/openssh-pq"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[curious] Dropbear trong config OpenWrt mẫu bật Curve25519 nhưng tắt ECC và zlib; nhẹ, nhưng không có ML-KEM hay ML-DSA.",
+      "headline": "Dropbear trên máy RAM thấp",
+      "lines": [
+        "Curve25519: bật",
+        "ECC: tắt, zlib: tắt",
+        "Không có ML-KEM / ML-DSA"
+      ],
+      "commands": [],
+      "repos": [
+        "zszszszsz/.config"
+      ],
+      "footage": "small router hardware close up"
+    },
+    {
+      "id": "s11",
+      "text": "[impressed] wolfSSH nhỏ và nhúng được, nhưng máy ít tài nguyên phải giảm DEFAULT_WINDOW_SZ. Không nguồn nào đo RAM, nên đừng tin bảng so sánh tự chế.",
+      "headline": "Đừng tin bảng so sánh RAM",
+      "lines": [
+        "wolfSSH: nhỏ, nhúng được",
+        "Ít tài nguyên → giảm DEFAULT_WINDOW_SZ",
+        "Không có số đo RAM trong nguồn"
+      ],
+      "commands": [],
+      "repos": [
+        "wolfSSL/wolfssh"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[warmly] 10.6p2 là bản bắt buộc cho Linux musl tắt PAM: vá lỗi bypass xác thực mật khẩu. Từ 10.6, nén SSH kém hiệu quả hơn vì tắt LZ77.",
+      "headline": "Vì sao phải lên 10.6p2",
+      "lines": [
+        "Vá bypass xác thực mật khẩu",
+        "Tắt LZ77 để chống side-channel"
+      ],
+      "commands": [],
+      "repos": [
+        "openssh/openssh-portable"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s13",
+      "text": "[cheerfully] Client thì ServerBox đã có PQ SSH với mlkem768x25519-sha256 và ssh-mldsa44-ed25519; AsyncSSH có ML-KEM và SNTRUP.",
+      "headline": "Client phía anh em",
+      "lines": [
+        "ServerBox: PQ SSH, quản lý khoá ECDSA P-384/P-521",
+        "AsyncSSH: ML-KEM và SNTRUP"
+      ],
+      "commands": [],
+      "repos": [
+        "lollipopkit/flutter_server_box",
+        "ronf/asyncssh"
+      ],
+      "footage": "phone terminal in hand"
+    },
+    {
+      "id": "s14",
+      "text": "[warmly] Lưu video lại để thử sau, và theo dõi để xem tiếp. Vì ssh-keygen gõ trống vẫn ra Ed25519, đừng tin tiêu đề.",
+      "headline": "Lưu lại, thử sau",
+      "lines": [
+        "Lưu video để thử sau",
+        "Theo dõi để xem tiếp"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}
