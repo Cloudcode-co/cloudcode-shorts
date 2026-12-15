@@ -1205,5 +1205,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 13
+  },
+  {
+    "slug": "vps-512mb-ram-oom-killer",
+    "topic": "Cài full bộ container lên VPS 512MB RAM rồi bị OOM killer giết sạch",
+    "format": "meme",
+    "date": "2026-12-15",
+    "direction": "meme-skit",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "fallback",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]

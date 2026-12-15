@@ -1,0 +1,126 @@
+{
+  "slug": "vps-512mb-ram-oom-killer",
+  "format": "meme",
+  "topic": "Cài full bộ container lên VPS 512MB RAM rồi bị OOM killer giết sạch",
+  "title": "VPS 512MB RAM và 6 con container: OOM killer ghé thăm",
+  "caption": "VPS 512MB RAM mà nhồi đủ bộ container thì chỉ có nước hối hận. Anh em đang chạy VPS bao nhiêu RAM?",
+  "hashtags": [
+    "#selfhost",
+    "#vps",
+    "#homelab",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "Catchy Vietnamese TikTok meme track, playful chiptune intro that turns into nervous pulsing tension then a dramatic bass drop with alarm-like synths, ends with a comedic sad violin outro, bouncy and exaggerated, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful chiptune",
+        "light drums",
+        "quirky bass"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "pulsing synth",
+        "building drums",
+        "nervous energy"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s4",
+      "styles": [
+        "dramatic drop",
+        "heavy bass",
+        "chaotic",
+        "alarm synth"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s6",
+      "styles": [
+        "sad violin",
+        "comedic",
+        "slow tempo",
+        "self-mocking"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "VPS 512MB RAM, mình cài Docker, Portainer, Nginx, Postgres, Redis, Grafana",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Chạy ngon lành 3 phút, RAM còn đúng 12MB trống",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Thêm bot Discord, thêm Grafana agent, thêm cả watchtower cho ngầu",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "3 giờ sáng OOM killer gõ cửa, giết sạch không chừa con nào",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Sáng dậy SSH vào, container restart loop, log toàn Killed process",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s6",
+      "text": "",
+      "headline": "Thêm 2GB swap, giờ nó chậm đều nhưng không chết nữa",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
