@@ -10,8 +10,8 @@
 // CLAUDE_BUDGET_USD (default 4), CLAUDE_BIN (default "claude"); for a `heavy`
 // art direction CLAUDE_HEAVY_MODEL (default claude-opus-5-5) and
 // CLAUDE_HEAVY_BUDGET_USD (default 10); for the
-// be-ag fallback and the review LLM_API_KEY, LLM_BASE_URL, BUILDER_BEAG_MODEL (default
-// ag/gemini-3.8-flash-high), BUILDER_HEAVY_BEAG_MODEL (the heavy backup's
+// be-ag fallback and the review LLM_API_KEY, LLM_BASE_URL, BUILDER_BEAG_MODEL (comma-separated, default
+// ag/gemini-4-neon,ag/gemini-4-hydrogen), BUILDER_HEAVY_BEAG_MODEL (the heavy backup's
 // model, default oc/glm-5.3-flash-free), BUILDER_CMC_MODELS (Command Code models
 // through be-ag, tried after Gemini; "off" turns them off), BUILDER_LAST_MODELS (free
 // models tried last), BUILDER_MAX_TURNS (default 150), and BUILDER=beag
@@ -118,12 +118,19 @@ const claudeModel = heavy ? process.env.CLAUDE_HEAVY_MODEL || "claude-opus-5-5" 
 const claudeBudget = heavy ? process.env.CLAUDE_HEAVY_BUDGET_USD || "10" : process.env.CLAUDE_BUDGET_USD || "4";
 if (heavy) console.log(`Heavy direction ${direction.id}: building with ${claudeModel}, budget $${claudeBudget}`);
 const gateway = (process.env.LLM_BASE_URL || "https://be-ag.harumi.io.vn/v1").replace(/\/v1\/?$/, "");
-const geminiModel = process.env.BUILDER_BEAG_MODEL || "ag/gemini-3.8-flash-high";
+// Gemini 4 Neon (the stronger coder) builds first, then Gemini 4 Hydrogen.
+// BUILDER_BEAG_MODEL takes a comma-separated list to override them.
+const geminiModels = (process.env.BUILDER_BEAG_MODEL || "ag/gemini-4-neon,ag/gemini-4-hydrogen")
+  .split(",")
+  .map((m) => m.trim())
+  .filter(Boolean);
 // The gateway locks its accounts per model, so the other tiers of the same
-// Gemini still answer when one is locked (the script writer uses the plain and
-// medium ones last, so they are usually fresh), and the oc model (not on those
-// accounts) after them.
-const geminiTiers = [geminiModel, ...["-low", "-medium", ""].map((tier) => geminiModel.replace(/-high$/, tier))];
+// Gemini still answer when one is locked: a model named with -high also gets
+// its -low, -medium and plain tiers. The oc model (not on those accounts)
+// comes after them.
+const geminiTiers = geminiModels.flatMap((m) =>
+  /-high$/.test(m) ? [m, ...["-low", "-medium", ""].map((tier) => m.replace(/-high$/, tier))] : [m],
+);
 const ocModel = process.env.BUILDER_HEAVY_BEAG_MODEL || "oc/deepseek-v4.1-flash-free";
 // Paid models behind be-ag, tried when every free Gemini tier failed:
 // DeepSeek's own API (ds/*, a small prepaid credit, so its cheapest model) and

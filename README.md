@@ -41,7 +41,7 @@ runs it on GitHub Actions, so nothing runs on the dev machine or Cloudcode's ser
 1. `pipeline/write-script.mjs`: research comes from primary sources, for free
    (`pipeline/research.mjs`): rising GitHub repos and Hacker News links to pick a
    topic, then each repo's README, latest release and metadata. Gemini, through an
-   OpenAI-compatible API (default `ag/gemini-3.8-flash-high` on
+   OpenAI-compatible API (default `ag/gemini-4-hydrogen` on
    `https://be-ag.harumi.io.vn/v1`), writes `script.json` from that, with install
    commands copied from the READMEs; real stars and avatars go into `facts.json`.
 2. `scripts/voiceover.mjs`, `scripts/music.mjs`: ElevenLabs voice (picked from `pipeline/voices.json`, Ninh Đôn by default) and music.
@@ -108,8 +108,8 @@ In Discord:
 The builder is Claude Code on Anthropic's API. When that changes nothing (no
 credit, an API error), the same Claude Code runs again on Gemini through the
 be-ag gateway (`LLM_API_KEY`); set the variable `BUILDER` to `beag` to skip
-Claude, and `BUILDER_BEAG_MODEL` to pick the gateway model (default
-`ag/gemini-3.8-flash-high`).
+Claude, and `BUILDER_BEAG_MODEL` to pick the gateway models, comma-separated (default
+`ag/gemini-4-neon,ag/gemini-4-hydrogen`).
 
 TikTok: sign in once at https://shorts.cloudcode.io.vn (the worker, `worker/src/site.js`,
 with the TikTok sandbox app's keys). After each render the pipeline sends the video
