@@ -1,0 +1,11 @@
+.serif {
+  font-family: var(--font-serif, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.italic {
+  font-style: italic;
+}

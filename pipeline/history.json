@@ -1216,5 +1216,16 @@
     "built": "fallback",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "fibmalloc-vs-jemalloc-mimalloc-tcmalloc",
+    "topic": "Trải nghiệm Fibmalloc trên VPS Linux: bộ cấp phát bộ nhớ Fibonacci Forest, chạy bằng LD_PRELOAD và so sánh trực tiếp với jemalloc, mimalloc, tcmalloc và glibc malloc",
+    "format": "whatif",
+    "date": "2026-12-16",
+    "direction": "what-if-sim",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "fallback",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]

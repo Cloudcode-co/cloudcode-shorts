@@ -1,0 +1,240 @@
+{
+  "slug": "fibmalloc-vs-jemalloc-mimalloc-tcmalloc",
+  "format": "explainer",
+  "topic": "Trải nghiệm Fibmalloc trên VPS Linux: bộ cấp phát bộ nhớ Fibonacci Forest, chạy bằng LD_PRELOAD và so sánh trực tiếp với jemalloc, mimalloc, tcmalloc và glibc malloc",
+  "title": "Repo 143 sao thay được malloc cả VPS?",
+  "caption": "Repo một ngày tuổi, 143 sao, thay malloc của cả VPS bằng một dòng LD_PRELOAD. Đem đo với jemalloc, mimalloc, tcmalloc và glibc.",
+  "hashtags": [
+    "#fibmalloc",
+    "#memoryallocator",
+    "#ldpreload",
+    "#devviet",
+    "#congngheviet"
+  ],
+  "musicPrompt": "Minimal dark techno bed for a technical benchmark demo: pulsing sub bass, tight ticking hi-hats, sparse arpeggios, subtle rising tension, clean ending, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious pulse",
+        "minimal techno",
+        "single synth note"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "arpeggiated synth",
+        "steady kick",
+        "restrained energy"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s6",
+      "styles": [
+        "driving beat",
+        "confident bassline",
+        "clean percussion",
+        "forward motion"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s11",
+      "styles": [
+        "warm resolve",
+        "fading synth pad",
+        "calm ending",
+        "soft pulse"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/rfgplk/fibmalloc",
+    "https://github.com/jemalloc/jemalloc",
+    "https://github.com/microsoft/mimalloc",
+    "https://github.com/google/tcmalloc",
+    "https://github.com/LukasHedegaard/pytorch-benchmark",
+    "https://github.com/san-rizz-777/C_memory_allocator"
+  ],
+  "voiceId": "ueSxRO0nLF1bj93J2hVt",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Repo 143 sao, mới một ngày tuổi, mà thay được malloc của cả VPS bằng LD_PRELOAD?",
+      "headline": "143 sao, một ngày tuổi",
+      "lines": [
+        "Thay malloc cả VPS",
+        "Bằng một dòng LD_PRELOAD"
+      ],
+      "commands": [],
+      "repos": [
+        "rfgplk/fibmalloc"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Nó là fibmalloc của rfgplk: header-only C++23, cho game engine, server và compute worker cần bộ nhớ đoán trước. [thoughtful] Thường thì phải sửa code từng app; còn nó gắn thẳng vào malloc của process.",
+      "headline": "Header-only C++23",
+      "lines": [
+        "fibmalloc — rfgplk",
+        "Game engine, server, compute worker",
+        "Không sửa code app"
+      ],
+      "commands": [],
+      "repos": [
+        "rfgplk/fibmalloc"
+      ],
+      "footage": "developer coding at night desk"
+    },
+    {
+      "id": "s3",
+      "text": "[curious] Nó chia theo kích thước: dưới 4 KiB là slot cố định trong size-class run; từ 4 KiB tới giới hạn thường là Fibonacci rank nhỏ nhất đủ; vượt giới hạn thì mapping riêng, demand-paged.",
+      "headline": "Chia theo kích thước",
+      "lines": [
+        "Dưới 4 KiB: size-class run",
+        "4 KiB tới giới hạn: Fibonacci rank nhỏ nhất đủ",
+        "Vượt giới hạn: mapping riêng"
+      ],
+      "commands": [],
+      "repos": [
+        "rfgplk/fibmalloc"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[impressed] abcmalloc cũ dùng TLSF với binary buddy. Fibmalloc đổi sang 25 size class, mỗi class giữ tới 48 slot rảnh mỗi worker. [casually] Khối Fibonacci tách đôi, hai anh em rảnh thì gộp về cha.",
+      "headline": "25 class, 48 slot",
+      "lines": [
+        "abcmalloc: TLSF + binary buddy",
+        "fibmalloc: run theo class + Fibonacci buddy"
+      ],
+      "commands": [],
+      "repos": [
+        "rfgplk/fibmalloc"
+      ],
+      "footage": "server room racks blinking lights"
+    },
+    {
+      "id": "s5",
+      "text": "[excited] Cài trên VPS Linux: clone bản release, vào thư mục, chạy script build, giữ lại prefix. Bốn lệnh là xong.",
+      "headline": "Bốn lệnh là xong",
+      "lines": [
+        "Cần C++23, binutils, Python 3.12+, Git",
+        "Ra libfibmalloc.so và .a"
+      ],
+      "commands": [
+        "git clone --depth=1 --branch release https://github.com/rfgplk/fibmalloc.git",
+        "cd fibmalloc",
+        "python3 scripts/standalone.py",
+        "prefix=\"$PWD/.build/standalone\""
+      ],
+      "repos": [
+        "rfgplk/fibmalloc"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[curious] Đổi allocator cho bất kỳ binary động nào: đúng một dòng LD_PRELOAD. mimalloc cũng chỉ một dòng y hệt, nên so sánh rất sòng phẳng.",
+      "headline": "Một dòng LD_PRELOAD",
+      "lines": [
+        "mimalloc: cùng một cú pháp"
+      ],
+      "commands": [
+        "LD_PRELOAD=\"$prefix/lib/libfibmalloc.so\" ./your_program",
+        "LD_PRELOAD=/usr/lib/libmimalloc.so  myprogram"
+      ],
+      "repos": [
+        "rfgplk/fibmalloc",
+        "microsoft/mimalloc"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[thoughtful] Nhưng coi chừng: nó không có malloc_usable_size như glibc, app nào gọi là gãy. Và fibmalloc với abcmalloc trùng tên symbol C, nên mỗi process chọn đúng một.",
+      "headline": "Hai cái bẫy",
+      "lines": [
+        "Không có malloc_usable_size",
+        "Mỗi process chọn một provider"
+      ],
+      "commands": [],
+      "repos": [
+        "rfgplk/fibmalloc"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[casually] jemalloc mạnh ở chống phân mảnh và scale đa luồng, làm libc của FreeBSD từ 2005. tcmalloc build bằng Bazel, chưa có bản release. mimalloc chia free list theo page 64 KiB, secure mode mất khoảng 10%.",
+      "headline": "Ba đối thủ",
+      "lines": [
+        "jemalloc: chống phân mảnh, đa luồng",
+        "tcmalloc: Bazel, không release",
+        "mimalloc: page 64 KiB, secure −10%"
+      ],
+      "commands": [],
+      "repos": [
+        "jemalloc/jemalloc",
+        "google/tcmalloc",
+        "microsoft/mimalloc"
+      ],
+      "footage": "esports gamers playing together"
+    },
+    {
+      "id": "s9",
+      "text": "[curious] README không có một con số benchmark nào. Nên anh em phải tự đo trên VPS mình. Nhớ là musage() đếm capacity đã map, không phải payload sống.",
+      "headline": "Không có số nào",
+      "lines": [
+        "Tự đo trên VPS của mình",
+        "musage() = mapped capacity"
+      ],
+      "commands": [],
+      "repos": [
+        "rfgplk/fibmalloc"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[thoughtful] Một window 64-bit rộng 2 MiB, tính cả guard page; 32-bit chỉ 64 KiB. Không đặt budget thì worker khởi động 64 KiB rồi lớn dần 256 KiB, 1 MiB, 2 MiB.",
+      "headline": "2 MiB một window",
+      "lines": [
+        "32-bit: 64 KiB",
+        "Không budget: 64 KiB → 256 KiB → 1 MiB → 2 MiB"
+      ],
+      "commands": [],
+      "repos": [
+        "rfgplk/fibmalloc"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[warmly] Repo một ngày tuổi, 143 sao, 4 issue mở. Chưa đặt lên server production được đâu. Cứ lưu video lại, mai thử một dòng LD_PRELOAD. [cheerfully] Rồi follow để xem bảng đo thật.",
+      "headline": "Lưu lại, mai thử",
+      "lines": [
+        "Chưa cho production",
+        "Lưu video + follow"
+      ],
+      "commands": [],
+      "repos": [
+        "rfgplk/fibmalloc"
+      ],
+      "footage": "developer closing laptop at night"
+    }
+  ]
+}
