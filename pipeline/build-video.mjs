@@ -142,7 +142,7 @@ const cmcModels = (process.env.BUILDER_CMC_MODELS || "ds/deepseek-v4.1-flash,cmc
   .filter((m) => m && m !== "off");
 // Free models on other providers behind be-ag, the last tries before the
 // fallback template: weaker, but a build that typechecks beats the template.
-const lastModels = (process.env.BUILDER_LAST_MODELS || "nvidia/minimaxai/minimax-m3.1-flash,ag/gpt-oss-120b-medium,nous/stepfun/step-3.7-flash:free,cf/@cf/zai-org/glm-4.7-flash")
+const lastModels = (process.env.BUILDER_LAST_MODELS || "nvidia/minimaxai/minimax-m3.1-flash,nous/stepfun/step-3.7-flash:free,cf/@cf/zai-org/glm-4.7-flash")
   .split(",")
   .map((m) => m.trim())
   .filter((m) => m && m !== "off");
