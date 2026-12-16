@@ -1,0 +1,303 @@
+{
+  "slug": "cosmopolitan-build-once-linux-windows-ma",
+  "format": "explainer",
+  "topic": "Cosmopolitan v5.0 trên VPS Linux: build một lần chạy trên Linux, Windows và macOS — so sánh với musl libc và Zig cc",
+  "title": "16KB chạy cả Linux, Windows và macOS?",
+  "caption": "Một binary 16KB build trên VPS Linux, chạy native trên Windows và macOS, kèm đúng các bẫy binfmt_misc và WSL cần biết.",
+  "hashtags": [
+    "#cosmopolitanlibc",
+    "#linuxvps",
+    "#buildonce",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Upbeat modern tech-explainer instrumental with tight electronic drums, warm bass pulse, clean synth plucks and a curious melodic arpeggio, confident and lively, energy lifting through the middle, instrumental bed for a spoken voiceover, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse electronic pulse",
+        "curious synth pluck",
+        "tight hi-hat",
+        "clean sub bass"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "steady four-on-floor kick",
+        "warm bass",
+        "muted arpeggio",
+        "clicky percussion"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s8",
+      "styles": [
+        "big drop",
+        "bright synth lead",
+        "punchy drums",
+        "confident energy"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s14",
+      "styles": [
+        "lifted chords",
+        "clean melodic outro",
+        "gentle resolve"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/jart/cosmopolitan",
+    "https://github.com/GrapheneOS/hardened_malloc",
+    "https://github.com/ziglang/zig",
+    "https://github.com/andrew-d/static-binaries",
+    "https://github.com/hasherezade/pe-bear",
+    "https://jart.dev/ape.html",
+    "https://jart.dev/cosmopolitan/index.html"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Một file 16 kilobyte, build trên VPS Linux, chạy native trên Windows và macOS.",
+      "headline": "16KB chạy ba hệ điều hành",
+      "lines": [
+        "Build trên VPS Linux",
+        "16 kilobyte",
+        "Chạy native: Linux, Windows, macOS"
+      ],
+      "commands": [],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì phải build ba bản riêng. [thoughtful] Còn Cosmopolitan cấu hình lại GCC và Clang có sẵn, xuất ra định dạng polyglot.",
+      "headline": "Không phải toolchain mới",
+      "lines": [
+        "Thường: ba bản build riêng",
+        "Cosmopolitan: cấu hình lại GCC và Clang",
+        "Đầu ra: định dạng polyglot"
+      ],
+      "commands": [],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": "developer coding at desk at night"
+    },
+    {
+      "id": "s3",
+      "text": "[curious] Cùng một file vừa là ELF, vừa là PE của Windows, vừa là MachO của macOS. [impressed] Cũng là ZIP, vì PKZIP đặt magic marker ở cuối file.",
+      "headline": "Vừa ELF, PE, MachO, vừa ZIP",
+      "lines": [
+        "ELF · PE · MachO",
+        "PKZIP đặt magic marker ở cuối file",
+        "unzip -vl để xem ruột"
+      ],
+      "commands": [
+        "unzip -vl executable.com"
+      ],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[impressed] life.com 12 kilobyte, hello.com 16 kilobyte, nhỏ hơn Go Hello World khoảng 100 lần.",
+      "headline": "12KB và 16KB",
+      "lines": [
+        "life.com — 12 kilobyte",
+        "hello.com — 16 kilobyte",
+        "Nhỏ hơn Go Hello World khoảng 100 lần"
+      ],
+      "commands": [],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[thoughtful] Chốt version trước: tiêu đề hay ghi v5.0, còn release mới nhất là 5.1.0, ngày 14 tháng 12 năm 2026.",
+      "headline": "Release mới nhất: 5.1.0",
+      "lines": [
+        "Tiêu đề hay ghi v5.0",
+        "Release mới nhất: 5.1.0",
+        "2026-12-14"
+      ],
+      "commands": [],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[cheerfully] Cách chính thức: tải cosmocc.zip từ cosmo.zip, giải nén là có toolchain.",
+      "headline": "Tải toolchain từ cosmo.zip",
+      "lines": [
+        "Cách chính thức",
+        "cosmocc.zip từ cosmo.zip"
+      ],
+      "commands": [
+        "mkdir cosmocc",
+        "cd cosmocc",
+        "wget https://cosmo.zip/pub/cosmocc/cosmocc.zip",
+        "unzip cosmocc.zip"
+      ],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[curious] Giải nén xong thì chạy bin/make --version. Lỗi exec format error thường là zsh dưới 5.9. Gọi qua sh -c ./prog, hoặc lên zsh 5.9+.",
+      "headline": "Sanity check sau khi giải nén",
+      "lines": [
+        "bin/make --version",
+        "exec format error → zsh dưới 5.9",
+        "sh -c ./prog"
+      ],
+      "commands": [
+        "bin/make --version"
+      ],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[excited] Rồi build thử: bin/cosmocc -o hello hello.c, chạy ./hello. File đó chạy trên AMD64 và ARM64.",
+      "headline": "Build một lần, chạy AMD64 và ARM64",
+      "lines": [
+        "bin/cosmocc -o hello hello.c",
+        "./hello",
+        "AMD64 · ARM64"
+      ],
+      "commands": [
+        "bin/cosmocc -o hello hello.c",
+        "./hello"
+      ],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[casually] Trên Linux, file MZ có thể bị WINE nhận, hoặc báo run-detectors: unable to find an interpreter. [impressed] Đăng ký binfmt_misc là hết, lại nhanh hơn 400 micro giây.",
+      "headline": "Lỗi MZ trên Linux? Đăng ký binfmt_misc",
+      "lines": [
+        "run-detectors: unable to find an interpreter",
+        "Hoặc bị WINE nhận",
+        "Nhanh hơn 400µs sau khi đăng ký"
+      ],
+      "commands": [
+        "sudo wget -O /usr/bin/ape https://cosmo.zip/pub/cosmos/bin/ape-$(uname -m).elf",
+        "sudo chmod +x /usr/bin/ape",
+        "sudo sh -c \"echo ':APE:M::MZqFpD::/usr/bin/ape:' >/proc/sys/fs/binfmt_misc/register\"",
+        "sudo sh -c \"echo ':APE-jart:M::jartsr::/usr/bin/ape:' >/proc/sys/fs/binfmt_misc/register\""
+      ],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": "server room racks blinking lights"
+    },
+    {
+      "id": "s10",
+      "text": "[thoughtful] Riêng WSL thì đừng chạy APE khi chưa tắt WSLInterop, vì nó cố chạy file MZ như binary WIN32.",
+      "headline": "WSL: tắt WSLInterop trước",
+      "lines": [
+        "WSL chạy MZ như binary WIN32",
+        "Tắt WSLInterop là an toàn"
+      ],
+      "commands": [
+        "sudo sh -c \"echo -1 >/proc/sys/fs/binfmt_misc/WSLInterop\""
+      ],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[curious] Thường thì binary nhỏ gọn nghĩa là musl hoặc static binary cho Linux. [impressed] m=tiny xuống 12 kilobyte, m=tinylinux cắt phần OS khác, nên giống musl libc hơn.",
+      "headline": "m=tiny và m=tinylinux",
+      "lines": [
+        "m=tiny: nhỏ tới 12 kilobyte",
+        "m=tinylinux: cắt phần OS khác",
+        "Gần musl libc hơn"
+      ],
+      "commands": [
+        ".cosmocc/current/bin/gmake m=tiny",
+        ".cosmocc/current/bin/gmake m=tinylinux"
+      ],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[thoughtful] Về Zig cc, nguồn hiện có không có lệnh hay benchmark nào; repo ziglang/zig trên GitHub chỉ còn thông báo chuyển sang Codeberg.",
+      "headline": "Zig cc: chưa có dữ liệu",
+      "lines": [
+        "Nguồn không có lệnh hay benchmark Zig cc",
+        "ziglang/zig trên GitHub: chuyển sang Codeberg"
+      ],
+      "commands": [],
+      "repos": [
+        "ziglang/zig"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s13",
+      "text": "[casually] Cái giá: không có GUI desktop, chỉ stdio và socket. [thoughtful] Windows tối thiểu là 10, và macro system interface phải symbolic, nên switch(errno) có thể phải sửa.",
+      "headline": "Cái giá phải trả",
+      "lines": [
+        "Không GUI desktop, chỉ stdio và socket",
+        "Windows tối thiểu 10",
+        "Macro system interface phải symbolic"
+      ],
+      "commands": [],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s14",
+      "text": "[warmly] Lưu video lại để thử sau, rồi follow để xem thêm. [cheerfully] Một file 16 kilobyte, build một lần, chạy cả Linux, Windows và macOS.",
+      "headline": "Lưu lại để thử sau",
+      "lines": [
+        "16 kilobyte",
+        "Build một lần",
+        "Chạy Linux, Windows, macOS"
+      ],
+      "commands": [],
+      "repos": [
+        "jart/cosmopolitan"
+      ],
+      "footage": "developer smiling at laptop desk"
+    }
+  ]
+}
