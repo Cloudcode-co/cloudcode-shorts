@@ -1,0 +1,105 @@
+{
+  "slug": "minecraft-server-bo-hoang",
+  "format": "meme",
+  "topic": "Mở server Minecraft cho bạn rồi bị bỏ bom",
+  "title": "Mở server Minecraft cho đám bạn và cái kết",
+  "caption": "Cả đêm cài mod trên VPS cho tụi nó xong hai hôm sau vắng tanh.\nServer anh em trụ được mấy ngày?",
+  "hashtags": [
+    "#minecraftserver",
+    "#vps",
+    "#selfhost",
+    "#devvietnam",
+    "#xuhuong"
+  ],
+  "musicPrompt": "Bouncy upbeat chiptune meme track with playful retro synth bass, suddenly shifting into a lonely slow sad violin drop for comedic heartbreak, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "upbeat",
+        "chiptune",
+        "bouncy",
+        "playful"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "energetic",
+        "fast synth",
+        "cheerful",
+        "rising hype"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s4",
+      "styles": [
+        "sudden stop",
+        "sad violin",
+        "lonely",
+        "melancholic"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Đám bạn Discord rủ mở server Minecraft sinh tồn cày cho vui",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Thức tới 3h sáng thuê VPS cài mod mượt cho tụi nó",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Hai hôm đầu cả bọn xây nhà cày cuốc rôm rả lắm",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat dancing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Ngày thứ tư thấy nguyên đám rủ nhau qua bắn Valorant hết",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Còn đúng mình đứng giữa server vắng tanh nghe tiếng cừu kêu",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
