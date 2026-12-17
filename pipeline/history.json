@@ -1227,5 +1227,16 @@
     "built": "fallback",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "crush-v1-linux-ssh",
+    "topic": "Trải nghiệm Crush v1.0 trên VPS Linux: AI coding agent dòng lệnh cực mượt từ Charm, hỗ trợ đa model và LSP qua SSH, so sánh trực tiếp với OpenCode và Claude Code",
+    "format": "quiz",
+    "date": "2026-12-17",
+    "direction": "quiz-show",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 3
   }
 ]

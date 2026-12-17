@@ -1,0 +1,211 @@
+{
+  "slug": "crush-v1-linux-ssh",
+  "format": "explainer",
+  "topic": "Trải nghiệm Crush v1.0 trên VPS Linux: AI coding agent dòng lệnh cực mượt từ Charm, hỗ trợ đa model và LSP qua SSH, so sánh trực tiếp với OpenCode và Claude Code",
+  "title": "Mở nhiều cửa sổ SSH cùng dự án mà chỉ chạy một lần LSP?",
+  "caption": "Trải nghiệm Crush v1.0 trên Linux qua SSH: chung LSP, đổi model giữa phiên và lưu ý khi so với OpenCode, Claude Code.",
+  "hashtags": [
+    "#crushcli",
+    "#linuxvps",
+    "#claudecode",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Minimalist electronic tech background beat with crisp synth plucks, steady coding rhythm, subtle bassline, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious synth",
+        "light pulse"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "steady tech beat",
+        "clean electronic",
+        "focused rhythm"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s7",
+      "styles": [
+        "bright synth",
+        "upbeat groove",
+        "energetic"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "warm electronic",
+        "smooth fade",
+        "resolved"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/charmbracelet/crush",
+    "https://github.com/affaan-m/ECC",
+    "https://github.com/morluto/rea",
+    "https://crush.charm.land/installation/",
+    "https://crush.charm.land/server/",
+    "https://crush.charm.land/integrations/mcps/"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Mở nhiều cửa sổ SSH cùng dự án mà chỉ chạy một lần LSP?",
+      "headline": "Một LSP cho nhiều cửa sổ SSH",
+      "lines": [
+        "Crush v1.0 (2026-12-10)",
+        "Viết bằng Go, giấy phép FSL-1.1-MIT"
+      ],
+      "commands": [],
+      "repos": [
+        "charmbracelet/crush"
+      ],
+      "footage": "developer at desk night"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì mỗi cửa sổ dòng lệnh tự mở riêng một agent và bộ nhớ. [impressed] Còn Crush v1.0 viết bằng Go lại tách phần lõi ra chạy nền.",
+      "headline": "Crush v1.0 tách phần nền chạy riêng",
+      "lines": [
+        "Chế độ thường: mỗi cửa sổ tự chạy riêng",
+        "Client/server: tách lõi chạy nền"
+      ],
+      "commands": [],
+      "repos": [
+        "charmbracelet/crush"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[cheerfully] Để cài trên Linux, anh em gõ đúng một lệnh npm này, hoặc dùng apt và yum.",
+      "headline": "Cài Crush bằng một lệnh npm",
+      "lines": [
+        "Hỗ trợ Linux: npm, apt, yum, Go",
+        "Chạy được qua SSH"
+      ],
+      "commands": [
+        "npm install -g @charmland/crush"
+      ],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[thoughtful] Mặc định tính năng tách nền đang tắt, nên anh em đặt biến bằng 1 hoặc true rồi chạy, chứ yes hay on không nhận.",
+      "headline": "Bật biến môi trường bằng 1 hoặc true",
+      "lines": [
+        "CRUSH_CLIENT_SERVER=1 hoặc true",
+        "yes và on không hoạt động"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[casually] Tiến trình nền chạy qua Unix socket, tức là mọi TUI kết nối HTTP vào chung một chỗ, vì vậy nhiều khung SSH thấy chung lịch sử chat.",
+      "headline": "Server Unix socket nối nhiều cửa sổ",
+      "lines": [
+        "Server nền: Unix socket",
+        "TUI kết nối qua HTTP, chung session"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "server room blinking lights"
+    },
+    {
+      "id": "s6",
+      "text": "[impressed] Nhờ đó các LSP như gopls, nil và MCP chỉ khởi động một lần. [thoughtful] Nhưng cài đặt cửa sổ đầu giữ cố định, nên cửa sổ sau bỏ qua cờ riêng.",
+      "headline": "Dùng chung LSP nhưng giữ cờ đầu",
+      "lines": [
+        "LSP: gopls, nil | MCP: dùng chung",
+        "Cửa sổ sau bỏ qua -y, --debug, --data-dir"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[excited] Đang làm dở mà muốn đổi model thì bấm Ctrl L ngay giữa phiên, toàn bộ ngữ cảnh cũ vẫn giữ nguyên.",
+      "headline": "Đổi model giữa phiên bằng ctrl+l",
+      "lines": [
+        "Bấm ctrl+l để chọn model mới",
+        "Giữ nguyên ngữ cảnh cuộc trò chuyện"
+      ],
+      "commands": [],
+      "repos": [
+        "charmbracelet/catwalk"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[casually] Ngoài Anthropic, OpenAI, Gemini hay model cục bộ, Charm có Hyper không lưu dữ liệu. [impressed] Còn MCP qua stdio, HTTP và SSE đẩy được lỗi CI vào phiên.",
+      "headline": "Hyper không lưu dữ liệu, MCP báo lỗi CI",
+      "lines": [
+        "Hyper: ZDR, chuẩn GDPR | Catwalk",
+        "MCP: stdio, http, sse và Channels"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[thoughtful] Còn so với OpenCode và Claude Code thì tài liệu chưa có bảng đo tốc độ hay chi phí, nên anh em cần tự chạy thử thực tế.",
+      "headline": "Chưa có số đo so với OpenCode, Claude Code",
+      "lines": [
+        "Docs nối tới Claude Channels",
+        "ECC hỗ trợ OpenCode và Claude Code"
+      ],
+      "commands": [],
+      "repos": [
+        "affaan-m/ECC"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[warmly] Lưu ý khi dùng SSH: đóng hết cửa sổ thì server tắt sau một phút, còn rớt mạng chỉ giữ chỗ mười giây.",
+      "headline": "Server tắt sau 1 phút, rớt mạng giữ 10 giây",
+      "lines": [
+        "Đóng hết cửa sổ: tắt sau 1 phút",
+        "Rớt terminal đột ngột: giữ chỗ 10 giây"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[cheerfully] Anh em lưu video để thử sau và theo dõi kênh xem thêm công cụ hay, xem một LSP có gánh được nhiều cửa sổ SSH không nhé.",
+      "headline": "Lưu video để thử Crush qua SSH",
+      "lines": [
+        "Lưu video để cài thử sau",
+        "Theo dõi kênh xem thêm công cụ hay"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "programmer typing on laptop"
+    }
+  ]
+}
