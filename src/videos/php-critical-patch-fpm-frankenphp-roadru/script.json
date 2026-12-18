@@ -1,0 +1,237 @@
+{
+  "slug": "php-critical-patch-fpm-frankenphp-roadru",
+  "format": "explainer",
+  "topic": "PHP (php-src) dính lỗ hổng CVE-2026-128988 Command Injection qua legacy charset: cách kiểm tra và vá ngay trên VPS Linux, so sánh PHP-FPM với FrankenPHP và RoadRunner",
+  "title": "Cả 5 nhánh PHP vừa có vá CRITICAL, anh em cập nhật chưa?",
+  "caption": "PHP vừa ra bản vá bảo mật CRITICAL ngày 17/12 cho cả 5 nhánh. Xem cách build vá và chọn giữa PHP-FPM, FrankenPHP hay RoadRunner.",
+  "hashtags": [
+    "#php",
+    "#frankenphp",
+    "#roadrunner",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "driving electronic tech synthwave beat, steady bassline, crisp percussion, urgent security briefing mood, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "urgent synth pulse",
+        "sparse kick",
+        "rising tension"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "steady tech beat",
+        "deep bassline",
+        "focused electronic"
+      ]
+    },
+    {
+      "name": "Compare",
+      "from": "s5",
+      "styles": [
+        "driving synthwave",
+        "crisp hi-hats",
+        "energetic groove"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "warm synth chords",
+        "clean beat",
+        "confident resolve"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/php/php-src",
+    "https://github.com/php/frankenphp",
+    "https://github.com/roadrunner-server/roadrunner",
+    "https://www.php.net/",
+    "https://frankenphp.dev/docs/migrate/",
+    "https://frankenphp.dev/docs/production/#standalone-binary-updates",
+    "https://docs.roadrunner.dev/docs"
+  ],
+  "voiceId": "ueSxRO0nLF1bj93J2hVt",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[excited] Cả 5 nhánh PHP vừa có vá CRITICAL, anh em cập nhật server chưa?",
+      "headline": "5 nhánh PHP vừa có vá CRITICAL",
+      "lines": [
+        "Phát hành ngày 17/12/2026",
+        "8.2.37 • 8.3.38 • 8.4.29 • 8.5.14 • 8.6.1"
+      ],
+      "commands": [],
+      "repos": [
+        "php/php-src"
+      ],
+      "footage": "developer at desk night"
+    },
+    {
+      "id": "s2",
+      "text": "[thoughtful] Đợt 17 tháng 12 này dính ở cấu hình không mặc định, nên ai còn chạy PHP 8.1 trở xuống là hết được php.net vá rồi.",
+      "headline": "PHP 8.1 trở xuống đã ngừng hỗ trợ",
+      "lines": [
+        "Lỗi CRITICAL nằm ở cấu hình đặc biệt",
+        "PHP 8.1 trở xuống: hết bản vá từ php.net"
+      ],
+      "commands": [],
+      "repos": [
+        "php/php-src"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[casually] Nếu tự build php-src trên Ubuntu, anh em cài gói phụ thuộc rồi chạy năm lệnh này để lên thẳng bản vá mới.",
+      "headline": "Biên dịch php-src trên Ubuntu",
+      "lines": [
+        "Cài thư viện nền và build lại từ nguồn",
+        "Cập nhật lên 8.2.37 – 8.6.1"
+      ],
+      "commands": [
+        "sudo apt install -y pkg-config build-essential autoconf bison re2c libxml2-dev libsqlite3-dev",
+        "./buildconf",
+        "./configure",
+        "make -j4",
+        "make install"
+      ],
+      "repos": [
+        "php/php-src"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[curious] Còn nếu nhân tiện muốn đổi stack, anh em giữ Nginx với PHP-FPM hay sang FrankenPHP và RoadRunner? Thường thì Nginx đứng trước chuyển FastCGI qua PHP-FPM.",
+      "headline": "PHP-FPM vs FrankenPHP vs RoadRunner",
+      "lines": [
+        "Thường thì: Nginx + FastCGI + PHP-FPM",
+        "Hai dịch vụ riêng cần cấu hình song song"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "data center server rack"
+    },
+    {
+      "id": "s5",
+      "text": "[impressed] Còn FrankenPHP gộp cả web server lẫn PHP vào một binary duy nhất trên nền Caddy và Go, tức là bỏ luôn Nginx và PHP-FPM.",
+      "headline": "FrankenPHP: một binary thay Nginx + FPM",
+      "lines": [
+        "Viết bằng Go trên nền Caddy",
+        "Liên kết tĩnh, kèm sẵn PHP 8.5"
+      ],
+      "commands": [],
+      "repos": [
+        "php/frankenphp"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[cheerfully] Điểm hay cho bảo mật là binary mới của FrankenPHP được build lại mỗi ngày lúc 0 giờ UTC, nên anh em có sẵn bản vá PHP mà không phải chờ.",
+      "headline": "Build lại mỗi ngày lúc 0h UTC",
+      "lines": [
+        "Tự động cập nhật bản vá PHP mới",
+        "Kiểm tra chữ ký CI qua gh attestation"
+      ],
+      "commands": [
+        "curl https://frankenphp.dev/install.sh | sh",
+        "frankenphp version",
+        "gh attestation verify frankenphp-linux-x86_64 --repo php/frankenphp"
+      ],
+      "repos": [
+        "php/frankenphp"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[thoughtful] Nhưng anh em nhớ kỹ: FrankenPHP mở mặc định hai luồng mỗi CPU và tính max_execution_time theo thời gian thực, tức là chờ database cũng tính giờ.",
+      "headline": "Lưu ý timeout và trạng thái toàn cục",
+      "lines": [
+        "Mặc định 2 threads / CPU (num_threads)",
+        "max_execution_time tính cả lúc chờ DB",
+        "Worker mode giữ app trong RAM"
+      ],
+      "commands": [],
+      "repos": [
+        "php/frankenphp"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[curious] Còn RoadRunner thì sao? Thay vì chạy chung luồng, nó dùng Go quản lý từng worker PHP thành tiến trình riêng, giao tiếp qua Goridge RPC.",
+      "headline": "RoadRunner: mỗi worker một process riêng",
+      "lines": [
+        "Go làm process manager",
+        "Giao tiếp qua Goridge RPC (Go net/rpc)",
+        "Giữ worker trong RAM, bỏ bước boot"
+      ],
+      "commands": [],
+      "repos": [
+        "roadrunner-server/roadrunner"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[impressed] Vì tách riêng tiến trình, một worker sập cũng không làm chết worker khác. Anh em cài extension php-sockets rồi kéo binary về là chạy.",
+      "headline": "Một worker lỗi, hệ thống vẫn chạy",
+      "lines": [
+        "Bắt buộc có PHP extension: php-sockets",
+        "Hỗ trợ HTTP/2/3, gRPC, Queue, KV"
+      ],
+      "commands": [
+        "curl --proto '=https' --tlsv1.2 -sSf  https://raw.githubusercontent.com/roadrunner-server/roadrunner/master/download-latest.sh | sh"
+      ],
+      "repos": [
+        "roadrunner-server/roadrunner"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[warmly] Muốn giữ cấu hình quen thuộc thì anh em cứ vá PHP-FPM. Còn thích một binary kèm Caddy thì chọn FrankenPHP, hoặc cần cô lập từng worker thì dùng RoadRunner.",
+      "headline": "Chọn stack nào cho VPS?",
+      "lines": [
+        "PHP-FPM: quen thuộc, tách biệt rõ",
+        "FrankenPHP: một binary, Caddy, build vá mỗi ngày",
+        "RoadRunner: tách process từng worker, nhiều plugin"
+      ],
+      "commands": [],
+      "repos": [
+        "php/php-src",
+        "php/frankenphp",
+        "roadrunner-server/roadrunner"
+      ],
+      "footage": "programmer typing on laptop"
+    },
+    {
+      "id": "s11",
+      "text": "[cheerfully] Lưu video lại để tối nay rà server kẻo muộn bản vá, và follow kênh để cập nhật tiếp nếu 5 nhánh PHP lại có biến.",
+      "headline": "Lưu lại để kiểm tra server tối nay",
+      "lines": [
+        "Lưu video để thử trên VPS sau",
+        "Follow để cập nhật các bản vá PHP mới"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer checking phone smiling"
+    }
+  ]
+}

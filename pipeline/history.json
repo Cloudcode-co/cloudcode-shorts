@@ -1260,5 +1260,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 5
+  },
+  {
+    "slug": "php-critical-patch-fpm-frankenphp-roadru",
+    "topic": "PHP (php-src) dính lỗ hổng CVE-2026-128988 Command Injection qua legacy charset: cách kiểm tra và vá ngay trên VPS Linux, so sánh PHP-FPM với FrankenPHP và RoadRunner",
+    "format": "story",
+    "date": "2026-12-18",
+    "direction": "documentary",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 6
   }
 ]
