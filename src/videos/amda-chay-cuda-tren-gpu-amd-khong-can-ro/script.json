@@ -1,0 +1,231 @@
+{
+  "slug": "amda-chay-cuda-tren-gpu-amd-khong-can-ro",
+  "format": "explainer",
+  "topic": "Trải nghiệm AMDA trên server Linux: Chạy thẳng binary CUDA trên GPU AMD bằng Rust thuần chỉ 10MB không cần ROCm, so sánh trực tiếp với ROCm và ZLUDA",
+  "title": "Bỏ ROCm 25 GB mà vẫn chạy thẳng binary CUDA trên GPU AMD?",
+  "caption": "Chạy thẳng binary CUDA trên GPU AMD bằng AMDA chỉ 7,21 MiB viết bằng Rust thuần, so kè trực tiếp với ROCm 10.2 và ZLUDA.",
+  "hashtags": [
+    "#AMDA",
+    "#ROCm",
+    "#ZLUDA",
+    "#LinuxServer",
+    "#LapTrinhAI"
+  ],
+  "musicPrompt": "Modern crisp electronic tech beat with subtle analog synth arpeggios, clean bassline, steady mid-tempo groove for a developer presentation, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious synth pulse",
+        "light percussion"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "steady tech groove",
+        "rising tension",
+        "clean bassline"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s5",
+      "styles": [
+        "punchy electronic beat",
+        "energetic synth",
+        "crisp hi-hats"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s9",
+      "styles": [
+        "warm synth chords",
+        "steady beat",
+        "clean fade"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/cleett/amda",
+    "https://github.com/Speedstu/CUDA-for-AMD-Windows",
+    "https://github.com/dspl1236/Cheshire",
+    "https://github.com/cleett/amda/issues/1",
+    "https://github.com/cleett/amda/issues/7"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Bỏ ROCm 25 GB mà vẫn chạy thẳng binary CUDA trên GPU AMD?",
+      "headline": "Chạy CUDA không cần ROCm 25 GB?",
+      "lines": [
+        "Binary CUDA trên GPU AMD",
+        "Không cài /opt/rocm"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "data center server lights"
+    },
+    {
+      "id": "s2",
+      "text": "[excited] Đây là AMDA, GPU runtime viết bằng Rust thuần. [casually] Bản .deb chỉ nặng 7,21 MiB, nhỏ hơn hẳn bộ ROCm 10 đến 25 GB.",
+      "headline": "Chỉ 7,21 MiB bằng Rust thuần",
+      "lines": [
+        "Rust std-only, 0 crate ngoài",
+        ".deb 7,21 MiB | tarball 13,86 MiB",
+        "ROCm thường: 10–25 GB"
+      ],
+      "commands": [],
+      "repos": [
+        "cleett/amda"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Thường thì app phải qua userspace ROCm. Còn AMDA nói chuyện thẳng với nhân Linux qua /dev/kfd, [impressed] tức là dùng hàng đợi AQL 64-byte cùng 42 module HSACO nhúng sẵn.",
+      "headline": "Giao tiếp thẳng nhân Linux qua /dev/kfd",
+      "lines": [
+        "Thường: app → userspace ROCm",
+        "AMDA: app → /dev/kfd + HSA AQL 64-byte",
+        "Nhúng sẵn 42 module HSACO"
+      ],
+      "commands": [],
+      "repos": [
+        "cleett/amda"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[casually] Nhờ lớp shim thay thế libcuda, nên binary CUDA sm_61 đến sm_90 hay PyTorch 2.16 và vLLM 0.35 chạy thẳng không cần build lại.",
+      "headline": "Chạy thẳng PyTorch và vLLM không build lại",
+      "lines": [
+        "Shim libcuda.so.1 / libcudart.so",
+        "Binary sm_61 → sm_90",
+        "PyTorch 2.16, Triton 3.9, vLLM 0.35"
+      ],
+      "commands": [],
+      "repos": [
+        "cleett/amda"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[excited] Đọ trực tiếp trên 8 card MI300X với Stock ROCm 10.2 nhé anh em. [impressed] Bài AllReduce chỉ tốn 18,97 micro giây, nhanh hơn ROCm 9,5 lần.",
+      "headline": "AllReduce trên 8× MI300X nhanh gấp 9,5 lần",
+      "lines": [
+        "8× AllReduce 4 KiB (f16) / 8× MI300X",
+        "AMDA: 18,97 µs",
+        "Stock ROCm 10.2: 180,1 µs"
+      ],
+      "commands": [],
+      "repos": [
+        "cleett/amda"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[cheerfully] Chạy llama.cpp trên 1 card MI300X cũng nhanh hơn ROCm 1,28 lần với Qwen2.5-0.5B. [thoughtful] Nhưng qua Qwen4-35B-A3B, AMDA lại chậm hơn, chỉ đạt 0,81 lần.",
+      "headline": "Hơn ở model nhỏ, thua ở Qwen4-35B-A3B",
+      "lines": [
+        "Qwen2.5-0.5B Q4_0: 1.007,3 tok/s (1,28×)",
+        "Qwen4-35B-A3B Q8_0: 0,81× prefill / 0,85× decode"
+      ],
+      "commands": [],
+      "repos": [
+        "cleett/amda"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[curious] Còn ZLUDA thì sao? [casually] Khác với AMDA trên Linux, stack ZLUDA trên Windows vẫn cần AMD HIP SDK đi kèm, nên chưa hỗ trợ NCCL đa GPU.",
+      "headline": "ZLUDA vẫn dựa vào HIP SDK và thiếu NCCL",
+      "lines": [
+        "AMDA (Linux): bỏ ROCm, có NCCL đa GPU",
+        "ZLUDA (Windows): cần AMD HIP SDK",
+        "Chưa hỗ trợ NCCL và TensorRT"
+      ],
+      "commands": [],
+      "repos": [
+        "cleett/amda",
+        "Speedstu/CUDA-for-AMD-Windows"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] Nhưng anh em khoan dùng cho card phổ thông nhé. [casually] Mới có MI300X và MI325X được xác minh kỹ, còn RX 9070 XT vẫn bị ra token rác.",
+      "headline": "Card phổ thông như RX 9070 XT vẫn lỗi",
+      "lines": [
+        "Đã xác minh kỹ: MI300X, MI325X",
+        "RX 9070 XT (gfx1201): llama.cpp ra rác",
+        "Bản CUDA 13.5 còn thiếu symbol"
+      ],
+      "commands": [],
+      "repos": [
+        "cleett/amda"
+      ],
+      "footage": "programmer debugging late night"
+    },
+    {
+      "id": "s9",
+      "text": "[warmly] Muốn tự test trên server Linux, anh em chạy một dòng cài đặt rồi gõ amda doctor kiểm tra GPU.",
+      "headline": "Bước 1: Cài nhanh và kiểm tra GPU",
+      "lines": [
+        "Cài bản x86_64 và kiểm tra topology"
+      ],
+      "commands": [
+        "curl -fsSL https://raw.githubusercontent.com/cleett/amda/main/scripts/install.sh | bash",
+        "amda doctor"
+      ],
+      "repos": [
+        "cleett/amda"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[cheerfully] Sau đó chạy binary CUDA qua amda-run, nên hệ thống vẫn sạch và nhớ xóa ~/.cache/amda khi nâng cấp bản mới.",
+      "headline": "Bước 2: Bọc lệnh qua amda-run",
+      "lines": [
+        "Không đụng thư viện hệ thống",
+        "Nhớ dọn ~/.cache/amda khi nâng cấp"
+      ],
+      "commands": [
+        "amda-run ./llama-bench -m Qwen3.8-27B-Q4_0.gguf -p 1024 -n 64 -ngl 99"
+      ],
+      "repos": [
+        "cleett/amda"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[warmly] Anh em lưu video lại để thử bỏ ROCm 25 GB cuối tuần này, và follow mình để xem thêm kèo Linux nhé.",
+      "headline": "Lưu lại để thử bỏ ROCm 25 GB",
+      "lines": [
+        "Lưu video để test cuối tuần",
+        "Follow xem thêm kèo Linux"
+      ],
+      "commands": [],
+      "repos": [
+        "cleett/amda"
+      ],
+      "footage": "linux developer typing laptop"
+    }
+  ]
+}

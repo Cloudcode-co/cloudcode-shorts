@@ -1249,5 +1249,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 0
+  },
+  {
+    "slug": "amda-chay-cuda-tren-gpu-amd-khong-can-ro",
+    "topic": "Trải nghiệm AMDA trên server Linux: Chạy thẳng binary CUDA trên GPU AMD bằng Rust thuần chỉ 10MB không cần ROCm, so sánh trực tiếp với ROCm và ZLUDA",
+    "format": "top5",
+    "date": "2026-12-18",
+    "direction": "countdown",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 5
   }
 ]
