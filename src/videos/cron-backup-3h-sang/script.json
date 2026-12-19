@@ -1,0 +1,126 @@
+{
+  "slug": "cron-backup-3h-sang",
+  "format": "meme",
+  "topic": "Đặt cron backup database 3h sáng không khoá lock, sáng ra 14 job chạy chồng nhau",
+  "title": "Cron 3h sáng: 14 tiến trình backup chạy chồng nhau",
+  "caption": "Đặt cron đúng 1 dòng, sáng ra 14 job backup chạy chồng lên nhau. Anh em backup database kiểu gì mà không bị vậy?",
+  "hashtags": [
+    "#vps",
+    "#selfhosting",
+    "#devviet",
+    "#hoclaptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Bouncy lo-fi meme track with plucky synth and soft kick, slowly rising tension with ticking clock percussion, then a chaotic drum fill drop, ending with a sad trombone and a tiny comedic record scratch, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful",
+        "lo-fi",
+        "sparse"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "ticking clock",
+        "layered percussion",
+        "nervous energy"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s5",
+      "styles": [
+        "chaotic",
+        "big drop",
+        "distorted bass",
+        "panic"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s6",
+      "styles": [
+        "sad trombone",
+        "comedic",
+        "deadpan",
+        "short"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev đặt cron backup database lúc 3h sáng rồi đi ngủ",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Không khoá lock, không timeout, nghĩ cron tự biết lo",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "3h sáng job chạy, 3h05 job cũ vẫn chưa xong",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Sáng ra 14 tiến trình mysqldump chạy chồng lên nhau",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Ổ 40GB đầy trong 20 phút, web sập, load average 38",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s6",
+      "text": "",
+      "headline": "Xoá sạch backup, tắt cron, hứa lần sau sẽ đọc docs",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "bedroom at night computer"
+    }
+  ]
+}

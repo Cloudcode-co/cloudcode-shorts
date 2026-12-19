@@ -1282,5 +1282,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 0
+  },
+  {
+    "slug": "cron-backup-3h-sang",
+    "topic": "Đặt cron backup database 3h sáng không khoá lock, sáng ra 14 job chạy chồng nhau",
+    "format": "meme",
+    "date": "2026-12-19",
+    "direction": "meme-skit",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 0
   }
 ]
