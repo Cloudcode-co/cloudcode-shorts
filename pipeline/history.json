@@ -1271,5 +1271,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 6
+  },
+  {
+    "slug": "our-free-model-vps-linux-vs-litellm-new",
+    "topic": "Tự host Our Free Model (OFM) trên VPS Linux: Gom các kênh miễn phí của DeepSeek, Kimi, GLM và Qwen thành một API gateway chuẩn OpenAI, so sánh trực tiếp với LiteLLM và New API",
+    "format": "whatif",
+    "date": "2026-12-19",
+    "direction": "what-if-sim",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 0
   }
 ]

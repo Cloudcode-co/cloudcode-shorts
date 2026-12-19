@@ -1,0 +1,214 @@
+{
+  "slug": "our-free-model-vps-linux-vs-litellm-new",
+  "format": "explainer",
+  "topic": "Tự host Our Free Model (OFM) trên VPS Linux: Gom các kênh miễn phí của DeepSeek, Kimi, GLM và Qwen thành một API gateway chuẩn OpenAI, so sánh trực tiếp với LiteLLM và New API",
+  "title": "Gom DeepSeek, Kimi, GLM, Qwen lên VPS tốn 0 đồng?",
+  "caption": "Tự host Our Free Model (OFM) trên VPS Linux để gom các kênh AI miễn phí thành một API gateway, so sánh nhanh với LiteLLM và New-API.",
+  "hashtags": [
+    "#OurFreeModel",
+    "#AIGateway",
+    "#SelfHostVPS",
+    "#LapTrinhVien",
+    "#CongNghe"
+  ],
+  "musicPrompt": "Upbeat modern tech lo-fi electronic instrumental with crisp synth arpeggios, light punchy drums, and clean bassline, steady focused energy for a developer tutorial, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious synth pulse",
+        "minimal beat",
+        "rising tension"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "steady electronic groove",
+        "crisp percussion",
+        "clean bassline",
+        "focused tech"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s6",
+      "styles": [
+        "energetic synth arpeggio",
+        "punchy drums",
+        "bright momentum",
+        "driving rhythm"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "warm synth pads",
+        "resolving chord",
+        "light beat fade",
+        "upbeat finish"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/Ebony-Vinyl/dsh-our-free-model",
+    "https://github.com/ENTERPILOT/GoModel",
+    "https://github.com/icefairy/xuanji",
+    "https://github.com/Ebony-Vinyl/dsh-our-free-model/releases/tag/v3.1.3",
+    "https://icefairy.github.io/xuanji/"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Gom DeepSeek, Kimi, GLM, Qwen lên VPS tốn 0 đồng, tin được không?",
+      "headline": "Gom 4 model miễn phí lên VPS",
+      "lines": [
+        "DeepSeek · Kimi · GLM · Qwen",
+        "1 API gateway, tốn 0 đồng"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer coding at night"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì anh em phải mua key hoặc gánh Docker nặng. Còn Our Free Model viết bằng JavaScript thuần, không thư viện npm ngoài.",
+      "headline": "JavaScript thuần, không thư viện ngoài",
+      "lines": [
+        "Thường: mua key hoặc image nặng",
+        "OFM: JavaScript thuần, 0 dependency"
+      ],
+      "commands": [],
+      "repos": [
+        "Ebony-Vinyl/dsh-our-free-model"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] So thẳng luôn: LiteLLM dùng Python, kéo hàng trăm MB thư viện. New-API gọn mức 200 MB nhưng chỉ mở cổng OpenAI nên dễ rớt stream.",
+      "headline": "So sánh LiteLLM và New-API",
+      "lines": [
+        "LiteLLM: Python, ảnh ~1GB+, 100+ bên",
+        "New-API: Alpine ~200MB, chỉ cổng OpenAI"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[impressed] Vì vậy OFM mở cả ba chuẩn Chat, Responses và Anthropic Messages. Nó gom OpenCode, Kilo với 11 kênh tài khoản thành một cổng.",
+      "headline": "3 chuẩn giao thức, gom kênh miễn phí",
+      "lines": [
+        "Chat Completions · Responses · Messages",
+        "OpenCode, Kilo + 11 kênh tài khoản"
+      ],
+      "commands": [],
+      "repos": [
+        "Ebony-Vinyl/dsh-our-free-model"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[excited] Tức là anh em nối model thành chuỗi combo: để tự đổi nhánh khi lỗi, lại nén tool_result, giảm khoảng 90% git diff 40 KB.",
+      "headline": "Tự fallback và nén 90% diff",
+      "lines": [
+        "combo: tự đổi model khi lỗi",
+        "Nén tool_result: giảm ~90% git diff 40 KB"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[cheerfully] Trên VPS Linux chưa có Docker, nên anh em dùng Node 22.19 trở lên hoặc Node 24 rồi chạy lệnh này.",
+      "headline": "Chạy standalone trên VPS Linux",
+      "lines": [
+        "Cần Node.js ^22.19.0 hoặc >=24.0.0",
+        "Chạy tại thư mục mã nguồn"
+      ],
+      "commands": [
+        "npm run start:standalone"
+      ],
+      "repos": [
+        "Ebony-Vinyl/dsh-our-free-model"
+      ],
+      "footage": "linux terminal server screen"
+    },
+    {
+      "id": "s7",
+      "text": "[casually] Sau đó OFM mở giao diện 14 trang ở cổng 18900, còn cổng API mặc định khóa cứng nội bộ tại 18899.",
+      "headline": "Web quản trị và khóa cổng nội bộ",
+      "lines": [
+        "Dữ liệu lưu tại ~/.our-free-model",
+        "Web cổng 18900 · API tại 127.0.0.1:18899"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[curious] Muốn gọi từ ngoài vào VPS thì sao? Anh em phải tự bật LAN relay kèm khóa riêng vì IP ngoài mặc định bị chặn.",
+      "headline": "Bật LAN relay để gọi từ xa",
+      "lines": [
+        "Từ chối mọi IP định tuyến trực tiếp",
+        "LAN relay dùng khóa riêng, mở 5 route API"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "server rack lights blinking"
+    },
+    {
+      "id": "s9",
+      "text": "[thoughtful] Nhưng nhớ là kênh miễn phí vẫn dính giới hạn 429. Đặc biệt Kilo và EAC có thể ghi lại prompt nên đừng gửi code mật.",
+      "headline": "Lưu ý lỗi 429 và quyền riêng tư",
+      "lines": [
+        "Miễn phí vẫn giới hạn tốc độ 429",
+        "Kilo và EAC có thể ghi lại prompt"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[warmly] Vì vậy, nhiều key trả phí thì chọn LiteLLM hoặc New-API. Còn muốn tự host nhẹ để gom kênh miễn phí thì thử OFM.",
+      "headline": "Chọn đúng gateway cho nhu cầu",
+      "lines": [
+        "Nhiều key trả phí: LiteLLM / New-API",
+        "Tự host gom kênh miễn phí: OFM"
+      ],
+      "commands": [],
+      "repos": [
+        "Ebony-Vinyl/dsh-our-free-model"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[cheerfully] Lưu video lại để thử ngay nhé, và follow kênh để săn thêm kèo chạy AI trên VPS tốn 0 đồng.",
+      "headline": "Lưu lại để cài trên VPS",
+      "lines": [
+        "Lưu video để thử trên VPS Linux",
+        "Follow để xem thêm kèo self-host"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}
