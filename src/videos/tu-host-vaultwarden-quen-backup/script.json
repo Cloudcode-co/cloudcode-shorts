@@ -1,0 +1,125 @@
+{
+  "slug": "tu-host-vaultwarden-quen-backup",
+  "format": "meme",
+  "topic": "Tự host Vaultwarden trên VPS rồi quên backup, VPS hết hạn mất sạch mật khẩu",
+  "title": "Tự host Vaultwarden trên VPS xong quên backup",
+  "caption": "Tự host Vaultwarden trên VPS cho oai, ba tháng không backup, VPS hết hạn là bay sạch. Ai đang tự host password manager mà quên backup điểm danh?",
+  "hashtags": [
+    "#vaultwarden",
+    "#tuhost",
+    "#vpslinux",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "bouncy playful meme track, quirky ukulele, bouncy bass, comedic record scratch, ticking clock tension, dramatic hit, sad violin on the punchline, awkward trombone ending, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful",
+        "quirky ukulele",
+        "light percussion",
+        "meme energy"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "ticking clock",
+        "ominous synth",
+        "playful bass"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s4",
+      "styles": [
+        "dramatic hit",
+        "sad violin",
+        "awkward silence",
+        "comedic"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s5",
+      "styles": [
+        "sad violin",
+        "awkward trombone",
+        "comedic",
+        "meme energy"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s5",
+      "styles": [
+        "sparse",
+        "quirky ukulele",
+        "fading out"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev tự host Vaultwarden trên VPS, bỏ hẳn Google Password Manager",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Ba tháng không backup, không snapshot, không ai nhớ mật khẩu admin",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Tối đó VPS hết hạn, nhà cung cấp xoá sạch ổ cứng",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Mở vault ra thì trắng trơn, còn mỗi cái email chào mừng",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Giờ mở lại Google Password Manager, nó vẫn còn nguyên từ năm 2019",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "open office"
+    }
+  ]
+}

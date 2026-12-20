@@ -1304,5 +1304,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "tu-host-vaultwarden-quen-backup",
+    "topic": "Tự host Vaultwarden trên VPS rồi quên backup, VPS hết hạn mất sạch mật khẩu",
+    "format": "chat",
+    "date": "2026-12-20",
+    "direction": "chat-thread",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 5
   }
 ]

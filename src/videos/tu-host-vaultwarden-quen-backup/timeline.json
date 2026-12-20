@@ -1,0 +1,60 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 4.5
+    },
+    "s2": {
+      "start": 4.5,
+      "length": 4.8
+    },
+    "s3": {
+      "start": 9.3,
+      "length": 4.8
+    },
+    "s4": {
+      "start": 14.1,
+      "length": 4.8
+    },
+    "s5": {
+      "start": 18.9,
+      "length": 6.5
+    }
+  },
+  "total": 25.4,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 4.5,
+      "scenes": [
+        "s1"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 4.5,
+      "length": 9.6,
+      "scenes": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "start": 14.1,
+      "length": 4.8,
+      "scenes": [
+        "s4"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 18.9,
+      "length": 6.5,
+      "scenes": [
+        "s5"
+      ]
+    }
+  ]
+}
