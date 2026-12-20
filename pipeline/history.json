@@ -1293,5 +1293,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 0
+  },
+  {
+    "slug": "libjpeg-turbo-cjpeg-jpegtran-vs-mozjpeg",
+    "topic": "Tối ưu ảnh JPEG trên VPS Linux với libjpeg-turbo: cài bằng apt, dùng cjpeg/jpegtran nén nhanh, so sánh trực tiếp với mozjpeg",
+    "format": "quiz",
+    "date": "2026-12-20",
+    "direction": "quiz-show",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]

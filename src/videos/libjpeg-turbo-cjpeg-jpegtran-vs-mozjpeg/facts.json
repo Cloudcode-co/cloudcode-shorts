@@ -1,0 +1,75 @@
+{
+  "topic": "Tối ưu ảnh JPEG trên VPS Linux với libjpeg-turbo: cài bằng apt, dùng cjpeg/jpegtran nén nhanh, so sánh trực tiếp với mozjpeg",
+  "models": [
+    "ag/gemini-4-hydrogen",
+    "ds/deepseek-v4.1-flash",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-12-20",
+  "repos": [],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Vietnamese developers and self-hosters running their own Linux VPS (e.g. the channel's VPS and game-server customers) who want to shrink JPEG assets and image pipelines without leaving the terminal.",
+    "angle": "No sources were provided, so the only defensible angle is the topic as briefed — benchmark libjpeg-turbo's apt-installed cjpeg/jpegtran against mozjpeg on the same images and show the wall-clock time and file-size numbers side by side.",
+    "facts": [],
+    "install": [],
+    "caveats": [
+      "The Sources section of this request is empty — no pages, repos or link list were supplied, so no verbatim quotes, commands, numbers or version names can be attributed to anyone.",
+      "Anything written about libjpeg-turbo, cjpeg, jpegtran or mozjpeg below would be invented rather than sourced, so nothing has been included.",
+      "In particular there is no source backing apt package names, mozjpeg's build/install path, quality or progressive-scanning flags, or any measured speed/size comparison."
+    ],
+    "gaps": [
+      "Which apt package actually provides cjpeg/jpegtran on Debian/Ubuntu (libjpeg-turbo-progs vs. libjpeg-progs) and what version it ships — not stated in any supplied source.",
+      "The exact cjpeg and jpegtran command lines for quality, progressive, optimize, grayscale and lossless rotate/crop — no source given.",
+      "How mozjpeg is obtained (apt, PPA, or source build with cmake/nasm) and how long the build takes — no source given.",
+      "The actual measured comparison: encode time per image, output file size, and whether the difference is visible at typical web quality — no source given.",
+      "Whether the Ubuntu/Debian libjpeg-turbo build uses SIMD (NASM) acceleration and what the speedup is versus plain libjpeg — no source given.",
+      "Minimum VPS specs (RAM/CPU) needed for a fair benchmark, and whether the test box's CPU generation matters — no source given.",
+      "Whether jpegtran's lossless operations differ between libjpeg-turbo and mozjpeg, and whether mozjpeg's jpegtran accepts the same flags — no source given.",
+      "Licensing/redistribution terms for mozjpeg (BSD/IJG derived) if the channel ships a Docker image — no source given."
+    ]
+  },
+  "research": "",
+  "footage": [
+    {
+      "scene": "s2",
+      "query": "developer desk at night",
+      "file": "footage/developer-desk-at-night-pixabay-3145.mp4",
+      "id": "pixabay-3145",
+      "page": "https://pixabay.com/videos/id-3145/",
+      "author": "Life-Of-Vids",
+      "tags": "laptop, keyboard, typing, hand, computer mouse, touchpad, overhead view, workspace, computer, technology, writing, online work, office, communication, internet, gray background, minimalism, mouse use, laptop closing, remote work",
+      "duration": 43,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/05/12/3145-166335957_large.mp4"
+    },
+    {
+      "scene": "s7",
+      "query": "server room blinking lights",
+      "file": "footage/server-room-blinking-lights-pixabay-377880.mp4",
+      "id": "pixabay-377880",
+      "page": "https://pixabay.com/videos/id-377880/",
+      "author": "mignic",
+      "tags": "servers, computers, IT, business, server-room, technology, data-center, networking, hardware, LED-lights, rack, blinking-lights, digital, system, infrastructure, modern, storage, information, cables, electronics",
+      "duration": 31,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2026/09/21/377880_large.mp4"
+    },
+    {
+      "scene": "s9",
+      "query": "sysadmin laptop terminal",
+      "file": "footage/sysadmin-laptop-terminal-pixabay-10822.mp4",
+      "id": "pixabay-10822",
+      "page": "https://pixabay.com/videos/id-10822/",
+      "author": "Coverr-Free-Footage",
+      "tags": "keyboard, typing, writing, laptop, technology, computer, work, office, internet, hand, communication, workspace, working, business, pc, web, notebook, connection, desktop, fingers",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2017/07/23/10822-226624975_large.mp4"
+    }
+  ]
+}

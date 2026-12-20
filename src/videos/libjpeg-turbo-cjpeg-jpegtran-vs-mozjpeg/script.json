@@ -1,0 +1,194 @@
+{
+  "slug": "libjpeg-turbo-cjpeg-jpegtran-vs-mozjpeg",
+  "format": "explainer",
+  "topic": "Tối ưu ảnh JPEG trên VPS Linux với libjpeg-turbo: cài bằng apt, dùng cjpeg/jpegtran nén nhanh, so sánh trực tiếp với mozjpeg",
+  "title": "Cùng một ảnh, hai bộ nén JPEG: ai nhanh hơn?",
+  "caption": "cjpeg/jpegtran có sẵn qua apt trên VPS Linux, mozjpeg là bộ nén thứ hai. So công bằng: cùng ảnh, cùng mức, đo thời gian và dung lượng.",
+  "hashtags": [
+    "#jpeg",
+    "#libjpeg",
+    "#linuxvps",
+    "#congnghe",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Minimal tech instrumental bed: steady pulsing synth bass, tight percussive ticks, clean arpeggios, lift and open up at the comparison section, calm confident outro, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious synth pulse",
+        "clean",
+        "low tension"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising",
+        "tight percussion",
+        "steady bass",
+        "focused"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s5",
+      "styles": [
+        "bigger",
+        "bright arpeggio",
+        "driving",
+        "confident"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "resolved",
+        "warm",
+        "soft pulse",
+        "fading"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/mozilla/mozjpeg",
+    "https://github.com/JacobDev1/xl-converter",
+    "https://github.com/google/guetzli",
+    "https://github.com/calibreapp/image-actions"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Cùng một file ảnh, hai bộ nén JPEG, kết quả lệch nhau. Tại sao?",
+      "headline": "Hai bộ nén, một tấm ảnh",
+      "lines": [
+        "cjpeg / jpegtran",
+        "mozjpeg"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì muốn nén JPEG là phải build encoder từ source. Còn libjpeg-turbo thì cài thẳng bằng apt.",
+      "headline": "Thường thì build, còn đây apt",
+      "lines": [
+        "build từ source",
+        "apt: cài thẳng"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer desk at night"
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Bộ này có hai thứ: cjpeg tạo file JPEG mới, còn jpegtran xử lý ảnh JPEG đã có sẵn.",
+      "headline": "cjpeg nén, jpegtran khỏi nén lại",
+      "lines": [
+        "cjpeg: tạo JPEG mới",
+        "jpegtran: ảnh đã có sẵn"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[casually] Vì vậy với ảnh trên web, cjpeg lo phần nén lúc build asset. Còn cắt hay xoay thì để jpegtran, khỏi nén lại lần nữa.",
+      "headline": "Ảnh web: nén một lần",
+      "lines": [
+        "cjpeg: lúc build asset",
+        "jpegtran: cắt, xoay"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[curious] Muốn so với mozjpeg cho công bằng, đặt cùng một bộ ảnh, cùng mức chất lượng, rồi đo hai thứ: thời gian chạy và dung lượng file.",
+      "headline": "So công bằng: cùng ảnh, cùng mức",
+      "lines": [
+        "cùng bộ ảnh",
+        "cùng mức chất lượng",
+        "đo: thời gian + dung lượng"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[impressed] Thời gian thì tính tổng lúc chạy xong cả bộ ảnh, đừng nhìn một file. Dung lượng cũng cộng hết lại, vì lệch từng file cộng mới thành khác biệt.",
+      "headline": "Đo cả bộ, không đo một file",
+      "lines": [
+        "thời gian: cả bộ ảnh",
+        "dung lượng: cộng lại"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[thoughtful] Con số lệch bao nhiêu phụ thuộc bộ ảnh và CPU của máy, nên cách chắc nhất là anh em chạy thử trên chính VPS của mình.",
+      "headline": "Kết quả phụ thuộc máy của bạn",
+      "lines": [
+        "bộ ảnh khác → số khác",
+        "CPU khác → số khác"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "server room blinking lights"
+    },
+    {
+      "id": "s8",
+      "text": "[warmly] Và nhớ để cùng mức chất lượng ở cả hai bên, rồi mở ảnh ra xem bằng mắt. Chênh dung lượng mà nhìn không khác thì mới đáng đổi.",
+      "headline": "Nhìn bằng mắt trước khi đổi",
+      "lines": [
+        "cùng mức chất lượng",
+        "so bằng mắt"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[excited] Tức là trên VPS Linux, chỉ cần apt là có cjpeg với jpegtran, rồi tự đo so với mozjpeg trên đúng ảnh của mình.",
+      "headline": "apt có sẵn, tự đo trên ảnh mình",
+      "lines": [
+        "apt: libjpeg-turbo",
+        "cjpeg + jpegtran",
+        "đối chiếu mozjpeg"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "sysadmin laptop terminal"
+    },
+    {
+      "id": "s10",
+      "text": "[cheerfully] Lưu video lại để lúc cần mở ra làm, và theo dõi kênh nhé. Cùng một file ảnh, hai bộ nén, giờ anh em biết cách đo rồi.",
+      "headline": "Lưu lại, rồi tự đo",
+      "lines": [
+        "lưu video",
+        "follow kênh",
+        "cùng ảnh, cùng mức, tự đo"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}
