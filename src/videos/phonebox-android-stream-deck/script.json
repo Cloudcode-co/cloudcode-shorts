@@ -1,0 +1,285 @@
+{
+  "slug": "phonebox-android-stream-deck",
+  "format": "explainer",
+  "topic": "Tự host Phonebox trên VPS Linux: biến điện thoại Android cũ thành bảng điều khiển server và homelab với 160+ widget, so sánh với Home Assistant và Stream Deck",
+  "title": "Stream Deck 100 đô mà không có Linux?",
+  "caption": "PhoneBox biến phone Android cũ thành panel 167 widget cho máy Linux. Nó là agent desktop, không phải app server.",
+  "hashtags": [
+    "#selfhost",
+    "#homelab",
+    "#linuxvps",
+    "#congnghe",
+    "#thuthuat"
+  ],
+  "musicPrompt": "Instrumental electronic bed for a tech explainer: warm analog synth arpeggios, tight kick and handclaps, plucky bass, subtle risers between sections, clean mix, mid tempo around 100 BPM, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse synth pulse",
+        "curious",
+        "light percussion",
+        "clean"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s4",
+      "styles": [
+        "steady kick",
+        "arpeggio build",
+        "focused",
+        "rising tension"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s9",
+      "styles": [
+        "confident bass",
+        "bright synth stabs",
+        "energetic",
+        "punchy drums"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s13",
+      "styles": [
+        "warm chords",
+        "soft landing",
+        "gentle fade",
+        "reflective"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/ersinkoc/phonebox",
+    "https://github.com/alexistb2904/DashHub",
+    "https://github.com/sudiptacmd/homedroid",
+    "https://github.com/Xeakaes/PcHWmonitor",
+    "https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh",
+    "https://github.com/ersinkoc/phonebox/releases/tag/v0.11.8",
+    "https://ersinkoc.github.io/phonebox/",
+    "https://dashhub.alexistb.com/compare/stream-deck"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Stream Deck 100 đô, không có Linux. Cái phone cũ thì có.",
+      "headline": "100 đô, không có Linux",
+      "lines": [
+        "Stream Deck Neo ~$99.99 (12/2026)",
+        "Elgato chỉ liệt kê Windows và macOS",
+        "Linux: không có trong trang Stream Deck"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] PhoneBox: app Android full-screen, cộng một agent nhỏ trên máy tính. [thoughtful] Thường thì anh em mua deck riêng. Còn đây, agent đọc chính cái máy nó chạy.",
+      "headline": "Agent đọc chính máy nó chạy",
+      "lines": [
+        "App Android full-screen + agent desktop",
+        "Windows · Linux · macOS",
+        "Không root, không tài khoản"
+      ],
+      "commands": [],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[impressed] 167 widget, 36 template, trên lưới 12 nhân 6. [laughs] Mà mô tả repo ghi 160+ với 35, tức là hai con số lệch nhau.",
+      "headline": "167 widget, 36 template",
+      "lines": [
+        "README: 167 widget / 36 template",
+        "Mô tả repo: 160+ / 35",
+        "Lưới 12 × 6, dọc và ngang"
+      ],
+      "commands": [],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[casually] Một ô nhét được Smart Stack tới 12 widget, nên màn nhỏ vẫn đủ chỗ. Template có sẵn Home, System, AI quotas, Music.",
+      "headline": "12 widget trong một ô",
+      "lines": [
+        "Smart Stack: tới 12 widget một ô",
+        "Home · System · AI quotas · Sessions",
+        "Music · Planner · Automation · Control Deck"
+      ],
+      "commands": [],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[excited] Cài trên Linux chỉ một dòng. Chạy bằng user của anh em, đừng sudo. Script tự xin khi cần.",
+      "headline": "Một dòng cho Linux",
+      "lines": [
+        "Chạy bằng user thường, không sudo",
+        "Script chỉ xin sudo khi cài package"
+      ],
+      "commands": [
+        "curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash"
+      ],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[thoughtful] Setup tải bản mới nhất, kiểm SHA-256, hỏi dependency, bật start-at-login. Phone chỉ Wi-Fi thì thêm --no-phone.",
+      "headline": "Cờ --no-phone",
+      "lines": [
+        "Tải bản mới nhất + kiểm SHA-256",
+        "Hỏi dependency, start-at-login",
+        "Chạy lại = update hoặc repair, giữ cài đặt"
+      ],
+      "commands": [
+        "curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash -s -- --no-phone"
+      ],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[curious] Nhưng Wi-Fi mặc định tắt. Mở 127.0.0.1:8765, bật Wi-Fi, Save, rồi Restart to apply. Xong quét QR, khớp mã kiểm tra.",
+      "headline": "Wi-Fi mặc định tắt",
+      "lines": [
+        "Settings page: 127.0.0.1:8765",
+        "General → Wi-Fi & Tailscale → bật",
+        "Save → Restart to apply → quét QR",
+        "Không cần adb, không cần developer options"
+      ],
+      "commands": [],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] Nói thẳng: PhoneBox không phải app server. Trên VPS, panel hiện chính con VPS đó. Máy headless thì phải tunnel cổng 8765. Alpine/musl không có build.",
+      "headline": "Agent, không phải server",
+      "lines": [
+        "Không có mode server, Docker hay headless",
+        "127.0.0.1:8765 → cần SSH tunnel",
+        "Musl Linux (Alpine): không có build",
+        "Control Deck audio/display: chỉ Windows"
+      ],
+      "commands": [],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": "server room blinking lights"
+    },
+    {
+      "id": "s9",
+      "text": "[excited] Còn card AI: quota Claude, Codex kèm dự phòng tốc độ đốt, và Allow/Deny ngay trên điện thoại.",
+      "headline": "Allow/Deny từ điện thoại",
+      "lines": [
+        "Quota Claude, Codex, Antigravity",
+        "Burn-rate forecast",
+        "Session Claude Code, Codex, OpenCode"
+      ],
+      "commands": [],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": "developer coding at desk night"
+    },
+    {
+      "id": "s10",
+      "text": "[casually] Home Assistant thì nó chỉ là client: hiện và điều khiển dashboard HA, không thay cái hub.",
+      "headline": "Client của Home Assistant",
+      "lines": [
+        "Hiện và điều khiển dashboard HA",
+        "Không thay thế hub Home Assistant"
+      ],
+      "commands": [],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[impressed] Vì vậy cái tự host 24/7 thật sự là DashHub: server chạy trên Linux hoặc Docker, PC nối vào. Nó còn lái Stream Deck thật qua USB.",
+      "headline": "DashHub: tự host 24/7",
+      "lines": [
+        "Server trên Linux box hoặc Docker",
+        "PC nối vào server",
+        "Điều khiển Stream Deck thật qua USB"
+      ],
+      "commands": [
+        "curl -fsSL https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.sh | bash"
+      ],
+      "repos": [
+        "alexistb2904/DashHub"
+      ],
+      "footage": "homelab rack at home"
+    },
+    {
+      "id": "s12",
+      "text": "[curious] Hướng ngược lại là Homedroid: biến chính cái điện thoại thành server nhà, một APK, không root.",
+      "headline": "Homedroid: phone làm server",
+      "lines": [
+        "Jellyfin, NAS, Immich trên phone",
+        "Một APK, không root, không Termux"
+      ],
+      "commands": [],
+      "repos": [
+        "sudiptacmd/homedroid"
+      ],
+      "footage": "hands holding old android phone"
+    },
+    {
+      "id": "s13",
+      "text": "[warmly] Bản 0.11.8 là bản bảo mật: update cả agent lẫn app. Và chỉ tải từ GitHub releases. Có site nhái cài crypto miner.",
+      "headline": "Chỉ tải từ GitHub releases",
+      "lines": [
+        "v0.11.8: update agent + app",
+        "Site nhái đã phát tán bản cài crypto miner",
+        "MIT, miễn phí"
+      ],
+      "commands": [],
+      "repos": [
+        "ersinkoc/phonebox"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s14",
+      "text": "[cheerfully] Lưu video lại để thử sau. Stream Deck 100 đô không có Linux. Cái phone cũ thì có. Follow để xem tiếp.",
+      "headline": "Lưu lại, thử sau",
+      "lines": [
+        "Lưu video để thử sau",
+        "Follow để xem tiếp"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}

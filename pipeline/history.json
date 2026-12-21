@@ -1315,5 +1315,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 5
+  },
+  {
+    "slug": "phonebox-android-stream-deck",
+    "topic": "Tự host Phonebox trên VPS Linux: biến điện thoại Android cũ thành bảng điều khiển server và homelab với 160+ widget, so sánh với Home Assistant và Stream Deck",
+    "format": "news",
+    "date": "2026-12-21",
+    "direction": "news-desk",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]

@@ -1,0 +1,499 @@
+{
+  "topic": "Tự host Phonebox trên VPS Linux: biến điện thoại Android cũ thành bảng điều khiển server và homelab với 160+ widget, so sánh với Home Assistant và Stream Deck",
+  "models": [
+    "ag/gemini-4-hydrogen",
+    "ds/deepseek-v4.1-flash",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-12-21",
+  "repos": [
+    {
+      "repo": "ersinkoc/phonebox",
+      "asked": "ersinkoc/phonebox",
+      "name": "PhoneBox",
+      "stars": 18697,
+      "description": "Turn an old Android phone into a desk panel and touch control deck for Windows, Linux and macOS: over 160 widgets and 35 templates for PC stats, AI coding quotas and sessions, media, smart home and automation, in 25 languages. USB or paired Wi-Fi; no root, no account, no cloud.",
+      "license": "MIT",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-21T02:07:38Z",
+      "url": "https://github.com/ersinkoc/phonebox",
+      "avatar": "repos/ersinkoc.png"
+    },
+    {
+      "repo": "alexistb2904/DashHub",
+      "asked": "alexistb2904/DashHub",
+      "name": "DashHub",
+      "stars": 219,
+      "description": "Turn an old Android or IOS phone, tablet, Nest Hub or Chromecast TV into a free Stream Deck alternative and touch dashboard for your PC. Home Assistant, Spotify, Discord, Twitch and YouTube, plus one-tap approvals for Claude Code, Codex and Copilot. Cast it, use the Android app or any browser, self-host with Docker. Open source, no account.",
+      "license": "MIT",
+      "language": "Python",
+      "pushedAt": "2026-12-21T00:00:05Z",
+      "url": "https://github.com/alexistb2904/DashHub",
+      "avatar": "repos/alexistb2904.png"
+    },
+    {
+      "repo": "sudiptacmd/homedroid",
+      "asked": "sudiptacmd/homedroid",
+      "name": "Homedroid",
+      "stars": 4310,
+      "description": "Turn an old Android phone into a home server: SSH, web hosting, Jellyfin with hardware transcoding, Immich, qBittorrent, Home Assistant and a web dashboard. No root.",
+      "license": "GPL-3.0",
+      "language": "Kotlin",
+      "pushedAt": "2026-12-19T11:48:40Z",
+      "url": "https://github.com/sudiptacmd/homedroid",
+      "avatar": "repos/sudiptacmd.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Vietnamese developers and self-hosters who already run a Linux box or VPS, have a spare Android phone in a drawer, use Claude Code/Codex daily, and are deciding between a Stream Deck, Home Assistant dashboard or a DIY panel.",
+    "angle": "Your old Android phone becomes a free 167-widget Stream Deck for your Linux machine — but be honest on camera: PhoneBox is a desktop agent that watches the computer it runs on, not a self-hosted server app, so 'chạy trên VPS' means the panel shows the VPS, and the real self-hosted 24/7 option in these sources is DashHub Server.",
+    "facts": [
+      {
+        "fact": "PhoneBox pairs a full-screen Android app with a small desktop agent for Windows, Linux and macOS — no root, no account, no cloud.",
+        "quote": "Windows, Linux and macOS. No root, PhoneBox account or cloud service required.",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "The README claims 167 widgets and 36 templates built in a browser-based visual editor with live preview and multiple pages.",
+        "quote": "Build your panel in a browser-based visual editor: **167 widgets**, **36 templates**, multiple pages and a live preview.",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "The repo description and site metadata still say 160+ widgets and 35 templates in 25 languages — the numbers do not match the README.",
+        "quote": "over 160 widgets and 35 templates for PC stats, AI coding quotas and sessions, media, smart home and automation, in 25 languages",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "Layouts are built on a 12 × 6 grid, with 8 starter templates named in the README, portrait and landscape both supported.",
+        "quote": "Start with Home, System, AI quotas, Sessions, Music, Planner, Automation or a Control Deck template, then adapt the 12 × 6 grid to your phone.",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "One grid slot can hold a Smart Stack of up to 12 widgets.",
+        "quote": "Smart Stack puts up to 12 widgets in one slot.",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "The one-line Linux/macOS installer is the shortest official path, and it must run as your normal user, not with sudo.",
+        "quote": "Run it as yourself, not with sudo: it asks for sudo only to install packages, and asks first.",
+        "source": "https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh"
+      },
+      {
+        "fact": "Setup verifies the download, offers dependencies and start-at-login, and can push the APK to the phone over USB; re-running it updates or repairs while keeping settings.",
+        "quote": "Setup downloads the latest release, checks its SHA-256 checksum, offers missing dependencies and start-at-login",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "The installer takes flags for unattended installs, Wi-Fi-only phones, a custom port and a no-op dry run.",
+        "quote": "--dry-run           download and check everything, show what would happen, change nothing",
+        "source": "https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh"
+      },
+      {
+        "fact": "There are native Linux packages for x64 and ARM64, plus a tarball.",
+        "quote": "a `.deb` (Debian, Ubuntu) and an `.rpm` (Fedora, openSUSE) for x64 and ARM64, and a `.tar.gz`",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "The agent's settings page and API listen on localhost port 8765, which matters on a headless VPS.",
+        "quote": "Wi-Fi is off by default: open the settings page (tray icon, or `http://127.0.0.1:8765`)",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "That local port refuses connections from other accounts' programs on the same machine (Windows and Linux).",
+        "quote": "the agent's local port (127.0.0.1:8765) now closes connections from programs of another account on the same computer, before reading them",
+        "source": "https://github.com/ersinkoc/phonebox/releases/tag/v0.11.8"
+      },
+      {
+        "fact": "Wi-Fi pairing is off by default: you must enable it, save and restart the agent before scanning the QR code.",
+        "quote": "turn on **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, click **Save**, then **Restart to apply** at the top.",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "Wi-Fi pairing needs no adb and no developer options — just the QR code and the matching check code.",
+        "quote": "Choose **Pair a phone over Wi-Fi**, scan the pairing QR code and confirm the matching check code.",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "Remote access outside the LAN is documented through Tailscale with a pinned certificate and a key, not through a public port.",
+        "quote": "Over the USB cable, or over Wi-Fi / Tailscale with a pinned certificate and a key. No accounts, no telemetry",
+        "source": "https://ersinkoc.github.io/phonebox/"
+      },
+      {
+        "fact": "No Android phone is required: a browser panel works on an iPhone, iPad, old tablet or any computer over Wi-Fi or Tailscale.",
+        "quote": "Turn on the **browser panel** and open the panel in Safari on an iPhone or iPad, an old tablet or any computer's browser over Wi-Fi or Tailscale",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "On Linux, media widgets need playerctl; volume needs wpctl or pactl.",
+        "quote": "| Media | System media sessions | `playerctl` | `nowplaying-cli`; Spotify / Music fallback |",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "The Control Deck's native audio and display controls are Windows-only — the Linux VPS use case loses those buttons.",
+        "quote": "The phone sends IDs only; commands stay on the computer. The native audio and display controls are Windows-only.",
+        "source": "https://ersinkoc.github.io/phonebox/"
+      },
+      {
+        "fact": "Alpine and other musl distros are explicitly unsupported by the release builds.",
+        "quote": "Musl Linux (such as Alpine) has no release build.",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "The AI-coding angle is real: quota cards with burn-rate forecast, plus Allow/Deny for permission prompts from the phone.",
+        "quote": "Claude, Codex and Antigravity quotas with a burn-rate forecast, Claude Code, Codex and OpenCode sessions, GitHub reviews, and Allow / Deny",
+        "source": "https://ersinkoc.github.io/phonebox/"
+      },
+      {
+        "fact": "Home Assistant support means PhoneBox shows and controls HA — it is a client/dashboard, not a replacement hub.",
+        "quote": "Webhook values and notifications, MQTT, Home Assistant controls and dashboards, and rules that react to activity on the computer",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "v0.11.8 is a security release: both agent and phone app must be updated, and permission prompts can now only be answered from the phone.",
+        "quote": "Security: update the agent and the phone app. This release closes several problems reported privately; the advisories are on the Security tab.",
+        "source": "https://github.com/ersinkoc/phonebox/releases/tag/v0.11.8"
+      },
+      {
+        "fact": "A copy-cat site shipped a tampered build that installs a crypto miner — only the GitHub releases page is official.",
+        "quote": "A copy-cat site has served a modified download that installs a cryptocurrency miner",
+        "source": "https://github.com/ersinkoc/phonebox/releases/tag/v0.11.8"
+      },
+      {
+        "fact": "Windows agents are still unsigned, so SmartScreen/AV warnings are expected (Linux builds are unaffected by this).",
+        "quote": "release agents are still unsigned: SignPath Foundation accepted PhoneBox and test signing works, and releases are signed once its release certificate is issued.",
+        "source": "https://github.com/ersinkoc/phonebox"
+      },
+      {
+        "fact": "The project is MIT licensed and free.",
+        "quote": "PhoneBox 0.11.8 · MIT licensed · github.com/ersinkoc/phonebox · changelog · privacy · code signing policy",
+        "source": "https://ersinkoc.github.io/phonebox/"
+      },
+      {
+        "fact": "Versus Stream Deck: the hardware starts around $100 while PhoneBox costs nothing on a screen you already own.",
+        "quote": "The Stream Deck software is free, and the hardware starts around $100 (the Neo was listed at $99.99 on elgato.com in December 2026).",
+        "source": "https://dashhub.alexistb.com/compare/stream-deck"
+      },
+      {
+        "fact": "Stream Deck's own pages do not list Linux at all — a strong hook for a Linux/VPS channel.",
+        "quote": "Elgato lists Windows and macOS. Linux isn't listed on the Stream Deck pages we checked.",
+        "source": "https://dashhub.alexistb.com/compare/stream-deck"
+      },
+      {
+        "fact": "DashHub is the project that actually self-hosts: its server runs 24/7 on a Linux box or in Docker, with PCs linked to it — PhoneBox documents no such mode.",
+        "quote": "Hosting DashHub 24/7 on a Linux box or in Docker, with your PCs linked to it",
+        "source": "https://github.com/alexistb2904/DashHub"
+      },
+      {
+        "fact": "DashHub also drives a real Elgato Stream Deck over USB, so it can be the 'both' answer in the comparison.",
+        "quote": "Turn on the Stream Deck extension and plug the Stream Deck in.",
+        "source": "https://dashhub.alexistb.com/compare/stream-deck"
+      },
+      {
+        "fact": "The opposite project, Homedroid, turns the phone itself into the home server (Jellyfin, NAS, Immich) with one APK and no root — a useful contrast for the 'which direction?' beat.",
+        "quote": "Install one APK, start the server, open the web dashboard.",
+        "source": "https://github.com/sudiptacmd/homedroid"
+      },
+      {
+        "fact": "The hardware-stats alternative PcHWmonitor is Windows-only and needs admin rights for CPU temperature, which leaves Linux to PhoneBox.",
+        "quote": "Run `dist\\PcHwMonitor.exe`, accept the UAC prompt (admin rights are needed for CPU temperature).",
+        "source": "https://github.com/Xeakaes/PcHWmonitor"
+      }
+    ],
+    "install": [
+      "curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash",
+      "curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash -s -- --no-phone",
+      "curl -fsSL https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.sh | bash"
+    ],
+    "caveats": [
+      "Nothing in the sources shows PhoneBox running as a server on a VPS, in Docker, or headless: the agent runs on the computer whose stats it shows, so on a VPS you would be monitoring the VPS itself.",
+      "The settings page/API binds to 127.0.0.1:8765, so on a headless Linux box you need an SSH tunnel or a local browser — the sources never explain remote access to the UI.",
+      "Wi-Fi/Tailscale phone pairing is off by default and needs Save + Restart to apply; USB requires a data cable and USB debugging.",
+      "Musl Linux (Alpine) has no release build; Linux media needs playerctl and volume needs wpctl/pactl.",
+      "Native audio and display controls in Control Deck are Windows-only.",
+      "Windows agents are unsigned — SmartScreen and antivirus may block them; USB debugging should only be authorized on trusted computers.",
+      "A copy-cat site distributed a build that installs a cryptocurrency miner; only the GitHub releases page (and the setup scripts) are official.",
+      "The phone app is not in any app store and the iOS companion is experimental, built from source with Xcode, with no releases.",
+      "Widget counts are inconsistent between the repo description (160+/35) and the README (167/36).",
+      "The project is very new (created 2026-11-07) and v0.11.8 is a security release, so pin the version and update both agent and app.",
+      "DashHub's own comparison says PhoneBox has no listed extension store, no Nest Hub/Cast support and no general browser panel — treat as a competitor's claim from December 2026.",
+      "PhoneBox integrates with Home Assistant but does not replace it; Homedroid is GPL-3.0 and its root features are opt-in and off by default."
+    ],
+    "gaps": [
+      "Can PhoneBox's agent run on a headless VPS at all, and how do you open the 127.0.0.1:8765 settings page from your laptop?",
+      "Is there an official Docker image or systemd unit for PhoneBox? The sources only mention .deb/.rpm/.tar.gz and setup.sh.",
+      "How much RAM/CPU does the agent use on a 1 vCPU / 1 GB VPS?",
+      "Can one agent show stats for several machines (a VPS plus a home PC), or only the machine it runs on?",
+      "Does the browser panel work through a reverse proxy or public domain, or only over LAN/Tailscale?",
+      "How complete is the Vietnamese translation, and is the panel UI actually usable in Vietnamese?",
+      "How deep is the Home Assistant integration (entities, dashboards, sign-in) compared with HA's own mobile app?",
+      "What exactly does the 12 × 6 grid and Smart Stack look like on a small old phone screen in practice?",
+      "Any real-world latency or battery/heat behaviour of the phone app left on 24/7 as a desk clock?",
+      "Does DashHub Server on a VPS give the same PC stats PhoneBox does, and what are its limits?"
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-12-21:\n\n## ersinkoc/phonebox (https://github.com/ersinkoc/phonebox)\nDescription: Turn an old Android phone into a desk panel and touch control deck for Windows, Linux and macOS: over 160 widgets and 35 templates for PC stats, AI coding quotas and sessions, media, smart home and automation, in 25 languages. USB or paired Wi-Fi; no root, no account, no cloud.\nHomepage: https://ersinkoc.github.io/phonebox/\nLanguage: JavaScript; license: MIT; created 2026-11-07; last push 2026-12-20\nLatest release: v0.11.8 (2026-12-19)\nREADME (start):\nPhoneBox\n\n  English ·\n  Türkçe ·\n  Deutsch ·\n  Français ·\n  Español ·\n  Italiano ·\n  Português ·\n  Português (Brasil) ·\n  Română ·\n  Nederlands ·\n  Polski ·\n  Русский ·\n  Ελληνικά ·\n  Tiếng Việt ·\n  中文 (简体) ·\n  日本語 ·\n  한국어 ·\n  Bahasa Indonesia ·\n  ไทย ·\n  Українська ·\n  हिन्दी ·\n  Čeština ·\n  العربية ·\n  فارسی ·\n  中文（繁體）\n\nTurn an old Android phone into a desk panel for your computer.\nPC stats, AI coding sessions, music and touch controls over USB or Wi-Fi.\nWindows, Linux and macOS. No root, PhoneBox account or cloud service required.\n\n  Try the live demo ·\n  Download ·\n  Quick start\n\n  \n  \n  \n  \n  \n\nExample layouts with demo data.\n\nPhoneBox pairs a full-screen **Android app** with a small **desktop agent**. Build your panel in a browser-based\nvisual editor: **167 widgets**, **36 templates**, multiple pages and a live preview. Connect several phones with\ntheir own layouts, or switch one phone between paired computers.\n\n## What you can do\n\n| Use it for | What appears on the phone |\n|---|---|\n| **PC monitoring** | CPU, GPU, RAM, disks, network and ping; charts, GPU details and process controls |\n| **AI coding** | Claude, Codex, GitHub Copilot, Grok, Antigravity, Mistral Vibe and other quotas, reset times and burn-rate forecasts; local Claude Code, Codex, OpenCode and Cursor sessions (native and inside WSL), plus Grok, Antigravity, Pi, Gentle Shell, WorkBuddy, Vibe, Cline and Hermes sessions; GitHub reviews and CI status; a local LLM router (llama-swap) |\n| **Touch controls** | App and URL shortcuts, key combinations and macros; application audio, microphone, media, OBS and system controls through [Control Deck](docs/CONTROL-DECK.md) |\n| **Everyday use** | Now Playing, internet radio, clocks, weather, calendars, Slack mentions, prayer times, notes, checklists, pomodoro and timers |\n| **Automation** | Webhook values and notifications, MQTT, Home Assistant controls and dashboards, and rules that react to activity on the computer |\n\nNo Android phone at hand? Turn on the **browser panel** and open the panel in Safari on an iPhone or iPad, an old\ntablet or any computer's browser over Wi-Fi or Tailscale, then add it to the home screen\n([Browser panel](docs/GUIDE.md#browser-panel-any-phone-tablet-or-computer)).\n\nTap an AI session for its model, timing and token details. Opt in to Codex, Claude Code, OpenCode, Cursor, Pi, Gentle\nShell or WorkBuddy permission prompts to answer **Allow**, **Deny** (and **Always allow** for OpenCode) from the phone,\nanswer Claude Code's and OpenCode's questions, or reply to Claude Code when a turn ends. Optional\n[CodexBar integration](docs/GUIDE.md#widgets) adds quota providers and a cost overview.\n\nA tour with demo data: notifications, permission prompts and automatic page switching. Watch the MP4\n\n## Quick start\n\nYou need an **Android 5+ phone** (Android 6 or later recommended) and a supported computer. USB uses a data cable and USB debugging; Wi-Fi pairing\nworks without either. Release agents include .NET, so you do not need to install the runtime.\n\n### 1. Install the desktop agent\n\n**Windows 10/11 x64 or Windows 11 ARM64** — paste into a normal PowerShell window:\n\n```powershell\nirm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex\n```\n\n**Linux or macOS** — run as your own user:\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash\n```\n\nSetup downloads the latest release, checks its SHA-256 checksum, offers missing dependencies and start-at-login,\nand opens the settings at . It can also install the Android app over USB.\nRun setup again to update or repair the installation while keeping settings and pairings.\n\n> **Official downloads only:** PhoneBox is free and is published only on this repository's\n> [releases page](https://github.com/ersinkoc/phonebox/releases) (and by the setup scripts above, which download from it).\n> It has no other website. A copy-cat site has served a modified \"PhoneBox\" download that, according to a report we\n> received, installs a cryptocurrency miner; if you ran an agent from anywhere else, see [SECURITY.md](SECURITY.md#official-downloads).\n\n> **Windows signing:** release agents are still unsigned: SignPath Foundation accepted PhoneBox and test signing works, and releases are signed once its release certificate is issued.\n> SmartScreen or antivirus software may warn or block them. See the [code signing policy](#code-signing-policy)\n> and [installation warnings](docs/SETUP.md#quick-start). USB debugging should be authorized only on computers you trust.\n\nRead the scripts before running them: [Windows](setup.ps1) · [Linux/macOS](setup.sh).\nThe [installation guide](docs/SETUP.md) covers options, dependencies, install paths, troubleshooting and uninstalling.\n\n### 2. Connect the phone\n\n| USB | Wi-Fi only |\n|---|---|\n| Enable **Developer options → USB debugging**, connect a data cable and accept the phone's authorization prompt. Let setup install the app, or use **Install the phone app** under **Settings → General → Phone connection** (shown when the phone doesn't have it). | Install the APK from the [latest release](https://github.com/ersinkoc/phonebox/releases/latest). Wi-Fi is off by default: open the settings page (tray icon, or `http://127.0.0.1:8765`), turn on **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, click **Save**, then **Restart to apply** at the top. Choose **Pair a phone over Wi-Fi**, scan the pairing QR code and confirm the matching check code. |\n| Wakes and opens the panel on connection; supports app updates over adb. | No adb or developer options needed; tap the update notice on the panel to update the app over Wi-Fi. |\n\nThe phone app is not in any app store; it comes only from this repository's releases. It runs on Android 5.0 and\nnewer. An experimental iOS companion (SwiftUI, built from source with Xcode) is documented in\n[ios/PhoneBox](ios/PhoneBox/README.md); it has no releases and does not implement the Android-only panel features.\n\nFor automatic USB/Wi-Fi fallback, enable Wi-Fi and connect the phone over USB once.\n[Connection details and Tailscale setup →](docs/SETUP.md#wi-fi--tailscale)\n\n### 3. Make it yours\n\nOpen  (or double-click the Windows tray icon). Under **Pages**, choose a template, drag and\nresize widgets, then **Save**. Use **Live preview** to see unsaved edits with live data.\nSwipe, tap the page dots or use the phone's volume keys to move between pages.\n\nOther installation methods\n\n- **Manual download:** unzip the agent for your system from the [release page](https://github.com/ersinkoc/phonebox/releases/latest)\n  and run it. Install the APK on the phone. Checksums and build provenance accompany the release assets.\n- **Scoop (Windows):**\n\n  ```powershell\n  scoop bucket add phonebox https://github.com/ersinkoc/phonebox\n  scoop install main/adb phonebox/phonebox\n  ```\n\n- **Linux packages:** a `.deb` (Debian, Ubuntu) and an `.rpm` (Fedora, openSUSE) for x64 and ARM64, and a `.tar.gz`\n  that keeps the run bit, on every [release](https://github.com/ersinkoc/phonebox/releases/latest); see\n  [Linux packages](docs/GUIDE.md#linux-packages-deb-and-rpm).\n- **From source:** see the [installation guide](docs/SETUP.md#other-ways-to-install) and [development guide](docs/DEVELOPMENT.md).\n- **winget:** manifests are prepared in [packaging/winget](packaging/winget); see the installation guide for details.\n\n## Pages & templates\n\nStart with Home, System, AI quotas, Sessions, Music, Planner, Automation or a Control Deck template, then adapt the\n12 × 6 grid to your phone. Portrait and landscape layouts are supported. Smart Stack puts up to 12 widgets in one slot.\n\n| Home | AI sessions |\n|---|---|\n|  |  |\n| **System** | **Layout editor** |\n|  |  |\n\nScreenshots use demo data. [Browse the template gallery and widgets](docs/GUIDE.md#pages--templates).\nChange fonts, size, spacing, corners and surfaces globally or for one page or widget with the [appearance guide](docs/APPEARANCE.md).\n\n## Platform support\n\n| | Windows | Linux | macOS |\n|---|---|---|---|\n| Release builds | x64 / ARM64 (Windows 11) | x64 / ARM64, glibc | Apple silicon / Intel |\n| CPU, RAM, disks, network, processes | ✓ | ✓ | ✓ |\n| GPU data | Windows counters; NVIDIA via `nvidia-smi`; extra sensors via [LibreHardwareMonitor](docs/SETUP.md#librehardwaremonitor-on-windows) | NVIDIA / AMD; Intel clock | Apple silicon, when exposed by macOS; discrete AMD GPUs and eGPUs in Intel Macs |\n| Media | System media sessions | `playerctl` | `nowplaying-cli`; Spotify / Music fallback |\n| Volume | Native | `wpctl` / `pactl` | System output; availability varies by device |\n| Agent interface | Tray icon + browser settings | Browser settings | Menu bar icon (PhoneBox.app) + browser settings |\n\nWidgets depend on the host's hardware, installed tools and permissions. Advanced Control Deck features have\n[their own platform requirements](docs/CONTROL-DECK.md). Windows on ARM requires Windows 11.\nMusl Linux (such as Alpine) has no release build. See the [full compatibility table](docs/SETUP.md#what-works-where).\n\n## Documentation\n\n| Guide | Contents |\n|---|---|\n| [Installation and connections](docs/SETUP.md) | Setup options, warnings, manual and source installs, USB, Wi-Fi, Tailscale, updates, uninstall and troubleshooting |\n| [User guide](docs/GUIDE.md) | Template gallery, widgets, AI integrations, editor, Claude Code prompts, webhooks and automation rules |\n| [Appearance](docs/APPEARANCE.md) | Fonts, surfaces, presets, inheritance and live preview |\n| [Control Deck](docs/CONTROL-DECK.md) | Audio, media, OBS, shortcuts, tasks, protocols, dependencies and platform limits |\n| [Discord widget](docs/DISCORD.md) | Creating the Discord application, connecting it, controls and troubleshooting |\n| [Slack widget](docs/SLACK.md) | Connecting Slack, what the widget shows and what stays private |\n| [Home Assistant dashboard](docs/HOME-ASSISTANT.md) | Showing a Home Assistant dashboard on the panel, sign-in and addresses |\n| [MQTT](docs/MQTT.md) | The broker connection, subscriptions, actions and the MQTT widget |\n| [Klipper printers](docs/KLIPPER.md) | Snapmaker U1 and other Klipper printers with Moonraker, and the Klipper printer widget |\n| [Bambu Lab printers](docs/BAMBU.md) | Connecting Bambu Lab printers on your network and the Bambu Lab printer widget |\n| [OctoPrint printers](docs/OCTOPRINT.md) | OctoPi and other OctoPrint servers, and the OctoPrint printer widget |\n| [TrueNAS and Unraid](docs/TRUENAS.md) | Reading a TrueNAS or Unraid server with a read-only API key, and the NAS widget |\n| [Website status](docs/WEBSITES.md) | Checking your websites from the computer, the Website status widget and the \"a website is down\" rule |\n| [Jellyfin](docs/JELLYFIN.md) | Connecting a Jellyfin server and the Jellyfin widget: now playing, continue watching and latest additions |\n| [Steam widgets](docs/STEAM.md) | Steam friends and friend activity, and the Steam Web API key |\n| [Gitea](docs/GITEA.md) | Pull requests on your own Gitea server: waiting for your review, your own with their CI state, and unread notifications; read-only |\n| [Mail](docs/MAIL.md) | Unread counts of your IMAP accounts (counts only) |\n| [Task board (Trello)](docs/TRELLO.md) | Your open Trello cards by due date, read-only |\n| [WorkBuddy](docs/WORKBUDDY.md) | How far each WorkBuddy chat's task list has got and what its last turn changed, read from its own files |\n| [Watch-style notifications](docs/WATCH-NOTIFICATIONS.md) | A full-screen page that shows a notification the way a smartwatch does |\n| [Pet characters](docs/PET-CHARACTERS.md) | Drawing your own character for the Pet widget from PNG frames |\n| [Community add-ons](docs/COMMUNITY-ADDONS.md) | Programs, extensions and characters other people made, with what each one sends outside your computer |\n| [GitHub Copilot CLI](docs/COPILOT-CLI.md) | A Copilot CLI session's state on the panel, through its hooks and the webhook API |\n| [QNAP NAS](docs/QNAP.md) | Running the agent in Container \n\n## alexistb2904/DashHub (https://github.com/alexistb2904/DashHub)\nDescription: Turn an old Android or IOS phone, tablet, Nest Hub or Chromecast TV into a free Stream Deck alternative and touch dashboard for your PC. Home Assistant, Spotify, Discord, Twitch and YouTube, plus one-tap approvals for Claude Code, Codex and Copilot. Cast it, use the Android app or any browser, self-host with Docker. Open source, no account.\nHomepage: https://dashhub.alexistb.com/\nLanguage: Python; license: MIT; created 2026-12-03; last push 2026-12-21\nLatest release: v0.4.5 (2026-12-20)\nREADME (start):\nDashHub\n\n  Turn an old Android phone, a tablet or a Google Nest Hub into a touch dashboard and remote for your PC.\n  A free, open source control deck for the screens you already own: an Android app, any browser, or a cast to a smart display.\n  Music with synced lyrics, Discord, your audio mixer, OBS, your lights and your AI coding agents, one tap away.\n\n  \n  \n  \n  \n  \n\n  Website ·\n  DashHub Server ·\n  Changelog\n\n  \n  \n  \n  \n  \n  \n\n  \n  \n\n  \n\nDashHub runs on your PC (Windows, Linux or macOS) and shows pages of widgets and buttons on another screen over your local network. That screen can be an Android phone or tablet with the free Companion app, an iPad, a Nest Hub, an Echo Show, or anything else with a browser. You build the pages yourself in a desktop editor. It needs no account, and everything stays on your network. If you were about to buy a Stream Deck, try the phone in your drawer first.\n\n  \n\nEleven seconds of the film. Click it to watch all thirty with sound.\n\n## An old Android phone or tablet as your PC dashboard\n\nInstall DashHub Companion on a phone or tablet running Android 5 or later, scan the QR code the PC shows, and the device becomes a full-screen deck. It pairs over Wi-Fi. USB and ADB over Wi-Fi are there if you want a wired panel. The app can keep the screen awake while it charges and dim it to a clock or a black screen when nobody touches it. On a tablet that stays on the desk, you can make DashHub the Android Home app.\n\nThe PC shows each paired device's battery and connection, and sets its brightness, standby, ringer and media volume. The app is free, like every extension and the editor, and there's no trial that runs out. Get the APK from the [download page](https://dashhub.alexistb.com/download#android-companion) or from the [latest release](https://github.com/alexistb2904/DashHub/releases/latest), then follow the [Android setup guide](docs/ANDROID.md).\n\n## A PC remote in any browser, on any device\n\nWithout the app, open the address DashHub shows in Chrome, Safari, Firefox or Edge. An iPad, an iPhone, an Echo Show, an old laptop or a Raspberry Pi with a touch screen all work, and you can add the page to the home screen. A Google Nest Hub or another Cast display gets the page in one click, with no jailbreak or custom firmware. Each screen can show its own profile, and you choose whether it can only view or also control. [Screens](docs/SCREENS.md) lists the devices that were tested.\n\n## What it does\n\n### Answer your AI agents with a tap\n\nDashHub follows Claude Code, Codex, GitHub Copilot CLI and seven other agents through their hooks. When one asks for permission, the request shows on the screen and you allow or deny it there, without switching windows. Each session also shows its live diffs, and a tile tracks your usage limits. See [AI agents](docs/AI_AGENTS.md).\n\n### A page for each thing you do\n\n- Music, with lyrics synced word by word\n- Discord: who's talking, mute, deafen, a text channel\n- Your audio mixer as faders: SteelSeries Sonar, Windows volume, Discord output\n- Streaming: OBS and Streamlabs scenes, Twitch chat, alerts for follows and subs\n- Your PC: apps, power keys, CPU and GPU load\n- Buttons and macros: a hotkey, an app, a command, or several actions in a row\n\nThe full list is in [Apps and devices](docs/INTEGRATIONS.md).\n\n### 35 extensions, all free\n\nSpotify, Twitch, YouTube, OBS, Streamlabs, Streamer.bot, Home Assistant, Google Home, Sonos, Philips Hue, Elgato lights, Govee, WiZ, LIFX, Nanoleaf, OpenRGB, Steam, Jellyfin, Plex, Kodi, Voicemeeter, SteelSeries Sonar, GitHub, Slack, Trello, your calendar, your mail and your 3D printer each have an extension that ships with DashHub. The [store](https://dashhub.alexistb.com/extensions) lists them next to the ones other people write, and the app installs those in one click. Writing your own takes a Python file of about thirty lines: start with [Writing a plugin](docs/PLUGINS.md).\n\n### Build every page yourself\n\nDrag a widget in, resize it, point a key at a hotkey or an app, and the screen updates while you edit. A key can run several actions in a row and branch on a condition. Automations run on their own at a set time, when a condition turns true, or when you press a keyboard shortcut or click a mouse button in any app. See [The editor](docs/EDITOR.md) and [Button logic](docs/LOGIC.md).\n\n### Make it look like you\n\nPick a theme, set the hours, or let it follow the sun. The accent colour is yours to choose too.\n\n### Full Automation Control\n\nUse the DashHub automation engine to automate almost anything !\n\n### Private by default\n\nOnly the PC and the screens you allow can connect, each one as view only or with control. Data leaves the PC only when an extension needs it. [Privacy and security](docs/PRIVACY.md) says exactly what goes where.\n\n## How it compares\n\nDashHub, [Macro Deck](https://macro-deck.app) and [PhoneBox](https://github.com/ersinkoc/phonebox) are all open source decks for a spare screen. The table shows what each project's own site and README said in December 2026. \"Not listed\" means those pages don't mention it.\n\n| | DashHub | Macro Deck | PhoneBox |\n| --- | --- | --- | --- |\n| Android app | Free | Paid after a 7 day trial | Free |\n| iPhone and iPad | Browser, added to the home screen | App, paid after a 7 day trial | Experimental, built from source |\n| Any browser on your network | Yes | Yes, with fewer features than the app | Not listed |\n| Nest Hub and Cast screens | Yes | Not listed | Not listed |\n| Answer AI agent requests | Yes | Not listed | Yes |\n| Lyrics synced to the music | Yes | Not listed | Yes |\n| Extension store | Yes | Yes | Not listed |\n| Licence | MIT | Apache 2.0 | MIT |\n\nThe site has longer comparisons: [DashHub vs Macro Deck](https://dashhub.alexistb.com/compare/macro-deck) and [DashHub vs Stream Deck](https://dashhub.alexistb.com/compare/stream-deck).\n\n## Get started\n\nOn Windows, in PowerShell:\n\n```powershell\nirm https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.ps1 | iex\n```\n\nOn Linux or macOS, in a terminal:\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.sh | bash\n```\n\nThe script downloads the latest release, checks its SHA-256 checksum and installs it for your account. Run it again to update. You can also download an installer from the [Releases page](https://github.com/alexistb2904/DashHub/releases/latest): `DashHub_x.y.z_x64-setup.exe` for Windows, or a `.deb`, a `.rpm` or an AppImage for Linux. A macOS build exists too, with fewer integrations.\n\nOn first launch, an assistant finds your screen, connects the apps you pick and builds your first pages. [Install and first launch](docs/SETUP.md) walks through it and lists the install script's options.\n\nThen put it on a screen: install the [Android app](docs/ANDROID.md), cast to a Nest Hub, or open the address DashHub shows in a browser.\n\n## Documentation\n\n| Guide | What's in it |\n| --- | --- |\n| [Install and first launch](docs/SETUP.md) | The setup assistant, themes, where your data lives, what works on each platform |\n| [Screens](docs/SCREENS.md) | Cast displays, browsers, Echo Show, and what happens when the PC sleeps |\n| [Android Companion](docs/ANDROID.md) | Pairing a phone or tablet, the dedicated tablet mode, USB and ADB, managing it from the PC |\n| [AI agents](docs/AI_AGENTS.md) | What the Hub shows for each agent, and how to install the hooks |\n| [Link Discord](docs/DISCORD.md) | Creating the small Discord app DashHub needs, step by step |\n| [Apps and devices](docs/INTEGRATIONS.md) | OBS, Streamlabs, Twitch, YouTube, Spotify, Home Assistant, Google Home, lights, network, batteries |\n| [The editor](docs/EDITOR.md) | Pages, profiles, sequences, importing and exporting a profile |\n| [Privacy and security](docs/PRIVACY.md) | Who can connect, view or control access, and what data leaves the PC |\n| [Linux](docs/LINUX.md) and [macOS](docs/MACOS.md) | Installing on each, permissions and limits |\n| [DashHub Server](docs/SERVER.md) | Hosting DashHub 24/7 on a Linux box or in Docker, with your PCs linked to it |\n| [Writing a plugin](docs/PLUGINS.md) | Your own extension, with the reference in [PLUGIN_API.md](docs/PLUGIN_API.md) |\n| [Webhooks](docs/WEBHOOKS.md) | Values, banners, page changes and sequences sent by scripts, Home Assistant or a CI job |\n| [Build from source](docs/BUILD.md) | Running the server alone, building the desktop app and the installers |\n\n[docs/](docs/README.md) lists everything.\n\n## Contributing\n\nBug reports, ideas, translations and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run DashHub from source, which checks to run and how the code is written. Report a security problem privately, as [SECURITY.md](SECURITY.md) explains.\n\n## Image credits\n\nThe pictures here and in [docs/](docs/README.md) show real works under free licences. The songs are by Josh Woodward (\"The Raven and the Swan\", \"Bloom\" and \"Golden Sunrise\"), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from [joshwoodward.com](https://www.joshwoodward.com/). The game on the monitor is *Chickenhare and the Treasure of Spiking Beard*, from [screenshots by Sbounzone](https://commons.wikimedia.org/wiki/File:Screenshot_of_Chickenhare_and_the_Treasure_of_Spiking_Beard_in_a_world.jpg) under CC0. The avatars and the camera picture are CC0 or public domain photos from Flickr and rawpixel. People, channels, messages and projects on screen are made up.\n\n## Sponsor\n\nDashHub is free, open source and built in my spare time. If it earned a spot on your desk, a sponsorship pays for the hosting of the extension store, and keeps the project moving.\n\n  \n\nNot ready to give money? A star on the repository, a bug report or a word to a friend helps just as much.\n\n## sudiptacmd/homedroid (https://github.com/sudiptacmd/homedroid)\nDescription: Turn an old Android phone into a home server: SSH, web hosting, Jellyfin with hardware transcoding, Immich, qBittorrent, Home Assistant and a web dashboard. No root.\nHomepage: https://sudiptacmd.github.io/homedroid/\nLanguage: Kotlin; license: GPL-3.0; created 2026-09-29; last push 2026-12-19\nLatest release: v2.0.1 (2026-12-17)\nREADME (start):\n# Homedroid: turn an old Android phone into a home server\n\n[](https://github.com/sudiptacmd/homedroid/releases)\n[](https://github.com/sudiptacmd/homedroid/actions/workflows/build.yml)\n[](LICENSE)\n\n**[English](README.md) | [العربية](README.ar.md) | [繁體中文（台灣）](README.zh-TW.md)**\n\n**[Website](https://homedroid.seltiv.com/) · [Video guides](https://homedroid.seltiv.com/guides/) · [Download 1.3.0](https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0) · [Desktop companion](#homedroid-desktop) · [Send feedback](https://github.com/sudiptacmd/homedroid/issues/new/choose)**\n\nThat phone in your drawer still has a CPU, a camera, Wi-Fi and storage. It can do more than\nhold a charge badly. **Homedroid turns an old Android phone into a self-hosted home server**:\nJellyfin, a NAS for USB drives and microSD cards, photo backup, web apps, local AI and home\nautomation. Install one APK, start the server, open the web dashboard. **No root or Termux.**\n\nSince **0.9.6**, it also earns its place on the desk: a standby clock, a MacroPads button\ndeck and a wireless webcam through Homedroid Desktop. Free software, built by Sudipta Goswami.\n\n## Who Homedroid is for\n\n- **A personal file server without a PC running 24/7.** Turn an old Android phone into a home NAS for documents, photos, and backups. Access your files on your home network without paying to keep a desktop PC powered on around the clock.\n- **A second life for spare Android phones.** Give the phone collecting dust in a drawer a new job as a home server for file sharing, Jellyfin, or photo backups.\n- **Self-hosted tools for small teams.** Run lightweight internal web apps, team dashboards, and intranet pages for your small business on a spare Android phone. Your team can open them in a browser on the office network.\n\n*Phone screenshots are from an emulator. Dashboard screenshots use the actual dashboard with\nmock API data, not hardware benchmarks. Last updated: 14 December 2026.*\n\n## What’s new\n\n**2.0.1** fixes the web dashboard opening to a blank page in 2.0.0, the app closing when a helper process timed out, and\nImmich and Romm job queues failing without Valkey's Lua module. See the [2.0.1 release notes](docs/releases/v2.0.1.md).\n\n**2.0.0** adds optional features for rooted phones, scheduled backups, safer updates and a lot of smaller controls. Homedroid\nstill needs no root and never roots a phone.\n\n- **Root features (opt-in, off by default).** A Root page with switches for keep-alive, standard ports 80 and 53, Wi-Fi repeater\n  routing without a proxy, USB disks formatted as ext4, f2fs, exFAT or NTFS, a CPU power profile, a scheduled reboot and an\n  experimental chroot mode, plus a root charge control for Battery guard. See [Root features](#root-features-optional).\n- **Module backups and restore.** Back up chosen modules on a daily or weekly schedule to a folder or USB drive, and restore one\n  from a backup file. See [Module backups](#module-backups-and-restore).\n- **Port forwarding.** Relay a port on the phone to a device on your home network. See [Port forwarding](#port-forwarding).\n- **Updates.** Optional silent install of Homedroid updates on Android 12+ (with an optional daily automatic update), and an\n  optional daily window for automatic module updates. See [Updates](#automatic-updates).\n- **Module start order.** A module can wait for others to accept connections before its first start; Home Assistant now waits for\n  Mosquitto. See [Module start order](#module-start-order).\n- **Smaller changes.** Morning Briefing options (articles per feed, characters per article, skipping intermediate summaries,\n  editable prompts, a processing timeout), storage tiles in Dock mode for any drive or folder, a login server for self-hosted\n  Headscale in the Tailscale settings, YTPTube file actions you can turn on through its `.env`, and a Wi-Fi repeater fix: Homedroid's\n  Wi-Fi Direct group is now always removed when the repeater stops or fails to start.\n- **Play Protect and permissions.** Homedroid explains each sensitive permission before Android asks, and\n  [docs/permissions.md](docs/permissions.md) and [the Play Protect guide](docs/guides/play-protect.md) say what each one is for.\n- **32-bit phones.** A fix for the clock system calls that made some armeabi-v7a phones fail in Alpine\n  ([#258](https://github.com/sudiptacmd/homedroid/issues/258)). It has been written and unit-tested but not yet confirmed on a\n  32-bit device, so please report whether it helped.\n- **New modules:** Node-RED and BrightBean Studio.\n\nSee the [2.0.0 release notes](docs/releases/v2.0.0.md).\n\n**1.3.0** moves to Alpine Linux 3.25 (AdGuard Home 1.0), adds a read-only viewer password, a download progress bar,\nan IR blaster module and the YTPTube and opencode modules, translates most of the web dashboard into Portuguese, Arabic\nand Russian, fixes a crash in diagnostics, and closes the findings of a security audit. See the\n[release notes](docs/releases/v1.3.0.md).\n\n**1.2.3** keeps generated logins out of se\n\n## Xeakaes/PcHWmonitor (https://github.com/Xeakaes/PcHWmonitor)\nDescription: PC HW Monitor — Real-time PC hardware stats (CPU/GPU/iGPU/RAM) streamed over local Wi-Fi to a Jetpack Compose Android dashboard; single-file Windows server with embedded LibreHardwareMonitor. AGPL-3.0.\nHomepage: -\nLanguage: Kotlin; license: AGPL-3.0; created 2026-08-02; last push 2026-11-25\nLatest release: v1.6.4 (2026-11-24)\nREADME (start):\n# PC HW Monitor\n\n**Your PC, on your phone.** Real-time CPU, GPU, RAM, disk, network, fan and FPS stats streamed to your Android device over local Wi-Fi.\n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n  \n  \n\n  Download ·\n  English ·\n  Türkçe\n\n---\n\nLicense: [AGPL-3.0](LICENSE) — the Windows EXE bundles\n[LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)\n(`LibreHardwareMonitorLib.dll`), also AGPL-3.0, plus\n[cloudflared](https://github.com/cloudflare/cloudflared) (Apache-2.0) and\n[PresentMon](https://github.com/GameTechDev/PresentMon) (MIT).\nSupport: [Patreon](https://www.patreon.com/cw/Obscrum) · [Buy Me a Coffee](https://buymeacoffee.com/Obscrum)\n\n## English\n\n### 1. Features\n\n- **Android** (Kotlin, Jetpack Compose, Material 3):\n   - CPU / GPU / iGPU / RAM cards — temperatures, usage, clock speeds, power, VRAM/RAM, core loads\n   - Disk, Network, Fan, and FPS cards — disk usage & throughput, net up/down, fan RPM, game FPS with 1% low\n   - Live charts, configurable chart window (30s / 60s / 300s), 1-hour history (Room DB), custom logo\n   - **9 color palettes** (Default, Ocean, Ember, Forest, Black & Gold, Material You, Midnight, Sunset, Arctic) — light/dark variants, two-tone swatch picker, applies instantly from Settings\n   - **Simplified settings**: two-tone palette swatches (primary/accent split), segmented theme picker, and a battery hint for background connect\n   - **Dashboard edit mode**: reorder cards, hide/unhide cards, pin cards to the first screen, and toggle each card between half/full width\n   - **Landscape mode: compact scroll-free grid on one screen**, with the nav bar auto-hiding and reappearing on tap; tablets get a wider multi-column layout\n   - **Custom Background**: set any image as app background; Material You palette auto-extracted via Palette API for full theme override\n   - **Glassmorphism cards**: semi-transparent card surfaces with blurred background image behind (toggleable)\n   - **Multi-PC support**: connect to multiple PCs simultaneously, switch between them via tabs on the dashboard\n   - **TLS/SSL**: optional encrypted WebSocket connections (`wss://`) with self-signed cert trust dialog\n   - **Notification**: persistent notification shows active server's hardware stats; title reflects the active PC name\n   - 15 languages (selectable in Settings)\n- **Flexible connection setup**: tap **Scan QR code** on the Servers screen — the server tray displays a QR code that fills IP, port and token on the phone with a single scan — or tap **Add manually** to enter the IP + port + access token yourself\n- **Windows EXE** (single file): zero-install hardware reading via an embedded `LibreHardwareMonitorLib.dll`; FastAPI + WebSocket streams data to your phone. The EXE also embeds `cloudflared` (tunnels work out of the box) and `PresentMon64.exe` for FPS. No PC hardware? `--simulate` mode generates realistic fake data. Disk/Network stats come from `psutil` (see Building the EXE).\n- **Server SSL/TLS**: optional `--ssl-cert`/`--ssl-key` flags for encrypted connections; `--ssl-cert auto` generates a self-signed certificate automatically\n\n### 2. Screenshots\n\n| | |\n|---|---|\n|  |  |\n|  |  |\n\n### 3. Download\n\n- **Android:** [Google Play](https://play.google.com/store/apps/details?id=com.Obscrum.pchwmonitor) · [F-Droid](https://f-droid.org/packages/com.Obscrum.pchwmonitor/) · [GitHub Releases](https://github.com/Xeakaes/PcHWmonitor/releases) — latest APK.\n- **Windows:** `PcHwMonitor.exe` — single-file server. Release builds are produced by CI on every tag (cloudflared, LibreHardwareMonitor and PresentMon embedded); rebuild locally with `build_exe.bat` (see Getting Started).\n\n### 4. Architecture\n\n```\nWindows PC(s)\n  PcHwMonitor.exe (port 8765)\n    ├─ default: embedded LibreHardwareMonitorLib (in-process reading, --uac-admin manifest)\n    ├─ or: LibreHardwareMonitor Remote Web Server (8085) → --source http\n    │ WebSocket ws://:8765/ws  (or wss:// with --ssl-cert)\n    │ CPU/GPU/RAM/igpu from LHM; Disk/Network from psutil; FPS from PresentMon64\n    │\n    ├─ Optional: Cloudflare Tunnel → persistent URL (e.g. https://abc123.trycloudflare.com)\n    │   Enables remote access without port forwarding or firewall changes\n    │\nAndroid app (same Wi-Fi or internet via Cloudflare Tunnel)\n  └─ Multi-PC: connect to multiple servers, switch via dashboard tabs\n     TLS: wss:// with self-signed cert trust dialog\n```\n\nThe Android app only talks to the server; it never touches LibreHardwareMonitor directly.\n\n### 5. Getting Started\n\n#### Windows EXE (recommended)\n\n1. Run `dist\\PcHwMonitor.exe`, accept the UAC prompt (admin rights are needed for CPU temperature). If Windows shows a SmartScreen warning, click **More info**, then **Run anyway** — no installation is needed. The console prints an **access token**, and the tray menu can display it again (Info) or show a **QR code** (Show QR).\n2. On your phone, open the **Settings** tab and tap **Fill via QR** to scan the code — IP, port and token fill automatically; or ent\n\nMore pages, read on 2026-12-21:\n\n## https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh\nURL: https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh\n\n#!/usr/bin/env bash\n# PhoneBox setup for Linux and macOS: installs the latest release, everything it needs, and the phone app.\n#\n#   curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash\n#   curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash -s -- --no-phone\n#\n# Run it as yourself, not with sudo: it asks for sudo only to install packages, and asks first.\n# Running it again updates PhoneBox or repairs the installation; settings are kept.\n#\n# Options:\n#   --yes               answer every question with its default (unattended)\n#   --no-phone          do not install the app on a phone over USB (for a Wi-Fi-only phone)\n#   --serial <id>       the phone to use when several are connected (see \"adb devices\")\n#   --no-autostart      do not start PhoneBox at login\n#   --no-start          install only; do not start the agent\n#   --no-extras         do not offer the optional helpers (playerctl, xprintidle, rsvg-convert, nowplaying-cli ...)\n#   --version <x.y.z>   install this release instead of the latest\n#   --port <port>       the local port of the settings page and API (1024-65535, not one browsers refuse such as\n#                       6000), saved; phones are not affected\n#   --dry-run           download and check everything, show what would happen, change nothing\nset -euo pipefail\n\nrepo=\"ersinkoc/phonebox\"\npackage=\"net.oxog.phonebox.deskpanel\"\ndefault_port=8765\n# browsers open no page on these (the Fetch Standard's bad ports), so the settings page could not be reached there\nbrowser_blocked_ports=\" 1719 1720 1723 2049 3659 4045 4190 5060 5061 6000 6566 6665 6666 6667 6668 6669 6679 6697 10080 \"\nsettings_url=\"http://127.0.0.1:$default_port\"\n\nyes=0; phone=1; serial=\"\"; autostart=1; start=1; extras=1; version=\"\"; dry=0; port=\"\"\ntmp=\"\"\n\nif [ -t 1 ]; then c_step=$'\\033[36m'; c_ok=$'\\033[32m'; c_warn=$'\\033[33m'; c_err=$'\\033[31m'; c_off=$'\\033[0m'\nelse c_step=\"\"; c_ok=\"\"; c_warn=\"\"; c_err=\"\"; c_off=\"\"; fi\nstep() { printf '\\n%s==> %s%s\\n' \"$c_step\" \"$1\" \"$c_off\"; }\ninfo() { printf '    %s\\n' \"$1\"; }\nok() { printf '    %sOK  %s%s\\n' \"$c_ok\" \"$1\" \"$c_off\"; }\ncaution() { printf '    %s!   %s%s\\n' \"$c_warn\" \"$1\" \"$c_off\"; }\ndie() {\n  printf '\\n%sSetup stopped: %s%s\\n' \"$c_err\" \"$1\" \"$c_off\" >&2\n  printf '%sHelp: https://github.com/%s#quick-start  -  issues: https://github.com/%s/issues%s\\n' \"$c_err\" \"$repo\" \"$repo\" \"$c_off\" >&2\n  exit 1\n}\nhave() { command -v \"$1\" >/dev/null 2>&1; }\n\n# Questions go to the terminal even when the script itself arrives through a pipe (curl ... | bash).\ntty_ok=0\nif (: </dev/tty) 2>/dev/null; then tty_ok=1; fi\n\nask() { # ask \"question\" y|n -> 0 for yes\n  local question=\"$1\" default=\"$2\" hint answer\n  if [ \"$default\" = y ]; then hint=\"[Y/n]\"; else hint=\"[y/N]\"; fi\n  if [ \"$yes\" = 1 ] || [ \"$tty_ok\" = 0 ]; then\n    if [ \"$default\" = y ]; then info \"$question $hint -> yes (default)\"; return 0; fi\n    info \"$question $hint -> no (default)\"; return 1\n  fi\n  while :; do\n    printf '    %s %s ' \"$question\" \"$hint\" >/dev/tty\n    IFS= read -r answer </dev/tty || answer=\"\"\n    case \"$answer\" in\n      \"\") if [ \"$default\" = y ]; then return 0; else return 1; fi ;;\n      [Yy]|[Yy][Ee][Ss]) return 0 ;;\n      [Nn]|[Nn][Oo]) return 1 ;;\n    esac\n  done\n}\n\nread_line() { # read_line \"prompt\" -> the answer on stdout (empty without a terminal)\n  local answer=\"\"\n  if [ \"$yes\" = 0 ] && [ \"$tty_ok\" = 1 ]; then\n    printf '    %s ' \"$1\" >/dev/tty\n    IFS= read -r answer </dev/tty || answer=\"\"\n  fi\n  printf '%s' \"$answer\"\n}\n\ndownload() { # download url file\n  if have curl; then curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' -A phonebox-setup -o \"$2\" \"$1\"\n  else wget -q --https-only -U phonebox-setup -O \"$2\" \"$1\"; fi\n}\n\ndownload_text() { # download_text url -> stdout\n  if have curl; then curl -fsSL --retry 2 --proto '=https' -A phonebox-setup \"$1\"\n  else wget -q --https-only -U phonebox-setup -O - \"$1\"; fi\n}\n\nlocal_up() { # local_up [url] -> is the agent answering on this computer (at its settings address by default)?\n  local url=\"${1:-$settings_url}\"\n  if have curl; then curl -fsS --max-time 2 \"$url/api/info\" >/dev/null 2>&1\n  else wget -q -T 2 -O /dev/null \"$url/api/info\" 2>/dev/null; fi\n}\n\nphonebox_on() { # phonebox_on port -> is every program listening on this TCP port the PhoneBox agent?\n  # Another program could answer /api/info too, so the listener is named: lsof (macOS, most Linux) or ss (iproute2);\n  # without either, a running PhoneBox agent that answers there. A listener of another user is not shown: not ours.\n  local port=\"$1\" names\n  if have lsof; then\n    names=\"$(lsof -nP +c 0 -iTCP:\"$port\" -sTCP:LISTEN -Fc 2>/dev/null | sed -n 's/^c//p')\"\n  elif have ss; then\n    # one name a listener, ? for one whose program is not shown\n    names=\"$(ss -Hltnp \"sport = :$port\" 2>/dev/null | sed -e 's/.*users:((\"\\([^\"]*\\)\".*/\\1/' -e 't' -e 's/.*/?/')\"\n  else\n    pgrep -x PhoneBoxAgent >/dev/null 2>&1 && local_up \"http://127.0.0.1:$port\"\n    return\n  fi\n  [ -n \"$names\" ] && ! grep -qvx PhoneBoxAgent <<< \"$names\"\n}\n\nport_info() { # port_info agent file [port] -> what the agent says about its local port (#682), in port_saved,\n  # port_now (the saved one, or the one given), port_problem and port_free; 1 from an agent from before the port\n  # setting, which uses 8765; 2 when the agent failed, with its message in port_error\n  local key value out\n  local args=(--print-install-dir --write-port \"$2\")\n  if [ -n \"${3:-}\" ]; then args+=(--wanted-port \"$3\"); fi\n  if ! out=\"$(\"$1\" \"${args[@]}\" 2>&1)\"; then\n    port_error=\"$(printf '%s\\n' \"$out\" | tail -n1)\"\n    return 2\n  fi\n  [ -f \"$2\" ] || return 1\n  port_saved=\"\"; port_now=\"\"; port_problem=\"\"; port_free=\"\"\n  while IFS='=' read -r key value; do\n    case \"$key\" in\n      saved) port_saved=\"$value\" ;;\n      port) port_now=\"$value\" ;;\n      problem) port_problem=\"$value\" ;;\n      free) port_free=\"$value\" ;;\n    esac\n  done < \"$2\"\n}\n\nsha256_of() {\n  if have sha256sum; then sha256sum \"$1\" | cut -d' ' -f1\n  else shasum -a 256 \"$1\" | cut -d' ' -f1; fi\n}\n\ncheck_sum() { # check_sum file sums-file\n  local name expected actual\n  name=\"$(basename \"$1\")\"\n  expected=\"$(awk -v n=\"$name\" '{ f = $2; sub(/^\\*/, \"\", f); if (f == n) { print tolower($1); exit } }' \"$2\")\"\n  if [ -z \"$expected\" ]; then\n    printf '%s\\n' \"$name is not listed in the release checksums.\" >&2\n    return 1\n  fi\n  actual=\"$(sha256_of \"$1\" | tr 'A-F' 'a-f')\"\n  if [ \"$actual\" != \"$expected\" ]; then\n    printf '%s\\n' \"$name does not match the release checksum (expected $expected, got $actual).\" >&2\n    return 1\n  fi\n  ok \"$name matches the release checksum\"\n}\n\nversion_ge() { # version_ge 2.93.1 2.93.0 -> 0 when the first is at least the second\n  local IFS=. i x y\n  local -a a b\n  read -r -a a <<<\"$1\"\n  read -r -a b <<<\"$2\"\n  for i in 0 1 2; do\n    x=\"${a[i]:-0}\"; y=\"${b[i]:-0}\"\n    if [ \"$x\" -gt \"$y\" ]; then return 0; fi\n    if [ \"$x\" -lt \"$y\" ]; then return 1; fi\n  done\n  return 0\n}\n\ncheck_provenance() {\n  local out ghv\n  if ! have gh || ! gh auth status >/dev/null 2>&1; then\n    info \"Build provenance not checked (needs the GitHub CLI, signed in): gh attestation verify $(basename \"$1\") --repo $repo\"\n    return\n  fi\n  # gh 2.92.0 and earlier send the GitHub token to the TUF mirrors during verification (GHSA-8xvp-7hj6-mcj9)\n  ghv=\"$(gh --version 2>/dev/null | sed -n 's/^gh version \\([0-9]*\\.[0-9]*\\.[0-9]*\\).*/\\1/p' | head -n1)\" || ghv=\"\"\n  if [ -z \"$ghv\" ] || ! version_ge \"$ghv\" 2.93.0; then\n    caution \"Build provenance not checked: GitHub CLI ${ghv:-(unknown version)} has a security problem in \\\"gh attestation\\\"\"\n    caution \"(it sends your GitHub token to another server). Update it to 2.93.0 or later.\"\n    return\n  fi\n  if out=\"$(gh attestation verify \"$1\" --repo \"$repo\" 2>&1)\"; then\n    ok \"$(basename \"$1\") was built by this repository's release workflow (GitHub attestation)\"\n  elif printf '%s' \"$out\" | grep -qi 'unknown command'; then\n    info 'Build provenance not checked: this GitHub CLI is too old for \"gh attestation\".'\n  else\n    die \"the build provenance of $(basename \"$1\") could not be verified; nothing was installed. $out\"\n  fi\n}\n\nlatest_version() {\n  local v=\"\"\n  v=\"$(download_text \"https://api.github.com/repos/$repo/releases/latest\" 2>/dev/null \\\n    | sed -n 's/.*\"tag_name\"[[:space:]]*:[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p' | head -n1)\" || v=\"\"\n  # the API allows 60 requests an hour per address; the release page redirects to the newest tag as well\n  if [ -z \"$v\" ] && have curl; then\n    v=\"$(curl -fsSLI -o /dev/null -w '%{url_effective}' \"https://github.com/$repo/releases/latest\" 2>/dev/null | sed -n 's#.*/tag/##p')\" || v=\"\"\n  fi\n  printf '%s' \"$v\"\n}\n\ndesignated() { # designated binary -> its designated requirement (what macOS ties permissions to), or nothing\n  codesign -d -r- \"$1\" 2>&1 | sed -n 's/^designated => //p'\n}\nunzip_to() { # unzip_to zip dir\n  mkdir -p \"$2\"\n  if have unzip; then unzip -q -o \"$1\" -d \"$2\"\n  elif have bsdtar; then bsdtar -xf \"$1\" -C \"$2\"\n  elif have python3; then python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' \"$1\" \"$2\"\n  else die \"cannot unpack the download: install unzip (for example: sudo apt install unzip) and run setup again.\"; fi\n}\n\n# ---- packages ---------------------------------------------------------------------------------------------------\npm=\"\"\napt_updated=0\ndetect_pm() {\n  if [ \"$os\" = osx ]; then\n    if have brew; then pm=brew; fi\n    return\n  fi\n  for p in apt-get dnf pacman zypper; do\n    if have \"$p\"; then pm=\"$p\"; return; fi\n  done\n}\n\npkg_install() { # pkg_install package... (one at a time, so a missing one does not stop the others)\n  local p failed=0\n  for p in \"$@\"; do\n    case \"$pm\" in\n      brew) brew install \"$p\" >/dev/null || failed=1 ;;\n      apt-get)\n        if [ \"$apt_updated\" = 0 ]; then sudo apt-get update -qq || true; apt_updated=1; fi\n        sudo apt-get install -y -qq \"$p\" >/dev/null || failed=1 ;;\n      dnf) sudo dnf install -y -q \"$p\" >/dev/null || failed=1 ;;\n      pacman) sudo pacman -S --needed --noconfirm \"$p\" >/dev/null || failed=1 ;;\n      zypper) sudo zypper --non-interactive --quiet install \"$p\" >/dev/null || failed=1 ;;\n      *) failed=1 ;;\n    esac\n  done\n  return \"$failed\"\n}\n\nsudo_note() {\n  if [ \"$pm\" != brew ] && [ \"$(id -u)\" != 0 ]; then\n    have sudo || { caution \"sudo is not available, so packages cannot be installed.\"; return 1; }\n    info \"This uses sudo ($pm); you may be asked for your password.\"\n  fi\n  return 0\n}\n\nfind_adb() {\n  local c\n  if have adb; then command -v adb; return; fi\n  for c in \"$HOME/Android/Sdk/platform-tools/adb\" \"$HOME/Library/Android/sdk/platform-tools/adb\" \\\n    /opt/homebrew/bin/adb /usr/local/bin/adb /usr/bin/adb /usr/lib/android-sdk/platform-tools/adb; do\n    if [ -x \"$c\" ]; then printf '%s' \"$c\"; return; fi\n  done\n}\n\ninstall_adb() {\n  info 'adb (Android SDK Platform-Tools) is Google software under the Android SDK terms:'\n  info 'https://developer.android.com/studio/releases/platform-tools'\n  case \"$pm\" in\n    brew) brew install --cask android-platform-tools >/dev/null || true ;;\n    apt-get) if sudo_note; then pkg_install adb android-sdk-platform-tools-common || true; fi ;;\n    dnf|zypper) if sudo_note; then pkg_install android-tools || true; fi ;;\n    pacman) if sudo_note; then pkg_install android-tools android-udev || true; fi ;;\n  esac\n  if [ -n \"$(find_adb)\" ]; then return; fi\n  # no package manager (or it failed): Google's download, in a folder PhoneBox looks in\n  local url dest\n  if [ \"$os\" = osx ]; then url=\"https://dl.google.com/android/repository/platform-tools-latest-darwin.zip\"; dest=\"$HOME/Library/Android/sdk\"\n  elif [ \"$arch\" = x64 ]; then url=\"https://dl.google.com/android/repository/platform-tools-latest-linux.zip\"; dest=\"$HOME/Android/Sdk\"\n  else caution \"Google offers adb for x64 Linux only; install your distribution's adb / android-tools package.\"; return; fi\n  info \"Downloading Google's platform tools to $dest/platform-tools ...\"\n  if download \"$url\n\n## Release PhoneBox 0.11.8 · ersinkoc/phonebox · GitHub\nURL: https://github.com/ersinkoc/phonebox/releases/tag/v0.11.8\nDescription: Turn an old Android phone into a desk panel and touch control deck for Windows, Linux and macOS: over 160 widgets and 35 templates for PC stats, AI coding quotas and sessions, media, smart home and automation, in 25 languages. USB or paired Wi-Fi; no root, no account, no cloud. - Release PhoneBox 0.11.8 · ersinkoc/phonebox\n\nSkip to content\nNavigation Menu\nSign in\nersinkoc\nphonebox\nRepository navigation\nCode\nIssues\n1\n (1)\nPull requests\n13\n (13)\nMore\nitems\nReleases v0.11.8\nPhoneBox 0.11.8\nLatest\nCompare\n github-actions released this \n v0.11.8\n 07e8011 \n\nNew widgets: Numpad, in the Computer category: the 17 keys of a PC keypad, sent to the app in front. TrueNAS, in the Web & data category: a TrueNAS server's overview, pools, alerts and disks.\n\nSecurity: update the agent and the phone app. This release closes several problems reported privately; the advisories are on the Security tab. Thanks to everyone who reported them.\n\nLocal port: other accounts' programs are refused (#2067): the agent's local port (127.0.0.1:8765) now closes connections from programs of another account on the same computer, before reading them (Windows and Linux; macOS is unchanged for now). Programs of your own account work as before.\nPermission prompts are answered only from the phone (#2067): Claude Code, Codex, Cursor and Copilot permission cards are decided only over the phone's key-checked USB or paired Wi-Fi connection, and only those connections tell the agent the phone is there. A program on the computer can no longer approve its own prompt.\nUSB: Trust a new phone first (#2067): a phone plugged in for the first time waits until you click Trust in Settings › Phone connection (a banner and, on Windows, a tray notice point there); Ignore keeps it out. Phones you already used before this update stay trusted. Setup tells you to click Trust after it installs the app.\nUpdates need a checksum (#2067): an update is installed only from a release with a SHA256SUMS file that matches.\nCalendars are fetched like news feeds (#2067): no redirects into this computer or, from a public server, into the home network, and an 8 MB limit; webcal:// and webcals:// work as before. A calendar served from this computer itself (localhost) no longer loads: use its network address.\nPC audio stream and process icons (#2067): listening to the PC's sound stops within a second when the phone's Wi-Fi key is renewed or the phone is blocked, like the other live connections; on Linux, a process icon is read only from the app's own desktop entry.\nOfficial downloads only (#2065): PhoneBox comes only from this repository's releases page. A copy-cat site has served a modified download that installs a cryptocurrency miner; SECURITY.md says how to check a download and what to do if you ran one from elsewhere.\n\nAlso in this release:\n\nNumpad widget (#909, #2061, thanks @bryan1993-HA): the 17 keys of a PC keypad (Num Lock, / * - +, 0-9, . and Enter), sent to the app in front. Off until the widget's Send keypad keys to the computer option is on; Num Lock is not available on macOS.\n\nTranslations: correct a text (#1864, #2060, thanks @vualdirr1): Settings › System › Translations can now save your own wording for an interface text, text only (placeholders and tags must stay; no markup), kept with the settings.\n\nWorkBuddy: approval and question cards of Global edition chats find their chat (#2063, thanks @elong365): the cards show the chat's project again with both editions installed; the edition filter buttons work again, and China Edition chats get their own (red) badge.\n\nWorkBuddy: finished chats read finished (#2066, finished in #2068, thanks @elong365): WorkBuddy's status files name no state, so a chat whose turn had ended read busy, then unknown, and never finished. When the file says nothing, the chat's own transcript now settles it (completed or failed) once it has been quiet for 90 s; nothing is guessed.\n\nUI tests: no more ERR_ADDRESS_IN_USE on Windows (#2059, thanks @vualdirr1).\n\nNew year: one minute of fireworks at midnight on 1 January (#2056, thanks @vualdirr1): the panel plays a short show over the pages, with the new year in the middle. It takes no touch, plays once a year per phone, stays away from the night screen, AOD, e-ink and reduced motion, and can be turned off in Settings › Display.\n\nBluetooth headset microphone as the phone mic (#1755, finished in #2057, thanks @DylanM0): an off-by-default option lets the phone mic listen through a connected Bluetooth headset. The headset link is held only while the mic is live or connecting, and only the captured phone gets the setting. The app declares MODIFY_AUDIO_SETTINGS; it adds no permission prompt (see PRIVACY.md).\n\nTrueNAS widget, part 2 (#1869, #2047, thanks @bryan1993-HA): alerts and disks views, and a TrueNAS page template. Read calls only.\n\nQuota ring: dual ring and bar layouts (#1574, #1991, finished in #2045, thanks @mehmetnadir): up to three limits in one widget, as a single ring, a dual ring or horizontal bars, with Auto choosing by shape.\n\nProcesses: group by app (#1659, #2005, finished in #2044, thanks @mehmetnadir): an off-by-default option that shows every process of one app as one row.\n\nOther accounts for OpenCode Go, Kimi for Coding, Cline and Command Code (#1881, finished in #2046, thanks @GooDAnDReaDY): extra accounts beside the main one, each on its own card. A Cline or Command Code account needs a full folder or file path.\n\nAI quotas: Kilo as a CodexBar provider (#1964, #2051, finished in #2055, thanks @s1len7): selectable in the provider lists, off by default.\n\nSettings › System › Translations (#1864, #2050, thanks @vualdirr1): a read-only report of the interface texts a language has not translated, leaves as in English or translates in several ways, with search and a Shown in filter. Nothing is saved.\n\nCamera widget: Keys (#2043, thanks @rachitst): a key row for controlling the computer without the phone's keyboard, with shortcuts and held modifiers.\n\nAll apps: a tap no longer blanks every icon (#2052, #2054): the tiles and their icons are kept between renders, and a tap updates only the tapped tile.\n\nUSB reconnect: a pending role swap is kept (#2042): a script that replaces the one running asks the role back, and only its own wake lock is taken.\n\nDocs: PhoneBox Remote Workstation (Desktop View) as a community add-on (#2039, #2041, thanks @rachitst).\n\nTests: test ports from a fixed range (#1653, #2003, replaced by #2048, thanks @mehmetnadir for the diagnosis): no more runs stuck on a port the OS handed out again.\n\nAI sessions: WorkBuddy China and Global editions (#1979, #1970, #2004, #2027, thanks @elong365; follow-ups in #2020): the Global edition (~/.workbuddy-ai) is read next to the China edition (~/.workbuddy), under the existing Sessions switch; a computer with one edition sees what it saw before. Where both share one projects folder, each chat goes to the edition whose own workbuddy.db lists it, and the history fold-out shows both editions' chats in one list. With both present, the sessions widget gets an All / China Edition / Global Edition filter and a Global Edition badge on Global chats. Both editions share one Always allow list.\n\nAI sessions: GitHub Copilot (#2016, #2022, thanks @bsauvajon; follow-ups in #2024): GitHub Copilot app and CLI sessions with their project, model, status, tokens and context use, from ~/.copilot/data.db and session-store.db. Off by default in Settings › General › GitHub Copilot sessions, with separate switches for sessions in running WSL distributions (Windows, read every 20 s; a stopped distribution is never started) and for the titles. Read-only: no prompts, replies or credentials; a locked database, or one in WSL, is copied into a folder only your user can open and deleted after the read.\n\nGitHub widget: review-inbox counters (#1808, #1890, thanks @seguinGregory): five widget options, all off by default: To review (for you and your teams), My PRs, Needs me (changes requested and review threads you haven't answered), CI failed and Mentions, plus a Layout of Lists, Counters or Counters + lists. Same gh calls as before; only the numbers reach the phone.\n\nTrueNAS widget, part 1 (#1869, #2031, thanks @bryan1993-HA): the overview and the pools of a TrueNAS server (25.04 or later), read through its API with a read-only user's key. Up to four servers in Settings › General › TrueNAS servers, with the certificate pinned and the key write-only. Alerts, disks and a page template come in part 2. More in docs/TRUENAS.md.\n\nMetric tile, Gauge and Chart: CPU clocks (#1922, #2030, thanks @Jemilazzy): CPU clock (max), CPU clock (avg) and CPU core clock with a core number, in GHz, from LibreHardwareMonitor (its Remote Web Server on). A missing reading shows a dash and clears that history.\n\nDevice batteries: VGN mice on their 2.4 GHz dongle (#1986, #2019, thanks @molian313): the Dragonfly 3 and F1 V5 families, the 3 MINI and the 3 RT+, named by their English model names. Off by default: Read VGN device batteries in Settings › General › Device batteries. Read-only, the level without a charging state; a mouse that doesn't answer is asked again after a pause.\n\nDevice batteries on Linux: VXE R1, AULA F75 and GameSir Cyclone 2 receivers (#2014, #2025, thanks @faisal3338): Read battery levels from Linux USB receivers in Settings › General › Device batteries, off by default, needs read and write access to hidraw. A receiver that stops answering is asked again after one to five minutes. UPower keeps working without it.\n\nPhone connection: a phone left plugged in finds the computer again after a cold start (#1925, #2034, thanks @vualdirr1): some computers cut USB power while off, and at the next start the phone takes the port for a wall charger. Settings › Phone connection › Reconnect the phone when the computer starts (off by default; USB-C, Android 9 or later) puts a small script on the phone over adb that makes it look for the computer again, and removes it when the switch is turned off. Tried on one phone so far (Pixel 6).\n\nDisplay: approval card text size (#1924, #2018, thanks @mehmetnadir): Approval card text size in Settings › Display, 100 % (the default) to 200 % in steps of 10. The card's text, spacing and buttons grow with it, and shrink back where the screen is too small.\n\nDisplay: a click on every tap (#2011, thanks @moorlag): Click when you tap a button or a widget in Settings › Display, off by default. Every tap that vibrates also plays a short click at a third of the chimes' volume; the night screen stays silent.\n\nNight screen: a choice of text colour (#2010, #2013): Settings › Night mode › Night screen text: Warm and dim (the default, as before), White or the theme's Accent colour, for the night screen, AOD and the flashlight's text. The warm brown can't be read on a desk panel used as a clock by day. Requested by @Leyto69.\n\nComputer temperatures follow °C / °F (#2035, #2038): the CPU and GPU temperatures and the phone battery temperature now use Settings › General › Weather › Temperature unit, like the weather. Gauges, warning colours and chart history stay in °C, so they turn amber at the same heat in either unit. The guide also has a Stocks section now. Asked by @pferrill.\n\nNow playing: Zen by name, with its own volume (#2017, #2023): Zen showed as a hash of its install folder, and Volume row sets the playing app's own volume fell back to the computer's volume. It is now named Zen and its own volume is found (for its default install folder, as for Firefox). Reported by @Calsonic174.\n\nMail: Gmail on macOS connects again (#2032, #2033): macOS checks revocation only over OCSP, and Gmail's certificate names only a CRL, so every connection ended in Secure connection failed. On macOS a certificate whose only problem is an unknown revocation answer is now accepted; a revoked, expired, untrusted or mismatched one is still refused. Windows and Linux are unchanged. Reported by @tyguy101a.\n\nGames widget: pictures no longer flicker (#2036, thanks @PatrickSantoZZ): the covers stopped fading in again about once a second, and the last session's cover keeps its normal size while a game runs only in the background, so today's play time and the hint fit.\n\nDocs: the Spotify and Warframe widgets as community add-ons (#1739, #2028, thanks @PatrickSantoZZ): two rows in do\n\n## PhoneBox — live demo\nURL: https://ersinkoc.github.io/phonebox/\nDescription: Turn an old Android phone into a desk panel for your computer. Try the panel and the layout editor in your browser.\n\nPhoneBox\n★\n\nTurn an old Android phone into a desk panel for your computer (Windows, Linux or macOS): 167 widgets, a visual layout editor, AI coding sessions and quotas, music, a Control Deck, webhooks and rules. This is the real panel of PhoneBox 0.11.8 running in your browser with made-up data — swipe it, tap it.\n\n◀ Previous page\nNext page ▶\n▦ All pages\n🔔 Send a notification\n✳ Claude asks for permission\n✎ Open the layout editor ↗\n\nChanges you make in the layout editor show up here right away. Everything stays in your browser.\n\n167 widgets, 36 templates\n\nSmart Stack, clocks, weather, calendars, media, gauges, charts, processes, Docker / Podman, OBS, Home Assistant, timers, checklists, markets… on a 12 × 6 grid, as many pages as you like. Every template is a page in this demo.\n\nAI coding at a glance\n\nClaude, Codex and Antigravity quotas with a burn-rate forecast, Claude Code, Codex and OpenCode sessions, GitHub reviews, and Allow / Deny for permission prompts from Claude Code and OpenCode right on the phone.\n\nControl Deck\n\nApp and device volume, microphone, media, OBS, tasks, dev servers and display brightness as touch controls. The phone sends IDs only; commands stay on the computer. The native audio and display controls are Windows-only.\n\nWebhooks and rules\n\nScripts, CI and Home Assistant push values and notifications with one curl; rules switch pages calmly when a call, music or a waiting AI session needs the screen.\n\nUSB or Wi-Fi, no cloud\n\nOver the USB cable, or over Wi-Fi / Tailscale with a pinned certificate and a key. No accounts, no telemetry: see the privacy policy.\n\nInstall on Windows (PowerShell, not as administrator):\nirm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex\n\nOn Linux and macOS:\ncurl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash\n\nSetup checks the download, installs adb if it is missing and can put the app on the phone. See the quick start for what it does and its warnings, or download a release.\n\nCode signing policy\n\nFree code signing provided by SignPath.io, certificate by SignPath Foundation.\n\nThe Windows agent (PhoneBoxAgent.exe) is built from the source repository on GitHub Actions and every signing request is approved by hand. SignPath Foundation accepted the project and test signing works; releases stay unsigned until its release certificate is issued.\nCommitters and reviewers: ersinkoc. Approvers: ersinkoc.\nPrivacy: PhoneBox has no accounts and no telemetry. The privacy policy lists every connection it makes.\nPhoneBox 0.11.8 · MIT licensed · github.com/ersinkoc/phonebox · changelog · privacy · code signing policy\n\n## Stream Deck Alternative | DashHub\nURL: https://dashhub.alexistb.com/compare/stream-deck\nDescription: Compare DashHub with Elgato Stream Deck and Stream Deck Mobile. Use a phone, a tablet or a Nest Hub as a free PC control deck, or run your Stream Deck with DashHub.\n\nSkip to content\nDashHub\nStore\nTry it\nDocs\nCommunity\nSearch extensions\nSign in\n\nDocs / DashHub vs Stream Deck\n\nA free Stream Deck alternative for the screen you own\n\nIf you want a control deck beside your keyboard, start with the screen that’s already there. DashHub puts OBS scene buttons, audio sliders and live status on a tablet, phone or Google Nest Hub.\n\nThe short version\n\nDashHub is free and open source, and it runs on a screen you already own: an Android phone or tablet with the DashHub Companion app, a browser on a tablet, phone or second computer, or a Google Nest Hub over Cast. You can build a deck with keys, sliders and live status without buying hardware. If you already own a Stream Deck, DashHub can drive it over USB in place of the Elgato app, with the same actions as your screens and most widgets spread across its keys (web pages and camera pictures only show their name there).\n\nDashHub fits if\nYou have a spare screen, you want live widgets beside your keys, you run Linux, or you own a Stream Deck and want DashHub on its keys.\nStream Deck fits if\nYou want the Elgato app with its plugins and marketplace, or Stream Deck Mobile on an iPhone.\nOn your desk\nAt a streaming desk\n\nPut your OBS scenes and mic control on one page. Leave room for dropped frames and an audio meter so you can check the stream without switching windows.\n\nAn OBS layout in DashHub.\nMixing audio while you play\n\nPut your SteelSeries Sonar channels on tall sliders, with mute keys beside them. Pull Game down in the middle of a match without leaving it.\n\nAudio sliders and mute keys on a DashHub page.\nSide by side\nWhat you pay to start\nDashHub\nNothing. DashHub is free and open source under the MIT licence, with no paid edition, no subscription and no account.\nStream Deck\nThe Stream Deck software is free, and the hardware starts around $100 (the Neo was listed at $99.99 on elgato.com in December 2026). Stream Deck Mobile includes 6 free keys and unlocks up to 64 with an upgrade.\nWhich screen it runs on\nDashHub\nThe DashHub Companion app on an Android phone or tablet, any browser on your network (a tablet, an iPad, a spare phone, a second computer or a second monitor), a Google Nest Hub or another Cast display, or the keys, dials and touch strip of an Elgato Stream Deck over USB.\nStream Deck\nElgato’s own keys, or the Stream Deck Mobile app on iOS 15 and Android 9 or newer, connected over Wi-Fi. Google Cast and browser access aren’t listed on Elgato’s pages.\nWhich systems it runs on\nDashHub\nWindows, Linux and macOS on Apple silicon.\nStream Deck\nElgato lists Windows and macOS. Linux isn’t listed on the Stream Deck pages we checked.\nHow you lay it out\nDashHub\nPages with a free grid. Widgets come in half-button steps, so a music player or a voice channel gets room beside your keys.\nStream Deck\nA fixed grid of keys on the hardware. Stream Deck Mobile Pro offers vertical, horizontal or square layouts, from a full grid of 64 keys to one big button.\nWhat it can show live\nDashHub\nNow playing with synced lyrics, Discord voice, notifications, weather, system load, and Claude and Codex sessions, all as widgets that sit beside your keys.\nStream Deck\nKeys can show live data through plugins, for example CPU, GPU and RAM usage from third-party hardware monitors.\nAdding integrations\nDashHub\nExtensions are Python plugins. Install one in a click from this site’s marketplace, free.\nStream Deck\nThe Elgato Marketplace lists plugins, profiles and icon packs, from free to paid.\nMoving over from Stream Deck\n\nYou can rebuild a layout in the editor in a few minutes. These are the pieces you already know, under their DashHub names.\n\nA key\nA button with a label and its actions.\nMulti Action\nA button with several actions chained in order.\nKey Logic, press and hold\nA tap runs one list of actions. A long press runs a second list.\nProfiles and pages\nPages on a free grid. Profiles you export can be shared and imported.\n\nGot an old phone or tablet? Turn it into your deck. Already have a Nest Hub? See how to cast DashHub to it.\n\nQuestions\nIs DashHub a free alternative to Stream Deck?\n\nDashHub is free and open source under the MIT licence, and it runs on a screen you already own. It gives you keys, sliders and live widgets on a phone, a tablet or a Nest Hub. For physical keys, it can also drive an Elgato Stream Deck you already own.\n\nCan DashHub control my Stream Deck?\n\nYes. Turn on the Stream Deck extension and plug the Stream Deck in. DashHub draws your pages on its keys, with the same actions as your screens, and on a Stream Deck + it runs the dials and the touch strip too. Most widgets have a version drawn for keys. Web pages, camera pictures and a few lists only show their name. Only one program can use the device at a time, so DashHub offers to close the Elgato app first. The Stream Deck Studio and the Pedal aren’t supported yet.\n\nDo I need to buy anything to use DashHub?\n\nNo. You need a PC running Windows, Linux or macOS on Apple silicon, and a screen on the same network: a Google Cast display, an Android device with the companion app, or anything with a browser. There is no paid tier and no account.\n\nCan DashHub control OBS?\n\nYes. The OBS extension puts scenes, audio levels and stream stats on a page, beside the keys you use most.\n\nDoes DashHub run on Linux?\n\nYes. DashHub has builds for Windows, Linux and macOS on Apple silicon. The macOS build has fewer integrations than the other two.\n\nSources\n\nDetails about Stream Deck were checked in December 2026 against its own pages:\n\nElgato Stream Deck Mobile\nElgato Stream Deck software\nElgato Stream Deck Neo\nElgato Marketplace\n\nPrices and features change. If something is out of date, open an issue and we will fix it.\n\nAlso comparing options? DashHub vs Macro Deck.\n\nOn this page\nThe short version\nOn your desk\nSide by side\nMoving over from Stream Deck\nQuestions\nSources\nTry the web editor\nDownload DashHub\nDashHub\n\nTurn the screen on your desk into a control deck for your PC. Free and open source.\n\nDownload\nAndroid app\nSponsor\nSTORE\nExtensions\nProfiles\nThemes\nWidgets\nMAKE\nPublish an extension\nShare a theme or widget\nTry the editor\nSource code\nHELP\nDocs\nFAQ\nOld phone or tablet setup\nGoogle Nest Hub setup\nStream Deck comparison\nMacro Deck comparison\nDiscord server\nReddit community\nLEGAL\nTerms of use\nPrivacy\n\nUnless stated otherwise, DashHub isn't affiliated with any brand shown on this site or in its extensions. Brand names and logos belong to their owners.",
+  "footage": [
+    {
+      "scene": "s8",
+      "query": "server room blinking lights",
+      "file": "footage/server-room-blinking-lights-pixabay-377880.mp4",
+      "id": "pixabay-377880",
+      "page": "https://pixabay.com/videos/id-377880/",
+      "author": "mignic",
+      "tags": "servers, computers, IT, business, server-room, technology, data-center, networking, hardware, LED-lights, rack, blinking-lights, digital, system, infrastructure, modern, storage, information, cables, electronics",
+      "duration": 31,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2026/09/21/377880_large.mp4"
+    },
+    {
+      "scene": "s9",
+      "query": "developer coding at desk night",
+      "file": "footage/developer-coding-at-desk-night-pixabay-136268.mp4",
+      "id": "pixabay-136268",
+      "page": "https://pixabay.com/videos/id-136268/",
+      "author": "blackmarketmusic",
+      "tags": "office, computer, work, desk, technology, programmer, software, developer, monitor, programming, keyboard, workspace, contemporary, internet, engineer, business, job, laptop, coding, typing",
+      "duration": 5,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2022/10/24/136268-764387688_medium.mp4"
+    },
+    {
+      "scene": "s11",
+      "query": "homelab rack at home",
+      "file": "footage/homelab-rack-at-home-pixabay-236256.mp4",
+      "id": "pixabay-236256",
+      "page": "https://pixabay.com/videos/id-236256/",
+      "author": "xBriantcx",
+      "tags": "coffee, cup, saucer, pastry, breakfast, bed, blanket, pillow, eyeglasses, jar, autumn-leaf, cozy, morning, hot-beverage, still-life, home, comfort, linen, soft-light, relaxation",
+      "duration": 7,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2024/10/13/236256_large.mp4"
+    },
+    {
+      "scene": "s12",
+      "query": "hands holding old android phone",
+      "file": "footage/hands-holding-old-android-phone-pixabay-263962.mp4",
+      "id": "pixabay-263962",
+      "page": "https://pixabay.com/videos/id-263962/",
+      "author": "AbdulWahab_092",
+      "tags": "Quran, Islam, Muslim, woman, hijab, reading, study, recitation, holy-book, scripture, Arabic, learning, education, faith, devotion, collaboration, book, classroom, headscarf, blue",
+      "duration": 18,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2025/03/11/263962_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "homelab server rack",
+      "file": "footage/homelab-server-rack-pixabay-14900.mp4",
+      "id": "pixabay-14900",
+      "page": "https://pixabay.com/videos/id-14900/",
+      "author": "cipnt",
+      "tags": "network, ethernet cable, network switch, data center, server rack, internet, data, connection, hardware, port, LED, indicator light, blue light, close-up, network infrastructure, communication, digital, wiring, LAN, networking technology, status light",
+      "duration": 24,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "hands holding smartphone",
+      "file": "footage/hands-holding-smartphone-pixabay-186539.mp4",
+      "id": "pixabay-186539",
+      "page": "https://pixabay.com/videos/id-186539/",
+      "author": "Kang_Saif",
+      "tags": "smartphone, mobile phone, hand, green screen, chroma key, autumn, leaf, foliage, orange, yellow, nature, outdoor, technology, display, copy space, close-up, holding, mockup, sunlight, background",
+      "duration": 10,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2023/10/26/186539-878455751_large.mp4"
+    }
+  ],
+  "images": [
+    {
+      "scene": null,
+      "query": "android phone dark desk",
+      "file": "images/android-phone-dark-desk-pixabay-593134.jpg",
+      "sticker": false,
+      "id": "pixabay-593134",
+      "page": "https://pixabay.com/photos/woman-lying-down-on-the-phone-593134/",
+      "author": "JillWellington",
+      "tags": "woman, phone, telephone, rotary-phone, bed, bedroom, pink, dress, smile, happy, vintage, retro, glamour, feminine, lying, relaxation, portrait, home, brunette, soft-light",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "smartphone hand dark",
+      "file": "images/smartphone-hand-dark-pixabay-6772110.jpg",
+      "sticker": false,
+      "id": "pixabay-6772110",
+      "page": "https://pixabay.com/photos/smartphone-iphone-cellphone-6772110/",
+      "author": "ykaiavu",
+      "tags": "smartphone, telephone, mobile, screen, app, application, icon, home-screen, device, technology, touchscreen, mockup, display, interface, communication, portable, black, dark, hand, gadget",
+      "width": 948,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "old smartphone",
+      "file": "images/old-smartphone-pixabay-1052020.jpg",
+      "sticker": false,
+      "id": "pixabay-1052020",
+      "page": "https://pixabay.com/photos/phone-screen-technology-mobile-1052020/",
+      "author": "DariuszSankowski",
+      "tags": "phone, screen, technology, mobile, internet, telephone, smartphone, blank, device, display, digital, smart, iphone, media, ios, black, glasses, stack, paper, knowledge, library, old, literature, book, open, information, school, study, education, wisdom, textbook, bookshelf, read, vintage, cover, text, writing, page, print, bookcase, studying, wood, reading, retro, wooden, brown, desk, dark, closeup, wall",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "button panel buttons",
+      "file": "images/button-panel-buttons-pixabay-2652780.jpg",
+      "sticker": false,
+      "id": "pixabay-2652780",
+      "page": "https://pixabay.com/photos/control-box-switch-2652780/",
+      "author": "anaterate",
+      "tags": "control-panel, electrical-panel, switch, main-switch, warning, high-voltage, hazard, electricity, power, industrial, machine, equipment, button, alarm, rotary-switch, safety, maintenance, cabinet, utility, label",
+      "width": 974,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "programmer desk code monitor",
+      "file": "images/programmer-desk-code-monitor-pixabay-1568556.jpg",
+      "sticker": false,
+      "id": "pixabay-1568556",
+      "page": "https://pixabay.com/photos/code-program-programming-language-1568556/",
+      "author": "markusspiske",
+      "tags": "code, programming, source-code, software, developer, programmer, computer, laptop, screen, monitor, keyboard, terminal, script, syntax, debugging, data, technology, cybersecurity, web-development, close-up",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "mobile phone screen dark",
+      "file": "images/mobile-phone-screen-dark-pixabay-7832257.jpg",
+      "sticker": false,
+      "id": "pixabay-7832257",
+      "page": "https://pixabay.com/photos/phone-watch-iphone-apple-14pro-7832257/",
+      "author": "Mahavir-Shah",
+      "tags": "phone, ipad wallpaper, watch, phone wallpaper, beautiful wallpaper, iphone, samsung wallpaper, mobile wallpaper, apple, mobile wallpaper 4k, iphone wallpaper, 14pro, lock screen wallpaper, ios, product, camera, wallpaper",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "server room dark",
+      "file": "images/server-room-dark-pixabay-7254622.jpg",
+      "sticker": false,
+      "id": "pixabay-7254622",
+      "page": "https://pixabay.com/photos/castle-marienburg-interior-hanover-7254622/",
+      "author": "mrganso",
+      "tags": "castle, interior, window, gothic, wooden, ornate, historic, architecture, mansion, room, furniture, stained-glass, arch, decor, antique, luxury, floral, bust, cabinet, heritage",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "circuit board dark",
+      "file": "images/circuit-board-dark-pixabay-564811.jpg",
+      "sticker": false,
+      "id": "pixabay-564811",
+      "page": "https://pixabay.com/photos/circuit-board-computer-chip-564811/",
+      "author": "blickpixel",
+      "tags": "circuit-board, pcb, motherboard, electronics, hardware, microchip, computer, technology, circuit, trace, conductor, solder, component, macro, close-up, green, board, connection, processor, digital",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "network server room",
+      "file": "images/network-server-room-pixabay-1376349.jpg",
+      "sticker": false,
+      "id": "pixabay-1376349",
+      "page": "https://pixabay.com/photos/server-room-data-center-computers-1376349/",
+      "author": "Apke",
+      "tags": "datacenter, server-room, server-rack, server, corridor, aisle, network, storage, infrastructure, technology, cybersecurity, cloud, hosting, cabinet, data, computing, interior, floor-grid, symmetry, black",
+      "width": 719,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "smart home control dashboard",
+      "file": "images/smart-home-control-dashboard-pixabay-4498792.jpg",
+      "sticker": false,
+      "id": "pixabay-4498792",
+      "page": "https://pixabay.com/photos/the-light-bulb-lighting-led-4498792/",
+      "author": "tomekwalecki",
+      "tags": "smart-bulb, LED-bulb, smartphone, lighting, smart-home, technology, energy-efficiency, electricity, wireless-connectivity, control, device, white, minimalism, still-life, blank-screen, innovation, energy-saving, screw-base, isolated, modern",
+      "width": 1101,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "padlock security dark",
+      "file": "images/padlock-security-dark-pixabay-268151.jpg",
+      "sticker": false,
+      "id": "pixabay-268151",
+      "page": "https://pixabay.com/photos/heart-lock-padlock-fence-locked-268151/",
+      "author": "pixelcreatures",
+      "tags": "padlock, love-lock, heart, fence, wire, metal, red, locked, security, romance, symbol, closeup, outdoor, barrier, chain-link, valentine, commitment, engraved, bokeh, protection",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "qr code scan phone",
+      "file": "images/qr-code-scan-phone-pixabay-5417265.jpg",
+      "sticker": false,
+      "id": "pixabay-5417265",
+      "page": "https://pixabay.com/photos/alipay-qrcode-alibaba-5417265/",
+      "author": "viarami",
+      "tags": "alipay, qrcode, alibaba, mobile payment, china, credit card, money, mobile, code, payment, phone, smartphone, shop, digital, cashless, buy, pay, banking, travel, bank, alipay, qrcode, qrcode, qrcode, qrcode, qrcode, alibaba, mobile payment, mobile payment, mobile payment, credit card, code, payment, payment, payment, cashless, pay",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "wifi wireless signal",
+      "file": "images/wifi-wireless-signal-pixabay-1241970.jpg",
+      "sticker": false,
+      "id": "pixabay-1241970",
+      "page": "https://pixabay.com/photos/network-switch-wlan-1241970/",
+      "author": "orgg",
+      "tags": "wireless-router, router, wifi, wlan, antenna, network, networking, modem, access-point, internet, communication, technology, device, hardware, broadband, connection, signal, electronics, isolated, white",
+      "width": 798,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "keyboard keys dark",
+      "file": "images/keyboard-keys-dark-pixabay-9298172.jpg",
+      "sticker": false,
+      "id": "pixabay-9298172",
+      "page": "https://pixabay.com/photos/piano-keyboard-music-9298172/",
+      "author": "Ralf1403",
+      "tags": "piano, piano-key, keyboard, key, musical-instrument, music, black, white, close-up, monochrome, sound, melody, harmony, composition, classical-music, instrument, pattern, abstract, dark-background, diagonal",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "music mixing console buttons",
+      "file": "images/music-mixing-console-buttons-pixabay-4698894.jpg",
+      "sticker": false,
+      "id": "pixabay-4698894",
+      "page": "https://pixabay.com/photos/mixing-recording-console-music-4698894/",
+      "author": "artadder",
+      "tags": "mixing, recording, console, music, studio, equipment, technology, gray technology, gray music",
+      "width": 850,
+      "height": 1280
+    }
+  ]
+}

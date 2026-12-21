@@ -1,0 +1,105 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 4.871
+    },
+    "s2": {
+      "start": 4.871,
+      "length": 9.181
+    },
+    "s3": {
+      "start": 14.052,
+      "length": 10.539
+    },
+    "s4": {
+      "start": 24.591,
+      "length": 9.024
+    },
+    "s5": {
+      "start": 33.615,
+      "length": 6.934
+    },
+    "s6": {
+      "start": 40.549,
+      "length": 9.102
+    },
+    "s7": {
+      "start": 49.651,
+      "length": 12.551
+    },
+    "s8": {
+      "start": 62.202,
+      "length": 12.368
+    },
+    "s9": {
+      "start": 74.57,
+      "length": 7.666
+    },
+    "s10": {
+      "start": 82.236,
+      "length": 5.968
+    },
+    "s11": {
+      "start": 88.204,
+      "length": 10.461
+    },
+    "s12": {
+      "start": 98.665,
+      "length": 6.621
+    },
+    "s13": {
+      "start": 105.286,
+      "length": 9.886
+    },
+    "s14": {
+      "start": 115.172,
+      "length": 8.826
+    }
+  },
+  "total": 123.998,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 24.59,
+      "scenes": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 24.59,
+      "length": 49.98,
+      "scenes": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "name": "Drop",
+      "start": 74.57,
+      "length": 30.72,
+      "scenes": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 105.29,
+      "length": 18.71,
+      "scenes": [
+        "s13",
+        "s14"
+      ]
+    }
+  ]
+}
