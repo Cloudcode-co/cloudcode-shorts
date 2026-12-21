@@ -1,0 +1,289 @@
+{
+  "slug": "anneal-lean4-rust-vps",
+  "format": "explainer",
+  "topic": "Trải nghiệm Anneal trên VPS Linux: Kiểm chứng hình thức (formal verification) code Rust bằng Lean 4 — cài từ source bằng Cargo, viết proof cho hàm Rust và so sánh trực tiếp với Kani, Verus và Creusot",
+  "title": "Đổi 0 thành 1, proof Rust fail ngay?",
+  "caption": "Anneal 0.2.0-alpha: proof Rust chạy qua kernel Lean 4 trên VPS Linux. Đổi hàm từ 0 sang 1 là receipt FAIL, exit code 1.",
+  "hashtags": [
+    "#rustlang",
+    "#formalverification",
+    "#lean4",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Minimal dark synth pulse with tight percussive clicks and rising sub bass, tense and clean tech-demo energy, sparse in the intro, opening up with warm analog chords at the reveal, steady driving beat to the end, instrumental, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "single synth pulse",
+        "tense",
+        "cold"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s4",
+      "styles": [
+        "steady beat",
+        "rising tension",
+        "arpeggiated",
+        "focused"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s6",
+      "styles": [
+        "warm analog chords",
+        "confident",
+        "mid-tempo",
+        "satisfying"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s11",
+      "styles": [
+        "playful",
+        "light groove",
+        "quirky synth",
+        "bouncy"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s14",
+      "styles": [
+        "triumphant",
+        "bright",
+        "resolving chord",
+        "uplifting"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/google/anneal",
+    "https://github.com/jemilsson/kani-nix",
+    "https://github.com/verus-lang/verus",
+    "https://github.com/maxamin/rust-formal-verification",
+    "https://github.com/formal-land/rocq-of-rust",
+    "https://github.com/google/anneal/blob/main/docs/alpha.md",
+    "https://github.com/google/anneal/blob/main/skills/spec-authoring/SKILL.md",
+    "https://github.com/model-checking/kani",
+    "https://verus-lang.github.io/verus/guide/getting_started.html"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Đổi hàm Rust từ 0 sang 1, proof cũ fail ngay, exit code 1.",
+      "headline": "Đổi 0 thành 1 là proof chết",
+      "lines": [
+        "zero() trả 0 → [OK]",
+        "zero() trả 1 → [FAIL]",
+        "exit code 1"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer at desk at night"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì `cargo check` chỉ lo type với borrow. [excited] Còn Anneal (verifier của Google, repo `google/anneal`) đẩy proof qua kernel của Lean 4.",
+      "headline": "Anneal: proof Rust chạy qua Lean 4",
+      "lines": [
+        "cargo check → kiểm type",
+        "cargo anneal verify → kiểm proof",
+        "Spec + proof viết bằng Lean 4"
+      ],
+      "commands": [],
+      "repos": [
+        "google/anneal"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Nó cần đúng ba thứ: chương trình, specification, và proof. [warmly] Ba thứ đối chiếu nhau, rồi in ra receipt: phần nào đã chứng minh, phần nào chỉ giả định, phần nào sai.",
+      "headline": "Ba thứ, một receipt",
+      "lines": [
+        "program",
+        "specification",
+        "proof",
+        "→ receipt: proven / assumed / wrong"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[casually] Guide alpha không có `cargo install cargo-anneal` đâu. [thoughtful] Đường chính thức là Nix: build archive, setup, rồi verify.",
+      "headline": "Cài bằng Nix, không phải cargo install",
+      "lines": [
+        "Nix build pinned tools",
+        "setup giữ cache cho verify"
+      ],
+      "commands": [
+        "mkdir -p target",
+        "nix build .#omnibus-archive --max-jobs 1 --cores 2 --out-link target/omnibus-link",
+        "export XDG_CACHE_HOME=\"$(mktemp -d)\"",
+        "cargo run --locked -p cargo-anneal -- setup --local-archive target/omnibus-link"
+      ],
+      "repos": [
+        "google/anneal"
+      ],
+      "footage": "server room linux rack"
+    },
+    {
+      "id": "s5",
+      "text": "[impressed] Chạy ra, tức là chỉ chứng minh hàm được chọn, không phải cả crate. [curious] Giờ copy fixture, sửa hàm trả về 1.",
+      "headline": "SCOPED: chỉ hàm được chọn",
+      "lines": [
+        "[SCOPED] = hàm được chọn",
+        "[OK] = cả crate sạch",
+        "receipt schema_version: 3"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[excited] Cùng một proof, kết quả , exit code 1. [thoughtful] Vì proof nói `zero()` trả 0, mà code trả 1 — kernel Lean không cho qua.",
+      "headline": "Kernel không cho qua",
+      "lines": [
+        "proof: zero() = 0",
+        "code: return 1",
+        "→ [FAIL], exit code 1"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[casually] Tin được vì lõi TCB chỉ có bốn thành phần trong `trusted/`. [impressed] Tactic sai thì verify fail, chứ không nhét định lý sai qua kernel được.",
+      "headline": "TCB bốn thành phần",
+      "lines": [
+        "MIR capture",
+        "boundary + spec audit",
+        "receipt integrity",
+        "mechanized MIR semantics"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] Trên `main`, CI chặn bằng refinement proof với `lean-miri`, cộng differential test qua `rustc` và Miri. [casually] Tức là mấy thứ đó đều có sẵn.",
+      "headline": "Neo vào lean-miri, rustc, Miri",
+      "lines": [
+        "kernel-checked refinement vs lean-miri",
+        "differential test: rustc, Miri, MIR semantics"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[curious] Lean elaboration bị sandbox bằng bwrap hoặc Landlock+seccomp, thiếu thì fail closed. [thoughtful] Nhưng `rustc` và `build.rs` vẫn chạy ngoài sandbox, nên crate lạ vẫn cần môi trường cách ly riêng.",
+      "headline": "Sandbox chỉ bọc phần Lean",
+      "lines": [
+        "Tier 1: linux_bwrap",
+        "Tier 2: linux_landlock_seccomp",
+        "rustc + build.rs: ngoài sandbox"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[casually] Giới hạn thật: 0.2.0-alpha, Stage 0, chưa audit TCB. [thoughtful] Chỉ verify subset scalar không pointer, không returning call, trên x86_64 glibc.",
+      "headline": "Alpha, và rất hẹp",
+      "lines": [
+        "0.2.0-alpha · Stage 0 · chưa audit TCB",
+        "pointer-free scalar, không returning call",
+        "x86_64-unknown-linux-gnu",
+        "GitHub: Apache-2.0 / README: 2-Clause BSD"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[laughs] Có cái bẫy: viết `False` vào `Specs.safety` là proof nào cũng pass, mà chẳng caller nào gọi được. [warmly] Nên spec rỗng còn nguy hơn không có spec.",
+      "headline": "Spec rỗng: proof pass vô nghĩa",
+      "lines": [
+        "Specs.safety = False",
+        "proof pass, 0 caller",
+        "import Init: 473 MiB → bị chặn"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[curious] Kani là model checker bit-precise, hai lệnh cài, `kani::any()` quét mọi giá trị chứ không lấy mẫu. [casually] Verus thì đẩy hết cho SMT solver, không thêm runtime check, nhưng chỉ subset Rust và docs còn thiếu.",
+      "headline": "Kani quét mọi giá trị, Verus đẩy cho SMT",
+      "lines": [
+        "Kani: bit-precise model checker",
+        "Verus: deductive, SMT, không runtime check"
+      ],
+      "commands": [
+        "cargo install --locked kani-verifier",
+        "cargo kani setup"
+      ],
+      "repos": [
+        "model-checking/kani",
+        "verus-lang/verus"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s13",
+      "text": "[thoughtful] `rocq-of-rust` dịch THIR sang Rocq qua ba bước, có Ethereum Foundation tài trợ. [casually] Creusot chỉ được nhắc tên trong nguồn, không có lệnh cài để so.",
+      "headline": "rocq-of-rust: THIR sang Rocq",
+      "lines": [
+        "import THIR",
+        "linking",
+        "simulation"
+      ],
+      "commands": [
+        "cargo rocq-of-rust"
+      ],
+      "repos": [
+        "formal-land/rocq-of-rust",
+        "maxamin/rust-formal-verification"
+      ],
+      "footage": "engineers reviewing code together"
+    },
+    {
+      "id": "s14",
+      "text": "[cheerfully] Lưu video lại để thử sau, rồi follow để xem tiếp. [curious] Đổi 0 thành 1 — proof của bạn có fail không?",
+      "headline": "Lưu lại, rồi thử đổi 0 thành 1",
+      "lines": [
+        "Lưu video để thử sau",
+        "Follow để xem tiếp"
+      ],
+      "commands": [],
+      "repos": [
+        "google/anneal"
+      ],
+      "footage": "friends gaming on couch"
+    }
+  ]
+}

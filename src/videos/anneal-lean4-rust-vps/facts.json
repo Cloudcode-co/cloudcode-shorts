@@ -1,0 +1,392 @@
+{
+  "topic": "Trải nghiệm Anneal trên VPS Linux: Kiểm chứng hình thức (formal verification) code Rust bằng Lean 4 — cài từ source bằng Cargo, viết proof cho hàm Rust và so sánh trực tiếp với Kani, Verus và Creusot",
+  "models": [
+    "ag/gemini-4-hydrogen",
+    "ds/deepseek-v4.1-flash",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-12-21",
+  "repos": [
+    {
+      "repo": "google/anneal",
+      "asked": "google/anneal",
+      "name": "Anneal",
+      "stars": 4792,
+      "description": "Formal verification for Rust programs in Lean 4",
+      "license": "Apache-2.0",
+      "language": "Lean",
+      "pushedAt": "2026-12-19T08:18:35Z",
+      "url": "https://github.com/google/anneal",
+      "avatar": "repos/google.png"
+    },
+    {
+      "repo": "model-checking/kani",
+      "asked": "model-checking/kani",
+      "name": "Kani",
+      "stars": 3950,
+      "description": "A model checker for Rust programs.",
+      "license": "Apache-2.0",
+      "language": "Rust",
+      "pushedAt": "2026-12-21T03:36:28Z",
+      "url": "https://github.com/model-checking/kani",
+      "avatar": "repos/model-checking.png"
+    },
+    {
+      "repo": "verus-lang/verus",
+      "asked": "verus-lang/verus",
+      "name": "Verus",
+      "stars": 4421,
+      "description": "Verified Rust for low-level systems code",
+      "license": "MIT",
+      "language": "Rust",
+      "pushedAt": "2026-12-21T05:37:27Z",
+      "url": "https://github.com/verus-lang/verus",
+      "avatar": "repos/verus-lang.png"
+    },
+    {
+      "repo": "formal-land/rocq-of-rust",
+      "asked": "formal-land/rocq-of-rust",
+      "name": "rocq-of-rust",
+      "stars": 1220,
+      "description": "Formal verification tool for Rust: check 100% of execution cases of your programs to make safer applications.",
+      "license": null,
+      "language": "Rocq Prover",
+      "pushedAt": "2026-11-25T18:09:24Z",
+      "url": "https://github.com/formal-land/rocq-of-rust",
+      "avatar": "repos/formal-land.png"
+    },
+    {
+      "repo": "maxamin/rust-formal-verification",
+      "asked": "maxamin/rust-formal-verification",
+      "name": "Formal Verification for Rust Systems",
+      "stars": 0,
+      "description": "Kani, Verus, Prusti, Creusot and Miri for security-critical Rust, with language models drafting specs and proofs.",
+      "license": "NOASSERTION",
+      "language": null,
+      "pushedAt": "2026-10-23T14:01:06Z",
+      "url": "https://github.com/maxamin/rust-formal-verification",
+      "avatar": "repos/maxamin.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Vietnamese Rust developers and VPS self-hosters (including people running game servers) who have heard of Kani/Verus and want to see whether a brand-new Lean 4-based verifier actually installs and runs on a Linux VPS.",
+    "angle": "Anneal is a two-week-old, Stage 0 alpha that pushes Rust proofs through Lean 4's kernel and hands you a machine-checkable 'receipt' — so the honest hook is a live VPS install where a `zero()` proof passes, flipping the function to `1` fails with exit code 1, and then a straight placement next to Kani, Verus and rocq-of-rust.",
+    "facts": [
+      {
+        "fact": "Anneal is a formal verifier for Rust whose specifications and proofs are written in Lean 4, from Google's `google/anneal` repo.",
+        "quote": "**Anneal** is a formal verifier for Rust.",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "Every Anneal job needs three artifacts — program, specification, proof — and Anneal cross-checks them.",
+        "quote": "Anneal requires three ingredients: your **program**, your **specification** of intended program behavior, and your **proof** that your program conforms to your specification.",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "Output is a human-readable receipt splitting what was proven, what was assumed, and what is not correct.",
+        "quote": "produces a human-readable **receipt** of what has been *proven* to be correct, what is *assumed* to be correct, and what *isn't* correct.",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "The mental model Anneal sells: `cargo check` becomes `cargo anneal verify`, and the contract surface becomes Rust types plus formal specs.",
+        "quote": "| **Command** | `cargo check` | `cargo anneal verify` |",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "In the alpha, specifications are not inline Rust syntax — they live out-of-line in Lean modules, lowered by an untrusted tool.",
+        "quote": "In the current alpha, specifications live out-of-line in Lean modules (with an untrusted Rust-syntax lowering tool in `tools/anneal-spec/`)",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "Soundness-critical code is confined to four TCB components under `trusted/`: MIR capture, boundary/spec auditing, receipt integrity, and mechanized MIR semantics.",
+        "quote": "That confines soundness-critical code to a small Trusted Computing Base (TCB) under [`trusted/`][trusted-dir] with four components:",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "Anneal anchors its MIR semantics with kernel-checked refinement proofs against a pinned `lean-miri` reference model, run in blocking CI on `main`.",
+        "quote": "in blocking CI on `main`, Anneal proves kernel-checked refinement and fault-equivalence theorems showing that its MIR semantics soundly abstract a pinned `lean-miri` reference model",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "It also differential-tests generated Rust through real `rustc`, Miri and its own MIR semantics to catch semantic divergence.",
+        "quote": "we execute real and generated Rust programs through `rustc`, Miri, and Anneal's MIR semantics to surface semantic divergences that no internal proof can catch",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "`cargo-anneal` sandboxes Lean elaboration on Linux using bubblewrap or Landlock+seccomp.",
+        "quote": "`cargo-anneal` sandboxes target Lean elaboration on Linux (`bwrap` or Landlock+seccomp).",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "Proof replay can be checked by independent external kernels `nanoda` and `con-ron`, but only on newer Lean toolchains and only with an opt-in flag.",
+        "quote": "Out-of-process proof replay across independent external kernels (`nanoda` and `con-ron`) is implemented on `main` for newer Lean toolchains (`v4.35.0+`",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "You can read the agent skill file without installing the Anneal toolchain at all.",
+        "quote": "Run `cargo anneal skill` to print the bundled `cargo-anneal` `SKILL.md` without setting up the Anneal toolchain",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "Repo metadata as fetched: Lean codebase, Apache-2.0 per GitHub, created 2026-11-24, last push 2026-12-19, latest release tag `ci-engine-36e62be82a5c` (2026-12-16).",
+        "quote": "Language: Lean; license: Apache-2.0; created 2026-11-24; last push 2026-12-19",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "But the README itself states a different license (2-Clause BSD), which conflicts with the GitHub metadata — worth showing on screen.",
+        "quote": "Anneal is distributed under the terms of the 2-Clause BSD license",
+        "source": "https://github.com/google/anneal"
+      },
+      {
+        "fact": "The alpha doc pins the exact maturity: version 0.2.0-alpha, Stage 0, no independent TCB audit yet.",
+        "quote": "Anneal (0.2.0-alpha, Stage 0) is an experimental verifier under active development and has not yet completed an independent audit of its Trusted Computing Base (TCB).",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "Today it only verifies a small pointer-free scalar subset of Rust on x86_64 Linux glibc (Ubuntu 24.04-class), with no returning calls.",
+        "quote": "Today it verifies only a small, pointer-free scalar subset of Rust without returning calls (x86_64-unknown-linux-gnu Profile v1)",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "Scope is either selected functions/monomorphizations (UnitTheorem) or a single crate target with no required normal or build dependencies.",
+        "quote": "It compiles a library or single binary target with no required normal or build dependencies (dev-dependencies and inactive optional dependencies are ignored)",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "Successful runs emit Receipt Schema v3 JSON, which records scope, compiler config, input digests, containment backend and assumptions.",
+        "quote": "A successful receipt (\"schema_version\": 3) identifies the verified scope, compilation configuration, input digests, containment backend, and assumptions.",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "The documented setup path is Nix-built pinned tools plus `cargo-anneal setup --local-archive`, keeping the same cache for setup and verification.",
+        "quote": "nix build .#omnibus-archive --max-jobs 1 --cores 2 --out-link target/omnibus-link",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "The bundled example proves that `zero()` returns zero; `cargo anneal init --standalone --proof-dir <dir>` scaffolds the same four starter files outside the repo.",
+        "quote": "The example proves that zero() returns zero",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "Great on-camera demo beat: change the fixture's Rust function to return one and the same proof fails with exit code 1.",
+        "quote": "To experiment, make a copy of the fixture directory and change its Rust function to return one. The same proof then fails ([FAIL], exit code 1).",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "Lean elaboration is sandboxed by default (Tier 1 linux_bwrap, Tier 2 linux_landlock_seccomp) and fails closed unless you pass `--allow-unsandboxed-elaboration`.",
+        "quote": "On Linux, ExecSeal isolates target Lean preflight, elaboration, and audit by default inside Tier 1 linux_bwrap or Tier 2 linux_landlock_seccomp",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "Important caveat for VPS users: `rustc` and any build.rs/proc-macro still run outside the Lean sandbox as the caller.",
+        "quote": "Rust compilation (rustc) still runs as the caller, so supply a separate isolated execution environment when processing untrusted Rust crates or build scripts",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "The `--manifest-path` shortcut refuses crates whose Cargo config or manifest could change compilation (e.g. `[build]`, `[target]`, `[profile]`, `[patch]` tables).",
+        "quote": "The --manifest-path shortcut fails closed on Cargo configuration that could change how the crate is compiled.",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "Profile v1 capture forces `-Zmir-preserve-ub` and `-Zmir-opt-level=0`, i.e. it is tied to a pinned nightly compiler.",
+        "quote": "The alpha runs on the x86-64 Linux scalar MIR profile (Profile v1) with -Zmir-preserve-ub (#4114) and -Zmir-opt-level=0 enforced during capture.",
+        "source": "https://github.com/google/anneal/blob/main/docs/alpha.md"
+      },
+      {
+        "fact": "Spec modules are isolated: they may not import Anneal's own proof libraries, and a blanket `import Init` is rejected for memory cost (473 MiB RSS vs 152 MiB targeted).",
+        "quote": "Monolithic import Init (~473 MiB RSS vs ~152 MiB targeted) is rejected fail-closed in pinned cargo anneal verify unless --allow-unpinned-lean is passed.",
+        "source": "https://github.com/google/anneal/blob/main/skills/spec-authoring/SKILL.md"
+      },
+      {
+        "fact": "The spec-authoring skill warns that a vacuous precondition makes proofs trivially pass — a key teaching point for the video.",
+        "quote": "Writing False in Specs.safety lets proofs pass trivially while admitting zero callers.",
+        "source": "https://github.com/google/anneal/blob/main/skills/spec-authoring/SKILL.md"
+      },
+      {
+        "fact": "Kani, the comparison point, is a bit-precise model checker installed in two commands and needs Rust 1.58+ on Linux or Mac.",
+        "quote": "To install the latest version of Kani (Rust 1.58+; Linux or Mac), run:",
+        "source": "https://github.com/model-checking/kani"
+      },
+      {
+        "fact": "Kani harnesses use `kani::any()` for nondeterministic inputs and check all values, not samples.",
+        "quote": "Similar to testing, you write a harness, but with Kani you can check all possible values using kani::any()",
+        "source": "https://github.com/model-checking/kani"
+      },
+      {
+        "fact": "Verus is deductive: specs are checked statically by SMT solvers with no runtime checks, but only a subset of Rust is supported and docs are incomplete.",
+        "quote": "Rather than adding run-time checks, Verus instead relies on powerful solvers to prove the code is correct.",
+        "source": "https://github.com/verus-lang/verus"
+      },
+      {
+        "fact": "rocq-of-rust translates Rust THIR into Rocq via `cargo rocq-of-rust` in three steps (import, linking, simulation) and is funded by the Ethereum Foundation.",
+        "quote": "Import of the THIR representation of Rust to Rocq, running `cargo rocq-of-rust`.",
+        "source": "https://github.com/formal-land/rocq-of-rust"
+      }
+    ],
+    "install": [
+      "cargo anneal verify",
+      "cargo anneal init --standalone --proof-dir <new-directory>",
+      "cargo anneal skill",
+      "cargo anneal init --profile v2",
+      "mkdir -p target",
+      "nix build .#omnibus-archive --max-jobs 1 --cores 2 --out-link target/omnibus-link",
+      "export XDG_CACHE_HOME=\"$(mktemp -d)\"",
+      "cargo run --locked -p cargo-anneal -- setup --local-archive target/omnibus-link",
+      "cargo run --locked -p cargo-anneal -- verify \\\n  --request trusted/cargo-anneal/assets/scalar/request.json",
+      "cargo install --locked kani-verifier",
+      "cargo kani setup",
+      "gh skill install google/anneal \\\n  trusted/cargo-anneal/skills/cargo-anneal/SKILL.md \\\n  --agent codex --scope project --pin \"${ANNEAL_REV:?set the source revision}\"",
+      "cargo rocq-of-rust",
+      "mdbook serve   # optional: renders SUMMARY.md as a website"
+    ],
+    "caveats": [
+      "Anneal is 0.2.0-alpha / Stage 0, has not had an independent audit of its TCB, and the docs say not to rely on it as a production security or soundness guarantee.",
+      "Only the pointer-free scalar MIR Profile v1 on x86_64-unknown-linux-gnu is verified today — no returning calls, no pointers/references (caller memory must be empty).",
+      "Crate scope requires a single library or binary target with no required normal or build dependencies; dev-dependencies and inactive optional deps are ignored.",
+      "`rustc`, `build.rs` and proc-macros run outside the Lean sandbox, so untrusted crates still need a separate isolated execution environment.",
+      "Specifications are out-of-line Lean modules in the alpha; inline Rust spec syntax is only roadmap.",
+      "Frequent breaking changes are expected while the project moves Stage 0 → Stage 1 → Stage 2.",
+      "`--manifest-path` fails closed on many Cargo configs/manifests ([build], [target], [profile], [patch], [env], [replace], [lints], forced-target, symlinked configs, etc.).",
+      "A blanket `import Init` in specs is rejected fail-closed (473 MiB vs 152 MiB RSS) unless `--allow-unpinned-lean` is passed.",
+      "Spec modules must not import `Anneal.*` proof libraries; audit rejects it.",
+      "Vacuity trap: writing `False` in `Specs.safety` makes every proof pass while admitting zero callers.",
+      "License ambiguity: GitHub metadata says Apache-2.0, README says 2-Clause BSD.",
+      "Kani proofs are heavy — kani-nix warns they take tens of minutes and should stay out of default `nix flake check`.",
+      "Verus is under active development with broken/missing features and incomplete documentation, and supports only a subset of Rust.",
+      "rocq-of-rust is a work in progress with no declared license in the fetched metadata, and its README says 100% assurance needs lowering to assembly."
+    ],
+    "gaps": [
+      "There is no documented `cargo install cargo-anneal` path — the alpha guide only shows a Nix build plus `cargo run -p cargo-anneal`; is Nix mandatory for a plain VPS?",
+      "No timing or resource numbers: how much RAM/CPU/disk does the pinned Lean toolchain plus omnibus archive need on a small VPS?",
+      "No head-to-head benchmark of Anneal vs Kani vs Verus vs Creusot on the same Rust function.",
+      "Creusot is only named (in the maxamin book's description); there is no Creusot repo, install command or feature detail in these sources.",
+      "The Verus getting-started page content is missing, so Verus's exact install commands and VPS requirements are unknown.",
+      "The alpha doc is truncated at 'supported vs. refused' — the full list of unsupported constructs is not available.",
+      "Does Anneal work on ARM VPS or non-Ubuntu distros, and inside Docker/LXC containers where bwrap/Landlock may be unavailable?",
+      "No guidance on how a normal user actually audits the TCB audit log or verifies a receipt independently.",
+      "No data on how Anneal handles real-world crates with async, FFI or game-server networking code."
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-12-21:\n\n## google/anneal (https://github.com/google/anneal)\nDescription: Formal verification for Rust programs in Lean 4\nHomepage: https://anneal.rs\nLanguage: Lean; license: Apache-2.0; created 2026-11-24; last push 2026-12-19\nLatest release: ci-engine-36e62be82a5c (2026-12-16)\nREADME (start):\n# Anneal\n\n**Anneal** is a formal verifier for Rust. As the Rust aphorism goes, if it compiles,\nit works. Anneal is built to extend this aphorism beyond safe Rust (to unsafe Rust)\nand beyond memory safety (to other safety or correctness properties).\n\nAnneal requires three ingredients: your **program**, your **specification** of\nintended program behavior, and your **proof** that your program conforms to your\nspecification. Anneal validates these artifacts against each other and produces\na human-readable **receipt** of what has been *proven* to be correct, what is\n*assumed* to be correct, and what *isn't* correct.\n\n> [!WARNING]\n> Anneal is alpha quality software in rapid development. While it is not yet a\n> trustworthy oracle for program correctness, it *is* a useful oracle for program\n> bugginess. Proceed with cautious excitement.\n\n## Why safe Rust is not enough for `unsafe` code\n\nRust promises that all safe Rust code is memory safe. It does this by encoding\nthe requirements for memory safety in the type system, ensuring that if a\nprogram type checks, then it is memory safe.[^1] The same is not true of unsafe\nRust code.\n\n[^1]: Barring compiler and platform bugs, which do exist.\n\nOne way to understand this distinction is that a safe Rust function must be\nmemory safe *no matter what value is passed in*. Consider\n[`usize::strict_div`](https://doc.rust-lang.org/std/primitive.usize.html#method.strict_div):\n\n```rust\nimpl usize {\n    /// # Panics\n    ///\n    /// This function will panic if `rhs` is zero.\n    pub fn strict_div(self, rhs: usize) -> usize;\n}\n```\n\nA safe implementation of `strict_div` is forced to handle *all possible values*\nof `self` and `rhs`, including `rhs == 0`. It can choose to return an arbitrary\n`usize` or, as it does in practice, panic — but it cannot exhibit a memory safety\nbug, because `rustc` will reject any safe implementation that could.\n\nBy contrast, consider the unsafe\n[`usize::unchecked_div_exact`](https://doc.rust-lang.org/std/primitive.usize.html#method.unchecked_div_exact):\n\n```rust\nimpl usize {\n    /// # Safety\n    ///\n    /// This results in undefined behavior when `rhs == 0` or `self % rhs != 0`.\n    pub unsafe fn unchecked_div_exact(self, rhs: usize) -> usize;\n}\n```\n\nThe Rust type system has no way to express \"a pair of `usize`s such that `rhs != 0`\nand `self % rhs == 0`\". The type signature of `unchecked_div_exact` is therefore\n*too permissive*. While the type system still rules out some invalid inputs\n(for example, `-1`), other illegal values compile and trigger undefined behavior at\nruntime:\n\n```rust\nlet res: usize = unsafe { 1usize.unchecked_div_exact(0) };\n```\n\nIn this view, unsafe Rust differs from safe Rust in that **some type-safe values\nare still illegal**, while in safe Rust **all type-safe values are legal**\n(where \"illegal\" means \"will trigger undefined behavior\").\n\nAnneal's goal is to extend Rust's compile-time promise to `unsafe` code — and\nbeyond memory safety to developer-defined contracts — by making those contracts\nmachine-checked just like types already are.\n\n| | Rust | Anneal |\n| :--- | :--- | :--- |\n| **Command** | `cargo check` | `cargo anneal verify` |\n| **Contract surface** | Rust types | Rust types + formal specifications[^2] |\n| **Guarantee** | Safe code is memory safe | Verified code is UB-free and obeys its stated specifications[^3] |\n| **Boundary** | `unsafe` code is unchecked | Code outside the Rust Abstract Machine (FFI, inline asm) is unchecked and must be axiomatized |\n| **Human review surface** | All `unsafe` blocks and their safety invariants | Specifications + TCB audit log |\n\n[^2]: In the current alpha, specifications live out-of-line in Lean modules\n  (with an untrusted Rust-syntax lowering tool in `tools/anneal-spec/`);\n  first-class inline Rust specification syntax is roadmap work.\n[^3]: Anneal's conditional promise: *if* the code in the TCB audit log is\n  correct, its assumptions are valid, *and* Anneal emits no errors in an\n  uncompromised environment, *then* the verified code is UB-free and satisfies\n  its stated specifications. See [Principles][principles] and the\n  [threat model][threat-model].\n\n## How Anneal earns your trust\n\nAnneal is a large codebase which aspires to be used in security-critical domains.\n***So why should you trust Anneal?***\n\nOur answer is this: Anneal's architecture, development infrastructure, and team\npractices follow three core principles:\n\n1. **Keep the TCB simple, small, and auditable**: Anneal separates *finding* a\n   proof from *checking* it. Every verification obligation is stated in\n   [Lean 4][Lean 4], a proof assistant whose small typechecking kernel checks\n   proof terms from first principles. Untrusted tactics, proof libraries, and\n   proof scripts do the heavy lifting, while Anneal enforces strict isolation\n   so a buggy or adversarial proof can make verification fail, but cannot\n   smuggle a false theorem past the kernel. That confines soundness-critical\n   code to a small Trusted Computing Base (TCB) under\n   [`trusted/`][trusted-dir] with four components:\n   - **Compiler-to-MIR capture**: translates `rustc`'s Mid-level Intermediate\n     Representation (MIR) faithfully and records the exact compilation flags,\n     target layout, and scope.\n   - **Boundary and specification auditing**: ensures untrusted Lean code cannot\n     exploit macros, elaborators, namespaces, or compiler overrides to bypass\n     the kernel.\n   - **Orchestration and receipt integrity**: binds source inputs, compiler\n     configuration, specifications, and verification results into an auditable\n     receipt so human review can stay bounded to stated specifications and the\n     TCB audit log (automated complete review-surface reporting is still in\n     progress).\n   - **Mechanized Rust MIR semantics**: defines a semantics for MIR syntax that\n     has been mechanically lowered to Lean data types.\n\n2. **Ground semantics in existing semantic authorities**: Rather than judging\n   our Rust MIR model solely by tests or definitions we wrote ourselves, we\n   anchor it against established compilers, interpreters, and formal\n   specifications:\n   - **Formal refinement proofs against reference semantics (`lean-miri` and\n     `MiniRust`)**: in blocking CI on `main`, Anneal proves kernel-checked\n     refinement and fault-equivalence theorems showing that its MIR semantics\n     soundly abstract a pinned `lean-miri` reference model, complemented by\n     correspondence proofs anchored to a pinned `MiniRust` specification.[^4]\n   - **Differential testing and fuzzing against real `rustc` and Miri**: we\n     execute real and generated Rust programs through `rustc`, Miri, and\n     Anneal's MIR semantics to surface semantic divergences that no internal\n     proof can catch.[^5]\n\n3. **Continuously check meaningfulness**: No model or boundary check is\n   perfect, so we deploy continuous testing and structural defenses to surface\n   bugs quickly and rule out whole classes of mistakes by construction:\n   - **Mutation testing and adversarial red-teaming**: a continuous agent-driven\n     red teaming harness deliberately mutates `trusted/` guards, semantic rules,\n     and real user code, and runs red-team campaigns against the capture, sandbox,\n     and audit boundaries to verify that broken code and hostile inputs fail\n     closed rather than silently passing.\n   - **Structural containment and non-oracle invariants**: we enforce dependency\n     boundaries that align with our model of the TCB, isolate Lean elaboration\n     inside OS sandboxes, enforce default-deny syntactic pre-flight checks\n     before Lean elaboration, check proofs across independent kernels, and run\n     structural lints to eliminate classes of bugs by construction.[^6]\n\n[^4]: On `main` today, universal `lean-miri` refinement and fault-equivalence\n  proofs cover the default pointer-free scalar profile (Profile v1). The\n  experimental Profile v2 semantics (adding borrowed slices, arrays, and raw\n  pointers without a pointer aliasing model) are not yet universally bridged;\n  extending correspondence to Profile v2—starting with concrete canary proofs\n  and progressing toward per-primitive lemmas—is active work.\n[^5]: Today's differential harnesses (`tests/differential` and\n  `tests/itree_diff`) compare scalar return values, observable call and branch\n  traces, panics and aborts, divergence, and coarse UB/fault verdicts across\n  `rustc` (`-O0` and `-O2`), Miri (with Tree Borrows), and Anneal's MIR\n  semantics. Ongoing hardening extends these comparators to verify full\n  provenance-aware caller memory images and exact fault classifications.\n[^6]: In blocking CI on `main` today, `anneal-audit` enforces the Cargo\n  workspace zone boundary (`trusted/` cannot depend on `tests/` or `tools/`),\n  runs default-deny syntactic pre-flight checks, compiles and replays proofs\n  through Lean's standalone kernel, and enforces repository hygiene and pin\n  lints, while `cargo-anneal` sandboxes target Lean elaboration on Linux\n  (`bwrap` or Landlock+seccomp). Out-of-process proof replay across independent\n  external kernels (`nanoda` and `con-ron`) is implemented on `main` for newer\n  Lean toolchains (`v4.35.0+`, opt-in via `--allow-unpinned-lean`), and\n  additional structural lints—such as exhaustive wildcard-match enforcement\n  across `trusted/` and split spec/model cone hashing—are in progress.\n\nFor the full explanation of our assurance model—what does not need to be\ntrusted, where trust lives, and how we ground and test our trusted\ncomponents—read **[How Anneal Earns Your Trust][how-anneal-earns-trust]**.\n\n### Agent skills\n\nRun `cargo anneal skill` to print the bundled `cargo-anneal` `SKILL.md`\nwithout setting up the Anneal toolchain, or `cargo anneal skill list` to list\nall bundled skills. Alternatively, with GitHub CLI's experimental\n[`gh skill`][gh-skill] preview feature, install the skill into a project\nrepository by setting `ANNEAL_REV` to an explicit release tag or source commit:\n\n```sh\ngh skill install google/anneal \\\n  trusted/cargo-anneal/skills/cargo-anneal/SKILL.md \\\n  --agent codex --scope project --pin \"${ANNEAL_REV:?set the source revision}\"\n```\n\nSee the [Anneal skills index][skills-index] for the companion\n[spec-authoring][spec-authoring-skill], [proof-scaling][proof-scaling-skill],\nand [boundary-audit][boundary-audit-skill] skills.\n\n[alpha-guide]: https://github.com/google/anneal/blob/main/docs/alpha.md\n[boundary-audit-skill]: https://github.com/google/anneal/blob/main/skills/boundary-audit/SKILL.md\n[developing-anneal]: https://github.com/google/anneal/blob/main/docs/README.md\n[extensibility-quickstart]: https://github.com/google/anneal/blob/main/docs/extensibility-quickstart.md\n[gh-skill]: https://cli.github.com/manual/gh_skill_install\n[how-anneal-earns-trust]: https://github.com/google/anneal/blob/main/docs/how-anneal-earns-trust.md\n[principles]: https://github.com/google/anneal/blob/main/PRINCIPLES.md\n[proof-scaling-skill]: https://github.com/google/anneal/blob/main/skills/proof-scaling/SKILL.md\n[skills-index]: https://github.com/google/anneal/blob/main/skills/README.md\n[spec-authoring-skill]: https://github.com/google/anneal/blob/main/skills/spec-authoring/SKILL.md\n[threat-model]: https://github.com/google/anneal/blob/main/THREAT_MODEL.md\n[trusted-dir]: https://github.com/google/anneal/tree/main/trusted\n\n## Acknowledgments\n\nAnneal builds on decades of research and engineering in formal verification,\nprogramming languages, proof checking, and systems isolation, and is only\npossible thanks to the work of countless researchers and software engineers.\nFor the full list of external papers, tools, and libraries that have shaped\nAnneal, see [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md).\n\n## Security\n\nIf you discover a security vulnerability in Anneal, please follow the reporting\ninstructions in [`SECURITY.md`](SECURITY.md).\n\n## License\n\nAnneal is distributed under the terms of the 2-Clause BSD license\n([`LICENSE-BSD`](LICENSE-BSD)), the Apache License, Versio\n\n## jemilsson/kani-nix (https://github.com/jemilsson/kani-nix)\nDescription: Nix flake packaging the Kani Rust model checker for sandboxed, network-free formal verification\nHomepage: -\nLanguage: Nix; license: MIT; created 2026-08-28; last push 2026-12-19\nNo releases\nREADME (start):\n# kani-nix\n\nNix flake packaging the [Kani](https://github.com/model-checking/kani) Rust model checker (0.67.0) for sandboxed, network-free use: the official release bundle plus a pinned rustc nightly, wired so `cargo kani` runs inside Nix builds.\n\n## Outputs\n\n- `packages..kani-bundle` — patched Kani binaries (cbmc etc.)\n- `packages..kani-toolchain` — pinned fenix nightly toolchain\n- `lib.mkKaniCheck` — helper producing a flake check that runs `cargo kani` on a crate\n- `checks..selftest` — end-to-end proof that the toolchain works\n\n## Usage\n\n```nix\ninputs.kani-nix.url = \"github:jemilsson/kani-nix\";\n\nchecks.x86_64-linux.kani = kani-nix.lib.mkKaniCheck {\n  inherit pkgs;\n  src = ./.;\n};\n```\n\nKani proofs are heavy (tens of minutes); keep them out of your default `nix flake check` and build the check attribute explicitly.\n\n## License\n\nMIT\n\n## verus-lang/verus (https://github.com/verus-lang/verus)\nDescription: Verified Rust for low-level systems code\nHomepage: -\nLanguage: Rust; license: MIT; created 2021-10-19; last push 2026-12-21\nLatest release: release/0.2026.12.20.7c69201 (2026-12-21)\nREADME (start):\n[](https://verus-lang.github.io/verus/guide/getting_started.html) [](https://verus-lang.github.io/verus/guide/) [](https://verus-lang.github.io/verus/verusdoc/vstd/) [](https://verus-lang.zulipchat.com)\n\n#  \n\nVerus is a tool for verifying the correctness of code written in Rust.\nDevelopers write specifications of what their code should do,\nand Verus statically checks that the executable Rust code will always \nsatisfy the specifications for all possible executions of the code.\nRather than adding run-time checks, Verus instead relies on powerful solvers to\nprove the code is correct.  Verus currently supports a subset of Rust (which we\nare working to expand), and in some cases, it allows developers to go beyond\nthe standard Rust type system and statically check the correctness of code\nthat, for example, manipulates raw pointers.  \n\n## Status\n\nVerus is under *active development*. Features may be broken and/or missing, and\nthe documentation is still incomplete. If you want to try Verus, please be\nprepared to ask for help in the [💬 Zulip](https://verus-lang.zulipchat.com/).\n\nThe Verus community has published a number of research papers, and there are a\nvariety of industry and academic projects using Verus.  We maintain a list\nof them, along with recent news coverage.\nIf you're using Verus please consider adding your project to that list (see the instructions there).\n\n## Try Verus\n\nTo try Verus in your browser, please visit the [Verus Playground](https://play.verus-lang.org/).\nFor more involved development, please follow our [installation instructions](INSTALL.md).\nThen you can dive into the documentation below, starting\nwith the [📖 Tutorial and reference](https://verus-lang.github.io/verus/guide/).\nWe also support an auto-formatter ([verusfmt](https://github.com/verus-lang/verusfmt)) for your\nVerus code.\n\n## Documentation\nOur (work-in-progress) documentation resources include:\n * [📖 Tutorial and reference](https://verus-lang.github.io/verus/guide/)\n * [📖 API documentation for Verus's standard library](https://verus-lang.github.io/verus/verusdoc/vstd/)\n * [📖 Guide for verifying concurrent code](https://verus-lang.github.io/verus/state_machines/)\n * [Contributing to Verus](CONTRIBUTING.md)\n * [Best Practices](CONTRIBUTING.md#best-practices-for-publishing-verus-verified-code-on-cratesio) for publishing Verus-related crates on [crates.io](https://crates.io).\n * [Verus License](LICENSE)\n * [Verus Logos](https://verus-lang.github.io/verus/verus/logo.html)\n\n## Examples of Using Verus\nIn addition to the documentation above, it can be helpful to see Verus used in action.  Here are some starting points.\n * [Publications and projects](https://verus-lang.github.io/verus/publications-and-projects/) using Verus.\n * [Videos, slides, and exercises](https://verus-lang.github.io/event-sites/2024-sosp/) from a day-long Verus tutorial.\n * [Standalone examples](https://github.com/secure-foundations/human-eval-verus/) showing Verus in use for small, concrete tasks.\n * [Small and medium-sized examples](examples) illustrating various Verus features\n * [Unit tests](source/rust_verify_test/tests) for Verus, containing examples of Verus syntax and features.\n * [Verus in the news](https://verus-lang.github.io/verus/publications-and-projects/#news)\n\n## Getting in touch, reporting issues, and starting discussions\n\nPlease report issues or start discussions here on GitHub, or join us on [💬 Zulip](https://verus-lang.zulipchat.com/) for more realtime discussions and if you need help. Thank you for using and contributing to Verus!\n\nWe use GitHub discussions for feature requests and more open-ended conversations about\nupcoming features, and we reserve GitHub issues for actionable issues (bugs) with\nexisting features. Don't worry though: if we think an issue should be a discussion (or\nvice versa) we can always move it later.\n\nWe welcome contributions! If you'd like to contribute code, have a look at the tips in\n[Contributing to Verus](CONTRIBUTING.md).\n\n---\n\n[ Zulip](https://zulip.com/) sponsors free hosting for Verus. Zulip is an open-source modern team chat app designed to keep both live and asynchronous conversations organized.\n\nSpecial thanks to Johanna Polzin for her contribution to the design of the Verus Logo. The Verus logos (bitmap and vector) are by the Verus Contributors and licensed under the terms of Creative Commons Attribution 4.0 International license.\n\n## maxamin/rust-formal-verification (https://github.com/maxamin/rust-formal-verification)\nDescription: Kani, Verus, Prusti, Creusot and Miri for security-critical Rust, with language models drafting specs and proofs.\nHomepage: -\nLanguage: -; license: NOASSERTION; created 2026-10-23; last push 2026-10-23\nNo releases\nREADME (start):\n# Formal Verification for Rust Systems\n\n> Kani, Verus, Prusti, Creusot and Miri for security-critical Rust, with language models drafting specs and proofs.\n\n## Contents\n\n1. [Why Verify Rust](chapters/01-why-verify-rust.md)\n2. [Kani in Practice](chapters/02-kani-in-practice.md)\n3. [Deductive Verification: Verus, Prusti, Creusot](chapters/03-deductive-verification.md)\n4. [LLMs for Rust Specs and Proofs](chapters/04-llms-for-specs-and-proofs.md)\n5. [Assurance for Unsafe Code](chapters/05-unsafe-code-assurance.md)\n6. [Verification for Web3 Rust Code](chapters/06-verification-for-web3-rust.md)\n\n## How to read this\n\nRead chapters in order, or jump to what you need. Every chapter ends with exercises and further reading. See [RESOURCES.md](RESOURCES.md) and [GLOSSARY.md](GLOSSARY.md).\n\n## Build\n\n```bash\nmdbook serve   # optional: renders SUMMARY.md as a website\n```\n\n## License\n\nText: CC BY-SA 4.0. Code snippets: MIT. See [LICENSE](LICENSE).\n\n## formal-land/rocq-of-rust (https://github.com/formal-land/rocq-of-rust)\nDescription: Formal verification tool for Rust: check 100% of execution cases of your programs to make safer applications.\nHomepage: https://formal.land/docs/tools/rocq-of-rust/introduction\nLanguage: Rocq Prover; license: none; created 2022-12-28; last push 2026-11-25\nNo releases\nREADME (start):\n#  rocq-of-rust\n\n> Formal verification tool for Rust: check 100% of execution cases of your programs to ensure they are safe and correct.\n\nEven if the type system of Rust prevents many mistakes, including memory errors, the code is still not immune to vulnerabilities, such as security vulnerabilities, unexpected panics, or wrongly implemented business rules.\n\nOne way to go further is to **mathematically** prove that the code implements its specification for all inputs: this is named \"formal verification\" and what `rocq-of-rust` proposes for Rust. Note that this tool is a work in progress in many parts, although it aims to provide better coverage than testing or manual reviewing. To get 100% guarantee, the best is to additionally lower the verification down to the assembly level.\n\n| We propose formal verification as a service, including designing the specification and the proofs.**➡️ [Book a meeting](https://calendly.com/guillaume-claret) ⬅️** |\n| --- |\n\n_The development of `rocq-of-rust` was mainly funded by the **Ethereum Foundation** and the **Aleph Zero Foundation**. We thank them for their support!_\n\n## Table of Contents\n\n- [Example](#example)\n- [Rationale](#rationale)\n- [Prerequisites](#prerequisites)\n- [Installation and User Guide](#installation-and-user-guide)\n- [Features](#language-features)\n- [Contact](#contact)\n- [Alternative Projects](#alternative-projects)\n- [License](#license)\n- [Contributing](#contributing)\n\n## Example\nAt the heart of `rocq-of-rust` is the translation of Rust programs to idiomatic code in the [theorem prover Rocq](https://rocq-prover.org/). Once in Rocq, the code can be verified using standard proof techniques.\n\nThe translation is in three steps:\n\n1. Import of the THIR representation of Rust to Rocq, running `cargo rocq-of-rust`.\n2. Type-checking and trait inference with native Rocq types and typeclasses (we call it linking).\n3. Representation of the control-flow and memory manipulations in a purely functional style (we call it simulation).\n\nHere is an example of a Rust function:\n```rust\nfn add_one(x: u32) -> u32 {\n    x + 1\n}\n```\n\nWe can prove it equivalent to the purely functional Rocq code:\n```coq\nDefinition add_one (x : u32) : u32 :=\n  x +i 1.\n```\n\nFor reference, here is the representation of the THIR in Rocq for this function:\n```coq\nDefinition add_one (ε : list Value.t) (τ : list Ty.t) (α : list Value.t) : M :=\n  match ε, τ, α with\n  | [], [], [ x ] =>\n    ltac:(M.monadic\n      (let x := M.alloc (| Ty.path \"u32\", x |) in\n      M.call_closure (|\n        Ty.path \"u32\",\n        BinOp.Wrap.add,\n        [ M.read (| x |); Value.Integer IntegerKind.U32 1 ]\n      |)))\n  | _, _, _ => M.impossible \"wrong number of arguments\"\n  end.\n```\n\n## Application\n\nWe are currently verifying [Revm](https://github.com/bluealloy/revm), a Rust implementation of the Ethereum virtual machine (EVM), to show it equivalent to a specification written in a purely functional style. This is an ongoing work in the folder [RocqOfRust/revm](RocqOfRust/revm) and funded by a grant from the [Ethereum Foundation](https://ethereum.foundation/).\n\n## Workflow\n\nHere is the typical workflow of usage for `rocq-of-rust`:\n\n```mermaid\ngraph TB\n    R[Rust code 🦀] -- rocq-of-rust --> T[Translated code 🐓]\n    T -- types/traits resolutions --> L[Linked code 🐓]\n    L -- control-flow/memory --> S[Simulations 🐓]\n    S --> P\n    SP[Specifications 🐓] --> P[Proofs 🐓]\n    P -.-> X[100% reliable code! 🦄]\n```\n\nWe start by generating an automatic translation of the Rust we verify to Rocq code with `rocq-of-rust`. The translation is originally verbose. We go through two semi-automated refinement steps, links and simulations, that gradually make the code more amenable to formal verification.\n\nFinally, we write the **specifications** and **prove** that our Rust program fulfills them **for any possible user input**.\n\nExamples of typical specifications are:\n\n- The code cannot panic.\n- This clever data structure is equivalent to its naive version, except for the execution time.\n- This new release, which introduces new endpoints and does a lot of refactoring, is fully backward-compatible with the previous version.\n- Data invariants are properly preserved.\n- The storage system is sound, as what goes in goes out (this generally amounts to state that the serialization/deserialization functions are inverse).\n- The implementation behaves as a special case of what the whitepaper describes once formally expressed.\n\n## Prerequisites\n\n- Rust\n- Rocq (see [rocq-of-rust.opam](./RocqOfRust/rocq-of-rust.opam))\n\n## Installation and User Guide\n\nThe [build tutorial](./docs/BUILD.md) provides detailed instructions on building and installing `rocq-of-rust`, while the [user tutorial](./docs/GUIDE.md) provides an introduction to the `rocq-of-rust` command line interface and the list of supported options.\n\n## Contact\nFor formal verification services (training or application) on your Rust code base, contact us at [&#099;&#111;&#110;&#116;&#097;&#099;&#116;&\n\nMore pages, read on 2026-12-21:\n\n## anneal/docs/alpha.md at main · google/anneal · GitHub\nURL: https://github.com/google/anneal/blob/main/docs/alpha.md\nDescription: Formal verification for Rust programs in Lean 4. Contribute to google/anneal development by creating an account on GitHub.\n\nSkip to content\nNavigation Menu\nSign in\ngoogle\nanneal\nRepository navigation\nCode\nIssues\n125\n (125)\nMore\nitems\nFiles\nmain\nBreadcrumbs\nanneal/docs\n/alpha.md\nLatest commit\njoshlf\nHistory\n893 lines (829 loc) · 82.9 KB\nFile metadata and controls\nPreview\nCode\nBlame\nMIR verifier alpha\n\nWarning\n\nThis is alpha software! Anneal (0.2.0-alpha, Stage 0) is an experimental verifier under active development and has not yet completed an independent audit of its Trusted Computing Base (TCB). Today it verifies only a small, pointer-free scalar subset of Rust without returning calls (x86_64-unknown-linux-gnu Profile v1) across selected functions or monomorphizations (UnitTheorem) or single library or binary crates with no required normal or build dependencies (CrateTheorem). Passing results depend on an intact build host (rustc—and any build.rs or proc-macro run to produce inputs—executes outside the Lean sandbox) as well as human review of stated specifications (the declared primary specification module, every specification-role module, and their transitive meaning dependencies), compilation and scope configuration (request.json or verify rustc flags), and TCB audit logs (complete review-surface reporting remains under active development). Do not rely on alpha runs as a production security or soundness guarantee, and expect frequent breaking changes. Track maturity across Stage 0 (#32) -> Stage 1 (#27) -> Stage 2 (#33).\n\nThe developer alpha checks selected Rust functions or scalar crates on x86-64 Linux with glibc, such as Ubuntu 24.04. It compiles a library or single binary target with no required normal or build dependencies (dev-dependencies and inactive optional dependencies are ignored) using the pinned compiler and checks the authored Lean proof against the captured MIR, the stated specification, and Anneal's safety obligations. A successful receipt (\"schema_version\": 3) identifies the verified scope, compilation configuration, input digests, containment backend, and assumptions.\n\nOn Linux, ExecSeal isolates target Lean preflight, elaboration, and audit by default inside Tier 1 linux_bwrap or Tier 2 linux_landlock_seccomp (recorded in elaboration_sandbox, failing closed when unavailable unless --allow-unsandboxed-elaboration is passed; see elaborator containment). Rust compilation (rustc) still runs as the caller, so supply a separate isolated execution environment when processing untrusted Rust crates or build scripts, on non-Linux hosts, or with --allow-unsandboxed-elaboration.\n\nTry a proof\n\nFrom the repository root, build and install the pinned tools with Nix. Keep the same installation cache for setup and verification.\n\nmkdir -p target\nnix build .#omnibus-archive --max-jobs 1 --cores 2 --out-link target/omnibus-link\nexport XDG_CACHE_HOME=\"$(mktemp -d)\"\ncargo run --locked -p cargo-anneal -- setup --local-archive target/omnibus-link\ncargo run --locked -p cargo-anneal -- verify \\\n  --request trusted/cargo-anneal/assets/scalar/request.json\n\nThe example proves that zero() returns zero (cargo anneal init --standalone --proof-dir <new-directory> scaffolds the same four starter files outside the repository) and prints a human verification card ([SCOPED] for a selected function, [OK] only for untainted whole-crate verification). Inside a Cargo package, cargo anneal init scaffolds a Profile v1 Specs starter, and cargo anneal init --profile v2 scaffolds a SpecsV2 starter for crates whose capture emits MIR Profile v2; --profile cannot be combined with --standalone. Pass --receipt-out <path> to write the canonical Receipt Schema v3 JSON atomically to disk alongside human output, or --format json to emit JSON directly on stdout (--color auto|always|never, -q/--quiet, and -v/--verbose control terminal styling and detail truncation). To experiment, make a copy of the fixture directory and change its Rust function to return one. The same proof then fails ([FAIL], exit code 1). --artifacts <new-directory> retains the captured Lean program, bound claim, and diagnostic evidence for proof development; verify rejects a path that already exists, or whose parent is not an existing directory, before it starts any verification work.\n\nTo rerun into the same path, add --overwrite-artifacts. Every artifact directory that verify writes carries a .cargo-anneal-artifacts marker file. The flag replaces an existing destination only if it is a real directory (not a symlink) that contains neither the working directory nor any verification input (request, sources, proofs, shard plan, the selected tools, or the running cargo-anneal), holds only entries that verify produces (each with the expected file or directory type), and, unless empty, carries that marker; anything else is refused before verification starts. Before running, verify removes an earlier result.json, lean-lib/, and spec-surface.golden.json from the destination, so a failing rerun never leaves earlier success evidence behind. The new artifacts are written to a sibling directory first, and the old directory is removed only after they are complete. With --manifest-path, a destination inside the package or --proof-dir is left out of source discovery, so a rerun does not pick up its own artifacts, but one holding the root file of any package target is refused, as is any existing destination when the package targets cannot be listed.\n\nIn request.json, each source_root resolves relative to the directory containing the request file or to an existing out-of-tree directory, and declared inputs must be clean relative regular-file paths inside their canonicalized source_root. Set scope to {\"kind\": \"selected_unit\", \"roots\": [\"module::function\"]} (with optional \"instantiations\": [{\"path\": \"module::generic\", \"args\": [\"usize\"]}] for explicit concrete monomorphizations, or \"roots\": [] with a non-empty \"instantiations\" list when targeting only generic items; UnitTheorem, returning selected_unit_verified) or {\"kind\": \"crate\"} (CrateTheorem, returning crate_verified; crate scope also accepts an optional \"excluded_traits\" list or repeatable --exclude-trait from the closed allowlist core::fmt::Debug, core::fmt::Display, and core::error::Error, which excludes local impls of those traits only after proving them unreachable from all verified bodies (items containing unsafe code or inline assembly stay required) and discloses them in Receipt v3 excluded_items and assumptions, while Lean's CrateTheorem checks every captured body), and list the specification and proof Lean modules under proof.sources. Optionally set proof.spec_closure to a clean relative spec-surface.golden.json (or <name>.spec-surface.golden.json) path inside proof.source_root to verify a structured Trusted.Framework.MirEnvelopeSpec against Trusted.Framework.{Crate,Unit}MirEnvelopeTheorem: verify checks strict duplicate-free JSON on the root golden and every companion .spec-surface.golden.json listed in imported_spec_modules, matches their reconstructed source lines and SHA-256 digests byte-for-byte against the compiled specification modules, cross-checks user_declarations and envelope_summary against TrustedBoundary's audited metadata, rejects non-empty refutations and fatal envelope warnings (unsatisfiable_safety, vacuity_check_truncated), and binds spec_closure_sha256 into the receipt. For a Cargo crate with a single library or binary target and no required normal or build dependencies (dev-dependencies and inactive optional dependencies are ignored), --manifest-path <Cargo.toml> --proof-dir <dir> (with optional --no-default-features, --features <list>, --all-features, --panic unwind|abort, --overflow-checks, --exclude-trait <trait>, --select <path>, and --instantiate <JSON>) constructs the legacy request automatically.\n\nThe --manifest-path shortcut fails closed on Cargo configuration that could change how the crate is compiled. Inside the package and its workspace (from the package directory up to the workspace root), a .cargo/config or .cargo/config.toml may contain only the [alias], [term], [doc], [cargo-new], and [future-incompat-report] tables. The shortcut also inspects ancestor directories strictly above the workspace root and the active $CARGO_HOME/config{,.toml} (failing closed on compilation, toolchain, and download overrides while admitting [net], [registries], [registry], and [source] so offline and vendored host setups keep working), and pins child cargo metadata processes to that exact inspected $CARGO_HOME. Any other table (for example [build], [target], [profile], [env], [patch], [http], or [install]), unparseable TOML, or a symlinked or non-regular config file, .cargo directory, or $CARGO_HOME directory is refused as unsupported. Package and workspace Cargo.toml manifests containing [profile.*], [patch.*], [replace], [lints], [workspace.lints], cargo-features, package.forced-target, or package.default-target (or symlinked or unparseable manifests) are likewise refused. A rust-toolchain, rust-toolchain.toml, or disallowed .cargo/config{,.toml} file in the resolved ancestry of $TMPDIR (the temporary working directory used to run cargo metadata) is also refused; clear $TMPDIR, point it at a clean directory, or write an explicit request.json instead.\n\nEach instantiations entry, like each --instantiate value, names a generic function of the crate being verified by its rustc path (path) and lists its generic arguments in Rust syntax (args): primitive types, str, tuples, arrays, slices, references, raw pointers, paths to structs, enums, unions, and type aliases, bool, char, and integer constants, and lifetimes. 'static is the only lifetime a request can name, and '_ means 'static. A bare primitive name (u8, bool, str, and so on) always means the primitive type, even when the root of the crate being verified declares a type of that name; crate::u8 names the latter. Any other type path resolves as follows:\n\ncrate::a::B starts at the root of the crate being verified, and ::krate::a::B at the root of the crate named krate.\nA request has no enclosing module, so the first segment of any other path is read two ways: as a crate name (an external crate, or the crate being verified by its own name), continuing from that crate's root, and as a name at the root of the crate being verified. The path resolves only if the readings that resolve all name one definition; otherwise the request is refused as ambiguous. In zerocopy, byteorder::BigEndian names the BigEndian type of the byteorder module. In a crate whose root declares mod core with its own num::Wrapping, core::num::Wrapping<u8> is refused.\nEach segment before the last must name a module, and the last a struct, enum, union, or type alias. A segment that names anything else in the type namespace, such as a trait, a re-exported primitive type, or a struct or enum before the last segment, refuses the request.\nA reading that reaches a segment naming nothing in the type namespace may instead spell how rustc prints a local definition, such as f::Local for a type declared inside function f, or _::Local for one declared inside const _: () = { ... };. No path that also reads as an external crate's path resolves this way.\nA _ segment never names an underscore import such as use m as _; or extern crate k as _;, which no Rust path can name.\nA name that glob imports make ambiguous in a module, whether of the crate being verified or of another crate, makes every path through it ambiguous.\n\nA type alias in a request means what it would mean where Rust code uses it: its expansion must be well-formed and must normalize, including any lifetime and higher-ranked obligations that normalizing incurs. A lazy type alias (#![feature(lazy_type_alias)]) must also satisfy its own bounds; as in Rust, the bounds of an ordinary type alias are not enforced.\n\nStage 0 / MIR Profile v1: supported vs. refused\n\nThe alpha runs on the x86-64 Linux scalar MIR profile (Profile v1) with -Zmir-preserve-ub (#4114) and -Zmir-opt-level=0 enforced during capture. Any construct outside this profile \n\n## anneal/skills/spec-authoring/SKILL.md at main · google/anneal · GitHub\nURL: https://github.com/google/anneal/blob/main/skills/spec-authoring/SKILL.md\nDescription: Formal verification for Rust programs in Lean 4. Contribute to google/anneal development by creating an account on GitHub.\n\nSkip to content\nNavigation Menu\nSign in\ngoogle\nanneal\nRepository navigation\nCode\nIssues\n125\n (125)\nMore\nitems\nFiles\nmain\nBreadcrumbs\nanneal/skills/spec-authoring\n/SKILL.md\nLatest commit\njoshlf\nHistory\n122 lines (100 loc) · 6.75 KB\n·\nFile metadata and controls\nPreview\nCode\nBlame\nname\tspec-authoring\ndescription\tUse when translating Rust or C reference intent into formal Anneal Lean specifications, auditing specs for echo or vacuity traps, checking client sufficiency, or separating spec changes from proofs. Not for CLI flags or receipt parsing (use cargo-anneal) or Lean proof scaling (use proof-scaling).\nAuthor and audit Anneal specifications\n\nGood proofs of weak, vacuous, or echoed specs create false confidence. Author and freeze Spec.lean / Spec.* (AuthoredRole::Specification, defining Spec.specs of type Trusted.MirSemantics.Specs with Specs.safety and Specs.property) before investing in Proof.lean / Proof.*. specification modules define what holds; they must not import Anneal.* proof libraries (rejected by audit).\n\nStep 1: Body-last spec archaeology\n\nDo not read the Rust implementation body to invent the spec. Gather >= 2 non-body channels first and synthesize an initial contract from them plus the Rust signature:\n\nDocstrings, /// # Safety comments, type invariants, and module docs.\nUnit tests, doc tests, Miri tests, and real callers / downstream clients.\nUpstream RFCs, reference C/hardware specs, or ABI documentation.\n\nOnly after writing the initial Specs.safety (caller preconditions) and Spec.specs / Specs.property (postconditions) from those channels, inspect the Rust body to check edge behavior (integer width, error variants, truncation).\n\nDiscrepancy rule: If the Rust body contradicts >= 2 non-body channels, stop and raise an Intent Decision with the user (bug in Rust vs stale docs). Never silently relax a spec to fit suspicious code.\n\nStep 2: Trap-free total-logic defaults\n\nWrite specs in pure Lean term logic importing prelude plus only Init.* modules admitted by cargo anneal's embedded foundation and library lockfiles (e.g., Init.Data.BitVec.Basic; see <toolchain_prefix>/share/anneal/ or the release source tree for the active lockfiles). Monolithic import Init (~473 MiB RSS vs ~152 MiB targeted) is rejected fail-closed in pinned cargo anneal verify unless --allow-unpinned-lean is passed.\n\nTotal correctness default: Require termination (¬ Diverges / Behavior, ensuring wpProg / execProg fuel covers execution to return or unwound outcome rather than hitting a fuel = 0 False cutoff) unless the item is explicitly documented to loop or abort on stated inputs.\nExact machine arithmetic: Model fixed-width and signed operations via BitVec w and Int.tdiv (or explicit integer bounds), not partial Nat.\nZero unguarded partial traps: Never rely on saturating Nat.sub (a - b clamping to 0), totalized Nat / or % (x / 0 = 0), or unguarded BitVec.toNat / Int.toNat casts. Either prove domain preconditions exclude underflow/division-by-zero in Specs.safety, or represent truncation explicitly.\nExplicit non-vacuous Specs.safety: State exact input bounds and domain invariants callers must establish (note: current scalar Profile v1 rejects pointers/references and enforces empty caller memory). Writing False in Specs.safety lets proofs pass trivially while admitting zero callers.\nStep 3: Anti-echo and client-sufficiency gate\n\nReject tautological echo specs that merely copy the Rust control flow or arithmetic AST branch-for-branch into Lean. State mathematical or behavioral properties that an independent reader can verify: bounds, conservation laws, bit-exact equivalence to a simpler scalar/reference model, order preservation, or round-trip invertibility.\n\nCheck client sufficiency before freezing the spec:\n\nIdentify real caller expectations (tests, callers, or downstream invariants).\nWrite a temporary scratch theorem (note: spec-preflight permits theorem and excludes example in Spec modules) proving the caller's needed post-state property using only Specs.safety + Specs.property (never peeking into Proof.* or Captured.lean), then remove it before commit.\nRecord a clause coverage tally in your review note or commit context: clauses: N, client-exercised: M. Justify any unexercised clause (M < N) or prune dead spec obligations.\nStep 4: [A4] pre-proof sanity and dual-polar mutation checks\n\nRun these lightweight checks before writing Proof.*, and label results explicitly as assumptions-only [A4] sanity (never as a replacement for proofs):\n\nVacuity & consistency (cargo anneal verify): Check a temporary scratch theorem witnessing concrete valid arguments satisfying Specs.safety, and a valid (input, output) pair satisfying Specs.property (Spec admits theorem, not example). Confirm Specs.safety cannot derive False, then delete the temporary theorem.\nDual-polar mutation check (temporary, revert before committing):\nNegative polarity (wrong body): Temporarily perturb a return value or comparison in Rust (e.g., + 1 or < -> <=) and verify either cargo test fails or Expected.lean rejects the unguarded spec.\nPositive polarity (forbidden input): Verify a caller violating one conjunct of Specs.safety cannot satisfy the precondition witness.\nStep 5: Spec vs Proof separation and handoff\n\nKeep specification edits cleanly isolated from proof edits:\n\nPut Spec.lean / Spec.* and request.json scope/precondition updates in their own reviewable commit ahead of Proof.lean / Proof.* changes.\nClassify every spec diff explicitly using a Spec-Change: line in the commit or PR note: initial | tightening | weakening | refactor.\nAny weakening requires explicit user authorization and re-running Steps 3-4.\n\nOnce the spec passes Steps 1-4, hand off to proof-scaling to prove Expected.claim, or to cargo-anneal for single-command verification.\n\nOptional end-of-task reporting hooks\n\nStay silent during spec authoring and on clean runs. Only after the user's spec task finishes, if the objective trigger below fired, consult report-upstream (cargo anneal skill report-upstream) using the slot below (note: spec-preflight missing-hint failures are already covered by cargo-anneal's cli_unmapped_diagnostic slot):\n\nSignal Type\tTrigger Condition (End-of-Task Only)\tPayload Mode\tTarget Surface / Template\tEscalate to boundary-audit If\nspec_vocabulary_gap\tWriting a clean, non-echo Spec.lean required >= 20 LOC of domain-free Trusted.* helper boilerplate repeated across >= 2 specifications in the crate (where importing Anneal.* is forbidden by spec isolation).\tclean-room-synthetic\tdiscussion: agent-reports\tspec-preflight admits tactics, sorry, or Anneal.* imports (3c/3f), or Trusted.* contradicts Rust/Miri (3a/3b).\n\n## GitHub - model-checking/kani: A model checker for Rust programs. · GitHub\nURL: https://github.com/model-checking/kani\nDescription: A model checker for Rust programs. Contribute to model-checking/kani development by creating an account on GitHub.\n\nSkip to content\nNavigation Menu\nSign in\nmodel-checking\nkani\nRepository navigation\nCode\nIssues\n529\n (529)\nPull requests\n60\n (60)\nMore\nitems\nkani\nPublic\nNotifications\nFork212\n (212)\nStar4k\n (4k)\nAbout\n\nA model checker for Rust programs.\n\nmodel-checking.github.io/kani\nTopics\nmodel-checking\nrust\nverification\nResources\nReadme\nApache-2.0, MIT licenses found\nCode of conduct\nCode of conduct\nContributing\nContributing\nSecurity policy\nSecurity policy\nCite this repository\nActivity\nCustom properties\nStars\n4.0k stars\nWatchers\n21 watching\nForks\n212 forks\nReport repository\nmain\nCode\nLatest commit\nfeliperodri\nHistory\nFolders and files\nName\tLast commit date\n\n.cargo\n\t\n\n.github\n\t\n\ncharon @ 01d8875\n\t\n\ncprover_bindings\n\t\n\ndocs\n\t\n\nfirecracker @ cd36c69\n\t\n\nkani-compiler\n\t\n\nkani-driver\n\t\n\nkani_metadata\n\t\n\nlibrary\n\t\n\nView all files\nRepository files navigation\nREADME\nCode of conduct\nMore\nitems\n\n  \n\nThe Kani Rust Verifier is a bit-precise model checker for Rust.\n\nKani is useful for checking both safety and correctness of Rust code.\n\nSafety: Kani automatically checks for many kinds of undefined behavior. This makes it particularly useful for verifying unsafe code blocks in Rust, where the \"unsafe superpowers\" are unchecked by the compiler.\nCorrectness: Kani automatically checks panics (e.g. unwrap() on None), arithmetic overflows, and custom correctness properties, either in the form of assertions (assert!(...)) or function contracts.\nInstallation\n\nTo install the latest version of Kani (Rust 1.58+; Linux or Mac), run:\n\ncargo install --locked kani-verifier\ncargo kani setup\n\nSee the installation guide for more details.\n\nHow to use Kani\n\nSimilar to testing, you write a harness, but with Kani you can check all possible values using kani::any():\n\nuse my_crate::{function_under_test, meets_specification};\n\n#[kani::proof]\nfn check_my_property() {\n   // Create a nondeterministic input\n   let input: u8 = kani::any();\n\n   // Call the function under verification\n   let output = function_under_test(input);\n\n   // Check that it meets the specification\n   assert!(meets_specification(input, output));\n}\n\nKani will try to prove that all valid inputs produce outputs that satisfy the specification, without panicking or exhibiting unexpected behavior. This example is simple; we highly recommend following the tutorial to learn more about how to use Kani.\n\nGitHub Action\n\nUse Kani in your CI with model-checking/kani-github-action@VERSION. See the GitHub Action section in the Kani book for details.\n\nCiting Kani\n\nIf you use Kani in your research, please cite our ASE 2026 paper.\n\nACM Reference Format:\n\nRémi Delmas, Zyad Hassan, Qinheping Hu, Rahul Kumar, Felipe R. Monteiro, Thanh Nguyen, Adrián Palacios, Celina Val, Michael Tautschnig, Justus Adam, Daniel Schwartz-Narbonne, and Carolyn Zech. 2026. Kani: A Model Checker for Rust. In Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE '26), October 12–16, 2026, Munich, Germany. ACM, New York, NY, USA, 13 pages. https://doi.org/10.1145/3832783.3834499\n\nBibTeX:\n\n@inproceedings{kani-ase-2026,\n  author    = {Delmas, R{\\'e}mi and Hassan, Zyad and Hu, Qinheping and Kumar, Rahul and\n               Monteiro, Felipe R. and Nguyen, Thanh and Palacios, Adri{\\'a}n and\n               Val, Celina and Tautschnig, Michael and Adam, Justus and\n               Schwartz-Narbonne, Daniel and Zech, Carolyn},\n  title     = {{Kani}: A Model Checker for {Rust}},\n  year      = {2026},\n  publisher = {Association for Computing Machinery},\n  address   = {New York, NY, USA},\n  url       = {https://doi.org/10.1145/3832783.3834499},\n  doi       = {10.1145/3832783.3834499},\n  booktitle = {Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering},\n  numpages  = {13},\n  location  = {Munich, Germany},\n  series    = {ASE '26}\n}\n\nThe same citation is available in machine-readable form in CITATION.cff, which powers GitHub's Cite this repository button.\n\nSecurity\n\nSee SECURITY for more information.\n\nContributing\n\nIf you are interested in contributing to Kani, please take a look at the developer documentation.\n\nLicense\nKani\n\nKani is distributed under the terms of both the MIT license and the Apache License (Version 2.0).\n\nSee LICENSE-APACHE and LICENSE-MIT for details.\n\nRust\n\nKani contains code from the Rust project. Rust is primarily distributed under the terms of both the MIT license and the Apache License (Version 2.0), with portions covered by various BSD-like licenses.\n\nSee the Rust repository for details.\n\nReleases\n69\n (69)\nkani-0.68.0\nLatest\n+ 68 releases\nContributors\n113\n (113)\n+ 99 contributors\nLanguages\nRust\n93.6%\nShell\n3.6%\nPython\n2.7%\nOther\n0.1%\nGenerated from amazon-archives/__template_Apache-2.0\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information\n\n## Getting started - Verus Tutorial and Reference\nURL: https://verus-lang.github.io/verus/guide/getting_started.html\n\n\nVerus Tutorial and Reference\nGetting Started\n\nIn this chapter, we’ll walk you through setting up Verus and running it on a sample program. You can either:\n\nInstall Verus and run it from the command line\nInstall Verus and run it from within VS Code\n\nIf you don’t want to install Verus yet, but just want to experiment with it or follow along the tutorial, you can also run Verus through the Verus playground in your browser.",
+  "footage": [
+    {
+      "scene": "s1",
+      "query": "developer at desk at night",
+      "file": "footage/developer-at-desk-at-night-pixabay-61699.mp4",
+      "id": "pixabay-61699",
+      "page": "https://pixabay.com/videos/id-61699/",
+      "author": "Engin_Akyurt",
+      "tags": "woman, watch, television, home, quarantine, human, portrait, relax, covid-19, health, at home, comfortable, screen, night, winter, cold, flu",
+      "duration": 21,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2021/01/11/61699-500316062_medium.mp4"
+    },
+    {
+      "scene": "s4",
+      "query": "server room linux rack",
+      "file": "footage/server-room-linux-rack-pixabay-14900.mp4",
+      "id": "pixabay-14900",
+      "page": "https://pixabay.com/videos/id-14900/",
+      "author": "cipnt",
+      "tags": "network, ethernet cable, network switch, data center, server rack, internet, data, connection, hardware, port, LED, indicator light, blue light, close-up, network infrastructure, communication, digital, wiring, LAN, networking technology, status light",
+      "duration": 24,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4"
+    },
+    {
+      "scene": "s13",
+      "query": "engineers reviewing code together",
+      "file": "footage/engineers-reviewing-code-together-pixabay-245932.mp4",
+      "id": "pixabay-245932",
+      "page": "https://pixabay.com/videos/id-245932/",
+      "author": "xBriantcx",
+      "tags": "couple, embrace, romance, love, relationship, affection, back view, woman, man, braid, dress, sequin, shirt, white, green, studio, portrait, intimacy, shoulder, together, tenderness",
+      "duration": 7,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2024/12/09/245932_medium.mp4"
+    },
+    {
+      "scene": "s14",
+      "query": "friends gaming on couch",
+      "file": "footage/friends-gaming-on-couch-pixabay-185888.mp4",
+      "id": "pixabay-185888",
+      "page": "https://pixabay.com/videos/id-185888/",
+      "author": "fvonderaa",
+      "tags": "cozy interior, sofa, couch, rain, rainy window, forest, bookshelf, book, open book, candle, candlelight, blanket, throw blanket, string light, houseplant, flower, autumn, evening, warm light, reading nook",
+      "duration": 6,
+      "width": 1440,
+      "height": 1792,
+      "link": "https://cdn.pixabay.com/video/2023/10/20/185888-876579680_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "programmer coding at computer screen",
+      "file": "footage/programmer-coding-at-computer-screen-pixabay-27706.mp4",
+      "id": "pixabay-27706",
+      "page": "https://pixabay.com/videos/id-27706/",
+      "author": "Ceos_Stock",
+      "tags": "glitch, code, programming, hacker, data, technology, digital, matrix, binary, network, internet, computer, coding, software, web, development, programmer, text, code, screen",
+      "duration": 10,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2019/10/09/27706-365890968_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "hands typing on keyboard close up",
+      "file": "footage/hands-typing-on-keyboard-close-up-pixabay-232538.mp4",
+      "id": "pixabay-232538",
+      "page": "https://pixabay.com/videos/id-232538/",
+      "author": "Darioguzben",
+      "tags": "typing, hand, keyboard, computer, technology, work, office, writing, digital, hardware, electronics, close-up, white, manicure, fingernail, ring, productivity, data-entry, desk, finger, keyboard-typing",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2024/09/21/232538_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "magnifying glass inspecting document",
+      "file": "footage/magnifying-glass-inspecting-document-pixabay-123759.mp4",
+      "id": "pixabay-123759",
+      "page": "https://pixabay.com/videos/id-123759/",
+      "author": "fauzan291",
+      "tags": "document, magnifying glass, search, analysis, research, investigation, inspection, information, report, paper, file, data, magnification, scanning, office, business, technology, 3D-render, blue-background, copy-space, animation",
+      "duration": 7,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2022/07/11/123759-729019592_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "padlock security lock dark",
+      "file": "footage/padlock-security-lock-dark-pixabay-217096.mp4",
+      "id": "pixabay-217096",
+      "page": "https://pixabay.com/videos/id-217096/",
+      "author": "Matthias_Groeneveld",
+      "tags": "padlock, love-lock, chain, railing, coast, sea, romance, love, tradition, tourism, travel, Netherlands, Zandvoort, colorful, pink, blue, rusty, detail, close-up, metal, camera-pan",
+      "duration": 31,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2024/06/17/217096_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "mountain landscape fog aerial",
+      "file": "footage/mountain-landscape-fog-aerial-pixabay-191735.mp4",
+      "id": "pixabay-191735",
+      "page": "https://pixabay.com/videos/id-191735/",
+      "author": "SkyScapeDrone",
+      "tags": "forest, mountain, aerial, drone, autumn, foliage, fog, cloud, mist, landscape, nature, panorama, mountain-range, valley, treetop, woodland, overcast, scenic, highland, forest-canopy",
+      "duration": 8,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2023/12/02/191735-890894286_medium.mp4"
+    }
+  ]
+}
