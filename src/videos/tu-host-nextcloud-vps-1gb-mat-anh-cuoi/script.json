@@ -1,0 +1,125 @@
+{
+  "slug": "tu-host-nextcloud-vps-1gb-mat-anh-cuoi",
+  "format": "meme",
+  "topic": "Tự host Nextcloud trên VPS 1GB RAM rồi mất ảnh cưới",
+  "title": "Tự host Nextcloud trên VPS 1GB để bỏ Google Drive",
+  "caption": "Tự host Nextcloud trên VPS 1GB để tiết kiệm 2 triệu/năm. Anh em tự host xong có quay về cloud không?",
+  "hashtags": [
+    "#selfhost",
+    "#nextcloud",
+    "#vpslinux",
+    "#congnghe",
+    "#hoclaptrinh"
+  ],
+  "musicPrompt": "Catchy Vietnamese TikTok meme track: bouncy lo-fi beat with playful plucks at the start, rising tension with ticking hi-hats, then a dramatic drop with sad violin and heavy bass when everything crashes, ending with a funny defeated trombone tail, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful",
+        "bright plucks",
+        "light lo-fi beat"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "ticking hi-hats",
+        "fast arpeggio",
+        "building drums"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s3",
+      "styles": [
+        "dramatic drop",
+        "heavy bass",
+        "sad violin",
+        "chaotic"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s1",
+      "styles": [
+        "defeated trombone",
+        "comedic sting",
+        "abrupt ending"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev dựng Nextcloud trên VPS 1GB RAM để bỏ Google Drive",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Đêm đầu backup ảnh cưới người yêu, 40GB, upload từ tối",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "2 giờ sáng, disk full, PHP-FPM ăn sạch 1GB RAM",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Thêm swap 4GB, mở web chờ 12 giây mới xong",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Sếp gọi xin lại file, mở Nextcloud thì 502 Bad Gateway",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s6",
+      "text": "",
+      "headline": "Tự host tiết kiệm 2 triệu, cuối cùng mất luôn ảnh cưới",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
