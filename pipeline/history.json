@@ -1337,5 +1337,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": null
+  },
+  {
+    "slug": "robotic-chan-anthropic-robots-txt-vs-fir",
+    "topic": "Trải nghiệm robotic trên VPS Linux: Chặn traffic Anthropic bằng firewall, so sánh trực tiếp với robots.txt",
+    "format": "tutorial",
+    "date": "2026-12-22",
+    "direction": "terminal-tutorial",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": null
   }
 ]

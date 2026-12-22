@@ -1,0 +1,301 @@
+{
+  "slug": "robotic-chan-anthropic-robots-txt-vs-fir",
+  "format": "explainer",
+  "topic": "Trải nghiệm robotic trên VPS Linux: Chặn traffic Anthropic bằng firewall, so sánh trực tiếp với robots.txt",
+  "title": "Repo hứa chặn Anthropic mà README bị xoá sạch?",
+  "caption": "robots.txt chỉ là lời đề nghị, không có cơ chế cưỡng chế. Còn repo hứa chặn mạng Anthropic thì README bị xoá, không một dòng code.",
+  "hashtags": [
+    "#robotstxt",
+    "#firewall",
+    "#chongbotai",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "Minimal tech instrumental bed for a security explainer: clean synth pulse, restrained percussive ticks, low sub bass, steady forward motion, slightly tense at the hook, confident during the reveal, relaxed warm outro, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse minimal synth",
+        "tense pulse",
+        "clean digital ticks",
+        "low sub"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "arpeggiated synth",
+        "steady heartbeat kick",
+        "restrained"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s4",
+      "styles": [
+        "driving tech groove",
+        "confident bassline",
+        "crisp hi-hats",
+        "energetic"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s9",
+      "styles": [
+        "brighter synth lead",
+        "forward momentum",
+        "cyber documentary feel",
+        "clean percussion"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s14",
+      "styles": [
+        "warm synth pad",
+        "relaxed groove",
+        "clean resolve",
+        "soft pulse"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/LEXUGE/robotic",
+    "https://github.com/ai-robots-txt/ai.robots.txt",
+    "https://github.com/mitchellkrogza/nginx-ultimate-bad-bot-blocker",
+    "https://github.com/crowdsecurity/crowdsec",
+    "https://github.com/MHSanaei/3x-ui",
+    "https://github.com/ai-robots-txt/ai.robots.txt/blob/main/FAQ.md",
+    "https://www.rfc-editor.org/rfc/rfc9309.html",
+    "https://knownagents.com/",
+    "https://httpd.apache.org/docs/current/howto/htaccess.html"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Repo robotic hứa chặn mạng Anthropic, mà README thì bị xoá sạch?",
+      "headline": "README: Removed",
+      "lines": [
+        "LEXUGE/robotic",
+        "Block known Anthropic source networks",
+        "Không release · không license · không ngôn ngữ"
+      ],
+      "commands": [],
+      "repos": [
+        "LEXUGE/robotic"
+      ],
+      "footage": "developer coding at night"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì mình để robots.txt. Còn FAQ của ai.robots.txt nói thẳng: compliance là tự nguyện, không có cơ chế cưỡng chế.",
+      "headline": "robots.txt: không cưỡng chế",
+      "lines": [
+        "compliance is voluntary",
+        "There is no enforcement mechanism"
+      ],
+      "commands": [],
+      "repos": [
+        "ai-robots-txt/ai.robots.txt"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] RFC 9309, Proposed Standard từ 2022, ghi thẳng: \"These rules are not a form of access authorization.\" Tức là robots.txt không phải kiểm soát truy cập.",
+      "headline": "RFC 9309: không phải access control",
+      "lines": [
+        "Proposed Standard · 9/2022",
+        "These rules are not a form of access authorization.",
+        "/robots.txt is implicitly allowed",
+        "Koster + 3 kỹ sư Google"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[excited] Còn ai.robots.txt phát sẵn file chặn cho sáu stack: .htaccess, nginx, Caddy, HAProxy, lighttpd, chứ không chỉ robots.txt.",
+      "headline": "Một repo, sáu stack",
+      "lines": [
+        "robots.txt",
+        ".htaccess",
+        "nginx-block-ai-bots.conf · Caddyfile",
+        "haproxy-block-ai-bots.txt · lighttpd-block-ai-bots.conf"
+      ],
+      "commands": [],
+      "repos": [
+        "ai-robots-txt/ai.robots.txt"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[impressed] Nginx thì include snippet vào block server {}. Còn Caddy thì copy matcher group rồi chặn bằng một dòng: abort @aibots.",
+      "headline": "Nginx include, Caddy một dòng",
+      "lines": [
+        "include snippet vào server {}",
+        "Caddy: copy Header Regex matcher group",
+        "chặn bằng abort @aibots"
+      ],
+      "commands": [
+        "abort @aibots"
+      ],
+      "repos": [
+        "ai-robots-txt/ai.robots.txt"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[casually] HAProxy thì hai dòng trong frontend: ACL khớp user-agent theo file, rồi deny. Lighttpd include một file.",
+      "headline": "HAProxy hai dòng, lighttpd một include",
+      "lines": [
+        "frontend: ACL + deny",
+        "file: haproxy-block-ai-bots.txt",
+        "lighttpd: include file"
+      ],
+      "commands": [
+        "include \"fragments/lighttpd-block-ai-bots.conf\""
+      ],
+      "repos": [
+        "ai-robots-txt/ai.robots.txt"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[thoughtful] Sáu file đó sinh từ một chỗ: robots.json. Sửa một file, GitHub action sinh lại cả bộ. [laughs] Mà cấm luôn pull request do AI viết.",
+      "headline": "Sửa một file, sinh sáu config",
+      "lines": [
+        "robots.json là nguồn duy nhất",
+        "GitHub action sinh lại cả bộ",
+        "AI-generated contributions not permitted",
+        "v2.3 · MIT · Python"
+      ],
+      "commands": [],
+      "repos": [
+        "ai-robots-txt/ai.robots.txt"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[curious] Mà chặn theo user-agent có lỗ: Perplexity không tự khai trong user-agent. Nên ai tự viết config thì nhớ khớp nguyên từ, ai.robots.txt bọc mỗi tên trong \\b(...)\\b.",
+      "headline": "Lỗ hổng user-agent",
+      "lines": [
+        "Perplexity không khai user-agent",
+        "Khớp nguyên từ: \\b(...)\\b",
+        "thiếu word boundary là khớp nhầm chuỗi khác"
+      ],
+      "commands": [],
+      "repos": [
+        "ai-robots-txt/ai.robots.txt"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[excited] Known Agents nói: nửa traffic của bạn không còn là người. Danh sách có ClaudeBot, GPTBot, PerplexityBot, Bytespider.",
+      "headline": "Nửa traffic không phải người",
+      "lines": [
+        "Half of your traffic isn't human anymore.",
+        "GPTBot · ClaudeBot · PerplexityBot · Bytespider",
+        "\"operator_name\": \"Anthropic\", \"result\": \"verified\""
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "server room data center"
+    },
+    {
+      "id": "s10",
+      "text": "[casually] Còn nginx-ultimate-bad-bot-blocker thì tải script về /usr/local/sbin, chmod +x, nó tự thêm include vào nginx.conf và vhost.",
+      "headline": "Script tự sửa nginx.conf",
+      "lines": [
+        "install-ngxblocker → /usr/local/sbin",
+        "chmod +x",
+        "tự thêm include vào nginx.conf và vhost"
+      ],
+      "commands": [
+        "sudo wget https://raw.githubusercontent.com/mitchellkrogza/nginx-ultimate-bad-bot-blocker/master/install-ngxblocker -O /usr/local/sbin/install-ngxblocker",
+        "sudo chmod +x /usr/local/sbin/install-ngxblocker"
+      ],
+      "repos": [
+        "mitchellkrogza/nginx-ultimate-bad-bot-blocker"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[thoughtful] Nhưng nó chỉ test trên nginx 1.10.x, và giả định vhost nằm trong sites-available, đuôi .vhost. Còn duplicate network là chủ ý, không phải lỗi.",
+      "headline": "Hai giả định, một cảnh báo",
+      "lines": [
+        "vhost trong /etc/nginx/sites-available/",
+        "đuôi .vhost",
+        "chỉ test trên nginx 1.10.x",
+        "[WARN] duplicate network là chủ ý"
+      ],
+      "commands": [],
+      "repos": [
+        "mitchellkrogza/nginx-ultimate-bad-bot-blocker"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[impressed] CrowdSec thì khác: đọc log, ban theo hành vi. Fail2ban gắn một máy; CrowdSec tách detect với remedy, và AppSec trả proof-of-work JavaScript cho request đáng ngờ.",
+      "headline": "CrowdSec: ban theo hành vi",
+      "lines": [
+        "IDS/IPS + WAF · v1.8.3 · MIT · Go",
+        "detect ở máy này, block ở máy khác",
+        "AppSec: JavaScript proof-of-work",
+        "verified crawler như Googlebot vẫn qua"
+      ],
+      "commands": [],
+      "repos": [
+        "crowdsecurity/crowdsec"
+      ],
+      "footage": "security operations center monitors"
+    },
+    {
+      "id": "s13",
+      "text": "[casually] Còn .htaccess thì chậm: AllowOverride mặc định là None, file bị bỏ qua. Bật lên thì mỗi request phải đi tìm file.",
+      "headline": ".htaccess: mặc định bị bỏ qua",
+      "lines": [
+        "AllowOverride None",
+        "bật lên = tìm file mỗi request",
+        "cấu hình chính nạp một lần lúc khởi động"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s14",
+      "text": "[warmly] Lưu video này để thử sau, và follow để xem thêm mấy cái firewall kiểu này. [curious] Nhớ repo robotic lúc đầu không? README vẫn trống.",
+      "headline": "Lưu lại, thử sau",
+      "lines": [
+        "Lưu video để thử sau",
+        "Follow để xem thêm",
+        "README robotic: vẫn Removed"
+      ],
+      "commands": [],
+      "repos": [
+        "LEXUGE/robotic"
+      ],
+      "footage": ""
+    }
+  ]
+}
