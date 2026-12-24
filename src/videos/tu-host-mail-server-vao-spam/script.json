@@ -1,0 +1,105 @@
+{
+  "slug": "tu-host-mail-server-vao-spam",
+  "format": "meme",
+  "topic": "tự host mail server bị vào spam",
+  "title": "Tự host mail server xong mail khách toàn vào spam",
+  "caption": "Tự host mail server hai tuần, mail khách vẫn vào spam. Có anh em nào dám bỏ Gmail không?",
+  "hashtags": [
+    "#selfhost",
+    "#mailserver",
+    "#homelab",
+    "#congnghe",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Catchy bouncy lo-fi chiptune meme track, playful ukulele and bit-crushed drums, sudden sad violin slide in the middle, slightly chaotic energy, ends with a tiny comic deflating tone, no vocals",
+  "musicSections": [
+    {
+      "from": "s1",
+      "name": "Hook",
+      "styles": [
+        "bouncy",
+        "playful",
+        "chiptune",
+        "lo-fi",
+        "confident"
+      ]
+    },
+    {
+      "from": "s2",
+      "name": "Build",
+      "styles": [
+        "rising tension",
+        "quirky",
+        "detuned synth",
+        "restless"
+      ]
+    },
+    {
+      "from": "s3",
+      "name": "Drop",
+      "styles": [
+        "chaotic",
+        "dramatic",
+        "sad violin",
+        "big drop"
+      ]
+    },
+    {
+      "from": "s4",
+      "name": "Outro",
+      "styles": [
+        "deflating",
+        "sad violin",
+        "mocking",
+        "soft chiptune"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev tự dựng mail server cho công ty 5 người, bỏ Gmail",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "server room"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Mail nội bộ chạy ngon, khách nhận toàn vào spam",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "server room"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Check blacklist: IP dính 3 danh sách, domain chẳng ai tin",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "server room"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Giờ mới hiểu vì sao Google Workspace lấy 6 đô một người",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
