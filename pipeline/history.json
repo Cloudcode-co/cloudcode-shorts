@@ -1370,5 +1370,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 3
+  },
+  {
+    "slug": "motty-docker-vs-guacamole-nexterm",
+    "topic": "Tự host motty trên VPS Linux bằng Docker: Quản lý SSH, SFTP, port forwarding, VNC/RDP kèm AI và MCP ngay trên trình duyệt, so sánh trực tiếp với Apache Guacamole và Nexterm",
+    "format": "top5",
+    "date": "2026-12-25",
+    "direction": "countdown",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 4
   }
 ]

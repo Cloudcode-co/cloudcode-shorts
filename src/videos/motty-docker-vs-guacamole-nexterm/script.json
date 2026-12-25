@@ -1,0 +1,225 @@
+{
+  "slug": "motty-docker-vs-guacamole-nexterm",
+  "format": "explainer",
+  "topic": "Tự host motty trên VPS Linux bằng Docker: Quản lý SSH, SFTP, port forwarding, VNC/RDP kèm AI và MCP ngay trên trình duyệt, so sánh trực tiếp với Apache Guacamole và Nexterm",
+  "title": "Một container cổng 8090 thay cả Apache Guacamole?",
+  "caption": "Tự host Motty trên Linux VPS bằng Docker: gọn nhẹ hơn Apache Guacamole và tập trung cho cá nhân hơn Nexterm.",
+  "hashtags": [
+    "#motty",
+    "#selfhosted",
+    "#docker",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Modern minimal electronic tech beat with crisp synth arpeggios, steady bassline, clean percussion, focused developer energy, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious synth pluck",
+        "light kick"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "crisp hi-hats",
+        "driving bassline"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s6",
+      "styles": [
+        "energetic electronic",
+        "clean synth lead",
+        "focused groove"
+      ]
+    },
+    {
+      "name": "Compare",
+      "from": "s8",
+      "styles": [
+        "analytical beat",
+        "steady pulse",
+        "subtle pads"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "warm synth resolve",
+        "upbeat fade",
+        "clean finish"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/t8y2/motty",
+    "https://github.com/apache/guacamole-server",
+    "https://github.com/gnmyt/Nexterm",
+    "https://motty.page/en/docs/guides/docker",
+    "https://motty.page/zh",
+    "https://guacamole.apache.org/doc/gug/",
+    "https://docs.nexterm.dev/installation"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Chạy đúng một container cổng 8090 thay cho cả cụm Apache Guacamole được không?",
+      "headline": "Một container cổng 8090 thay cả cụm?",
+      "lines": [
+        "SSH · SFTP · VNC/RDP · AI",
+        "Chạy qua Docker trên cổng 8090"
+      ],
+      "commands": [],
+      "repos": [
+        "t8y2/motty",
+        "apache/guacamole-server"
+      ],
+      "footage": "developer at desk night"
+    },
+    {
+      "id": "s2",
+      "text": "[excited] Được luôn với Motty, công cụ viết bằng Go theo giấy phép Apache-2.0. [casually] Thường thì anh em phải mở terminal riêng, app SFTP riêng rồi thêm tab VNC.",
+      "headline": "Thường phải mở nhiều app rời rạc",
+      "lines": [
+        "Viết bằng Go · Apache-2.0",
+        "Miễn phí, không tài khoản, không telemetry"
+      ],
+      "commands": [],
+      "repos": [
+        "t8y2/motty"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[impressed] Còn bản Docker của Motty gộp chung giao diện web, SSH, SFTP, port forwarding, VNC/RDP và AI vào một chỗ, nên mở trình duyệt là dùng ngay.",
+      "headline": "Motty gộp tất cả vào một tab",
+      "lines": [
+        "Web UI + SSH + SFTP",
+        "Port forward + VNC/RDP + AI"
+      ],
+      "commands": [],
+      "repos": [
+        "t8y2/motty"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[casually] Để dựng trên Linux VPS, anh em chạy đúng một lệnh Docker cho cả amd64 lẫn arm64 này và nhớ đổi mật khẩu trong biến môi trường.",
+      "headline": "Chạy ngay bằng một lệnh Docker",
+      "lines": [
+        "Hỗ trợ linux/amd64 và linux/arm64",
+        "t8y2/motty-web hoặc ghcr.io/t8y2/motty"
+      ],
+      "commands": [],
+      "repos": [
+        "t8y2/motty"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[thoughtful] Toàn bộ vault mã hóa AES-256-GCM nằm trong volume /data, vì vậy trước khi mở công khai anh em hãy đặt reverse proxy TLS và bật MOTTY_SECURE_COOKIES=1.",
+      "headline": "Bảo mật trước khi mở ra ngoài",
+      "lines": [
+        "Vault AES-256-GCM lưu trong /data",
+        "Đặt reverse proxy TLS + MOTTY_SECURE_COOKIES=1"
+      ],
+      "commands": [],
+      "repos": [
+        "t8y2/motty"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[impressed] Điểm hay là VNC và RDP mở ngay trong tab, tự đi qua SSH nếu đích chỉ nghe loopback, còn các luật port forwarding mặc định tắt tới khi bấm bật.",
+      "headline": "Tunnel và VNC/RDP gọn trong giao diện",
+      "lines": [
+        "VNC/RDP hỗ trợ ghim chứng chỉ",
+        "Local, Remote, SOCKS5, HTTP CONNECT"
+      ],
+      "commands": [],
+      "repos": [
+        "t8y2/motty"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[curious] Motty còn có AI chế độ Ask hoặc Agent duyệt rủi ro, kèm MCP chỉ nghe loopback và tắt mặc định, nhưng bản web không xem được file local.",
+      "headline": "AI duyệt rủi ro và MCP loopback",
+      "lines": [
+        "Ask & Agent phân cấp rủi ro",
+        "MCP tắt mặc định, chỉ nghe loopback",
+        "Bản web chỉ hiển thị file từ xa"
+      ],
+      "commands": [],
+      "repos": [
+        "t8y2/motty"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] Đem so với Apache Guacamole thì sao anh em? Guacamole dùng daemon guacd bằng C cổng 4822 để phục vụ nhiều người dùng với LDAP hay SSO, nên cồng kềnh hơn và chưa có AI.",
+      "headline": "Guacamole hợp doanh nghiệp đa người dùng",
+      "lines": [
+        "guacd viết bằng C, cổng 4822",
+        "Có LDAP/AD, MFA, SSO, ghi phiên",
+        "Chưa tích hợp AI hay MCP"
+      ],
+      "commands": [],
+      "repos": [
+        "apache/guacamole-server"
+      ],
+      "footage": "server room data center"
+    },
+    {
+      "id": "s9",
+      "text": "[casually] Còn Nexterm trên cổng 6989 lại hợp quản trị team với Docker, Proxmox LXC/QEMU, 2FA và cũng có AI, nhưng vẫn đang bản beta và khuyên chạy host network.",
+      "headline": "Nexterm mạnh quản trị team và Proxmox",
+      "lines": [
+        "Cổng 6989 · Quản lý Docker & Proxmox",
+        "Có 2FA, OIDC SSO, AI và MCP",
+        "Đang beta · Khuyên dùng --network host"
+      ],
+      "commands": [],
+      "repos": [
+        "gnmyt/Nexterm"
+      ],
+      "footage": "sysadmin checking server monitor"
+    },
+    {
+      "id": "s10",
+      "text": "[warmly] Vậy nếu quản trị một mình, anh em thử đúng một container cổng 8090 này xem có thay được cụm cũ không. Lưu video để tối test và follow để xem thêm nhé!",
+      "headline": "Lưu lại để tối test trên Docker",
+      "lines": [
+        "Motty: gọn nhẹ cho cá nhân",
+        "Guacamole & Nexterm: hợp đa người dùng"
+      ],
+      "commands": [],
+      "repos": [
+        "t8y2/motty",
+        "apache/guacamole-server",
+        "gnmyt/Nexterm"
+      ],
+      "footage": "smiling developer typing laptop"
+    }
+  ]
+}
