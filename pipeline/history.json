@@ -1381,5 +1381,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 4
+  },
+  {
+    "slug": "tu-host-tailremote-linux-homelab-vs-rust",
+    "topic": "Tự host tailremote trên Linux VPS và Homelab: Remote desktop siêu mượt chỉ 0.5MB qua Tailscale và LAN, so sánh trực tiếp với RustDesk và Sunshine",
+    "format": "story",
+    "date": "2026-12-25",
+    "direction": "documentary",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 4
   }
 ]

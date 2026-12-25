@@ -1,0 +1,256 @@
+{
+  "slug": "tu-host-tailremote-linux-homelab-vs-rust",
+  "format": "explainer",
+  "topic": "Tự host tailremote trên Linux VPS và Homelab: Remote desktop siêu mượt chỉ 0.5MB qua Tailscale và LAN, so sánh trực tiếp với RustDesk và Sunshine",
+  "title": "Remote desktop 0.5 MB chạy 120fps trên trình duyệt?",
+  "caption": "Tự host TailRemote trên Linux và Homelab: chỉ 0.5 MB thuần C11, chạy 120fps qua trình duyệt. So sánh thẳng với RustDesk và Sunshine.",
+  "hashtags": [
+    "#homelab",
+    "#tailscale",
+    "#linuxvps",
+    "#congnghe",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Upbeat modern tech electronic groove with crisp synth plucks, clean bassline, and steady driving rhythm for a developer demo, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious synth pluck",
+        "light percussive tick"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "driving electronic beat",
+        "punchy bass"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s4",
+      "styles": [
+        "energetic drop",
+        "bright tech synth",
+        "confident groove"
+      ]
+    },
+    {
+      "name": "Setup",
+      "from": "s7",
+      "styles": [
+        "steady minimal pulse",
+        "focused rhythm",
+        "clean bassline"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s11",
+      "styles": [
+        "warm resolving chords",
+        "upbeat outro",
+        "smooth fade"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/LewisOrton/tailremote",
+    "https://github.com/rustdesk/rustdesk",
+    "https://github.com/LizardByte/build-deps",
+    "https://github.com/TigerVNC/tigervnc",
+    "https://tailremote.com/docs",
+    "https://tailremote.com/blog/fastest-remote-desktop-benchmark",
+    "https://github.com/rustdesk/rustdesk-server",
+    "https://github.com/SunshineStream/Sunshine"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Remote desktop 0.5 MB mà chạy 120fps trên trình duyệt, anh em tin không?",
+      "headline": "Remote desktop chỉ 0.5 MB?",
+      "lines": [
+        "TailRemote: ~0.5 MB",
+        "Chạy trình duyệt · Tới 120fps"
+      ],
+      "commands": [],
+      "repos": [
+        "LewisOrton/tailremote"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì RustDesk nặng 26 đến 89 MB, còn Sunshine cũng mất 10 đến 43 MB. [impressed] Còn TailRemote tự viết nhân TailRTC thuần C11, bỏ sạch WebView và FFmpeg nên nhẹ hẳn.",
+      "headline": "Thuần C11, bỏ sạch WebView",
+      "lines": [
+        "TailRemote: ~0.5 MB",
+        "RustDesk: 26–89 MB",
+        "Sunshine: 10–43 MB",
+        "Không WebView · Không FFmpeg"
+      ],
+      "commands": [],
+      "repos": [
+        "LewisOrton/tailremote",
+        "rustdesk/rustdesk",
+        "SunshineStream/Sunshine"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Nó dùng Tailscale mở cổng HTTPS 7443, tức là luồng video đi thẳng P2P qua UDP WireGuard. [casually] Nếu chạy LAN hoặc WireGuard tự host thì bật cổng 7444.",
+      "headline": "Đi thẳng P2P qua Tailscale hoặc LAN",
+      "lines": [
+        "Tailscale Serve: TCP 7443",
+        "WebRTC Media: UDP P2P",
+        "Direct Network: Port 7444"
+      ],
+      "commands": [],
+      "repos": [
+        "LewisOrton/tailremote"
+      ],
+      "footage": "home server rack blinking"
+    },
+    {
+      "id": "s4",
+      "text": "[excited] Trong bài đo 240 ms từ Bỉ sang Tokyo, TailRemote đạt 53.22 fps trên trình duyệt mà không đứng hình lần nào. [impressed] Con số này vượt cả Sunshine và RustDesk.",
+      "headline": "Đo thực tế 240 ms: 53.22 fps",
+      "lines": [
+        "TailRemote: 53.22 fps (0 freeze)",
+        "Moonlight + Sunshine: 49.34 fps",
+        "RustDesk: 33.36 fps"
+      ],
+      "commands": [],
+      "repos": [
+        "LewisOrton/tailremote",
+        "SunshineStream/Sunshine",
+        "rustdesk/rustdesk"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[thoughtful] Tuy nhiên, TailRemote chưa truyền được tay cầm game và chưa có màu 4:4:4. [casually] Vì vậy anh em chơi game cần gamepad cứ chọn Sunshine, còn hỗ trợ khách lạ chọn RustDesk.",
+      "headline": "Chưa có gamepad và màu 4:4:4",
+      "lines": [
+        "TailRemote: 4:2:0 · Chưa có gamepad",
+        "Sunshine: Gamepad + 4:4:4",
+        "RustDesk: Tự host hbbs/hbbr + I444"
+      ],
+      "commands": [],
+      "repos": [
+        "LewisOrton/tailremote",
+        "SunshineStream/Sunshine",
+        "rustdesk/rustdesk-server"
+      ],
+      "footage": "gamer playing with controller"
+    },
+    {
+      "id": "s6",
+      "text": "[curious] Vậy chạy trên homelab hay Linux VPS thì sao? [thoughtful] Lưu ý là bản Linux bắt buộc dùng Wayland trên Ubuntu 24.04+, Debian hoặc Arch, chưa hỗ trợ X11.",
+      "headline": "Linux bắt buộc chạy Wayland",
+      "lines": [
+        "Ubuntu 24.04+ · Debian · Arch",
+        "Wayland: GNOME, KDE 6, Hyprland, Sway",
+        "Encode: VA-API & NVENC"
+      ],
+      "commands": [],
+      "repos": [
+        "LewisOrton/tailremote"
+      ],
+      "footage": "developer desk night terminal"
+    },
+    {
+      "id": "s7",
+      "text": "[cheerfully] Cài trên Ubuntu hay Debian cực gọn, anh em tải file deb từ trang releases về rồi bật systemd user service lên.",
+      "headline": "Bước 1: Cài gói và bật service",
+      "lines": [
+        "Cài gói .deb bản amd64 hoặc arm64",
+        "Kích hoạt systemd user service"
+      ],
+      "commands": [
+        "sudo apt install ./tailremote*amd64.deb",
+        "systemctl --user enable --now tailremote-host.service"
+      ],
+      "repos": [
+        "LewisOrton/tailremote"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[casually] Tiếp theo chạy tailremote up để mở link HTTPS qua Tailscale. Còn nếu dùng mạng LAN nội bộ thì bật chế độ direct.",
+      "headline": "Bước 2: Mở kết nối hoặc LAN",
+      "lines": [
+        "Mở URL Tailscale cổng 7443",
+        "Hoặc chạy Direct Network cổng 7444"
+      ],
+      "commands": [
+        "tailremote up",
+        "tailremote direct on"
+      ],
+      "repos": [
+        "LewisOrton/tailremote"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[impressed] Với server không gắn màn hình, anh em tạo luôn màn hình ảo không cần driver ngoài, rồi kiểm tra trạng thái.",
+      "headline": "Tạo màn hình ảo cho server",
+      "lines": [
+        "Hỗ trợ HiDPI không cần driver ngoài",
+        "Xem peer, codec và Direct P2P"
+      ],
+      "commands": [
+        "tailremote display add --width 1920 --height 1080 --hidpi",
+        "tailremote status"
+      ],
+      "repos": [
+        "LewisOrton/tailremote"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[thoughtful] Nhớ mở tường lửa TCP 7443 và UDP nhé, vì bị chặn UDP là Tailscale đẩy qua DERP relay, khiến hình giật ngay.",
+      "headline": "Mở UDP tránh rơi vào DERP",
+      "lines": [
+        "Xanh lá: Direct P2P",
+        "Cam (DERP): Đang qua relay",
+        "Mở TCP 7443 + UDP ephemeral"
+      ],
+      "commands": [],
+      "repos": [
+        "LewisOrton/tailremote"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[warmly] Anh em lưu video lại để cuối tuần vọc homelab và follow kênh nhé. [excited] Chứ công cụ 0.5 MB mà kéo 120fps trên trình duyệt thế này đáng thử lắm.",
+      "headline": "Lưu lại để thử trên homelab",
+      "lines": [
+        "Lưu video để test cuối tuần",
+        "Follow để xem thêm tool homelab"
+      ],
+      "commands": [],
+      "repos": [
+        "LewisOrton/tailremote"
+      ],
+      "footage": "developer coding at desk"
+    }
+  ]
+}
