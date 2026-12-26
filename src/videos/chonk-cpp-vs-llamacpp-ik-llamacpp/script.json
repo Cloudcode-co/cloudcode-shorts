@@ -1,0 +1,222 @@
+{
+  "slug": "chonk-cpp-vs-llamacpp-ik-llamacpp",
+  "format": "explainer",
+  "topic": "Tự host AI trên server GPU Linux với chonk.cpp: Cài binary dựng sẵn chạy model sparse MoE 95B đạt 107.9 tok/s chỉ trên một RTX 3090, so sánh trực tiếp với llama.cpp và ik_llama.cpp",
+  "title": "Nhét model 95B nặng 58 GiB vào một RTX 3090 kiểu gì?",
+  "caption": "Tự host AI 95B trên một RTX 3090 với chonk.cpp, cài binary dựng sẵn và so sánh với llama.cpp, ik_llama.cpp.",
+  "hashtags": [
+    "#chonkcpp",
+    "#llamacpp",
+    "#selfhostai",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Modern tech explainer electronic beat, clean synth bassline, crisp percussion, energetic and focused pacing for coding and AI hardware benchmarks, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "tech pulse",
+        "curious",
+        "minimal synth"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "crisp hi-hats",
+        "driving bass",
+        "electronic"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s8",
+      "styles": [
+        "energetic groove",
+        "bright arpeggio",
+        "confident",
+        "punchy beat"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "warm synth",
+        "clean resolution",
+        "upbeat fade"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/V3sr/chonk.cpp",
+    "https://github.com/ggml-org/llama.cpp",
+    "https://github.com/ikawrakow/ik_llama.cpp",
+    "https://github.com/V3sr/chonk.cpp/releases/tag/v2.4.2",
+    "https://raw.githubusercontent.com/V3sr/chonk.cpp/v2.4.2/scripts/install.sh",
+    "https://huggingface.co/collections/V3sr/chonkcpp-verified-single-gpu-moe-packs",
+    "https://colab.research.google.com/github/V3sr/chonk.cpp/blob/main/release_bundle/colab_g4_nemochonk_nano.ipynb"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Nhét model 95B nặng 58 GiB vào một con RTX 3090 kiểu gì?",
+      "headline": "Model 95B trên RTX 3090?",
+      "lines": [
+        "NemoChonk-95B: ~58 GiB",
+        "RTX 3090: 24 GB VRAM"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì với llama.cpp, anh em phải thuê GPU 96 GB như RTX PRO 6000 mới nhét hết được.",
+      "headline": "Thường cần GPU 96 GB",
+      "lines": [
+        "llama.cpp trên 96 GB VRAM",
+        "118 tok/s · 146 tok/s với MTP"
+      ],
+      "commands": [],
+      "repos": [
+        "ggml-org/llama.cpp"
+      ],
+      "footage": "server rack data center lights"
+    },
+    {
+      "id": "s3",
+      "text": "[excited] Còn chonk.cpp thì giữ các expert hay dùng ở VRAM, còn lại stream từ RAM hoặc ổ NVMe.",
+      "headline": "Hot expert VRAM, còn lại stream",
+      "lines": [
+        "Hot MoE experts -> VRAM",
+        "Cold experts -> RAM / NVMe"
+      ],
+      "commands": [],
+      "repos": [
+        "V3sr/chonk.cpp"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[thoughtful] Tức là model 95.2 tỷ tham số chỉ kích hoạt 6.7 tỷ mỗi lượt, nên GPU 24 GB vẫn gánh được.",
+      "headline": "95.2B tổng, 6.7B kích hoạt",
+      "lines": [
+        "Compact GDP3 trên RTX 3090",
+        "State 48 MiB -> 24 MiB",
+        "Decode kernel nhanh 1.143x"
+      ],
+      "commands": [],
+      "repos": [
+        "V3sr/chonk.cpp"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[curious] Anh em thắc mắc sao không dùng ik_llama.cpp? Fork này mạnh CPU và quant mới, nhưng không có binary dựng sẵn.",
+      "headline": "ik_llama.cpp phải tự build",
+      "lines": [
+        "Không có GitHub releases",
+        "Chỉ CPU AVX2+ và CUDA",
+        "Phải clone và cmake build"
+      ],
+      "commands": [],
+      "repos": [
+        "ikawrakow/ik_llama.cpp"
+      ],
+      "footage": "developer coding linux terminal night"
+    },
+    {
+      "id": "s6",
+      "text": "[casually] Vì vậy với ik_llama.cpp, anh em phải tự build C++, bỏ Vulkan, và tránh cờ -rtr khi chạy MoE.",
+      "headline": "Tránh -rtr khi hybrid MoE",
+      "lines": [
+        "Bỏ Vulkan, ROCm, Metal",
+        "-rtr ép k-quants về CPU",
+        "chonk.cpp: CUDA + Vulkan"
+      ],
+      "commands": [],
+      "repos": [
+        "ikawrakow/ik_llama.cpp",
+        "V3sr/chonk.cpp"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[warmly] Đổi lại, chonk.cpp đòi Linux x86-64 có AVX2, Python 3.10 trở lên, và khoảng 48 đến 64 GB RAM.",
+      "headline": "Cần 48–64 GB RAM hệ thống",
+      "lines": [
+        "x86-64 (AVX2, FMA, F16C, BMI2)",
+        "Python 3.10+ (64-bit)",
+        "48–64 GB RAM cho 95B"
+      ],
+      "commands": [],
+      "repos": [
+        "V3sr/chonk.cpp"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[cheerfully] Cài trên server Linux chỉ một dòng lệnh, script tự nhận CUDA hay Vulkan rồi kiểm tra SHA-256 luôn.",
+      "headline": "Bước 1: Cài binary dựng sẵn",
+      "lines": [
+        "Auto-detect CUDA / Vulkan",
+        "Kiểm tra SHA256SUMS.txt",
+        "Cài vào ~/.local/share/chonk"
+      ],
+      "commands": [
+        "curl -fsSL https://raw.githubusercontent.com/V3sr/chonk.cpp/main/scripts/install.sh | sh"
+      ],
+      "repos": [
+        "V3sr/chonk.cpp"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[impressed] Xong xuôi anh em gõ chonk run nemochonk, máy tự tải GGUF về rồi bật server cổng 8080.",
+      "headline": "Bước 2: Tải và chạy model",
+      "lines": [
+        "--preset auto tự chia VRAM",
+        "HTTP 200 tại GET /health",
+        "Có Hy4.1-flash 220B, GLM-5.4 754B"
+      ],
+      "commands": [
+        "chonk run nemochonk"
+      ],
+      "repos": [
+        "V3sr/chonk.cpp"
+      ],
+      "footage": "software engineer typing on keyboard"
+    },
+    {
+      "id": "s10",
+      "text": "[cheerfully] Anh em lưu video lại thử trên server Linux rồi follow mình để xem thêm cách chạy model 95B trên RTX 3090 nhé!",
+      "headline": "Lưu video và follow kênh",
+      "lines": [
+        "Lưu lại để test sau",
+        "Follow xem thêm về AI self-host"
+      ],
+      "commands": [],
+      "repos": [
+        "V3sr/chonk.cpp"
+      ],
+      "footage": ""
+    }
+  ]
+}

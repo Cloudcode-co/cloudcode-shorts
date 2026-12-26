@@ -1392,5 +1392,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 4
+  },
+  {
+    "slug": "chonk-cpp-vs-llamacpp-ik-llamacpp",
+    "topic": "Tự host AI trên server GPU Linux với chonk.cpp: Cài binary dựng sẵn chạy model sparse MoE 95B đạt 107.9 tok/s chỉ trên một RTX 3090, so sánh trực tiếp với llama.cpp và ik_llama.cpp",
+    "format": "whatif",
+    "date": "2026-12-26",
+    "direction": "what-if-sim",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 4
   }
 ]
