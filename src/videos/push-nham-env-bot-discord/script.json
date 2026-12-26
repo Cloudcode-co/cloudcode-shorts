@@ -1,0 +1,111 @@
+{
+  "slug": "push-nham-env-bot-discord",
+  "format": "meme",
+  "topic": "Push nhầm file .env chứa token bot Discord lên GitHub",
+  "title": "Tự host bot Discord rồi push nhầm .env lên GitHub",
+  "caption": "Tự host con bot Discord tới 2h sáng xong bay màu cả server.\nAnh em từng push nhầm file .env lên GitHub chưa?",
+  "hashtags": [
+    "#selfhost",
+    "#discordbot",
+    "#github",
+    "#laptrinh",
+    "#itvietnam"
+  ],
+  "musicPrompt": "Playful upbeat lo-fi synth beat turning into frantic chaotic alarm glitch then dramatic sad violin comedy outro, catchy meme track, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "chill lo-fi",
+        "bouncy synth",
+        "playful groove"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "glitchy percussion",
+        "nervous tempo"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s4",
+      "styles": [
+        "chaotic electronic",
+        "frantic energy",
+        "alarm synth"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s5",
+      "styles": [
+        "sad violin",
+        "slow dramatic",
+        "comedic tragedy"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "2h sáng deploy xong bot Discord lên VPS cho hội bạn.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat dancing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Cẩn thận push code lên GitHub backup cho đỡ mất.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Vài phút sau GitHub báo lộ token trong file .env.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat shocked",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Chưa kịp đổi thì bot đã rao bán coin khắp server.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Anh em ngủ dậy mất sạch kênh, mình mất luôn bạn.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
