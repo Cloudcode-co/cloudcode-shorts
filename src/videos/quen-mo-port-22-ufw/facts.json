@@ -1,0 +1,149 @@
+{
+  "topic": "Bật firewall UFW quên mở port SSH",
+  "date": "2026-12-27",
+  "repos": [],
+  "notes": null,
+  "memes": [
+    {
+      "scene": "s1",
+      "query": "cat typing laptop",
+      "file": "memes/cat-typing-laptop-giphy-hiJ9ypGI5tIKdwKoK2.gif",
+      "id": "giphy-hiJ9ypGI5tIKdwKoK2",
+      "title": "Happy Busy Bee Sticker by Kennysgifs",
+      "page": "https://giphy.com/stickers/happy-kawaii-computer-hiJ9ypGI5tIKdwKoK2",
+      "author": "Kennymays",
+      "width": 480,
+      "height": 296,
+      "frames": 2,
+      "link": "https://media3.giphy.com/media/v1.Y2lkPWU1MDY5ZTRldzg5N3pmOXZlbzVxcGRreDc1ZGluYXZmNnN5Znh0OGIyNjI3ZThsYSZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/hiJ9ypGI5tIKdwKoK2/giphy.gif"
+    },
+    {
+      "scene": "s2",
+      "query": "cat vibing",
+      "file": "memes/cat-vibing-giphy-sTsg7kyZpBE6ecUVof.gif",
+      "id": "giphy-sTsg7kyZpBE6ecUVof",
+      "title": "Happy Good Vibes Sticker by Bichi Mao",
+      "page": "https://giphy.com/stickers/BichiMao-music-listening-to-cat-sTsg7kyZpBE6ecUVof",
+      "author": "BichiMao",
+      "width": 480,
+      "height": 480,
+      "frames": 13,
+      "link": "https://media1.giphy.com/media/v1.Y2lkPWU1MDY5ZTRlbHo2aTRrcDBpazcwZWk0anl2bDYxM2dqejk1YTRoOXczMGg1YjZsOSZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/sTsg7kyZpBE6ecUVof/giphy.gif"
+    },
+    {
+      "scene": "s3",
+      "query": "cat confused",
+      "file": "memes/cat-confused-giphy-NEmydmd0cXFdj4ZH9m.gif",
+      "id": "giphy-NEmydmd0cXFdj4ZH9m",
+      "title": "Shocked Cat Sticker",
+      "page": "https://giphy.com/stickers/cat-shocked-kitten-NEmydmd0cXFdj4ZH9m",
+      "author": "michael_lurz_xr",
+      "width": 480,
+      "height": 480,
+      "frames": 119,
+      "link": "https://media3.giphy.com/media/v1.Y2lkPWU1MDY5ZTRlbm5md2YwanR1OGc2NTVoZWtmYmQzYmdtYWRhYXRjbzg4eGhwbWFuOCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/NEmydmd0cXFdj4ZH9m/giphy.gif"
+    },
+    {
+      "scene": "s4",
+      "query": "cat panic",
+      "file": "memes/cat-panic-giphy-eAot8Ldr85y3peseC3.gif",
+      "id": "giphy-eAot8Ldr85y3peseC3",
+      "title": "Happy Cat Sticker",
+      "page": "https://giphy.com/stickers/cat-kitten-yippee-eAot8Ldr85y3peseC3",
+      "author": "michael_lurz_xr",
+      "width": 480,
+      "height": 468,
+      "frames": 36,
+      "link": "https://media3.giphy.com/media/v1.Y2lkPWU1MDY5ZTRlNDhqdG5pMGJudm14dzE4OWV4OWNsbGthMGRjcGo0Ym51Y2l1N253YiZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/eAot8Ldr85y3peseC3/giphy.gif"
+    },
+    {
+      "scene": "s5",
+      "query": "cat crying",
+      "file": "memes/cat-crying-giphy-Xr9TlAqw3S7VPOrftK.gif",
+      "id": "giphy-Xr9TlAqw3S7VPOrftK",
+      "title": "Happy Cat Sticker",
+      "page": "https://giphy.com/stickers/beauty-crying-cry-Xr9TlAqw3S7VPOrftK",
+      "author": "mrcartes",
+      "width": 480,
+      "height": 398,
+      "frames": 2,
+      "link": "https://media3.giphy.com/media/v1.Y2lkPWU1MDY5ZTRlcXp5bDdlNWRyd3g1cjl6MW14dGVmNWNzdnRrNHZ1bjVlZzdicHljNyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/Xr9TlAqw3S7VPOrftK/giphy.gif"
+    },
+    {
+      "scene": null,
+      "query": "screaming cat panic",
+      "file": "memes/screaming-cat-panic-giphy-SWZnkg2YdLRm6KLCQi.gif",
+      "id": "giphy-SWZnkg2YdLRm6KLCQi",
+      "title": "Cat Screaming Sticker by Sou Eu Na Vida / That's So Me / Soy Yo En La Vida",
+      "page": "https://giphy.com/stickers/soueunavida-cat-gato-rato-SWZnkg2YdLRm6KLCQi",
+      "author": "soueunavida",
+      "width": 384,
+      "height": 480,
+      "frames": 151,
+      "link": "https://media3.giphy.com/media/v1.Y2lkPWU1MDY5ZTRlZjJsdHh1bGN5ZXd4MGJsZzU5eGs5ZTI3aXQxcmxsZ3M3a2g4MGU0YiZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/SWZnkg2YdLRm6KLCQi/giphy.gif"
+    },
+    {
+      "scene": null,
+      "query": "scared cat",
+      "file": "memes/scared-cat-giphy-xl1pVfHSGczTgLL3YQ.gif",
+      "id": "giphy-xl1pVfHSGczTgLL3YQ",
+      "title": "Scared Cats Sticker by Simon's Cat",
+      "page": "https://giphy.com/stickers/simonscat-cartoon-xl1pVfHSGczTgLL3YQ",
+      "author": "simonscat",
+      "width": 480,
+      "height": 480,
+      "frames": 24,
+      "link": "https://media2.giphy.com/media/v1.Y2lkPWU1MDY5ZTRlZmN0OWQ2cG93bnFxNzB2Ynd6N3lsdWJwcHgwaTBnemYxMm84cXRsciZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/xl1pVfHSGczTgLL3YQ/giphy.gif"
+    }
+  ],
+  "images": [
+    {
+      "scene": "s1",
+      "query": "bedroom at night computer",
+      "file": "images/bedroom-at-night-computer-pixabay-5884606.jpg",
+      "sticker": false,
+      "id": "pixabay-5884606",
+      "page": "https://pixabay.com/photos/christmas-tree-christmas-bokeh-5884606/",
+      "author": "stewie012",
+      "tags": "christmas-tree, christmas, bokeh, light, fairy-light, holiday, festive, decoration, ornament, star, blurred, defocused, glowing, cozy, night, bedroom, winter, indoors, moody, copy-space",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "dark desk laptop night room",
+      "file": "images/dark-desk-laptop-night-room-pixabay-2587598.jpg",
+      "sticker": false,
+      "id": "pixabay-2587598",
+      "page": "https://pixabay.com/photos/table-chair-desk-lamp-room-carpet-2587598/",
+      "author": "karishea",
+      "tags": "home-office, workspace, desk, chair, lamp, floor-lamp, interior, room, wall-art, poster, carpet, minimal, modern, beige, yellow, wooden, plant, notebook, study, decor",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "computer screen night dark",
+      "file": "images/computer-screen-night-dark-pixabay-2598297.jpg",
+      "sticker": false,
+      "id": "pixabay-2598297",
+      "page": "https://pixabay.com/photos/hand-palm-laptop-blue-light-dark-2598297/",
+      "author": "StockSnap",
+      "tags": "hand, silhouette, laptop, computer, notebook, screen, glow, blue, neon, light, led, fairy-light, star, dark, night, moody, aesthetic, technology, indoor, backlit, Vasai-Virar, India, Maharashtra",
+      "width": 1024,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "coding laptop dark",
+      "file": "images/coding-laptop-dark-pixabay-1734494.jpg",
+      "sticker": false,
+      "id": "pixabay-1734494",
+      "page": "https://pixabay.com/photos/neourban-laptop-hardware-computer-1734494/",
+      "author": "markusspiske",
+      "tags": "code, screen, laptop, keyboard, monitor, cybersecurity, hacking, malware, data, binary, programming, technology, network, encryption, password, login, dark, green, digital, cyberspace",
+      "width": 853,
+      "height": 1280
+    }
+  ]
+}

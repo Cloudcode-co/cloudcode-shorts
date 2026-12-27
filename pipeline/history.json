@@ -1425,5 +1425,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 0
+  },
+  {
+    "slug": "quen-mo-port-22-ufw",
+    "topic": "Bật firewall UFW quên mở port SSH",
+    "format": "chat",
+    "date": "2026-12-27",
+    "direction": "chat-thread",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 0
   }
 ]

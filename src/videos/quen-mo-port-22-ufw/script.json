@@ -1,0 +1,111 @@
+{
+  "slug": "quen-mo-port-22-ufw",
+  "format": "meme",
+  "topic": "Bật firewall UFW quên mở port SSH",
+  "title": "Bật firewall bảo vệ VPS xong tự khóa luôn chính mình",
+  "caption": "Bảo mật tuyệt đối đến mức chủ server cũng không vào được luôn.\nAnh em dính chưởng ufw enable này mấy lần rồi?",
+  "hashtags": [
+    "#vps",
+    "#linux",
+    "#sysadmin",
+    "#laptrinhvien",
+    "#xuhuong"
+  ],
+  "musicPrompt": "Upbeat late-night lo-fi synthwave turning into sudden awkward silence and dramatic sad violin meme outro, comedic tension, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "late night lo-fi",
+        "bouncy synth",
+        "confident vibe"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "playful bass",
+        "glitchy percussion"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s3",
+      "styles": [
+        "sudden stop",
+        "awkward silence",
+        "suspenseful drone"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s4",
+      "styles": [
+        "dramatic sad violin",
+        "comedic failure",
+        "slow descending strings"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Thằng dev 1 giờ sáng ngồi bật firewall cho con VPS mới.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Gõ đúng lệnh ufw enable rồi Enter cái rụp đầy tự hào.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Xong tự nhiên thấy con trỏ terminal đứng im không nhúc nhích.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat confused",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Sực nhớ ra nãy giờ quên chưa chạy lệnh mở port 22.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Toang thật, lẳng lặng bấm nút cài lại VPS từ đầu.",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
