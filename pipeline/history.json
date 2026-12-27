@@ -1414,5 +1414,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 0
+  },
+  {
+    "slug": "freehand-vs-claude-code-opencode",
+    "topic": "Trải nghiệm FreeHand từ Microsoft trên VPS Linux: AI coding agent tối giản chỉ đúng 1 tool bash và prompt 200 chữ, tự quản lý context — so sánh trực tiếp với Claude Code và OpenCode",
+    "format": "quiz",
+    "date": "2026-12-27",
+    "direction": "quiz-show",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 0
   }
 ]

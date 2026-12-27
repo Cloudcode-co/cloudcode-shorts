@@ -1,0 +1,210 @@
+{
+  "slug": "freehand-vs-claude-code-opencode",
+  "format": "explainer",
+  "topic": "Trải nghiệm FreeHand từ Microsoft trên VPS Linux: AI coding agent tối giản chỉ đúng 1 tool bash và prompt 200 chữ, tự quản lý context — so sánh trực tiếp với Claude Code và OpenCode",
+  "title": "Sao AI chỉ dùng 1 tool bash lại thắng Claude Code?",
+  "caption": "Freehand từ Microsoft chỉ dùng 1 tool bash nhưng vượt Claude Code và OpenCode trên model mạnh. Nhớ chạy trong container khi thử trên VPS Linux!",
+  "hashtags": [
+    "#Freehand",
+    "#ClaudeCode",
+    "#OpenCode",
+    "#LapTrinhVien",
+    "#CongNghe"
+  ],
+  "musicPrompt": "Modern minimal electronic tech beat with subtle analog synth plucks, crisp percussion, curious and focused developer atmosphere, steady groove, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious synth pluck",
+        "minimal percussion",
+        "intrigue"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "steady electronic groove",
+        "rising tension",
+        "crisp hi-hats",
+        "tech pulse"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s4",
+      "styles": [
+        "confident bassline",
+        "energetic beat",
+        "clean synth chords",
+        "forward momentum"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s8",
+      "styles": [
+        "warm synth pad",
+        "light groove",
+        "resolving melody",
+        "clean fade"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/microsoft/FreeHand",
+    "https://github.com/anthropics/claude-code",
+    "https://github.com/anomalyco/opencode",
+    "https://github.com/Aider-AI/aider",
+    "https://microsoft.github.io/FreeHand/",
+    "https://arxiv.org/abs/2612.02442",
+    "https://code.claude.com/docs/en/overview",
+    "https://opencode.ai/docs"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Sao AI chỉ dùng một tool bash lại thắng Claude Code?",
+      "headline": "1 tool bash thắng Claude Code?",
+      "lines": [],
+      "commands": [],
+      "repos": [
+        "microsoft/FreeHand",
+        "anthropics/claude-code"
+      ],
+      "footage": "developer coding at night"
+    },
+    {
+      "id": "s2",
+      "text": "[excited] Đó là Freehand của Microsoft. Thường thì agent nhồi hàng chục tool và quy tắc sẵn, còn Freehand chỉ đưa đúng một tool bash với prompt hai trăm chữ.",
+      "headline": "Chỉ 1 tool bash và 200 chữ",
+      "lines": [
+        "Thường: hàng chục tool & quy tắc",
+        "Freehand: 1 bash + ~200 chữ prompt"
+      ],
+      "commands": [],
+      "repos": [
+        "microsoft/FreeHand"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Tức là model tự viết script, tự đặt timeout cho từng lệnh, và tự cắt gọn file lịch sử. Vì vậy nó không bị cắt ngang hay nhồi lại dữ liệu thừa.",
+      "headline": "Model tự viết script, tự dọn context",
+      "lines": [
+        "Tự đặt timeout từng lệnh",
+        "Tự sửa file lịch sử để cắt output cũ"
+      ],
+      "commands": [],
+      "repos": [
+        "microsoft/FreeHand"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[impressed] Nhờ vậy trên mười một bài đo model đầu bảng, Freehand rẻ hơn 45 phần trăm. Trên Terminal-Bench 4 với Claude Opus 5.5, nó đạt 61,9 phần trăm, hơn Claude Code bảy điểm.",
+      "headline": "Rẻ hơn 45% trên 11 bài đo",
+      "lines": [
+        "Terminal-Bench 4 (Claude Opus 5.5):",
+        "Freehand: 61.9% · $3.38/task",
+        "Claude Code: 54.9% · $4.91/task"
+      ],
+      "commands": [],
+      "repos": [
+        "microsoft/FreeHand",
+        "anthropics/claude-code"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[casually] So với OpenCode thì sao? Đọc một file PDF bảy mươi tám trang, OpenCode nhồi hết vào context tốn 13,09 đô. Còn Freehand xuất ra text rồi grep đúng dòng cần, chỉ tốn 2,66 đô.",
+      "headline": "Grep đĩa rẻ hơn nhồi nguyên PDF",
+      "lines": [
+        "PDF 78 trang (Agents' Last Exam):",
+        "OpenCode: 9.09M tokens · $13.09",
+        "Freehand: 1.16M tokens · $2.66"
+      ],
+      "commands": [],
+      "repos": [
+        "microsoft/FreeHand",
+        "anomalyco/opencode"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[thoughtful] Nhưng đừng vội bỏ hai tool kia. Claude Code mạnh về kết nối IDE, MCP và CLAUDE.md, còn OpenCode có chế độ plan chỉ đọc. Với model yếu hơn, harness truyền thống vẫn thắng ngược.",
+      "headline": "Claude Code & OpenCode vẫn có chỗ đứng",
+      "lines": [
+        "Claude Code: IDE, MCP, CLAUDE.md",
+        "OpenCode: chuyển sang plan chỉ đọc",
+        "Model yếu hơn: harness cũ vẫn thắng"
+      ],
+      "commands": [],
+      "repos": [
+        "anthropics/claude-code",
+        "anomalyco/opencode"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[curious] Chạy trên VPS Linux thì anh em nhớ cẩn thận. Freehand chưa có sandbox, tức là lệnh bash chạy thẳng quyền user không hỏi lại, nên hãy nhét vào container riêng.",
+      "headline": "Không có sandbox, chạy thẳng quyền user",
+      "lines": [
+        "Bản Alpha: không hỏi xác nhận",
+        "Hãy chạy trong container hoặc VM"
+      ],
+      "commands": [],
+      "repos": [
+        "microsoft/FreeHand"
+      ],
+      "footage": "server room rack lights"
+    },
+    {
+      "id": "s8",
+      "text": "[cheerfully] Cài trên Linux chỉ cần ba lệnh này. Kéo script cài đặt chính thức, gõ freehand login để đăng nhập, rồi chạy freehand là xong.",
+      "headline": "Cài và chạy trên Linux bằng 3 lệnh",
+      "lines": [
+        "Bước 1: Cài uv + Python 3.12",
+        "Bước 2: Đăng nhập ChatGPT / API key",
+        "Bước 3: Mở phiên làm việc"
+      ],
+      "commands": [
+        "curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh",
+        "freehand login",
+        "freehand"
+      ],
+      "repos": [
+        "microsoft/FreeHand"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[warmly] Anh em lưu video lại để test thử sau, và follow kênh xem thêm tool mới nhé. Chứ một tool bash đã đủ, hay vẫn cần cả bộ tool như Claude Code?",
+      "headline": "Lưu video để thử trên VPS sau",
+      "lines": [
+        "1 tool bash hay cả bộ tool?"
+      ],
+      "commands": [],
+      "repos": [
+        "microsoft/FreeHand",
+        "anthropics/claude-code"
+      ],
+      "footage": "developer looking at monitor"
+    }
+  ]
+}
