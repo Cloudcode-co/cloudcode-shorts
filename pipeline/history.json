@@ -1436,5 +1436,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 0
+  },
+  {
+    "slug": "flame-lame-mp3",
+    "topic": "Tối ưu MP3 trên VPS Linux với FLAME: bản vá LAME của Marco Arment, encode nhạc cho Navidrome/Jellyfin — so sánh trực tiếp với LAME",
+    "format": "news",
+    "date": "2026-12-28",
+    "direction": "news-desk",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 6
   }
 ]

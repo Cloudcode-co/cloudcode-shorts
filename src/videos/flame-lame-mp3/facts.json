@@ -1,0 +1,447 @@
+{
+  "topic": "Tối ưu MP3 trên VPS Linux với FLAME: bản vá LAME của Marco Arment, encode nhạc cho Navidrome/Jellyfin — so sánh trực tiếp với LAME",
+  "models": [
+    "ag/gemini-4-hydrogen",
+    "ds/deepseek-v4.1-flash",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-12-28",
+  "repos": [
+    {
+      "repo": "marcoarment/flame",
+      "asked": "marcoarment/flame",
+      "name": "FLAME",
+      "stars": 878,
+      "description": "Forecast's modifications to the LAME MP3 encoder",
+      "license": "NOASSERTION",
+      "language": "C",
+      "pushedAt": "2026-12-20T15:09:03Z",
+      "url": "https://github.com/marcoarment/flame",
+      "avatar": "repos/marcoarment.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Dev và self-hoster đang tự encode nhạc MP3 cho Navidrome/Jellyfin trên VPS Linux, đã quen LAME/ffmpeg và quan tâm giảm băng thông/dung lượng mà không giảm chất lượng.",
+    "angle": "LAME 4.1 vừa ra (9/12/2026), nhưng bản vá FLAME của Marco Arment hứa chất lượng 128k ở 96k — điểm chốt cho self-hoster: FLAME chỉ tác động CBR 44.1/48 kHz (VBR/ABR không đổi), và nguồn chưa có bất kỳ số nào cho Navidrome/Jellyfin hay VPS Linux.",
+    "facts": [
+      {
+        "fact": "FLAME là bản sửa LAME của Forecast (app podcast của Marco Arment), tối ưu cho podcast.",
+        "quote": "FLAME is Forecast’s modifications of the LAME MP3 encoder, optimized for podcasts.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Đầu ra vẫn là MP3 CBR chuẩn, phát được ở mọi nơi — không phải định dạng riêng.",
+        "quote": "The output is standard CBR MP3, playable by everything, everywhere.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Tuyên bố chất lượng: FLAME đạt mức 128k của LAME ở 96k, và vẫn cạnh tranh ở 80k/64k.",
+        "quote": "FLAME effectively matches LAME's 128k quality at 96k, and is extremely competitive even at 80k and 64k.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Phần lớn podcast lớn hiện encode 128k; FLAME cho phép tương đương chất lượng ở 96k, và đa số người nghe khó nhận ra ở 80k → tiết kiệm 25% băng thông khi hạ 128k→96k.",
+        "quote": "The vast majority of major podcasts are encoded at 128k today.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Lệnh encode CBR 64 kbps từ CLI dựng từ repo.",
+        "quote": "lame/frontend/lame --cbr -b 64 input.wav output.mp3",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "FLAME bật sẵn cho CBR, không cần thêm flag hay gọi thư viện.",
+        "quote": "FLAME is enabled by default for CBR encoding—no extra flags or library calls are needed.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Ở 44.1 và 48 kHz, FLAME giữ nguyên sample rate đầu vào và chạy quantizer tới 160 kbps mỗi kênh đầu ra.",
+        "quote": "At 44.1 and 48 kHz, FLAME keeps the input sample rate and runs its quantizer through 160 kbps per output channel.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Input trên 48 kHz bị resample về 48 kHz (hoặc 44.1 kHz nếu là bội của nó); input dưới 44.1 kHz thì dùng encoder chuẩn của LAME.",
+        "quote": "Input above 48 kHz is resampled to 48 kHz, or to 44.1 kHz if it is a multiple of that, and encoded the same way. Input below 44.1 kHz is left to LAME’s standard encoder.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Ở 32 kHz hoặc trên 160 kbps mỗi kênh, encoder rơi về vòng CBR fallback.",
+        "quote": "At 32 kHz or above that bitrate per channel it uses the fallback CBR loop",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Có tuỳ chọn \"enabled\" để bật quantizer ở 32 kHz hoặc đặt 0 để tắt FLAME, quay lại mặc định CBR của LAME.",
+        "quote": "(the `\"enabled\"` option allows explicit quantizer activation at 32 kHz, or setting `\"enabled\"` to `0` disables FLAME and restores LAME’s standard CBR defaults)",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "VBR và ABR không được thay đổi — thư viện nhạc encode VBR không nhận được lợi ích nào từ FLAME.",
+        "quote": "VBR and ABR modes are unchanged.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Lookahead 48 frame: dynamic program ước lượng mỗi byte trong bit reservoir giúp gì cho các frame sau.",
+        "quote": "A dynamic program estimates how much each byte in the MP3 bit reservoir will help later frames.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Tối ưu scfsi (chia sẻ scalefactor giữa 2 granule) tắt mặc định vì decoder seek giữa stream có thể áp scalefactor cũ, gây burst vượt full-scale trên FFmpeg và Chrome.",
+        "quote": "a decoder that starts mid-stream, as after a seek, can skip the first granule and apply stale scalefactors to the second",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Mixed long/short blocks cũng tắt mặc định vì decoder MP3 của Chrome render thành burst full-scale.",
+        "quote": "Mixed long and short blocks are available but off by default, because Chrome’s MP3 decoder renders them as full-scale bursts.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Tương thích decoder: với frame CBR có granule cuối quá nhỏ, FLAME thử lại phân bổ bit với 4 byte dự phòng để tránh error concealment của mpg123.",
+        "quote": "For CBR frames where a tiny final granule could trigger error concealment in mpg123, FLAME retries allocation with four bytes of headroom.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Source có model CNN đa thang đo train trên tài liệu podcast, dự đoán riêng cho stereo và bit reservoir — nhưng preset mặc định tắt neural weighting.",
+        "quote": "The shared preset leaves neural weighting off.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Có routine NEON (ARM) tăng tốc phân tích psychoacoustic, biến đổi, lượng tử hoá và bit search — liên quan nếu VPS là ARM.",
+        "quote": "NEON routines accelerate psychoacoustic analysis, transforms, quantization and the bit search.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Header công khai cho phép chỉnh high-frequency masking, giảm side khi gần mono, ngưỡng short-block, noise shaping và ngân sách bit CBR.",
+        "quote": "The public header exposes tuning for high-frequency masking, near-mono side reduction, short-block thresholds, noise shaping and the CBR bit budget.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Quy đổi trên bộ balanced: FLAME 64 kbps tương đương 87 kbps, 80 kbps tương đương 105 kbps theo thang LAME gốc.",
+        "quote": "On the balanced set, FLAME’s combined estimate is 87 kbps at 64 kbps and 105 kbps at 80 kbps on the stock LAME scale.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Số đo ở 64 kbps: ViSQOL 4.238 / CDPAM 30.89 / LSD 2.57 dB / Mag. NMR -1.54 cho FLAME, so với LAME gốc 2.863 / 65.01 / 8.53 / 0.69.",
+        "quote": "| 64 kbps | FLAME | 4.238 | 30.89 | 2.57 | -1.54 |\n| 64 kbps | Stock LAME | 2.863 | 65.01 | 8.53 | 0.69 |",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "FLAME vẫn kém Opus (4.524 ViSQOL ở 64 kbps) nhưng thu hẹp phần lớn khoảng cách mà vẫn xuất MP3 chuẩn.",
+        "quote": "FLAME closes much of the gap between MP3 and the much more advanced Opus, while still generating standard MP3 files.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Tốc độ ở 128 kbps stereo: FLAME 174.8× realtime, LAME gốc 110.0×, Apple MP3 284.6×, Opus 142.3× — đo trên Apple M6.",
+        "quote": "| 128 kbps stereo | 174.8× | 110.0× | 284.6× | 142.3× |",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Tốc độ tính bằng bội số thời gian thực, trung vị của 5 lần chạy sau warm-up, trên cùng một máy Apple M6 (file stereo 253 giây, mono 92 giây).",
+        "quote": "Speed is measured in multiples of real time on the same Apple M6. Higher is faster.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Quy mô benchmark: 271 excerpt và 3.958 lần encode.",
+        "quote": "The test covers 271 excerpts and 3,958 encodes.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Bộ balanced dùng 24 excerpt stereo chưa nén: 8 speech, 8 music, 8 speech chồng nhạc.",
+        "quote": "The charts below use a balanced set of 24 uncompressed stereo excerpts, eight each of speech, music and speech over music.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Cấu hình so sánh: cả FLAME và LAME 4.1 beta 1 gốc đều joint stereo CBR quality 2, giữ sample rate gốc 44.1 hoặc 48 kHz; Apple MP3 dùng Compressor 6.0 CBR joint stereo; Opus 1.6.1 VBR complexity 10.",
+        "quote": "FLAME and stock LAME 4.1 beta 1 use joint stereo CBR at quality 2 and the original 44.1 or 48 kHz sample rate.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Bản vá và phần lớn tài liệu do AI viết — nên nói rõ khi giới thiệu.",
+        "quote": "FLAME’s modifications and most of this documentation were written by AI.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Giấy phép: LGPL v2 hoặc mới hơn (cho cả LAME lẫn phần sửa của FLAME).",
+        "quote": "The LAME library and FLAME modifications are licensed under the GNU Library General Public License, version 2 or, at your option, any later version.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Repo chưa có release nào — muốn dùng phải tự build từ source; commit cuối 20/12/2026, repo tạo 08/12/2026.",
+        "quote": "No releases published",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "Script build-dylib.sh trong repo chỉ dành cho macOS: tạo libmp3lame.dylib universal x86_64+arm64, install name @executable_path/../Frameworks/libmp3lame.dylib, để thay vào Forecast.app rồi re-sign.",
+        "quote": "This builds a universal x86_64 and arm64 libmp3lame.dylib with install name @executable_path/../Frameworks/libmp3lame.dylib.",
+        "source": "https://github.com/marcoarment/flame"
+      },
+      {
+        "fact": "LAME v4.1 phát hành 09/12/2026, còn trunk SVN đã ở revision 7192 — FLAME vá trên r7153 nên đã lệch upstream.",
+        "quote": "Latest LAME release: v4.1 (December 09 2026)",
+        "source": "https://lame.sourceforge.io/"
+      }
+    ],
+    "install": [
+      "lame/frontend/lame --cbr -b 64 input.wav output.mp3",
+      "cd lame",
+      "sh configure --disable-shared --enable-static",
+      "make",
+      "patch -p1",
+      "./build-dylib.sh"
+    ],
+    "caveats": [
+      "Nguồn không nhắc Navidrome, Jellyfin hay VPS Linux: không có hướng dẫn tích hợp thư viện nhạc, chỉ có CLI và dylib macOS.",
+      "FLAME chỉ đổi CBR; VBR và ABR giữ nguyên — thư viện nhạc encode VBR mặc định sẽ không được lợi gì.",
+      "Chỉ quantizer mới chạy ở 44.1/48 kHz và tới 160 kbps mỗi kênh; input dưới 44.1 kHz dùng encoder chuẩn LAME; trên 48 kHz bị resample. Ở 32 kHz hoặc trên 160 kbps/kênh thì rơi về vòng CBR fallback.",
+      "FLAME được mô tả là 'optimized for podcasts'; bộ test có nhạc (8/24 clip balanced, 133 file WAV/FLAC) nhưng không có bảng kết quả riêng cho nhạc.",
+      "Hai tính năng tiềm năng (scfsi, mixed long/short blocks) tắt mặc định vì lỗi decoder: FFmpeg/Chrome cho burst vượt full-scale — nghĩa là điểm số benchmark đo với các tuỳ chọn này đang tắt.",
+      "Số liệu chất lượng là ước lượng mô hình, không phải nghe thử: \"This is a model-based comparison. It cannot tell you whether two files sound the same.\"",
+      "Bộ test gồm cả tài liệu dùng khi phát triển encoder; tài liệu tự nói kết quả 'do not predict listening preferences or every podcast' và khác biệt nhỏ có thể không nghe ra.",
+      "CDPAM lấy mẫu ở 22.05 kHz nên không đánh giá được quãng cao nhất; PESQ chỉ dành cho speech, điểm trên nhạc chỉ là thăm dò.",
+      "Tốc độ chỉ đo trên Apple M6; không có số nào cho VPS Linux x86 hay ARM (NEON chỉ được nêu, không benchmark).",
+      "Chưa có release, phải build từ source; repo tạo 08/12/2026 và commit gần nhất 20/12/2026 — rất mới, API có thể đổi.",
+      "Tác giả nói phần sửa và phần lớn tài liệu do AI viết.",
+      "GitHub ghi license NOASSERTION, còn README nói LGPL 2+ — cần kiểm tra trước khi phân phối binary.",
+      "FLAME vá trên LAME 4.1 beta 1 r7153 trong khi trunk đã r7192 và LAME v4.1 đã ra 09/12/2026 — có thể thiếu sửa lỗi upstream.",
+      "Neural weighting có trong source nhưng tắt trong preset mặc định.",
+      "Ở 64 kbps FLAME (ViSQOL 4.238) vẫn thua Opus 1.6.1 (4.524) — không nên nói 'tốt hơn Opus'."
+    ],
+    "gaps": [
+      "Làm sao encode cả thư viện FLAC cho Navidrome/Jellyfin bằng FLAME (script batch, giữ tag, đặt tên file)?",
+      "Có thể thay libmp3lame bằng FLAME khi build FFmpeg không, và ffmpeg cần cấu hình ra sao?",
+      "CLI của FLAME đọc trực tiếp FLAC/Opus được không, hay chỉ nhận WAV?",
+      "FLAME chạy nhanh/chậm thế nào trên VPS Linux ARM64 (Oracle/Hetzner/ARM Việt Nam) so với Apple M6?",
+      "Chất lượng với nhạc (điện tử, stereo rộng, cần >160 kbps/kênh) ra sao?",
+      "Bật/tắt FLAME cụ thể từ CLI (option \"enabled\") bằng cú pháp nào?",
+      "Có blind listening test nào cho FLAME chưa?",
+      "Navidrome/Jellyfin có dùng được encoder này cho transcoding on-the-fly không, hay chỉ dùng file tĩnh?",
+      "Build trên Linux cần dependency gì (autotools, bản source r7153 lấy ở đâu)?"
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-12-28:\n\n## marcoarment/flame (https://github.com/marcoarment/flame)\nDescription: Forecast's modifications to the LAME MP3 encoder\nHomepage: -\nLanguage: C; license: NOASSERTION; created 2026-12-08; last push 2026-12-20\nNo releases\nREADME (start):\n# FLAME\n\nFLAME is [Forecast](https://overcast.fm/forecast)’s modifications of the [LAME](https://lame.sourceforge.io/) MP3 encoder, optimized for podcasts. \n\nFLAME achieves a significant leap in quality, especially in the 64–128 kbit/s range. The output is standard CBR MP3, playable by everything, everywhere.\n\nThis repository contains the source for Forecast’s `libmp3lame.dylib`. FLAME’s modifications and most of this documentation were written by AI.\n\n### FLAME quality compared to LAME\n\nFor each of the cross-codec measures (outlined in greater detail below), we estimate the bitrate at which stock LAME reaches the same mean score on the same material. The graph shows the median of those estimates:\n\n  \n  \n\n[Download the interactive comparison](https://raw.githubusercontent.com/marcoarment/flame/main/FLAME-COMPARISON.html) and open it in a browser, or open [the file in this repository](FLAME-COMPARISON.html) locally.\n\nIn short:\n\n* FLAME effectively matches LAME's 128k quality at 96k, and is extremely competitive even at 80k and 64k.\n* FLAME closes much of the gap between MP3 and the much more advanced [Opus](https://opus-codec.org/), while still generating standard MP3 files.\n\nThe vast majority of major podcasts are encoded at 128k today.\n\nWith FLAME, they can perceptually match their current quality at 96k, and most listeners wouldn't notice any difference at 80k. Speech podcasts without complex stereo music even encode well at 64k.\n\nAnd it's faster, too.\n\n## Using FLAME\n\nFLAME is the built-in encoder in [Forecast](https://overcast.fm/forecast) already.\n\nOr with the command-line encoder built from this repository, encode a 64 kbps podcast with\n\n```sh\nlame/frontend/lame --cbr -b 64 input.wav output.mp3\n```\n\nFLAME is enabled by default for CBR encoding—no extra flags or library calls are needed. For example, these settings encode stereo PCM at 44.1 kHz.\n\n```c\nlame_t enc = lame_init();\nlame_set_in_samplerate(enc, 44100);\nlame_set_num_channels(enc, 2);\nlame_set_mode(enc, JOINT_STEREO);\nlame_set_VBR(enc, vbr_off);\nlame_set_brate(enc, 64);\nlame_init_params(enc);\n```\n\nThe CLI, library and Forecast share the same CBR defaults, selected from the bitrate, output channel count and sample rate during `lame_init_params()`. Explicit settings take precedence, including zero-valued overrides. Forecast separately handles tags, progress and reservoir resets when joining independently encoded segments.\n\nAt 44.1 and 48 kHz, FLAME keeps the input sample rate and runs its quantizer through 160 kbps per output channel. Input above 48 kHz is resampled to 48 kHz, or to 44.1 kHz if it is a multiple of that, and encoded the same way. Input below 44.1 kHz is left to LAME’s standard encoder. At 32 kHz or above that bitrate per channel it uses the fallback CBR loop (the `\"enabled\"` option allows explicit quantizer activation at 32 kHz, or setting `\"enabled\"` to `0` disables FLAME and restores LAME’s standard CBR defaults). VBR and ABR modes are unchanged.\n\n## What FLAME changes in LAME\n\n- **Default CBR tuning.** `lame_init_params()` applies FLAME’s CBR defaults automatically for `vbr_off`, covering frequency cutoffs, masking, transient detection, joint stereo, noise shaping and the reservoir.\n- **Rate–distortion optimization.** The quantizer estimates the bit cost and audible error of multiple ways to encode each frequency band. It searches global gain, scalefactors, rounding, subblock gains and other coding choices together, sharing a bit budget across channels and both granules of the frame.\n- **48 frames of lookahead.** A dynamic program estimates how much each byte in the MP3 bit reservoir will help later frames. This lets the encoder save bits during easy passages for difficult sounds such as the start of a theme song.\n- **Exact Huffman costs.** The encoder checks the cost of changing individual coefficients, pairs and groups of four. It can complete sparse `count1` groups, trim trailing zeros, reconsider region boundaries and refine short blocks.\n- **Scalefactor representation.** FLAME checks whether shorter scalefactor representations free more bits. It can also search for scalefactors the two granules can share using MP3’s `scfsi` flags, but this is off by default: a decoder that starts mid-stream, as after a seek, can skip the first granule and apply stale scalefactors to the second, which in FFmpeg and Chrome produces bursts well above full scale.\n- **Perceptual weighting.** The error model accounts for tonality, masking across frequency bands, and how far noise lies above or below the masking threshold. It penalizes conspicuous gaps in the spectrum and rapid switching between coded and silent bands.\n- **Speech and stereo.** The encoder can move bits from a nearly silent stereo difference channel to the center. It also supports frequency-dependent mid/side decisions and energy-preserving folding of high-frequency stereo information where the channel balance permits.\n- **Transients.** Attack detection and handling of start and stop windows let the encoder respond to short, sharp sounds while retaining frequency resolution elsewhere. Mixed long and short blocks are available but off by default, because Chrome’s MP3 decoder renders them as full-scale bursts.\n- **Treble detail.** For diffuse sounds such as cymbals, FLAME can preserve energy across a band even when it cannot represent every coefficient accurately. It uses sparse groups of four, temporal dithering and separate treatment for short blocks. At 64 and 80 kbps stereo this also applies to the side channel.\n- **High tuning for stereo.** At 64 and 80 kbps, at 44.1 and 48 kHz, the preset concentrates diffuse treble energy on stronger coefficients, protects the midrange and gives extra weight to frequencies above 12 kHz, especially in the side channel. Requested low-pass cutoffs are 18.5 and 19 kHz respectively, with a 1 kHz transition. These cutoffs do not guarantee audible detail all the way to those frequencies.\n- **Optional neural weighting.** The source includes a multiscale convolutional model trained on podcast material, with separate predictions for stereo and reservoir allocation. The shared preset leaves neural weighting off.\n- **Decoder compatibility.** For CBR frames where a tiny final granule could trigger error concealment in mpg123, FLAME retries allocation with four bytes of headroom.\n- **ARM acceleration.** NEON routines accelerate psychoacoustic analysis, transforms, quantization and the bit search. The universal macOS build also includes LAME’s Intel SIMD routines, and on Intel FLAME’s quantizer runs the same vector code as on ARM, compiled to SSE, so both make the same decisions up to floating-point rounding.\n- **Library controls.** The [public header](lame/include/lame.h) exposes tuning for high-frequency masking, near-mono side reduction, short-block thresholds, noise shaping and the CBR bit budget. The [quantizer source](lame/libmp3lame/flame_quant.h) describes the search and lookahead in detail.\n\n## Detailed quality comparison\n\nThe test covers **271 excerpts and 3,958 encodes**. The charts below use a balanced set of 24 uncompressed stereo excerpts, eight each of speech, music and speech over music. FLAME and stock LAME 4.1 beta 1 use joint stereo CBR at quality 2 and the original 44.1 or 48 kHz sample rate. Apple MP3 uses Compressor 6.0 with CBR and joint stereo enabled at the same sample rate. Opus 1.6.1 uses VBR at complexity 10. We tested these four encoders at all 14 standard MPEG-1 Layer III bitrates from 32 to 320 kbps. Apple HE-AAC v1 covers 32 through 80 kbps.\n\nThe page also reports three groups separately at **64 and 80 kbps**.\n\n| Group | Excerpts | What it measures |\n|:---|---:|:---|\n| WAV and FLAC library | 133 | One passage per source file |\n| Stereo width | 9 | Narrow, intermediate and wide stereo passages from a 48 kHz mix |\n| Top 500 podcasts | 105 | The additional loss from encoding an already compressed feed MP3 again |\n\nFor the Top 500 group, the reference is decoded podcast audio. That test cannot measure any damage from the first compression. The results describe our collection, which includes material used during encoder development. They are objective estimates, and small differences may be inaudible.\n\n### Cross-codec measurements\n\nViSQOL Audio estimates perceived quality. CDPAM estimates perceptual distance. Log-spectral distance (LSD) measures changes in the spectral envelope. Magnitude Bark noise-to-mask ratio (NMR) estimates how large spectral errors are relative to masking. Each measure has different limits. For example, the CDPAM input sample rate is 22.05 kHz, so it cannot directly evaluate the highest octave.\n\n  \n  \n\n| Target | Encoder | ViSQOL ↑ | CDPAM ×1,000 ↓ | LSD (dB) ↓ | Mag. NMR (dB) ↓ |\n|---:|:---|---:|---:|---:|---:|\n| 64 kbps | FLAME | 4.238 | 30.89 | 2.57 | -1.54 |\n| 64 kbps | Stock LAME | 2.863 | 65.01 | 8.53 | 0.69 |\n| 64 kbps | Apple MP3 | 3.701 | 64.94 | 6.87 | 0.93 |\n| 64 kbps | Opus | 4.524 | 18.78 | 1.32 | -3.61 |\n| 64 kbps | HE-AAC | 4.425 | 44.44 | 1.99 | -1.63 |\n| 80 kbps | FLAME | 4.381 | 18.09 | 1.52 | -3.75 |\n| 80 kbps | Stock LAME | 3.561 | 30.94 | 4.75 | -1.40 |\n| 80 kbps | Apple MP3 | 4.145 | 26.37 | 3.81 | -1.08 |\n| 80 kbps | Opus | 4.561 | 14.75 | 1.04 | -5.25 |\n| 80 kbps | HE-AAC | 4.442 | 40.15 | 1.34 | -2.92 |\n\nOn the balanced set, FLAME’s combined estimate is **87 kbps** at 64 kbps and **105 kbps** at 80 kbps on the stock LAME scale.\n\n### How often does FLAME score better than stock LAME?\n\nEach cell counts the clips where FLAME scored strictly better at the same bitrate. Ties are excluded. The interactive page also shows ties and losses and lets you choose a different comparison encoder.\n\n| Group | Target | Clips | ViSQOL | CDPAM | LSD | Mag. NMR |\n|:---|---:|---:|---:|---:|---:|---:|\n| Balanced | 64 kbps | 24 | 24 | 22 | 24 | 24 |\n| Balanced | 80 kbps | 24 | 24 | 21 | 24 | 24 |\n| WAV / FLAC library | 64 kbps | 133 | 133 | 92 | 133 | 133 |\n| WAV / FLAC library | 80 kbps | 133 | 133 | 115 | 132 | 133 |\n| Stereo width | 64 kbps | 9 | 9 | 4 | 9 | 9 |\n| Stereo width | 80 kbps | 9 | 9 | 9 | 9 | 9 |\n| Top 500 transcodes | 64 kbps | 105 | 105 | 86 | 105 | 104 |\n| Top 500 transcodes | 80 kbps | 105 | 105 | 92 | 105 | 105 |\n\n### MP3-only diagnostics\n\nHAAQI, wideband PESQ and waveform Bark NMR compare FLAME, stock LAME and Apple MP3. They are excluded from the combined estimate. PESQ is designed for speech, and waveform NMR is sensitive to phase changes that a listener might barely notice.\n\n  \n  \n\n[Methods and reproduction](benchmarks/comparison/README.md) · [All group means](benchmarks/comparison/means.csv) · [Per-clip measurements](benchmarks/comparison/scores.csv) · [Sample manifest](benchmarks/comparison/samples.csv)\n\n## Encoding speed\n\nSpeed is measured in multiples of real time on the same Apple M6. Higher is faster. Each figure is the median of five runs after a warm-up. The stereo test combines all three 44.1 kHz reels into one 253-second file. The mono test uses the 92-second speech reel.\n\nFLAME, stock LAME and Opus include CLI startup and file I/O. Opus uses VBR at complexity 10. The MP3 encoders use CBR. Apple MP3 uses Compressor 6.0’s per-file processing time, which excludes batch submission, queueing and preflight.\n\n  \n  \n\n| Target | FLAME | Stock LAME | Apple MP3 | Opus |\n|:---|---:|---:|---:|---:|\n| 64 kbps stereo | 213.4× | 187.3× | 289.8× | 164.8× |\n| 80 kbps stereo | 200.2× | 186.5× | 276.5× | 157.9× |\n| 128 kbps stereo | 174.8× | 110.0× | 284.6× | 142.3× |\n| 48 kbps mono | 317.5× | 333.5× | 386.6× | 138.1× |\n| 64 kbps mono | 309.9× | 295.1× | 334.5× | 266.0× |\n\n[Individual timings](benchmarks/comparison/timing.csv)\n\n## Source and building\n\n[`lame/`](lame/) contains the complete modified source, based on [LAME 4.1 beta 1](https://svn.code.sf.net/p/lame/svn/trunk/lame) at SVN revision 7153. [CHANGES.patch](CHANGES.patch) contains the changes to that revision. Apply it with `patch -p1` in a clean checkout of r7153.\n\nOn macOS with Xcode’s command-\n\n## zhuker/lamejs (https://github.com/zhuker/lamejs)\nDescription: mp3 encoder in javascript\nHomepage: -\nLanguage: JavaScript; license: NOASSERTION; created 2015-06-05; last push 2024-08-10\nLatest release: 1.2.1a (2021-12-02)\nREADME (start):\n# lamejs\nFast mp3 encoder written in JavaScript.\nOn my machine it works 20x faster than realtime (it will encode 132 second long sample in 6.5 seconds) both on node and chrome.\nlamejs is a rewrite of jump3r-code which is a rewrite of libmp3lame.\n\n## Installation\n\nTo install via Bower or npm, simply do the following:\n\n```bash\n$ bower install lamejs --save\n```\n\n```bash\n$ npm install lamejs\n```\n\n# Quick Start\n\n```javascript\n\nvar mp3Data = [];\n\nvar mp3encoder = new lamejs.Mp3Encoder(1, 44100, 128); //mono 44.1khz encode to 128kbps\nvar samples = new Int16Array(44100); //one second of silence replace that with your own samples\nvar mp3Tmp = mp3encoder.encodeBuffer(samples); //encode mp3\n\n//Push encode buffer to mp3Data variable\nmp3Data.push(mp3Tmp);\n\n// Get end part of mp3\nmp3Tmp = mp3encoder.flush();\n\n// Write last data to the output data, too\n// mp3Data contains now the complete mp3Data\nmp3Data.push(mp3Tmp);\n\nconsole.debug(mp3Data);\n\n```\n\nTo use lamejs in Node.js build, you can install it from `npm`:\n\n```\nnpm install lamejs\n```\n\nThen use it:\n\n```\nvar lamejs = require(\"lamejs\");\n```\n\n# Real Example\n\nEither see [example.html](https://github.com/zhuker/lamejs/blob/master/example.html) for full example of wav file encoding in browser or use this:\n\n```javascript\n\nchannels = 1; //1 for mono or 2 for stereo\nsampleRate = 44100; //44.1khz (normal mp3 samplerate)\nkbps = 128; //encode 128kbps mp3\nmp3encoder = new lamejs.Mp3Encoder(channels, sampleRate, kbps);\nvar mp3Data = [];\n\nsamples = new Int16Array(44100); //one second of silence (get your data from the source you have)\nsampleBlockSize = 1152; //can be anything but make it a multiple of 576 to make encoders life easier\n\nvar mp3Data = [];\nfor (var i = 0; i < samples.length; i += sampleBlockSize) {\n  sampleChunk = samples.subarray(i, i + sampleBlockSize);\n  var mp3buf = mp3encoder.encodeBuffer(sampleChunk);\n  if (mp3buf.length > 0) {\n      mp3Data.push(mp3buf);\n  }\n}\nvar mp3buf = mp3encoder.flush();   //finish writing mp3\n\nif (mp3buf.length > 0) {\n    mp3Data.push(new Int8Array(mp3buf));\n}\n\nvar blob = new Blob(mp3Data, {type: 'audio/mp3'});\nvar url = window.URL.createObjectURL(blob);\nconsole.log('MP3 URl: ', url);\n\n```\n\n# Stereo\n\nIf you want to encode stereo mp3 use separate sample buffers for left and right channel\n\n```javascript\n\nmp3encoder = new lamejs.Mp3Encoder(2, 44100, 128);\nvar mp3Data = [];\n\nleft = new Int16Array(44100); //one second of silence (get your data from the source you have)\nright = new Int16Array(44100); //one second of silence (get your data from the source you have)\nsampleBlockSize = 1152; //can be anything but make it a multiple of 576 to make encoders life easier\n\nfor (var i = 0; i < samples.length; i += sampleBlockSize) {\n  leftChunk = left.subarray(i, i + sampleBlockSize);\n  rightChunk = right.subarray(i, i + sampleBlockSize);\n  var mp3buf = mp3encoder.encodeBuffer(leftChunk, rightChunk);\n  if (mp3buf.length > 0) {\n    mp3Data.push(mp3buf);\n  }\n}\nvar mp3buf = mp3encoder.flush();   //finish writing mp3\n\nif (mp3buf.length > 0) {\n    mp3Data.push(mp3buf);\n}\n\nconsole.log(mp3Data);\n\n```\n\n## kn007/silk-v3-decoder (https://github.com/kn007/silk-v3-decoder)\nDescription: [Skype Silk Codec SDK]Decode silk v3 audio files (like wechat amr, aud files, qq slk files) and convert to other format (like mp3). Batch conversion support.\nHomepage: https://kn007.net/topics/decoding-qq-wechat-silk-v3-encoded-audio-to-mp3-or-other-formats/\nLanguage: C; license: MIT; created 2016-02-07; last push 2025-01-22\nNo releases\nREADME (start):\n## Description\nDecode silk v3 audio files (like wechat amr, aud files, qq slk files) and convert to other format (like mp3).\nBatch conversion support.\n\n```\nsilk-v3-decoder            (Decode Silk V3 Audio Files)\n  |\n  |---  silk               (Skype Silk Codec)\n  |\n  |---  windows            (For Windows Platform Users Program)\n  |\n  |---  LICENSE            (License)\n  |\n  |---  README.md          (Readme)\n  |\n  |---  converter.sh       (Converter Shell Script)\n  |\n  |---  converter_beta.sh  (Converter Shell Script(Beta))\n```\n\n## Requirement\n\n* gcc\n* ffmpeg\n\n## How To Use\n\n```\nsh converter.sh silk_v3_file/input_folder output_format/output_folder flag(format)\n```\nE.g., convert a file:\n```\nsh converter.sh 33921FF3774A773BB193B6FD4AD7C33E.slk mp3\n```\nNotice: the `33921FF3774A773BB193B6FD4AD7C33E.slk` is an audio file you need to convert, the `mp3` is a format you need to output.\n\nIf you need to convert all audio files in one folder, now batch conversion support, using like this:\n```\nsh converter.sh input ouput mp3\n```\nNotice: the `input` folder is content the audio files you need to convert, the `output` folder is content the audio files after conversion finished, the `mp3` is a format you need to output.\n\nIf you need to convert files on the `Windows` platfrom, [click here](https://dl.kn007.net/directlink/silk2mp3.zip \"silk2mp3.zip\") to download zip package for `silk2mp3.exe` to convert, also can click here to get more information.\n\n## Other\n\nAlso provide silk v3 encode codec, compatible with Wechat/QQ.\n\n## About\n\n[kn007's blog](https://kn007.net) \n\n***\n\n## 中文说明\n解码silk v3音频文件（类似微信的amr和aud文件、QQ的slk文件）并转换为其它格式（如MP3）。\n支持批量转换。\n\n```\nsilk-v3-decoder            (解码silk v3音频文件)\n  |\n  |---  silk               (Skype Silk源码)\n  |\n  |---  windows            (可用于Windows平台的应用程序)\n  |\n  |---  LICENSE            (软件使用范围许可)\n  |\n  |---  README.md          (说明)\n  |\n  |---  converter.sh       (转换脚本)\n  |\n  |---  converter_beta.sh  (转换脚本(测试版))\n```\n\n## 依赖组件\n\n* gcc\n* ffmpeg\n\n## 如何使用\n\n```\nsh converter.sh silk_v3_file/input_folder output_format/output_folder flag(format)\n```\n比如转换一个文件，使用：\n```\nsh converter.sh 33921FF3774A773BB193B6FD4AD7C33E.slk mp3\n```\n注意：其中`33921FF3774A773BB193B6FD4AD7C33E.slk`是要转换的文件，而`mp3`是最终转换后输出的格式。\n\n如果你需要批量转换，比如转换某个目录，那么使用：\n```\nsh converter.sh input ouput mp3\n```\n注意：其中`input`是要转换的目录，而`output`是最终转换后音频输出的目录，最后的`mp3`参数是最终转换后输出的格式。\n\n如果你需要在`Windows`下使用该程序，请下载[silk2mp3.exe](https://dl.kn007.net/directlink/silk2mp3.zip \"silk2mp3.zip\")应用程序来完成转换，你可点击这里来查看更多Windows下如何使用的相关说明。\n\n## 其他说明\n\n如果你需要对音频文件进行silk v3编码，源码也已经提供，并且对微信、QQ进行了兼容，详见参数。\n\n## 关于作者\n\n[kn007的个人博客](https://kn007.net)\n\n## microshow/RxFFmpeg (https://github.com/microshow/RxFFmpeg)\nDescription: 🔥💥RxFFmpeg 是基于 ( FFmpeg 4.0 + X264 + mp3lame + fdk-aac + opencore-amr + openssl ) 编译的适用于 Android 平台的音视频编辑、视频剪辑的快速处理框架，包含以下功能：视频拼接，转码，压缩，裁剪，片头片尾，分离音视频，变速，添加静态贴纸和gif动态贴纸，添加字幕，添加滤镜，添加背景音乐，加速减速视频，倒放音视频，音频裁剪，变声，混音，图片合成视频，视频解码图片，抖音首页，视频播放器及支持 OpenSSL https 等主流特色功能\nHomepage: -\nLanguage: C; license: none; created 2018-10-10; last push 2023-04-11\nLatest release: 4.9.0-lite (2020-11-12)\nREADME (start):\nLanguage: [English](README_EN.md)\n\n# RxFFmpeg\n\n[](https://www.jitpack.io/#microshow/RxFFmpeg)\n[](http://ffmpeg.org/releases/ffmpeg-4.0.tar.bz2)\n[](http://download.videolan.org/x264/snapshots/x264-snapshot-20180212-2245-stable.tar.bz2)\n[](https://jaist.dl.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz)\n[](https://jaist.dl.sourceforge.net/project/opencore-amr/fdk-aac/fdk-aac-0.1.6.tar.gz)\n\n>RxFFmpeg 是基于 ( FFmpeg 4.0 + X264 + mp3lame + fdk-aac + opencore-amr + openssl) 编译的适用于 Android 平台的音视频编辑、视频剪辑的快速处理框架，包含以下功能：视频拼接，转码，压缩，裁剪，片头片尾，分离音视频，变速，添加静态贴纸和gif动态贴纸，添加字幕，添加滤镜，添加背景音乐，加速减速视频，倒放音视频，**[#百变魔音#](https://github.com/microshow/AiSound)**，音频裁剪，混音，图片合成视频，视频解码图片，抖音首页，**[#视频播放器#](preview/docs/player.md)**，及支持 OpenSSL https 等主流特色功能\n\n# 『DEMO APP』\n\n| 扫码 or [点击下载](https://github.com/microshow/RxFFmpeg/raw/master/preview/app-release.apk)  |\n| :--------:   |\n|        |\n\n# 编译环节\n\n## 编译环境\n\n  * win10 + ubuntu 16.04 + gcc + make\n\n## 主要依赖以下库进行编译\n\n| 库名        | 版本    |  下载地址  |\n| :--------   | :-----   | :---- |\n| FFmpeg        | 4.0      |   http://ffmpeg.org/releases/ffmpeg-4.0.tar.bz2    |\n| X264        | x264-snapshot-20180212-2245-stable      |   http://download.videolan.org/x264/snapshots/x264-snapshot-20180212-2245-stable.tar.bz2    |\n| mp3lame        | 3.100      |   https://jaist.dl.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz    |\n| fdk-aac        | 0.1.6      |   https://jaist.dl.sourceforge.net/project/opencore-amr/fdk-aac/fdk-aac-0.1.6.tar.gz    |\n| opencore-amr   | 0.1.5      |   https://jaist.dl.sourceforge.net/project/opencore-amr/opencore-amr/opencore-amr-0.1.5.tar.gz    |\n| ndk        | android-ndk-r10e-linux-x86_64      |   https://dl.google.com/android/repository/android-ndk-r10e-linux-x86_64.zip  |\n\n## 编译教程&核心源码&各种采坑历程\n\n* [点击获取RxFFmpeg宝典-付费版》》》](https://docs.qq.com/doc/DUld4TlZxU2hPR09k)\n\n# 特色功能\n\n| 功能        | 是否支持    |  简述  |\n| :--------   | :-----:   | :---- |\n| FFmpeg命令        | √  |   支持任何FFmpeg命令执行    |\n| FFmpeg进度回调    | √  |   支持FFmpeg命令执行进度回调    |\n| FFmpeg中断        | √  |   支持中断进行中的FFmpeg命令    |\n| 同步执行          | √  |   适用于多条命令分步执行   |\n| 异步执行          | √  |   适用于单条命令执行   |\n| Debug模式         | √  |   支持开启/关闭 Debug 模式    |\n| getMediaInfo()    | √  |   获取媒体文件详细属性信息    |\n| 平台架构          | √  |   支持 armeabi-v7a, arm64-v8a, x86, x86_64    |\n| 硬件加速          | √  |   支持硬件加速，使编解码处理更快(已开启MediaCodec)    |\n| 单个so打包        | √  |   支持把FFmpeg的各子模块打包成一个librxffmpeg-core.so核心库，无需导入七八个so库    |\n| X264              | √  |  支持libx264编码库，可以使压缩后的视频体积变的极小，清晰度还保持着很高清    |\n| mp3lame           | √  |  支持MP3音频编解码    |\n| fdk-aac           | √  |  支持AAC音频编解码    |\n| opencore-amr      | √  |  version >= 4.7.0 支持amr音频编解码(转码时需指定：-ar 8000 -ac 1)    |\n| https             | √  |   version >= 3.1.0  支持 https  |\n| 格式转换          | √  |   如: avi > mp4 > avi;  mp3 > aac > mp3 等    |\n| [自研播放器](preview/docs/player.md)           | √  |   RxFFmpegPlayer播放器主打轻量、高效、低功耗、视频秒开等特色   |\n| [常用命令](preview/docs/cmd.md)           | √  |   持续更新 [点击查看](preview/docs/cmd.md)    |\n\n# 使用方式\n\n## Gradle\n\n在根目录下的build.gradle里添加maven仓库\n\n```groovy\n\nallprojects {\n\t\trepositories {\n\t\t\t...\n\t\t\tmaven { url 'https://www.jitpack.io' }\n\t\t}\n\t}\n\n```\n\n添加依赖，最新版本[](https://www.jitpack.io/#microshow/RxFFmpeg)，[版本更新记录](https://github.com/microshow/RxFFmpeg/releases)\n\n```groovy\n\ndependencies {\n    //以下选一个即可\n    \n    //完整版\n    implementation 'com.github.microshow:RxFFmpeg:4.9.0'\n    \n    //极速版 (预计占用 4M 左右空间)，主要移除了一些不常用的编解码器\n    implementation 'com.github.microshow:RxFFmpeg:4.9.0-lite'\n    \n}\n\n```\n\n如果你的App只要v7a平台，可以只保留armeabi-v7a，不过推荐加上arm64-v8a架构，这样性能会大大提升\n\n```groovy\n\ndefaultConfig {\n    .\n    .\n    .\n    ndk {\n        //目前已支持 \"armeabi-v7a\",\"arm64-v8a\",\"x86\",\"x86_64\" 平台架构\n        abiFilters \"armeabi-v7a\",\"arm64-v8a\",\"x86\",\"x86_64\"\n    }\n}\n\n```\n\n## 开始\n\n* 开启/关闭 debug 模式，建议在 Application 初始化调用\n\n```java\n\n    RxFFmpegInvoke.getInstance().setDebug(true);\n\n```\n\n* FFmpeg 命令执行 (RxJava2优雅的调用)\n\n```java\n\n    private void runFFmpegRxJava() {\n\n        String text = \"ffmpeg -y -i /storage/emulated/0/1/input.mp4 -vf boxblur=25:5 -preset superfast /storage/emulated/0/1/result.mp4\";\n\n        String[] commands = text.split(\" \");\n\n        myRxFFmpegSubscriber = new MyRxFFmpegSubscriber(this);\n\n        //开始执行FFmpeg命令\n        RxFFmpegInvoke.getInstance()\n                .runCommandRxJava(commands)\n                .subscribe(myRxFFmpegSubscriber);\n\n    }\n\n    public static class MyRxFFmpegSubscriber extends RxFFmpegSubscriber {\n\n        private WeakReference mWeakReference;\n\n        public MyRxFFmpegSubscriber(HomeFragment homeFragment) {\n            mWeakReference = new WeakReference<>(homeFragment);\n        }\n\n        @Override\n        public void onFinish() {\n            final HomeFragment mHomeFragment = mWeakReference.get();\n            if (mHomeFragment != null) {\n                mHomeFragment.cancelProgressDialog(\"处理成功\");\n            }\n        }\n\n        @Override\n        public void onProgress(int progress, long progressTime) {\n            final HomeFragment mHomeFragment = mWeakRef\n\n## pcrlnd/deew (https://github.com/pcrlnd/deew)\nDescription: Dolby Encoding Engine Wrapper\nHomepage: https://deew.app\nLanguage: Rust; license: MIT; created 2021-12-20; last push 2026-12-24\nLatest release: 5.10.0 (2026-12-21)\nREADME (start):\n[](https://github.com/pcrlnd/deew/actions/workflows/build.yaml)\n[](https://github.com/pcrlnd/deew/releases)\n[](https://crates.io/crates/deew)\n[](https://github.com/pcrlnd/deew/blob/main/LICENSE)\n\\\n[](https://t.me/deew_supp)\n\\\n[](https://github.com/pcrlnd/deew/commits/main)\n[](https://github.com/pcrlnd/deew/issues)\n[](https://github.com/pcrlnd/deew/issues?q=is%3Aissue+is%3Aclosed)\n\\\n[](https://github.com/pcrlnd/deew)\n[](https://customer.dolby.com/content-creation-and-delivery/dolby-encoding-engine-v670)\n\nDolby Encoding Engine Wrapper\n\nEnglish readme\n • Magyar leírás\n\n## DDP encoding has never been so easy!\n\n## Contents\n- [Description](#description)\n- [Installation, building, config](#installation-building-config)\n- [Usage](#usage)\n- [Examples](#examples)\n- [Discussion and support](#discussion-and-support)\n- [Donate](#donate)\n\n# Description\n- drives the command line tools of Dolby Encoding Engine 6.7 and creates the intermediate files in the background, giving you a proper tool\n- encodes DD / DDP / DDP Atmos / TrueHD / TrueHD Atmos / AC4 / AC4 Atmos / AC4 IMS / AAC\n- encodes Dolby Atmos masters / TrueHD Atmos / DTS:X / Auro-3D to DDP Atmos / TrueHD Atmos / AC4 Atmos / AC4 IMS using truehdd and harletty\n- runs multiple encodes in parallel for batch encoding (see [config documentation](https://github.com/pcrlnd/deew/blob/main/docs/config.md))\n- automatic sample rate conversion using ffmpeg's soxr resampler in case of an unsupported sample rate\n- automatic channel swapping for 7.1 sources (DEE swaps Ls Rs with Lrs Rrs for some reason)\n- automatically compensates for the delay of the encoders\n- works even with video inputs, select the audio track with `-ti`\n- versatile delay option that supports ms, s and also frame@fps formats, parsing delay from filenames also supported\n\nThe [deew tool chain](https://deew.app/tool-chain) page shows how deew connects ffprobe, ffmpeg, truehdd, harletty, dee_shim and the DEE tools, with the exact options it passes to each one for every format.\n\n# Installation, building, config\nInstall or update to the latest release:\n\nWindows (PowerShell):\n```powershell\nirm https://deew.app/install.ps1 | iex\n```\n\nLinux / macOS:\n```sh\ncurl -fsSL https://deew.app/install | sh\n```\n\nAdds deew to PATH, for the GUI it creates Desktop/Start Menu shortcuts on Windows, app menu entry on Linux, the app in Applications on macOS. The GUI and the Web UI are optional.\n\nRequirements, where deew looks for the programs, installing Dolby Encoding Engine, installing deew, GUI and Web UI, building from source: [install_build.md](https://github.com/pcrlnd/deew/blob/main/docs/install_build.md).\n\nThe config file (`config.toml`, created on the first run) is documented in [config.md](https://github.com/pcrlnd/deew/blob/main/docs/config.md).\n\n# Usage\nCLI: Run `deew -h` to see the options, `deew -fh` (`--full-help`) shows all of them, including the advanced ones.\n\nWeb UI (`deew-web`):\n- run it and open [http://127.0.0.1:8765](http://127.0.0.1:8765), use `--host 0.0.0.0` to make it reachable from other machines\n- login: run the `deew-web --hash-password` command and add it to your config (see [config.md](https://github.com/pcrlnd/deew/blob/main/docs/config.md))\n\n# Examples\n\nShow examples\n\n`deew -i *thd`\\\nTrueHD -> DDP encoding\n\n`deew -b 768 -i *flac`\\\nDDP encoding at 768kbps\n\n`deew -f ddp-atmos -i *thd`\\\nTrueHD Atmos -> DDP Atmos encoding from the Atmos master (uses truehdd and dee_shim)\n\n`deew -f thd-atmos -i *thd`\\\nTrueHD Atmos -> TrueHD Atmos re-encode (16 elements, uses truehdd and dee_shim)\n\n`deew -f ac4-atmos -b 448 -i *thd`\\\nTrueHD Atmos -> AC4 Atmos encoding at 448kbps\n\n`deew -f ddp-atmos -i *mkv`\\\nDTS:X or Auro-3D (DTS-HD MA, FLAC, PCM, TrueHD) -> DDP Atmos encoding (uses harletty and dee_shim)\n\n`deew -f ac4-ims -i *thd`\\\nTrueHD Atmos -> AC4 immersive stereo (`--ac4-ims-mode music` for music)\n\n`deew -f ddp-atmos -i master.atmos`\\\nDDP Atmos from a DAMF Atmos master (ADM BWF `.wav` works the same way)\n\n`deew -f dd -i *dts -k`\\\n`deew -f ddp -i *dts`\\\nencode multiple formats/bitrates while creating the temp file only once\n\n# Discussion and support\n[https://t.me/deew_supp](https://t.me/deew_supp)\n\n# Donate\nIf you like deew, you can support the people behind it on Ko-fi or with Monero.\n\npcroland:\n-  [Ko-fi](https://ko-fi.com/pcrlnd)\n-  Monero:\n  ```\n  42pcroLMNqQbs87sSuNNTk8E8XHD88NhnSAx3exA3s1mHWAAyKH1oBw7dScYVRx3VJhUZT96QZNeo9Uw2qL72kwoHxVBXmL\n  ```\n\nrainbaby (developer of truehdd and dee_shim):\n-  Monero:\n  ```\n  47BgNcwYCWhSHB3WMd7CPLX3Yb4Kz8TCsGJaUmX7KqG895UKvixks6yje3GSa489XR97FLQMcUaSacAHbMbF2xWz7dvyX9U\n  ```\n\nMore pages, read on 2026-12-28:\n\n## GitHub - marcoarment/flame: Forecast's modifications to the LAME MP3 encoder · GitHub\nURL: https://github.com/marcoarment/flame\nDescription: Forecast's modifications to the LAME MP3 encoder. Contribute to marcoarment/flame development by creating an account on GitHub.\n\nSkip to content\nNavigation Menu\nSign in\nmarcoarment\nflame\nRepository navigation\nCode\nIssues\n3\n (3)\nPull requests\n1\n (1)\nMore\nitems\nflame\nPublic\nNotifications\nFork25\n (25)\nStar878\n (878)\nAbout\n\nForecast's modifications to the LAME MP3 encoder\n\nResources\nReadme\nLicense\nActivity\nStars\n878 stars\nWatchers\n4 watching\nForks\n25 forks\nReport repository\nmain\nCode\nLatest commit\nAgent\nand\nclaude\nHistory\nFolders and files\nName\tLast commit date\n\nbenchmarks\n\t\n\nlame\n\t\n\n.gitignore\n\t\n\nCHANGES.patch\n\t\n\nCOPYING\n\t\n\nFLAME-COMPARISON.html\n\t\n\nREADME.md\n\t\n\nbuild-dylib.sh\n\t\nRepository files navigation\nREADME\nLicense\nFLAME\n\nFLAME is Forecast’s modifications of the LAME MP3 encoder, optimized for podcasts.\n\nFLAME achieves a significant leap in quality, especially in the 64–128 kbit/s range. The output is standard CBR MP3, playable by everything, everywhere.\n\nThis repository contains the source for Forecast’s libmp3lame.dylib. FLAME’s modifications and most of this documentation were written by AI.\n\nFLAME quality compared to LAME\n\nFor each of the cross-codec measures (outlined in greater detail below), we estimate the bitrate at which stock LAME reaches the same mean score on the same material. The graph shows the median of those estimates:\n\nDownload the interactive comparison and open it in a browser, or open the file in this repository locally.\n\nIn short:\n\nFLAME effectively matches LAME's 128k quality at 96k, and is extremely competitive even at 80k and 64k.\nFLAME closes much of the gap between MP3 and the much more advanced Opus, while still generating standard MP3 files.\n\nThe vast majority of major podcasts are encoded at 128k today.\n\nWith FLAME, they can perceptually match their current quality at 96k, and most listeners wouldn't notice any difference at 80k. Speech podcasts without complex stereo music even encode well at 64k.\n\nAnd it's faster, too.\n\nUsing FLAME\n\nFLAME is the built-in encoder in Forecast already.\n\nOr with the command-line encoder built from this repository, encode a 64 kbps podcast with\n\nlame/frontend/lame --cbr -b 64 input.wav output.mp3\n\nFLAME is enabled by default for CBR encoding—no extra flags or library calls are needed. For example, these settings encode stereo PCM at 44.1 kHz.\n\nlame_t enc = lame_init();\nlame_set_in_samplerate(enc, 44100);\nlame_set_num_channels(enc, 2);\nlame_set_mode(enc, JOINT_STEREO);\nlame_set_VBR(enc, vbr_off);\nlame_set_brate(enc, 64);\nlame_init_params(enc);\n\nThe CLI, library and Forecast share the same CBR defaults, selected from the bitrate, output channel count and sample rate during lame_init_params(). Explicit settings take precedence, including zero-valued overrides. Forecast separately handles tags, progress and reservoir resets when joining independently encoded segments.\n\nAt 44.1 and 48 kHz, FLAME keeps the input sample rate and runs its quantizer through 160 kbps per output channel. Input above 48 kHz is resampled to 48 kHz, or to 44.1 kHz if it is a multiple of that, and encoded the same way. Input below 44.1 kHz is left to LAME’s standard encoder. At 32 kHz or above that bitrate per channel it uses the fallback CBR loop (the \"enabled\" option allows explicit quantizer activation at 32 kHz, or setting \"enabled\" to 0 disables FLAME and restores LAME’s standard CBR defaults). VBR and ABR modes are unchanged.\n\nWhat FLAME changes in LAME\nDefault CBR tuning. lame_init_params() applies FLAME’s CBR defaults automatically for vbr_off, covering frequency cutoffs, masking, transient detection, joint stereo, noise shaping and the reservoir.\nRate–distortion optimization. The quantizer estimates the bit cost and audible error of multiple ways to encode each frequency band. It searches global gain, scalefactors, rounding, subblock gains and other coding choices together, sharing a bit budget across channels and both granules of the frame.\n48 frames of lookahead. A dynamic program estimates how much each byte in the MP3 bit reservoir will help later frames. This lets the encoder save bits during easy passages for difficult sounds such as the start of a theme song.\nExact Huffman costs. The encoder checks the cost of changing individual coefficients, pairs and groups of four. It can complete sparse count1 groups, trim trailing zeros, reconsider region boundaries and refine short blocks.\nScalefactor representation. FLAME checks whether shorter scalefactor representations free more bits. It can also search for scalefactors the two granules can share using MP3’s scfsi flags, but this is off by default: a decoder that starts mid-stream, as after a seek, can skip the first granule and apply stale scalefactors to the second, which in FFmpeg and Chrome produces bursts well above full scale.\nPerceptual weighting. The error model accounts for tonality, masking across frequency bands, and how far noise lies above or below the masking threshold. It penalizes conspicuous gaps in the spectrum and rapid switching between coded and silent bands.\nSpeech and stereo. The encoder can move bits from a nearly silent stereo difference channel to the center. It also supports frequency-dependent mid/side decisions and energy-preserving folding of high-frequency stereo information where the channel balance permits.\nTransients. Attack detection and handling of start and stop windows let the encoder respond to short, sharp sounds while retaining frequency resolution elsewhere. Mixed long and short blocks are available but off by default, because Chrome’s MP3 decoder renders them as full-scale bursts.\nTreble detail. For diffuse sounds such as cymbals, FLAME can preserve energy across a band even when it cannot represent every coefficient accurately. It uses sparse groups of four, temporal dithering and separate treatment for short blocks. At 64 and 80 kbps stereo this also applies to the side channel.\nHigh tuning for stereo. At 64 and 80 kbps, at 44.1 and 48 kHz, the preset concentrates diffuse treble energy on stronger coefficients, protects the midrange and gives extra weight to frequencies above 12 kHz, especially in the side channel. Requested low-pass cutoffs are 18.5 and 19 kHz respectively, with a 1 kHz transition. These cutoffs do not guarantee audible detail all the way to those frequencies.\nOptional neural weighting. The source includes a multiscale convolutional model trained on podcast material, with separate predictions for stereo and reservoir allocation. The shared preset leaves neural weighting off.\nDecoder compatibility. For CBR frames where a tiny final granule could trigger error concealment in mpg123, FLAME retries allocation with four bytes of headroom.\nARM acceleration. NEON routines accelerate psychoacoustic analysis, transforms, quantization and the bit search. The universal macOS build also includes LAME’s Intel SIMD routines, and on Intel FLAME’s quantizer runs the same vector code as on ARM, compiled to SSE, so both make the same decisions up to floating-point rounding.\nLibrary controls. The public header exposes tuning for high-frequency masking, near-mono side reduction, short-block thresholds, noise shaping and the CBR bit budget. The quantizer source describes the search and lookahead in detail.\nDetailed quality comparison\n\nThe test covers 271 excerpts and 3,958 encodes. The charts below use a balanced set of 24 uncompressed stereo excerpts, eight each of speech, music and speech over music. FLAME and stock LAME 4.1 beta 1 use joint stereo CBR at quality 2 and the original 44.1 or 48 kHz sample rate. Apple MP3 uses Compressor 6.0 with CBR and joint stereo enabled at the same sample rate. Opus 1.6.1 uses VBR at complexity 10. We tested these four encoders at all 14 standard MPEG-1 Layer III bitrates from 32 to 320 kbps. Apple HE-AAC v1 covers 32 through 80 kbps.\n\nThe page also reports three groups separately at 64 and 80 kbps.\n\nGroup\tExcerpts\tWhat it measures\nWAV and FLAC library\t133\tOne passage per source file\nStereo width\t9\tNarrow, intermediate and wide stereo passages from a 48 kHz mix\nTop 500 podcasts\t105\tThe additional loss from encoding an already compressed feed MP3 again\n\nFor the Top 500 group, the reference is decoded podcast audio. That test cannot measure any damage from the first compression. The results describe our collection, which includes material used during encoder development. They are objective estimates, and small differences may be inaudible.\n\nCross-codec measurements\n\nViSQOL Audio estimates perceived quality. CDPAM estimates perceptual distance. Log-spectral distance (LSD) measures changes in the spectral envelope. Magnitude Bark noise-to-mask ratio (NMR) estimates how large spectral errors are relative to masking. Each measure has different limits. For example, the CDPAM input sample rate is 22.05 kHz, so it cannot directly evaluate the highest octave.\n\nTarget\tEncoder\tViSQOL ↑\tCDPAM ×1,000 ↓\tLSD (dB) ↓\tMag. NMR (dB) ↓\n64 kbps\tFLAME\t4.238\t30.89\t2.57\t-1.54\n64 kbps\tStock LAME\t2.863\t65.01\t8.53\t0.69\n64 kbps\tApple MP3\t3.701\t64.94\t6.87\t0.93\n64 kbps\tOpus\t4.524\t18.78\t1.32\t-3.61\n64 kbps\tHE-AAC\t4.425\t44.44\t1.99\t-1.63\n80 kbps\tFLAME\t4.381\t18.09\t1.52\t-3.75\n80 kbps\tStock LAME\t3.561\t30.94\t4.75\t-1.40\n80 kbps\tApple MP3\t4.145\t26.37\t3.81\t-1.08\n80 kbps\tOpus\t4.561\t14.75\t1.04\t-5.25\n80 kbps\tHE-AAC\t4.442\t40.15\t1.34\t-2.92\n\nOn the balanced set, FLAME’s combined estimate is 87 kbps at 64 kbps and 105 kbps at 80 kbps on the stock LAME scale.\n\nHow often does FLAME score better than stock LAME?\n\nEach cell counts the clips where FLAME scored strictly better at the same bitrate. Ties are excluded. The interactive page also shows ties and losses and lets you choose a different comparison encoder.\n\nGroup\tTarget\tClips\tViSQOL\tCDPAM\tLSD\tMag. NMR\nBalanced\t64 kbps\t24\t24\t22\t24\t24\nBalanced\t80 kbps\t24\t24\t21\t24\t24\nWAV / FLAC library\t64 kbps\t133\t133\t92\t133\t133\nWAV / FLAC library\t80 kbps\t133\t133\t115\t132\t133\nStereo width\t64 kbps\t9\t9\t4\t9\t9\nStereo width\t80 kbps\t9\t9\t9\t9\t9\nTop 500 transcodes\t64 kbps\t105\t105\t86\t105\t104\nTop 500 transcodes\t80 kbps\t105\t105\t92\t105\t105\nMP3-only diagnostics\n\nHAAQI, wideband PESQ and waveform Bark NMR compare FLAME, stock LAME and Apple MP3. They are excluded from the combined estimate. PESQ is designed for speech, and waveform NMR is sensitive to phase changes that a listener might barely notice.\n\nMethods and reproduction · All group means · Per-clip measurements · Sample manifest\n\nEncoding speed\n\nSpeed is measured in multiples of real time on the same Apple M6. Higher is faster. Each figure is the median of five runs after a warm-up. The stereo test combines all three 44.1 kHz reels into one 253-second file. The mono test uses the 92-second speech reel.\n\nFLAME, stock LAME and Opus include CLI startup and file I/O. Opus uses VBR at complexity 10. The MP3 encoders use CBR. Apple MP3 uses Compressor 6.0’s per-file processing time, which excludes batch submission, queueing and preflight.\n\nTarget\tFLAME\tStock LAME\tApple MP3\tOpus\n64 kbps stereo\t213.4×\t187.3×\t289.8×\t164.8×\n80 kbps stereo\t200.2×\t186.5×\t276.5×\t157.9×\n128 kbps stereo\t174.8×\t110.0×\t284.6×\t142.3×\n48 kbps mono\t317.5×\t333.5×\t386.6×\t138.1×\n64 kbps mono\t309.9×\t295.1×\t334.5×\t266.0×\n\nIndividual timings\n\nSource and building\n\nlame/ contains the complete modified source, based on LAME 4.1 beta 1 at SVN revision 7153. CHANGES.patch contains the changes to that revision. Apply it with patch -p1 in a clean checkout of r7153.\n\nOn macOS with Xcode’s command-line tools, run\n\n./build-dylib.sh\n\nThis builds a universal x86_64 and arm64 libmp3lame.dylib with install name @executable_path/../Frameworks/libmp3lame.dylib. To use your build in Forecast, replace the copy in Forecast.app/Contents/Frameworks and re-sign the app, for example with codesign --force --sign - Forecast.app.\n\nTo build the command-line encoder from a Git checkout, run\n\ncd lame\nsh configure --disable-shared --enable-static\nmake\nLicense\n\nThe LAME library and FLAME modifications are licensed under the GNU Library General Public License, version 2 or, at your option, any later version. See COPYING.\n\nReleases\nNo releases published\nContributors\n6\n (6)\nLa\n\n## https://raw.githubusercontent.com/marcoarment/flame/main/FLAME-COMPARISON.html\nURL: https://raw.githubusercontent.com/marcoarment/flame/main/FLAME-COMPARISON.html\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>FLAME · Podcast encoder comparison</title>\n<style>\n:root {\n  color-scheme:light dark;\n  --paper:#fff; --ink:#192431; --sub:#536273; --rule:#dce2e8; --wash:#f3f6f9;\n  --flame:#dc7000; --stock:#58677b; --compressor:#007968; --opus:#1169c6; --heaac:#893fc0;\n  --accent:#ae3707; --glow:#fff1e8;\n  font:15px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;\n}\n@media(prefers-color-scheme:dark){\n  :root {\n    --paper:#10151b; --ink:#edf3fa; --sub:#aebac9; --rule:#303946; --wash:#1a222c;\n    --flame:#ff9500; --stock:#aebacd; --compressor:#42d5b3; --opus:#50b3ff; --heaac:#d2a3ff;\n    --accent:#ffac80; --glow:#36241b;\n  }\n}\n*{box-sizing:border-box}\nbody{background:var(--paper); color:var(--ink); margin:0; font-variant-numeric:tabular-nums}\nmain{max-width:1024px; padding:40px 26px 56px; margin:auto}\nheader{border-top:3px solid var(--flame);padding-top:16px}\n.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700}\nh1,h2,h3,p{margin:0}\nh1{font-size:clamp(26px,4vw,39px);line-height:1.16;letter-spacing:-.04em;margin:8px 0 12px}\nh2{font-size:21px;letter-spacing:-.025em}\nh3{font-size:15px}\np{max-width:79ch;color:var(--sub);margin:6px 0 14px}\na{color:var(--accent)}\nsection{padding:26px 0 8px;border-top:1px solid var(--rule);margin-top:26px}\nfieldset{border:none;padding:0;margin:20px 0 0}\nlegend,.small{font-size:13px;color:var(--sub);padding:0}\nnav,.buttons,.key{display:flex;gap:6px;flex-wrap:wrap;align-items:center}\nnav{margin:8px 0 4px}\nbutton,select{color:inherit;font:inherit;font-size:13px;cursor:pointer;padding:6px 11px;background:var(--paper);border:1px solid var(--rule);border-radius:7px;min-height:34px}\nbutton:hover,select:hover{border-color:var(--sub)}\nbutton[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}\nbutton:focus-visible,select:focus-visible,svg:focus-visible{outline:2px solid var(--opus);outline-offset:3px}\nbutton span{opacity:.78;margin-left:5px}\n.key{gap:8px 18px;margin:13px 0}\n.key button{border:0;padding:2px 0;min-height:28px;background:none;color:var(--ink);display:flex;align-items:center;gap:6px}\n.key button[aria-pressed=false]{opacity:.52;text-decoration:line-through}\n.key svg{width:23px;height:10px}\n.speed-wrap{margin:12px 0 18px}\n.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 26px}\n.panel{min-width:0;position:relative}\n.wide{grid-column:1/-1}\n.topline{display:flex;justify-content:space-between;align-items:baseline;gap:5px;flex-wrap:wrap}\n.chart{display:block;width:100%;touch-action:pan-y;overflow:visible;outline-offset:0}\n.chart text{fill:var(--sub);font:11px -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}\n.chart .line{stroke:var(--rule);stroke-width:1}\n.tip{position:absolute;pointer-events:none;background:var(--paper);border:1px solid var(--rule);box-shadow:0 6px 24px #0002;border-radius:8px;top:42px;z-index:2;font-size:12px;padding:10px 13px;min-width:154px}\n.tip div{display:flex;justify-content:space-between;gap:12px}\n.note{font-size:13px;margin:12px 0;max-width:90ch}\n.scroll{overflow:auto}\ntable{font-size:13px;width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}\nth,td{padding:8px 12px;border-bottom:1px solid var(--rule)}\nth{font-weight:600}\nth:first-child,td:first-child{text-align:left}\ntr:hover{background:var(--wash)}\nthead{color:var(--sub)}\ntd.best{font-weight:700;background:var(--wash)}\ntd.flame{color:var(--accent)}\ntbody th{font-weight:500}\nlabel{font-size:13px;color:var(--sub);display:inline-flex;align-items:center;gap:8px}\nselect{color:var(--ink);max-width:100%}\n.scores{margin:24px 0 12px}\nsummary{cursor:pointer;font-weight:600}\ndetails{margin:14px 0}\nli{margin:6px 0}\ncode{font-size:.9em}\nfooter{font-size:13px;color:var(--sub);padding-top:20px;margin-top:22px;border-top:1px solid var(--rule)}\n@media(max-width:700px){\n  main{padding:18px 15px 36px}.grid{grid-template-columns:1fr;gap:18px}\n  .key{gap:4px 14px}button{padding:5px 8px}\n  td,th{padding:7px 9px}table{font-size:12px}h2{font-size:19px}\n  label{flex-wrap:wrap}\n}\n</style>\n</head>\n<body>\n<main>\n<header>\n<div class=\"eyebrow\">FLAME &nbsp; / &nbsp; Stereo encoding &nbsp; · &nbsp; 17 December 2026</div>\n<h1>Podcast encoder comparison</h1>\n<p id=\"intro\"></p>\n</header>\n<noscript>Enable JavaScript for interactive charts or open the adjacent <a href=\"benchmarks/comparison/means.csv\">results CSV</a>.</noscript>\n<fieldset>\n<legend>Full bitrate range · uncompressed sources</legend>\n<nav id=\"primary\" aria-label=\"Balanced test categories\"></nav>\n</fieldset>\n<fieldset>\n<legend>Additional recordings · 64 and 80 kbps</legend>\n<nav id=\"more\" aria-label=\"Additional test groups\"></nav>\n</fieldset>\n<p id=\"context\" aria-live=\"polite\"></p>\n\n<section>\n<h2>Cross-codec quality</h2>\n<p class=\"note\">Target bitrate (kbps) increases to the right. Higher is better on every plot. Select a codec to toggle its line. Hover or use the arrow keys to read scores.</p>\n<div id=\"legend\" class=\"key\"></div>\n<div id=\"plots\" class=\"grid\"></div>\n<p id=\"eqnote\" class=\"note\">Each of the four scores gives an estimated stock LAME bitrate. The first plot shows their median, limited to the tested range. This is a model-based comparison. It cannot tell you whether two files sound the same.</p>\n<div id=\"cross\"></div>\n<div class=\"topline scores\">\n<h3>Individual clips against stock LAME</h3>\n<label>Encoder <select id=\"competitor\"></select></label>\n</div>\n<p class=\"note\" id=\"counts\"></p>\n<div class=\"scroll\"><table id=\"paired\"></table></div>\n</section>\n<section>\n<h2>MP3 diagnostics</h2>\n<p class=\"note\">These three measures compare FLAME, stock LAME and Apple MP3. They do not contribute to equivalent bitrate. PESQ wideband is intended for speech. Its scores on music are exploratory.</p>\n<div class=\"key\" id=\"mpkey\"></div>\n<div class=\"grid\" id=\"mpplots\"></div>\n<div id=\"mp\"></div>\n</section>\n<section>\n<h2>Encoding speed</h2>\n<p class=\"note\">Multiples of real time on an Apple M6. Higher is faster. The stereo test combines all three reels into one 253-second file. Mono uses 92 seconds of speech. These results stay the same for every quality test group.</p>\n<div class=\"key\" id=\"speedkey\"></div>\n<div id=\"speedchart\" class=\"panel wide speed-wrap\"></div>\n<div class=\"scroll\"><table id=\"speed\" aria-label=\"Encoding speed\"></table></div>\n<p class=\"note\">Median of five runs after a warm-up. FLAME, stock LAME and Opus include command-line startup and file I/O. Opus uses VBR at complexity 10. The MP3 encoders use CBR. Apple MP3 uses Compressor 6.0’s processing time, excluding submission, queueing and preflight.</p>\n</section>\n<section>\n<h2>How to read these results</h2>\n<p id=\"method\"></p>\n<details open>\n<summary>Encoders and rates</summary>\n<ul>\n<li><b>FLAME</b> uses its default CBR encoding (with <code>scfsi</code> and mixed blocks off by default for decoder compatibility). At 44.1 kHz, 64 and 80 kbps stereo use the High tuning. At 48 kHz it uses its native 48 kHz tuning.</li>\n<li><b>Stock LAME 4.1 beta 1</b> uses the upstream r7153 source. FLAME and stock LAME run at quality 2 in joint stereo CBR at the input sample rate.</li>\n<li><b>Apple MP3</b> uses Compressor 6.0 at the input sample rate with CBR, joint stereo, smart encoding adjustments and the subsonic filter enabled. Its 4,096-byte ID3 tags contribute to the file bitrate table.</li>\n<li><b>Opus 1.6.1</b> uses unconstrained VBR at complexity 10.</li>\n<li><b>Apple HE-AAC v1</b> uses Core Audio via <code>afconvert -d aach -s 1 -q 127</code>. The test covers 32 through 80 kbps.</li>\n</ul>\n<p class=\"note\">Axes and tables use the requested bitrate. The file bitrate table includes headers, container overhead and padding for the whole excerpt, including the audio before and after the scored window. Overhead weighs more on short excerpts than on full episodes.</p>\n</details>\n<details>\n<summary>Quality measures and equivalent bitrate</summary>\n<p>After decoding, each excerpt is time-aligned and matched to the reference with one gain for both channels. Every clip has equal weight within its group.</p>\n<ul>\n<li><b>ViSQOL Audio</b> estimates perceptual similarity at 48 kHz. <b>CDPAM</b> measures learned perceptual distance in complete four-second windows at 22.05 kHz. Both average the two ears.</li>\n<li><b>Spectral envelope error</b> is RMS log-spectral distance over audible Bark bands. <b>Magnitude Bark NMR</b> compares magnitude errors with an estimated masking threshold. The waveform variant includes phase error.</li>\n<li><b>Treble dropouts</b> count active 8–16 kHz time-frequency cells whose decoded power is over 6 dB below the source. The table gives the mean percentage where the source has eligible cells.</li>\n<li><b>HAAQI</b> uses a normal-hearing audiogram. <b>PESQ wideband</b> uses a 16 kHz mono downmix.</li>\n</ul>\n<p>For each cross-codec metric, we fit a nondecreasing quality curve to stock LAME's clip means and interpolate on a log bitrate axis. We take the median of the four matching rates. Values beyond either endpoint are clipped before taking the median. Inequality symbols mark estimates affected by clipping. Ties on a flat part of a curve use its lowest bitrate. The three additional groups have too few rates to estimate equivalents.</p>\n</details>\n<details>\n<summary>Measurements and limitations</summary>\n<p>The clips include material used during encoder development. Results describe this collection and do not predict listening preferences or every podcast. The models differ in bandwidth and sensitivity to phase, timbre and stereo changes. Small differences can be inaudible.</p>\n<p><a href=\"benchmarks/comparison/means.csv\">Group means</a> · <a href=\"benchmarks/comparison/scores.csv\">Individual scores</a> · <a href=\"benchmarks/comparison/samples.csv\">Clip manifest</a> · <a href=\"benchmarks/comparison/README.md\">Test procedure</a></p>\n</details>\n</section>\n<footer>FLAME · LAME 4.1 beta 1, r7153 · <a href=\"https://github.com/marcoarment/flame\">Source and build instructions</a></footer>\n</main>\n<script type=\"application/json\" id=\"data\">\n{\"groups\":{\"all\":{\"flame\":{\"32\":{\"visqol\":2.896264583333333,\"cdpam\":161.93698517083334,\"lsd\":12.2340005,\"mag_nmr\":3.4402524333333333,\"haaqi\":0.34194579583333334,\"pesq\":2.2976193333333335,\"wf_nmr\":4.9574096375,\"lsd_mid\":9.023214595833334,\"lsd_hi\":21.488818041666665,\"hole_8_16\":72.01598428333334,\"file_kbps\":32.084174716666666,\"eq\":51.184494768754604,\"bound\":0},\"40\":{\"visqol\":3.33920625,\"cdpam\":113.8641727125,\"lsd\":8.940664720833333,\"mag_nmr\":2.0198461791666666,\"haaqi\":0.43109345416666667,\"pesq\":2.92079275,\"wf_nmr\":3.9072693625,\"lsd_mid\":5.729036016666667,\"lsd_hi\":16.146058583333332,\"hole_8_16\":51.395864170833335,\"file_kbps\":40.105362475,\"eq\":59.91766706812906,\"bound\":0},\"48\":{\"visqol\":3.6573991666666665,\"cdpam\":78.4881021875,\"lsd\":6.262513758333333,\"mag_nmr\":0.6275554083333333,\"haaqi\":0.5160129083333334,\"pesq\":3.4207447958333335,\"wf_nmr\":2.849931483333333,\"lsd_mid\":3.519857545833333,\"lsd_hi\":11.348597658333334,\"hole_8_16\":33.7210742,\"file_kbps\":48.12623908333333,\"eq\":68.79987440473155,\"bound\":0},\"56\":{\"visqol\":3.985058125,\"cdpam\":56.480701079166664,\"lsd\":3.7922939541666665,\"mag_nmr\":-0.7863918208333334,\"haaqi\":0.5931837416666667,\"pesq\":3.9235937708333335,\"wf_nmr\":1.7751740166666667,\"lsd_mid\":2.4200565625,\"lsd_hi\":6.366062558333334,\"hole_8_16\":15.17076395,\"file_kbps\":56.14711569166667,\"eq\":80.38924193109378,\"bound\":0},\"64\":{\"visqol\":4.238364791666667,\"cdpam\":30.892495104166667,\"lsd\":2.573563075,\"mag_nmr\":-1.5442625666666667,\"haaqi\":0.6391859416666666,\"pesq\":4.078070729166667,\"wf_nmr\":1.3048910583333333,\"lsd_mid\":1.7461539916666666,\"lsd_hi\":3.916154075,\"hole_8_16\":6.1422137125,\"file_kbps\":64.16830345000001,\"eq\":87.488713686999,\"bound\":0},\"80\":{\"visqol\":4.380984166666667,\"cdpam\":18.088904045833335,\"lsd\":1.516389075,\"mag_nmr\":-3.74601725,\"haaqi\":0.7696186458333333,\"pesq\":4.3138537249999995,\"wf_nmr\":-0.74\n\n## LAME MP3 Encoder\nURL: https://lame.sourceforge.io/\n\nLAME Home\nGet LAME\nAbout LAME\nUsing LAME\nInside LAME\nDevelopers\nLAME Links\nSite Map\nThe LAME Project\n\nLAME is a high quality MPEG Audio Layer III (MP3) encoder licensed under the LGPL.\n\nLatest LAME release: v4.1 (December 09 2026)\n\nLAME development started around mid-1998. Mike Cheng started it as a patch against the 8hz-MP3 encoder sources. After some quality concerns raised by others, he decided to start from scratch based on the dist10 sources. His goal was only to speed up the dist10 sources, and leave its quality untouched. That branch (a patch against the reference sources) became Lame 2.0, and with Lame 3.81 all of dist10 code was replaced, making LAME no more only a patch.\n\nThe project quickly became a team project. Mike Cheng eventually left leadership and started working on tooLame, an MP2 encoder. Mark Taylor became leader and started pursuing better quality in addition to increased speed. He can be considered the initiator of the LAME project in its current form. He released version 3.0 featuring gpsycho, a new psychoacoustic model he developed.\n\nIn early 2003 Mark left project leadership, and since then the project has been lead through the cooperation of the active developers (currently three individuals).\n\nToday, LAME is considered the best MP3 encoder at mid-high bitrates and at VBR, mostly thanks to the dedicated work of its developers and the open source licensing model that allowed the project to tap into engineering resources from all around the world. Both quality and speed improvements are still happening, probably making LAME the only MP3 encoder still being actively developed.\n\nQuick Links\nContact - to get in touch with LAME developers, with other LAME users, or to submit bug reports.\nDownload - to obtain the latest LAME source code.\nLinks - to get to know about software using LAME, obtain precompiled LAME binaries from external sites, and discover more information about MP3.\nDevelopers - the people behind the LAME project.\nHistory/ChangeLog - what has been happening lately.\n\n  \n\nHTML markup and design by Roberto Amorim and Sebastian Mares. Logo by Sam Fisher.\n\n## p/lame/svn - Revision 7192: /trunk/lame\nURL: http://svn.code.sf.net/p/lame/svn/trunk/lame/\n\np/lame/svn - Revision 7192: /trunk/lame\n..\n.clang-format\n.gitignore\nABOUT-NLS\nACM/\nAGENTS.md\nAPI\nCOPYING\nChangeLog\nChangeLog.header\nDEFINES\nDll/\nHACKING\nINSTALL\nINSTALL.configure\nLICENSE\nMakefile.MSVC\nMakefile.am\nMakefile.am.global\nMakefile.in\nREADME\nSTYLEGUIDE\nTODO\nUSAGE\nacinclude.m4\naclocal.m4\ncompile\nconfig.guess\nconfig.h.in\nconfig.rpath\nconfig.sub\nconfigMS.h\nconfigure\nconfigure.ac\ndepcomp\ndoc/\ndshow/\nfrontend/\ninclude/\ninstall-sh\nlame.bat\nlibmp3lame/\nltmain.sh\nm4/\nmac/\nmaintainer/\nmake_changelog.sh\nmisc/\nmissing\npo/\ntest/\ntest-driver\ntestcase.mp3\ntestcase.wav\nvc_solution/",
+  "footage": [
+    {
+      "scene": "s2",
+      "query": "podcast host microphone studio",
+      "file": "footage/podcast-host-microphone-studio-pixabay-286879.mp4",
+      "id": "pixabay-286879",
+      "page": "https://pixabay.com/videos/id-286879/",
+      "author": "seyhmuskino",
+      "tags": "team, person, podcast, microphone, headphone, laptop, recording, interview, discussion, conversation, audio, studio, coffee cup, table, teamwork, communication, technology, indoor, daylight, professional, host, guest, broadcast, videocast",
+      "duration": 5,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2025/06/20/286879_medium.mp4"
+    },
+    {
+      "scene": "s7",
+      "query": "developer desk night computer",
+      "file": "footage/developer-desk-night-computer-pixabay-369865.mp4",
+      "id": "pixabay-369865",
+      "page": "https://pixabay.com/videos/id-369865/",
+      "author": "Turning_Pages",
+      "tags": "coding, programmer, computer, technology, developer, software, anime, lofi, computer setup, monitors, work from home, productivity, studying, night, city lights, desk setup, tech aesthetic, animated, loop, ai generated",
+      "duration": 10,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2026/08/10/369865_medium.mp4"
+    },
+    {
+      "scene": "s10",
+      "query": "headphones music listening closeup",
+      "file": "footage/headphones-music-listening-closeup-pixabay-161062.mp4",
+      "id": "pixabay-161062",
+      "page": "https://pixabay.com/videos/id-161062/",
+      "author": "u_ayuc6ef9vb",
+      "tags": "woman, earphone, headphone, music, listening, relaxation, park, tree, sitting, outdoors, nature, calm, leisure, curly-hair, casual-clothing, wicker-basket, picnic, summer, eyes-closed, wellness, peaceful",
+      "duration": 10,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2023/04/30/161062-822582130_medium.mp4"
+    },
+    {
+      "scene": "s12",
+      "query": "server room racks blinking lights",
+      "file": "footage/server-room-racks-blinking-lights-pixabay-377880.mp4",
+      "id": "pixabay-377880",
+      "page": "https://pixabay.com/videos/id-377880/",
+      "author": "mignic",
+      "tags": "servers, computers, IT, business, server-room, technology, data-center, networking, hardware, LED-lights, rack, blinking-lights, digital, system, infrastructure, modern, storage, information, cables, electronics",
+      "duration": 31,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2026/09/21/377880_large.mp4"
+    }
+  ],
+  "images": [
+    {
+      "scene": null,
+      "query": "audio waveform sound",
+      "file": "images/audio-waveform-sound-pixabay-5583565.jpg",
+      "sticker": false,
+      "id": "pixabay-5583565",
+      "page": "https://pixabay.com/photos/microphone-speaker-computer-music-5583565/",
+      "author": "18368956",
+      "tags": "microphone, speaker, computer, music, producer, tutorial, studio, musician, recording, production, music, producer, producer, producer, producer, producer, tutorial, tutorial, tutorial, tutorial, tutorial, production",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "sound wave frequency",
+      "file": "images/sound-wave-frequency-pixabay-4749792.jpg",
+      "sticker": false,
+      "id": "pixabay-4749792",
+      "page": "https://pixabay.com/photos/singing-bowls-himalayan-singing-bowls-4749792/",
+      "author": "Dremati",
+      "tags": "singing bowls, himalayan singing bowls, relaxation, buddhism, frequency, harmony, meditation, singing bowls, singing bowls, singing bowls, singing bowls, singing bowls",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "audio mixer console",
+      "file": "images/audio-mixer-console-pixabay-7857071.jpg",
+      "sticker": false,
+      "id": "pixabay-7857071",
+      "page": "https://pixabay.com/photos/dj-mixer-dj-mixer-rave-techno-7857071/",
+      "author": "Photowrld",
+      "tags": "dj, mixer, dj mixer, rave, techno, music, club, celebrate, party, dj, dj, dj, dj, dj, dj mixer, rave",
+      "width": 855,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "headphones music studio",
+      "file": "images/headphones-music-studio-pixabay-8559592.jpg",
+      "sticker": false,
+      "id": "pixabay-8559592",
+      "page": "https://pixabay.com/photos/music-rock-marshall-amplifier-8559592/",
+      "author": "Enrico-b",
+      "tags": "music, rock, beautiful wallpaper, marshall, amplifier, background",
+      "width": 883,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "sound engineer audio",
+      "file": "images/sound-engineer-audio-pixabay-4922426.jpg",
+      "sticker": false,
+      "id": "pixabay-4922426",
+      "page": "https://pixabay.com/photos/engineer-engineering-broadcast-4922426/",
+      "author": "This_is_Engineering",
+      "tags": "engineer, engineering, broadcast, broadcast engineer, studio, tv, tv studio, tech, technology, electronics, tv studio, tv studio, tv studio, tv studio, tv studio",
+      "width": 854,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "source code screen",
+      "file": "images/source-code-screen-pixabay-1568556.jpg",
+      "sticker": false,
+      "id": "pixabay-1568556",
+      "page": "https://pixabay.com/photos/code-program-programming-language-1568556/",
+      "author": "markusspiske",
+      "tags": "code, programming, source-code, software, developer, programmer, computer, laptop, screen, monitor, keyboard, terminal, script, syntax, debugging, data, technology, cybersecurity, web-development, close-up",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "laptop terminal code",
+      "file": "images/laptop-terminal-code-pixabay-4259595.jpg",
+      "sticker": false,
+      "id": "pixabay-4259595",
+      "page": "https://pixabay.com/photos/linux-code-coding-program-computer-4259595/",
+      "author": "clarkdonald413",
+      "tags": "terminal, command-line, code, programming, python, script, linux, console, server, process, system, screen, green, text, technology, software, developer, interface, computer, cybersecurity",
+      "width": 1153,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "podcast microphone",
+      "file": "images/podcast-microphone-pixabay-2800921.jpg",
+      "sticker": false,
+      "id": "pixabay-2800921",
+      "page": "https://pixabay.com/photos/microphone-music-audio-micro-sound-2800921/",
+      "author": "Alexas_Fotos",
+      "tags": "microphone, studio-microphone, usb-microphone, condenser-microphone, audio, recording, podcast, streaming, broadcast, voice, sound, music, silver, isolated, cutout, equipment, technology, desktop, metal, mesh",
+      "width": 611,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "vinyl record turntable",
+      "file": "images/vinyl-record-turntable-pixabay-3557749.jpg",
+      "sticker": false,
+      "id": "pixabay-3557749",
+      "page": "https://pixabay.com/photos/vinyl-plate-music-analog-vintage-3557749/",
+      "author": "artjoao",
+      "tags": "vinyl, record, turntable, tonearm, cartridge, stylus, needle, audio, music, analog, hifi, playback, groove, retro, vintage, closeup, equipment, sound, phonograph, black",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "audio spectrum analyzer",
+      "file": "images/audio-spectrum-analyzer-pixabay-2652341.jpg",
+      "sticker": false,
+      "id": "pixabay-2652341",
+      "page": "https://pixabay.com/photos/oscilloscope-visual-test-equipment-2652341/",
+      "author": "Drumcliff",
+      "tags": "oscilloscope, electronics, instrument, measurement, laboratory, screen, display, grid, waveform, analyzer, testing, device, control, button, knob, switch, input, analog, vintage, technology",
+      "width": 1031,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "music equalizer display",
+      "file": "images/music-equalizer-display-pixabay-2918684.jpg",
+      "sticker": false,
+      "id": "pixabay-2918684",
+      "page": "https://pixabay.com/photos/music-technology-audio-2918684/",
+      "author": "MaxRivera",
+      "tags": "audio, mixer, mixing-console, soundboard, fader, slider, control-panel, equalizer, recording, studio, music, sound, channel, button, screen, display, electronic, equipment, interface, technology",
+      "width": 1031,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "headphones sunset music",
+      "file": "images/headphones-sunset-music-pixabay-7010472.jpg",
+      "sticker": false,
+      "id": "pixabay-7010472",
+      "page": "https://pixabay.com/photos/woman-young-earphones-street-walk-7010472/",
+      "author": "Icsilviu",
+      "tags": "woman, young, earphones, street, walk, urban, people",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "computer screen code dark",
+      "file": "images/computer-screen-code-dark-pixabay-1734494.jpg",
+      "sticker": false,
+      "id": "pixabay-1734494",
+      "page": "https://pixabay.com/photos/neourban-laptop-hardware-computer-1734494/",
+      "author": "markusspiske",
+      "tags": "code, screen, laptop, keyboard, monitor, cybersecurity, hacking, malware, data, binary, programming, technology, network, encryption, password, login, dark, green, digital, cyberspace",
+      "width": 853,
+      "height": 1280
+    },
+    {
+      "scene": null,
+      "query": "audio wave display screen",
+      "file": "images/audio-wave-display-screen-pixabay-5682222.jpg",
+      "sticker": false,
+      "id": "pixabay-5682222",
+      "page": "https://pixabay.com/photos/hand-holding-smartphone-5682222/",
+      "author": "JohnEdward",
+      "tags": "smartphone, mobile-phone, cellphone, touchscreen, mockup, template, blank-screen, white-screen, hand, holding, device, technology, isolated, vertical, black, display, copy-space, app, screen, communication",
+      "width": 1027,
+      "height": 1280
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 7.091
+    },
+    "s2": {
+      "start": 7.091,
+      "length": 10.617
+    },
+    "s3": {
+      "start": 17.708,
+      "length": 9.651
+    },
+    "s4": {
+      "start": 27.359,
+      "length": 12.054
+    },
+    "s5": {
+      "start": 39.413,
+      "length": 16.782
+    },
+    "s6": {
+      "start": 56.195,
+      "length": 11.819
+    },
+    "s7": {
+      "start": 68.014,
+      "length": 13.334
+    },
+    "s8": {
+      "start": 81.348,
+      "length": 6.934
+    },
+    "s9": {
+      "start": 88.282,
+      "length": 8.371
+    },
+    "s10": {
+      "start": 96.653,
+      "length": 12.289
+    },
+    "s11": {
+      "start": 108.942,
+      "length": 13.177
+    },
+    "s12": {
+      "start": 122.119,
+      "length": 11.584
+    },
+    "s13": {
+      "start": 133.703,
+      "length": 11.073
+    }
+  },
+  "total": 144.776,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 17.71,
+      "scenes": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 17.71,
+      "length": 9.65,
+      "scenes": [
+        "s3"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "start": 27.36,
+      "length": 69.29,
+      "scenes": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "name": "Tension",
+      "start": 96.65,
+      "length": 37.05,
+      "scenes": [
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 133.7,
+      "length": 11.07,
+      "scenes": [
+        "s13"
+      ]
+    }
+  ]
+}

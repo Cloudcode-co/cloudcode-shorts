@@ -1,0 +1,257 @@
+{
+  "slug": "flame-lame-mp3",
+  "format": "explainer",
+  "topic": "Tối ưu MP3 trên VPS Linux với FLAME: bản vá LAME của Marco Arment, encode nhạc cho Navidrome/Jellyfin — so sánh trực tiếp với LAME",
+  "title": "FLAME đạt chất lượng 128k của LAME ở 96k?",
+  "caption": "FLAME vá LAME để đạt chất lượng 128k ở 96k, nhưng chỉ với CBR, VBR không đổi. Lưu lại để thử sau.",
+  "hashtags": [
+    "#lame",
+    "#navidrome",
+    "#jellyfin",
+    "#congnghe",
+    "#devviet"
+  ],
+  "musicPrompt": "Instrumental tech-explainer bed: clean pulsing synth arpeggio, light electronic percussion, warm analog bass, curious and energetic, builds to a confident reveal, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse synth arpeggio",
+        "minimal percussion",
+        "curious",
+        "tech explainer"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "steady electronic beat",
+        "rising tension",
+        "warm analog bass",
+        "forward motion"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s4",
+      "styles": [
+        "confident synth lead",
+        "punchy drums",
+        "bright lift",
+        "optimistic"
+      ]
+    },
+    {
+      "name": "Tension",
+      "from": "s10",
+      "styles": [
+        "thinner arrangement",
+        "subtle low pulse",
+        "restrained",
+        "doubtful"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s13",
+      "styles": [
+        "calm pad",
+        "gentle pulse",
+        "resolved",
+        "clean ending"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/marcoarment/flame",
+    "https://github.com/zhuker/lamejs",
+    "https://github.com/kn007/silk-v3-decoder",
+    "https://github.com/microshow/RxFFmpeg",
+    "https://github.com/pcrlnd/deew",
+    "https://lame.sourceforge.io/"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] 128k của LAME, FLAME làm được ở 96k, nhưng chỉ đúng một chế độ.",
+      "headline": "128k ở 96k, chỉ CBR",
+      "lines": [
+        "FLAME: bản sửa LAME của Forecast",
+        "Chỉ CBR"
+      ],
+      "commands": [],
+      "repos": [
+        "marcoarment/flame"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] FLAME là bản sửa LAME của Forecast, app podcast của Marco Arment, tối ưu cho podcast. Đầu ra vẫn là MP3 CBR chuẩn, phát được ở mọi nơi.",
+      "headline": "Vẫn là MP3 CBR chuẩn",
+      "lines": [
+        "Forecast = app podcast của Marco Arment",
+        "Output: MP3 CBR chuẩn"
+      ],
+      "commands": [],
+      "repos": [
+        "marcoarment/flame"
+      ],
+      "footage": "podcast host microphone studio"
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] FLAME nhìn trước 48 frame, ước lượng từng byte trong bit reservoir giúp gì cho frame sau, tức là giữ bit ở đoạn dễ cho đoạn khó.",
+      "headline": "Nhìn trước 48 frame",
+      "lines": [
+        "48 frame lookahead",
+        "Ước lượng bit reservoir",
+        "Rate–distortion: thử nhiều cách encode mỗi dải tần"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[impressed] Thường thì hạ bitrate là mất chất lượng. Còn FLAME: đa số podcast lớn đang encode 128k, xuống 96k vẫn tương đương, tiết kiệm 25% băng thông.",
+      "headline": "128k → 96k, tiết kiệm 25%",
+      "lines": [
+        "Đa số podcast lớn: 128k",
+        "96k tương đương chất lượng 128k",
+        "-25% băng thông"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[curious] Ở 64 kbps, ViSQOL 4.238 so với 2.863 của LAME gốc. Trên bộ balanced: 64 kbps tương đương 87 kbps LAME, 80 kbps tương đương 105 kbps.",
+      "headline": "4.238 so với 2.863",
+      "lines": [
+        "64 kbps: FLAME 4.238 / LAME 2.863",
+        "64 → 87 kbps",
+        "80 → 105 kbps",
+        "271 excerpt, 3.958 lần encode"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[thoughtful] Đây là ước lượng mô hình, không phải nghe thử. Và ở 64 kbps, Opus vẫn cao hơn: 4.524, nên FLAME thu hẹp khoảng cách, chứ chưa vượt.",
+      "headline": "Ước lượng mô hình, không phải nghe thử",
+      "lines": [
+        "Opus 64 kbps: 4.524",
+        "Chưa có blind listening test"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[excited] Tốc độ ở 128 kbps stereo: FLAME 174,8 lần thời gian thực, LAME gốc 110 lần. Nhưng số đo trên Apple M6 — chưa có số nào cho VPS Linux.",
+      "headline": "174,8× so với 110×",
+      "lines": [
+        "Apple M6, 128 kbps stereo",
+        "Chưa benchmark trên VPS Linux"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer desk night computer"
+    },
+    {
+      "id": "s8",
+      "text": "[casually] Repo chưa có release, nên phải build từ source: cd vào lame, configure static, rồi make.",
+      "headline": "Chưa có release, build từ source",
+      "lines": [
+        "Dựa trên LAME 4.1 beta 1, r7153",
+        "Vá bản gốc: patch -p1 trên checkout r7153",
+        "build-dylib.sh chỉ dành cho macOS"
+      ],
+      "commands": [
+        "cd lame",
+        "sh configure --disable-shared --enable-static",
+        "make"
+      ],
+      "repos": [
+        "marcoarment/flame"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[cheerfully] Encode thử CBR 64 kbps bằng lệnh này. FLAME bật sẵn cho CBR, không cần thêm flag hay gọi thư viện.",
+      "headline": "Bật sẵn, không cần thêm flag",
+      "lines": [
+        "FLAME bật mặc định cho CBR"
+      ],
+      "commands": [
+        "lame/frontend/lame --cbr -b 64 input.wav output.mp3"
+      ],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[thoughtful] Nhưng VBR và ABR không đổi, nên thư viện encode VBR không nhận được gì. Quantizer chỉ chạy ở 44.1 và 48 kHz, tới 160 kbps mỗi kênh.",
+      "headline": "VBR và ABR không đổi",
+      "lines": [
+        "Chỉ CBR 44.1/48 kHz",
+        "Quantizer tới 160 kbps mỗi kênh",
+        "Trên 48 kHz: resample về 48 kHz",
+        "32 kHz hoặc trên 160 kbps/kênh: fallback CBR"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "headphones music listening closeup"
+    },
+    {
+      "id": "s11",
+      "text": "[casually] scfsi tắt mặc định vì seek giữa stream làm FFmpeg và Chrome burst vượt full scale. Mixed long/short blocks cũng tắt vì decoder của Chrome. Và phần sửa, phần lớn tài liệu, do AI viết.",
+      "headline": "Tắt mặc định vì lỗi decoder",
+      "lines": [
+        "scfsi: burst trên FFmpeg/Chrome",
+        "Mixed blocks: Chrome render full-scale burst",
+        "Phần sửa + tài liệu do AI viết"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[warmly] Repo không nhắc Navidrome, Jellyfin hay VPS Linux, không có hướng dẫn tích hợp thư viện. Có CLI và dylib macOS, nên hiện tại chỉ encode tĩnh bằng CLI.",
+      "headline": "Chưa có tích hợp Navidrome/Jellyfin",
+      "lines": [
+        "Không có hướng dẫn cho thư viện nhạc",
+        "Chỉ CLI + dylib macOS"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "server room racks blinking lights"
+    },
+    {
+      "id": "s13",
+      "text": "[cheerfully] Lưu video lại để thử sau, và follow để xem thêm. 128k của LAME, FLAME làm ở 96k, nhưng chỉ CBR.",
+      "headline": "Lưu lại để thử sau",
+      "lines": [
+        "128k ở 96k, chỉ CBR"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}
