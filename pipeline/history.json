@@ -1447,5 +1447,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 6
+  },
+  {
+    "slug": "supergif-vs-gifsicle-gif-nho-hon",
+    "topic": "Supergif vs gifsicle: Nén GIF trên VPS Linux nhỏ hơn 26–32% với encoder Rust mới, so sánh trực tiếp với gifsicle và ffmpeg",
+    "format": "story",
+    "date": "2026-12-28",
+    "direction": "documentary",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 4
   }
 ]

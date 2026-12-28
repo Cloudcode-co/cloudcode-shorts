@@ -1,0 +1,290 @@
+{
+  "slug": "supergif-vs-gifsicle-gif-nho-hon",
+  "format": "explainer",
+  "topic": "Supergif vs gifsicle: Nén GIF trên VPS Linux nhỏ hơn 26–32% với encoder Rust mới, so sánh trực tiếp với gifsicle và ffmpeg",
+  "title": "GIF nhỏ hơn 32%: Supergif vs gifsicle trên VPS Linux?",
+  "caption": "Encoder Rust mới cho GIF nhỏ hơn 25,8–32,2% so với gifski, ffmpeg và gifsicle lossy80, nhưng chậm hơn nhiều, nên đo clip của bạn trước.",
+  "hashtags": [
+    "#gifencoder",
+    "#ffmpeg",
+    "#vpslinux",
+    "#congnghe",
+    "#xuhuong"
+  ],
+  "musicPrompt": "Minimal tech explainer instrumental bed: clean plucked synth arpeggio, soft pulsing bass, light click percussion, subtle tension riser between sections, steady modern podcast energy, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse pulse",
+        "curious tension",
+        "clean synth pluck"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "steady groove",
+        "rising energy",
+        "light percussion"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s9",
+      "styles": [
+        "darker bass",
+        "tense restrained",
+        "mid-tempo drive"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s13",
+      "styles": [
+        "warm resolve",
+        "steady beat",
+        "confident outro"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/jordanful/supergif",
+    "https://github.com/vvo/gifify",
+    "https://github.com/sindresorhus/Gifski",
+    "https://github.com/SimformSolutionsPvtLtd/SSffmpegVideoOperation",
+    "https://github.com/kornelski/giflossy",
+    "https://jordanful.github.io/supergif/",
+    "https://github.com/jordanful/supergif/releases/tag/v0.1.2",
+    "https://github.com/kohler/gifsicle"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Nhỏ hơn 32% so với ffmpeg cộng gifsicle lossy 80, [curious] nhưng chậm hơn cỡ 15 lần.",
+      "headline": "Nhỏ hơn 32%, chậm hơn 15 lần",
+      "lines": [
+        "−32,2% so với FFmpeg + gifsicle --lossy=80",
+        "Chậm hơn ffmpeg khoảng 15 lần"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer desk night"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì anh em chạy ffmpeg rồi đẩy qua gifsicle. Còn Supergif là encoder GIF viết từ đầu bằng Rust, repo jordanful/supergif.",
+      "headline": "Encoder GIF viết từ đầu bằng Rust",
+      "lines": [
+        "jordanful/supergif",
+        "License MIT",
+        "Repo tạo 18/12/2026"
+      ],
+      "commands": [],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[curious] Cái khác nằm ở cách nó vẽ. Supergif dựng palette theo từng cảnh, tái dùng phần khung trước không đổi, [impressed] rồi tìm pixel pattern mà bộ nén đã biết lưu hiệu quả.",
+      "headline": "Palette theo cảnh, tái dùng khung trước",
+      "lines": [
+        "Palette riêng cho từng cảnh",
+        "Phần khung trước không đổi thì tái dùng",
+        "Tìm pixel pattern bộ nén lưu hiệu quả",
+        "Vẫn trong chuẩn GIF89a"
+      ],
+      "commands": [],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "Trên 11 clip benchmark, file nhỏ hơn 25,8% so với gifski, 30,7% so với ffmpeg và 32,2% so với ffmpeg cộng gifsicle --lossy=80.",
+      "headline": "Nhỏ hơn 26–32% ở cùng mức lỗi đo được",
+      "lines": [
+        "gifski: −25,8%",
+        "FFmpeg: −30,7%",
+        "FFmpeg + gifsicle --lossy=80: −32,2%",
+        "BD-rate pooled: âm = ít byte hơn"
+      ],
+      "commands": [],
+      "repos": [
+        "jordanful/supergif",
+        "kohler/gifsicle"
+      ],
+      "footage": "server room racks"
+    },
+    {
+      "id": "s5",
+      "text": "[cheerfully] Trên macOS hay Linux, Homebrew cài một lệnh là xong, và nó kéo luôn Python với FFmpeg.",
+      "headline": "Homebrew: một lệnh là xong",
+      "lines": [
+        "Homebrew kéo theo Python và FFmpeg"
+      ],
+      "commands": [
+        "brew install jordanful/tap/supergif",
+        "supergif --fps 20 --width 640 input.mp4 output.gif"
+      ],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[casually] Còn VPS Linux thì tải archive musl đúng kiến trúc, cần Python 3.11+ với FFmpeg kèm ffprobe, [warmly] giữ cả hai executable cùng thư mục.",
+      "headline": "VPS Linux: archive musl đúng kiến trúc",
+      "lines": [
+        "x86_64-unknown-linux-musl.tar.gz",
+        "aarch64-unknown-linux-musl.tar.gz",
+        "Cần Python 3.11+ và FFmpeg kèm ffprobe",
+        "Giữ cả hai executable cùng thư mục"
+      ],
+      "commands": [
+        "./supergif --version",
+        "./supergif --fps 20 --width 640 input.mp4 output.gif"
+      ],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "Không thích tải sẵn thì build từ source với Rust stable, [casually] chạy cargo build --release --locked rồi gọi ./supergif.",
+      "headline": "Build từ source với Rust stable",
+      "lines": [
+        "Cần stable Rust, Python và FFmpeg",
+        "Chạy ./supergif trong repo root"
+      ],
+      "commands": [
+        "cargo build --release --locked"
+      ],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[impressed] --rate là núm vặn giữa chi tiết và dung lượng: mặc định 1, 0.5 cho chi tiết hơn, 2.5 cho file nhỏ hơn.",
+      "headline": "--rate: đổi chi tiết lấy dung lượng",
+      "lines": [
+        "Mặc định 1",
+        "0.5: chi tiết hơn",
+        "2.5: file nhỏ hơn"
+      ],
+      "commands": [
+        "supergif --fps 20 --width 640 --rate 2.5 input.mp4 smaller.gif"
+      ],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[thoughtful] Điểm chết nằm ở đĩa tạm: CLI video ghi frame đã decode ra file tạm, khoảng 1,5 GB mỗi phút ở 854×480, 20 fps.",
+      "headline": "1,5 GB đĩa tạm mỗi phút",
+      "lines": [
+        "854×480, 20 fps",
+        "CLI ghi frame đã decode ra file tạm",
+        "README khuyên bắt đầu bằng clip ngắn"
+      ],
+      "commands": [],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": "hard drive spinning closeup"
+    },
+    {
+      "id": "s10",
+      "text": "Nên đừng sửa file input lúc encode, vì chỉ cần size hay mtime đổi là encoder dừng trước khi ghi GIF.",
+      "headline": "Không đổi file input lúc encode",
+      "lines": [
+        "Size hoặc mtime đổi → encoder dừng",
+        "Dừng trước khi ghi GIF"
+      ],
+      "commands": [],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[curious] Còn tốc độ: trên bảng của tác giả, Supergif rate 2.5 mất cỡ 78 giây cho 11 clip, còn ff-256-none chưa tới 5 giây. [casually] Số đo đó có chạy song song.",
+      "headline": "Chậm hơn ffmpeg trên bảng benchmark",
+      "lines": [
+        "Supergif rate 2.5: ~77,9 giây cho 11 clip",
+        "ff-256-none: ~4,9 giây",
+        "Số đo có chạy song song",
+        "Tác giả: dùng paired timings trong log"
+      ],
+      "commands": [],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": "waiting for computer render"
+    },
+    {
+      "id": "s12",
+      "text": "Và khi chia đều cho từng clip, so với gifsicle lossy80 chỉ còn −17,05%, 7/11 clip đủ điều kiện; riêng wiki.mkv còn nhiều byte hơn 2,87%.",
+      "headline": "Chia đều từng clip: chỉ −17,05%",
+      "lines": [
+        "So với gifsicle lossy80: −17,05%",
+        "7/11 clip đủ điều kiện",
+        "wiki.mkv: nhiều byte hơn 2,87%"
+      ],
+      "commands": [],
+      "repos": [
+        "jordanful/supergif",
+        "kohler/gifsicle"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s13",
+      "text": "[warmly] Dự án mới cỡ một tuần, v0.1.2 ngày 25/12: ít RAM hơn với clip dài, encoder 19,47 giây thay vì 23,30 giây; bản macOS chưa notarized nên kiểm SHA256SUMS.",
+      "headline": "v0.1.2: 25/12/2026",
+      "lines": [
+        "Ít RAM hơn với clip dài",
+        "Encoder 19,47 s, trước là 23,30 s",
+        "Output giống hệt từng byte",
+        "Bản macOS chưa notarized, kiểm SHA256SUMS"
+      ],
+      "commands": [],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s14",
+      "text": "[cheerfully] Nên cứ đo trên chính clip của mình trước khi bỏ gifsicle. Lưu video để thử sau, follow để xem thêm. [laughs] Nhỏ hơn 32%, chậm hơn 15 lần, anh em tự quyết.",
+      "headline": "Lưu lại, đo trên clip của bạn",
+      "lines": [
+        "Lưu video để thử sau",
+        "Follow để xem thêm"
+      ],
+      "commands": [],
+      "repos": [
+        "jordanful/supergif"
+      ],
+      "footage": ""
+    }
+  ]
+}

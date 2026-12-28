@@ -1,0 +1,348 @@
+{
+  "topic": "Supergif vs gifsicle: Nén GIF trên VPS Linux nhỏ hơn 26–32% với encoder Rust mới, so sánh trực tiếp với gifsicle và ffmpeg",
+  "models": [
+    "ag/gemini-4-hydrogen",
+    "ds/deepseek-v4.1-flash",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-12-28",
+  "repos": [
+    {
+      "repo": "jordanful/supergif",
+      "asked": "jordanful/supergif",
+      "name": "Supergif",
+      "stars": 229,
+      "description": "A GIF encoder written in Rust. 26–32% smaller files at comparable image quality, using the same GIF89a format since 1989.",
+      "license": "MIT",
+      "language": "HTML",
+      "pushedAt": "2026-12-25T17:59:22Z",
+      "url": "https://github.com/jordanful/supergif",
+      "avatar": "repos/jordanful.png"
+    },
+    {
+      "repo": "kohler/gifsicle",
+      "asked": "kohler/gifsicle",
+      "name": "Gifsicle",
+      "stars": 4388,
+      "description": "Create, manipulate, and optimize GIF images and animations",
+      "license": "GPL-2.0",
+      "language": "C",
+      "pushedAt": "2026-12-27T16:20:13Z",
+      "url": "https://github.com/kohler/gifsicle",
+      "avatar": "repos/kohler.png"
+    },
+    {
+      "repo": "sindresorhus/Gifski",
+      "asked": "sindresorhus/Gifski",
+      "name": "Gifski",
+      "stars": 8643,
+      "description": "🌈 Convert videos to high-quality GIFs on your Mac",
+      "license": "MIT",
+      "language": "Swift",
+      "pushedAt": "2026-09-11T10:57:58Z",
+      "url": "https://github.com/sindresorhus/Gifski",
+      "avatar": "repos/sindresorhus.png"
+    },
+    {
+      "repo": "kornelski/giflossy",
+      "asked": "kornelski/giflossy",
+      "name": "Giflossy",
+      "stars": 982,
+      "description": "Merged into Gifsicle!",
+      "license": "GPL-2.0",
+      "language": "C",
+      "pushedAt": "2019-05-27T20:38:53Z",
+      "url": "https://github.com/kornelski/giflossy",
+      "avatar": "repos/kornelski.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Developer và self-hoster tự dựng VPS Linux nhỏ (hoặc chủ game server) đang chuyển clip ngắn thành GIF bằng ffmpeg + gifsicle — khán giả đã quen CLI, quan tâm dung lượng file và RAM/đĩa hơn là GUI.",
+    "angle": "Một encoder Rust mới (repo mới 1 tuần tuổi, build 25/12/2026) cho GIF nhỏ hơn 26–32% ở chất lượng đo được so với gifski/FFmpeg/gifsicle, lại có archive Linux x86-64 musl chạy ngay trên VPS — nhưng chậm hơn ffmpeg ~15 lần trên bảng benchmark, nên phải thử bằng clip của bạn trước khi bỏ gifsicle.",
+    "facts": [
+      {
+        "fact": "Bảng so sánh cụ thể: giảm 25,8% so với gifski, 30,7% so với FFmpeg, 32,2% so với FFmpeg + gifsicle --lossy=80.",
+        "quote": "| FFmpeg + gifsicle `--lossy=80` | 32.2% |",
+        "source": "https://github.com/jordanful/supergif"
+      },
+      {
+        "fact": "Cách hoạt động: dựng palette theo từng cảnh, tái sử dụng phần khung trước không đổi, và tìm pattern pixel mà bộ nén đã biết cách lưu hiệu quả.",
+        "quote": "Supergif builds a color palette for each scene and reuses parts of the previous frame that haven’t changed.",
+        "source": "https://github.com/jordanful/supergif"
+      },
+      {
+        "fact": "Lệnh cơ bản từ video: supergif --fps 20 --width 640 input.mp4 output.gif.",
+        "quote": "supergif --fps 20 --width 640 input.mp4 output.gif",
+        "source": "https://github.com/jordanful/supergif"
+      },
+      {
+        "fact": "Cờ --rate là núm vặn giữa chi tiết và dung lượng: mặc định 1, 0.5 cho chi tiết hơn, 2.5 cho file nhỏ hơn.",
+        "quote": "Use `--rate` to trade detail for file size. The default is `1`. Try `0.5` for finer detail or `2.5` for a smaller file.",
+        "source": "https://github.com/jordanful/supergif"
+      },
+      {
+        "fact": "Cài nhanh bằng Homebrew (macOS hoặc Linux); Homebrew tự kéo theo Python và FFmpeg.",
+        "quote": "On macOS or Linux, Homebrew installs Supergif with Python and FFmpeg.",
+        "source": "https://github.com/jordanful/supergif"
+      },
+      {
+        "fact": "Cài thủ công trên VPS: tải archive theo kiến trúc (Linux x86-64 dùng x86_64-unknown-linux-musl.tar.gz, Linux ARM64 dùng aarch64-unknown-linux-musl.tar.gz), cần Python 3.11+ và FFmpeg kèm ffprobe, giữ cả hai executable cùng thư mục.",
+        "quote": "Install Python 3.11+ and FFmpeg (including `ffprobe`), extract the archive and run `./supergif` from that directory. Keep both executables together.",
+        "source": "https://github.com/jordanful/supergif"
+      },
+      {
+        "fact": "Hoặc build từ source với Rust stable: cargo build --release --locked rồi chạy ./supergif.",
+        "quote": "With stable Rust, Python and FFmpeg installed, run `cargo build --release --locked` in the repository root, then use `./supergif`.",
+        "source": "https://github.com/jordanful/supergif"
+      },
+      {
+        "fact": "Chi phí đĩa tạm: CLI video ghi frame đã decode ra file tạm, khoảng 1,5 GB mỗi phút ở 854×480 và 20 fps — điểm chết trên VPS đĩa nhỏ.",
+        "quote": "Supergif stores the decoded frames in a temporary file while it encodes, about 1.5 GB per minute at 854 × 480 and 20 fps.",
+        "source": "https://github.com/jordanful/supergif"
+      },
+      {
+        "fact": "Release v0.1.2 (25/12/2026): tốn ít RAM hơn với clip dài, encode animation ít màu nhanh hơn, CLI và thiết lập mặc định không đổi.",
+        "quote": "Supergif uses less memory on long clips and encodes low-color animations faster. The command line and default image settings are unchanged.",
+        "source": "https://github.com/jordanful/supergif/releases/tag/v0.1.2"
+      },
+      {
+        "fact": "Tốc độ encoder (không tính decode video): 19,47 giây cho 11 clip benchmark, giảm từ 23,30 giây ở bản 0.1.1, trên Apple M4 Max; output 11 GIF giống hệt bản cũ từng byte.",
+        "quote": "In one run on an Apple M4 Max, the Rust encoder took 19.47 seconds across the 11 benchmark clips, down from 23.30 seconds with 0.1.1. This excludes video decoding.",
+        "source": "https://github.com/jordanful/supergif/releases/tag/v0.1.2"
+      },
+      {
+        "fact": "Tối ưu cho screen capture: cảnh ≤255 màu dùng tra palette trực tiếp, nhưng nén video có thể đẩy số màu lên và mất shortcut này.",
+        "quote": "Shots with up to 255 colors use direct palette lookup. This helps lossless screen captures and graphics. Video compression can add enough colors to bypass this shortcut.",
+        "source": "https://github.com/jordanful/supergif/releases/tag/v0.1.2"
+      },
+      {
+        "fact": "Có chốt an toàn: file input bị đổi size/mtime trong lúc encode thì encoder dừng trước khi ghi GIF.",
+        "quote": "Keep raw input files unchanged during encoding. If the encoder detects a size or modification time change, it stops before writing the GIF.",
+        "source": "https://github.com/jordanful/supergif/releases/tag/v0.1.2"
+      },
+      {
+        "fact": "Bản macOS chưa notarized; kiểm tra SHA256SUMS sau khi tải; archive v0.1.2 có 7 asset.",
+        "quote": "The macOS builds are not notarized. Use SHA256SUMS to verify downloads.",
+        "source": "https://github.com/jordanful/supergif/releases/tag/v0.1.2"
+      },
+      {
+        "fact": "Dự án rất mới: repo tạo 18/12/2026, push cuối 25/12/2026, release do GitHub Actions đăng, license MIT.",
+        "quote": "github-actions released this · 3 commits to master since this release",
+        "source": "https://github.com/jordanful/supergif/releases/tag/v0.1.2"
+      },
+      {
+        "fact": "Trên báo cáo BD-rate, Supergif thắng theo pooled: −32,19% so với gifsicle lossy80, −30,65% so với FFmpeg, −25,80% so với gifski (giá trị âm = dùng ít byte hơn ở cùng mức lỗi đo được).",
+        "quote": "Negative values mean Supergif used fewer bytes at the same measured error.",
+        "source": "https://jordanful.github.io/supergif/"
+      },
+      {
+        "fact": "Nhưng điểm yếu lộ ra ở mean-per-clip: so với gifsicle lossy80 chỉ −17,05% và chỉ 7/11 clip đủ điều kiện; Supergif dùng nhiều byte hơn 2,87% trên clip wiki.mkv.",
+        "quote": "Supergif used fewer bytes in 26 of 27 eligible clip comparisons. It used 2.87% more than gifsicle lossy80 on wiki.mkv.",
+        "source": "https://jordanful.github.io/supergif/"
+      },
+      {
+        "fact": "Đánh đổi tốc độ trên bảng benchmark: Supergif rate 2.5 mất ~77,9 giây cho 11 clip, ff-256-none chỉ ~4,9 giây, gifski-100 ~13,7 giây, lossy80-256-none ~52,9 giây.",
+        "quote": "Supergif · rate 2.5\t76075.9\t0.7612\t0.8319\t77.9144\t0.9828",
+        "source": "https://jordanful.github.io/supergif/"
+      },
+      {
+        "fact": "Cách đo thời gian: gifsicle chạy trên chính GIF do FFmpeg xuất ra, thời gian gifsicle không tính lần encode đầu; số đo loại trừ chuẩn bị và chấm điểm, có chạy song song.",
+        "quote": "Gifsicle consumes the corresponding FFmpeg GIF. Its elapsed time excludes the first encode. Times exclude preparation and scoring and include concurrent runs. Use the paired timings in the log for speed comparisons.",
+        "source": "https://jordanful.github.io/supergif/"
+      },
+      {
+        "fact": "Gifsicle mà giới dev hay dùng trong pipeline ffmpeg | gifsicle có 4,4k star, license GPL-2.0 (chỉ v2); chính tác giả nói dùng để tạo/sửa GIF thì không phải lo phần license.",
+        "quote": "Anyone can use Gifsicle however they wish; the license applies only to those who plan to copy, distribute, or alter its code.",
+        "source": "https://github.com/kohler/gifsicle"
+      },
+      {
+        "fact": "Tùy chọn --lossy của gifsicle là đóng góp của Kornel Lesiński (tác giả giflossy).",
+        "quote": "Kornel Lesiński --lossy option.",
+        "source": "https://github.com/kohler/gifsicle"
+      },
+      {
+        "fact": "giflossy đã hợp nhất upstream vào gifsicle, nên hướng dẫn cài giflossy riêng là đồ cũ.",
+        "quote": "This project has now been officially merged upstream into Gifsicle, so please use that: https://github.com/kohler/gifsicle",
+        "source": "https://github.com/kornelski/giflossy"
+      },
+      {
+        "fact": "gifify (tool Node hay xuất hiện trong tutorial cũ) đã bị tác giả bỏ, không còn hỗ trợ.",
+        "quote": "I am no more using this project or providing any support to it, if you want to maintain it, ping me here: vincent.voyer@gmail.com.",
+        "source": "https://github.com/vvo/gifify"
+      },
+      {
+        "fact": "Gifski trong danh sách nguồn là app macOS (dùng encoder gifski), yêu cầu macOS 26+ — không phải bản CLI chạy trên VPS Linux.",
+        "quote": "This is a macOS app for the [`gifski` encoder](https://gif.ski)",
+        "source": "https://github.com/sindresorhus/Gifski"
+      },
+      {
+        "fact": "Gifski hỗ trợ tới 50 FPS, và slider “Quality” của nó cũng dựa vào gifsicle; lý do không có 60 FPS: trình duyệt bóp frame rate trên 50 FPS xuống 10 FPS.",
+        "quote": "Browsers throttle frame rates above 50 FPS, playing them at 10 FPS.",
+        "source": "https://github.com/sindresorhus/Gifski"
+      }
+    ],
+    "install": [
+      "brew install jordanful/tap/supergif",
+      "supergif --fps 20 --width 640 input.mp4 output.gif",
+      "supergif --fps 20 --width 640 --rate 2.5 input.mp4 smaller.gif",
+      "./supergif --version",
+      "./supergif --fps 20 --width 640 input.mp4 output.gif",
+      "cargo build --release --locked"
+    ],
+    "caveats": [
+      "Dự án mới ~1 tuần (repo tạo 2026-12-18, release v0.1.2 ngày 2026-12-25) — chưa có lịch sử ổn định, chưa có package apt/dpkg, không nói gì về Windows.",
+      "CLI video cần đĩa tạm ~1,5 GB mỗi phút ở 854×480/20 fps; README khuyên bắt đầu với clip ngắn. (Chỉ input RGB dạng pipe mới nằm hoàn toàn trong RAM.)",
+      "Phụ thuộc runtime: Python 3.11+, FFmpeg và ffprobe; bản thủ công phải giữ cả hai executable cùng thư mục; bản macOS chưa notarized.",
+      "Không được sửa/đổi file input trong lúc encode, nếu không encoder dừng trước khi ghi GIF.",
+      "Benchmark là của tác giả, trên 11 clip 5 giây, đo bằng DSSIM + static-region flicker; so với gifsicle lossy80 chỉ 7/11 clip đủ điều kiện và mean-per-clip chỉ −17,05% (pooled −32,19%), thua 2,87% trên wiki.mkv.",
+      "Times trong bảng loại trừ bước chuẩn bị và chấm điểm, có chạy song song — tác giả bảo dùng paired timings trong log nếu muốn so speed, nên đừng trích 77,9 s như con số tuyệt đối.",
+      "Tốc độ chậm hơn ffmpeg rất nhiều trên cùng bảng (~50–80 s cho 11 clip so với ~4,9–8,3 s của ffmpeg), gifsicle cũng ~30–90 s — không phải drop-in nhanh.",
+      "Về license/khía cạnh hosting: Supergif MIT; gifsicle GPL-2.0 (chỉ v2) với điều khoản riêng nếu nhúng code vào sản phẩm đóng.",
+      "Số liệu gifski/gifsicle trong benchmark không nói rõ phiên bản CLI nào được dùng (repo gifski trong nguồn là app macOS), và các baseline ffmpeg là ff-32..ff-256/bayer/sierra2_4a."
+    ],
+    "gaps": [
+      "Chưa có số đo thời gian, CPU và RAM của Supergif trên VPS Linux nhỏ (1–2 vCPU) — benchmark duy nhất là Apple M4 Max, loại trừ decode video.",
+      "Không có phần cứng/phiên bản FFmpeg, gifsicle, gifski CLI cụ thể dùng trong benchmark, cũng không có lệnh tái lập baseline (GUIDE.md không được fetch).",
+      "Chưa rõ --rate thực chất làm gì (lossy? giảm màu? dithering?) và có bật/tắt lossy, loop, transparency, disposal, optimize kiểu gifsicle được không.",
+      "Không nói Supergif có nhận video qua stdin/pipe (chỉ nói piped RGB input) hay có chế độ 2-pass / batch nhiều clip.",
+      "Chưa rõ trường hợp nào nên chọn gifsicle --lossy=80 thay vì Supergif (clip screen recording nhiều màu? nền tĩnh? flicker?).",
+      "Không có số liệu trên chính clip của channel (screen recording terminal, gameplay) và không rõ tốc độ/bitrate của clip đầu vào.",
+      "Chưa rõ Homebrew trên Linux có sẵn tarball Linuxbrew cho VPS tối giản hay buộc phải dùng archive musl thủ công."
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-12-28:\n\n## jordanful/supergif (https://github.com/jordanful/supergif)\nDescription: A GIF encoder written in Rust. 26–32% smaller files at comparable image quality, using the same GIF89a format since 1989.\nHomepage: -\nLanguage: HTML; license: MIT; created 2026-12-18; last push 2026-12-25\nLatest release: v0.1.2 (2026-12-25)\nREADME (start):\n# Supergif\n\n**Supergif is a new GIF encoder built from scratch in Rust.** It uses the cost of compressing each pixel to guide color choices, all within the standard GIF89a format.\n\nAcross 11 benchmark clips, Supergif used **26–32% fewer bytes** than gifski, FFmpeg and gifsicle at comparable measured image quality.\n\n[Download Supergif](https://github.com/jordanful/supergif/releases/latest) · [Install with Homebrew](#install) · [Explore the interactive benchmark report](https://jordanful.github.io/supergif/)\n\n## Supergif vs. gifski\n\nBoth GIFs show the same five-second sunset at 512 × 288 and 20 fps. **Supergif’s file is 24.5% smaller.**\n\n| Supergif · 3.42 MB | gifski · 4.54 MB |\n| :---: | :---: |\n|  |  |\n| `--rate 2` | `--quality 100` |\n\n*Five-second excerpt from [Clouds at sunset](https://commons.wikimedia.org/wiki/File:Clouds_at_sunset_(time_lapse).webm) by Editor, converted to GIF under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).*\n\n## How it works\n\nSupergif builds a color palette for each scene and reuses parts of the previous frame that haven’t changed. As it draws the rest, it looks for pixel patterns the compressor already knows how to store efficiently.\n\n## Install\n\nOn macOS or Linux, Homebrew installs Supergif with Python and FFmpeg.\n\n```sh\nbrew install jordanful/tap/supergif\nsupergif --fps 20 --width 640 input.mp4 output.gif\n```\n\n**Manual install** — [Download the latest release](https://github.com/jordanful/supergif/releases/latest) for Apple silicon, Intel Mac, Linux ARM64 or Linux x86-64. Install Python 3.11+ and FFmpeg (including `ffprobe`), extract the archive and run `./supergif` from that directory. Keep both executables together.\n\n**Build from source** — With stable Rust, Python and FFmpeg installed, run `cargo build --release --locked` in the repository root, then use `./supergif`.\n\n## Try the CLI\n\nUse `--rate` to trade detail for file size. The default is `1`. Try `0.5` for finer detail or `2.5` for a smaller file.\n\n```sh\nsupergif --fps 20 --width 640 --rate 2.5 input.mp4 smaller.gif\n```\n\nStart with a short clip. Supergif stores the decoded frames in a temporary file while it encodes, about 1.5 GB per minute at 854 × 480 and 20 fps.\n\n## Benchmarks\n\nWe estimated total file size savings at matched image quality using five-second clips of wildlife, fast action, screen recordings and more.\n\n| Compared with | File size reduction |\n| --- | ---: |\n| gifski | 25.8% |\n| FFmpeg | 30.7% |\n| FFmpeg + gifsicle `--lossy=80` | 32.2% |\n\n[Technical guide](GUIDE.md) · [Reproduce the benchmarks](GUIDE.md#reproduce-the-benchmarks) · [Raw measurements](RESULTS.csv) · [Footage and credits](CORPUS.md)\n\n## License\n\nSupergif is licensed under the [MIT License](LICENSE). Third-party footage in the example GIFs and benchmarks retains its [original licenses and credits](CORPUS.md).\n\n## vvo/gifify (https://github.com/vvo/gifify)\nDescription: 😻 Convert any video file to an optimized animated GIF.\nHomepage: -\nLanguage: JavaScript; license: ISC; created 2014-11-22; last push 2026-10-27\nNo releases\nREADME (start):\n**NOTE FROM AUTHOR**\n\nI am no more using this project or providing any support to it, if you want to maintain it, ping me here: vincent.voyer@gmail.com.\n\nThis project was created 4 years ago, there might be better ways to turn a video into a GIF now, use google!\n\n**/NOTE FROM AUTHOR**\n\n# gifify\n\nConvert any video file to an optimized animated GIF. Either in its full length or only a part of it.\n\n  \n    \n      \n      \n    \n  \n\n## Demo time\n\nThis screencast was recorded with [lolilolicon/FFcast](https://github.com/lolilolicon/FFcast) then converted to a GIF with:\n\n```shell\ngifify screencast.mkv -o screencast.gif --resize 800:-1\n```\n\n## Features\n\n- command line interface\n- programmatic JavaScript ([Node.JS](http://nodejs.org/)) [stream](http://nodejs.org/api/stream.html) interface\n- unix friendly, supports `stdin` & `stdout`\n- optimized! uses [pornel/giflossy](https://github.com/pornel/giflossy) to generate light GIFS\n- lots of options: movie speed, fps, colors, compression, resize, reverse, from & to, subtitles\n- no temp files used, everything happens in memory\n- fast! Extracting a 5-second GIF from the middle of a 2-hour movie takes less than 20 seconds\n\n## Requirements\n\nBefore using gifify, please install:\n\n- [Node.js](https://nodejs.org) (`$ brew install node`)\n- [FFmpeg](http://ffmpeg.org/) [🐓🐓🐓🐓](http://en.wikipedia.org/wiki/FFmpeg#History) (`$ brew install ffmpeg`)\n- [convert](http://www.imagemagick.org/script/convert.php), the famous [ImageMagick](http://www.imagemagick.org/) (`$ brew install imagemagick`)\n- [pornel/giflossy](https://github.com/pornel/giflossy/releases), it's a [gifsicle](http://www.lcdf.org/gifsicle/) fork (waiting for [gifsicle#16](https://github.com/kohler/gifsicle/pull/16) to be merged) (`$ brew install giflossy`)\n\nYou can also use the [gifify Docker image](https://github.com/maxogden/gifify-docker) which comes with everything installed.\n\n## Installation\n\n```shell\nnpm install -g gifify\n```\n\n## Command line usage\n\n```shell\n> gifify -h\n\n  Usage: gifify [options] [file]\n\n  Options:\n\n    -h, --help              output usage information\n    -V, --version           output the version number\n    --colors             Number of colors, up to 255, defaults to 80\n    --compress           Compression (quality) level, from 0 (no compression) to 100, defaults to 40\n    --from        Start position, hh:mm:ss or seconds, defaults to 0\n    --fps                Frames Per Second, defaults to 10\n    -o, --output      Output file, defaults to stdout\n    --resize           Resize output, use -1 when specifying only width or height. `350:100`, `400:-1`, `-1:200`\n    --reverse               Reverses movie\n    --speed              Movie speed, defaults to 1\n    --subtitles   Subtitle filepath to burn to the GIF\n    --text          Add some text at the bottom of the movie\n    --to          End position, hh:mm:ss or seconds, defaults to end of movie\n    --no-loop               Will show every frame once without looping\n```\n\n## Programmatic usage\n\nSee the [example](./example).\n\n```js\nvar fs = require('fs');\nvar gifify = require('gifify');\nvar path = require('path');\n\nvar input = path.join(__dirname, 'movie.mp4');\nvar output = path.join(__dirname, 'movie.gif');\n\nvar gif = fs.createWriteStream(output);\n\nvar options = {\n  resize: '200:-1',\n  from: 30,\n  to: 35\n};\n\ngifify(input, options).pipe(gif);\n```\n\nYou can also pass a [readable stream](http://nodejs.org/api/stream.html#stream_class_stream_readable) to `gifify(stream, opts)`.\n\n## Readable stream input performance\n\nGifify supports streams both on command line (`cat movie.mp4 | gifify -o out.gif`) and in the programmatic API (`gifify(readableStream, opts).pipe(writableStream)`).\n\nWhile it's super useful in some cases, if you have the file on disk already, you better do `gifify movie.mp4 -o out.gif` or `gifify(filePath, opts).pipe(writableStream)`.\n\nWhy? Because piping 3.4GB when you want to cut from 40:20 to 40:22 still takes a loooooot of time and does not give you any performance benefit.\n\nFFmpeg has to read from 0GB -> $START_BYTE_40:20 and discards it. But everything flows in your memory.\n\nWhen using direct file input from command line, we pass the `-i filename` option to FFmpeg and then it's super fast!\n\nBe careful when `|piping`.\n\n## Adding some text\n\nYou can burn some simple text into your GIF:\n\n```shell\ngifify back.mp4 -o back.gif --from 01:48:23.200 --to 01:48:25.300 --text \"What?..What?What?\"\n```\n\nResult:\n\n## Subtitles\n\nYou can burn subtitles into your GIF, it's that easy:\n\n```shell\ngifify 22.mkv -o movie.gif --subtitles 22.ass --from 1995 --to 2002 --resize 600:-1\n```\n\nYou must create new subtitles files, the timecodes for the complete film will not work for a five seconds GIF.\n\nCreate subtitles using [aegisub](http://www.aegisub.org/) and augment the font size for a great effect!\n\nHere's the `22.ass` from the previous command, created with aegisub:\n\n```ass\n[Script Info]\n; Script generated by Aegisub 3.2.1\n; http://www.aegisub.org/\nTitle: Default Aegisub file\nScriptType: v4.00+\nWrapStyle: 0\nScaledBorderAndShadow: yes\nYCbCr Matrix: None\n\n[Aegisub Project Garbage]\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,20,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,2,2,10,10,10,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:02.50,0:00:03.97,Default,,0,0,0,,{\\fnLiberation Sans\\fs40}Okay, okay.\nDialogue: 0,0:00:05.00,0:00:06.90,Default,,0,0,0,,{\\fnLiberation Sans\\fs40}Okay. Okay.\n```\n\nResult extracting a GIF from [22 Jump Street](http://www.imdb.com/title/tt2294449/):\n\n## GIF Performance\n\n```\nOn modern hardware GIF is the slowest and most expensive video codec. Can we please allow it to be obsoleted?\n```\n\nhttps://pornel.net/efficient-gifs#sec44\n\nYOLO!\n\n## Giflossy\n\n[Giflossy](https://github.com/pornel/giflossy) is a fork of [gifsicle](http://www.lcdf.org/gifsicle/), gifsicle author is currently [working on](https://github.com/kohler/gifsicle/tree/lossy) integrating the lossy part in gifsicle.\n\nSo in little time we will be able to directly use gifsicle and gifiscle packages.\n\n## Thanks\n\n[jclem/gifify](https://github.com/jclem/gifify/) was a great source of inspiration.\n\n## sindresorhus/Gifski (https://github.com/sindresorhus/Gifski)\nDescription: 🌈 Convert videos to high-quality GIFs on your Mac\nHomepage: https://sindresorhus.com/gifski\nLanguage: Swift; license: MIT; created 2018-02-01; last push 2026-09-11\nLatest release: v3.0.6 (2026-09-11)\nREADME (start):\nGifski\n\t\n\t\tConvert videos to high-quality GIFs on your Mac\n\t\n\t\n\t\n\t\n\nThis is a macOS app for the [`gifski` encoder](https://gif.ski), which converts videos to GIF animations using [`pngquant`](https://pngquant.org)'s fancy features for efficient cross-frame palettes and temporal dithering. It produces animated GIFs that use thousands of colors per frame and up to 50 FPS (useful for showing off design work on Dribbble).\n\nYou can also produce smaller lower quality GIFs when needed with the “Quality” slider, thanks to [`gifsicle`](https://github.com/kohler/gifsicle).\n\nGifski supports all the video formats that macOS supports (`.mp4` or `.mov` with H264, HEVC, ProRes, etc). The [QuickTime Animation format](https://en.wikipedia.org/wiki/QuickTime_Animation) is not supported. Use [ProRes 4444 XQ](https://en.wikipedia.org/wiki/Apple_ProRes) instead. It's more efficient, more widely supported, and like QuickTime Animation, it also supports alpha channel.\n\nGifski has a bunch of settings like changing dimensions, speed, frame rate, quality, cropping, looping, and more.\n\n## Download\n\n[](https://apps.apple.com/app/id1351639930)\n\nRequires macOS 26 or later.\n\n**Older versions**\n\n- [2.23.0](https://github.com/sindresorhus/Gifski/releases/download/v2.23.0/Gifski.2.23.0.-.macOS.13.zip) for macOS 13+\n- [2.22.3](https://github.com/sindresorhus/Gifski/releases/download/v2.22.3/Gifski.2.22.3.-.macOS.12.zip) for macOS 12+\n- [2.21.2](https://github.com/sindresorhus/Gifski/releases/download/v2.21.2/Gifski.2.21.2.-.macOS.11.zip) for macOS 11+\n- [2.20.2](https://github.com/sindresorhus/Gifski/releases/download/v2.20.2/Gifski.2.20.2.-.macOS.10.15.zip) for macOS 10.15+\n- [2.16.0](https://github.com/sindresorhus/Gifski/releases/download/v2.16.0/Gifski.2.16.0.-.macOS.10.14.zip) for macOS 10.14+\n- [2.4.0](https://github.com/sindresorhus/Gifski/files/3991913/Gifski.2.4.0.-.High.Sierra.zip) for macOS 10.13+\n\n**Non-App Store version**\n\nA special version for users that cannot access the App Store. It won't receive automatic updates. I will update it here once a year.\n\n[Download](https://www.dropbox.com/scl/fi/kavioam2qu6feughgznl7/Gifski-1781358496.zip?rlkey=2yk36qdq3t7jitmdmptakh6si&raw=1) *(3.0.3 · macOS 26+)*\n\n## Features\n\n### Share extension\n\nGifski includes a share extension that lets you share videos to Gifski. Just select Gifski from the Share menu of any macOS app.\n\n> Tip: You can share a macOS screen recording with Gifski by clicking on the thumbnail that pops up once you are done recording and selecting “Share” from there.\n\n### System service\n\nGifski includes a [system service](https://www.computerworld.com/article/2476298/os-x-a-quick-guide-to-services-on-your-mac.html) that lets you quickly convert a video to GIF from the **Services** menu in any app that provides a compatible video file.\n\n### Bounce (yo-yo) GIF playback\n\nGifski includes the option to create GIFs that bounce back and forth between forward and backward playback. This is a similar effect to the bounce effect in [iOS's Live Photo effects](https://support.apple.com/en-us/HT207310). This option doubles the number of frames in the GIF so the file size will double as well.\n\n## Tips\n\n#### Quickly copy or save the GIF\n\nAfter converting, press Command+C to copy the GIF or Command+S to save it.\n\n#### Change GIF dimensions with the keyboard\n\nIn the width/height input fields in the editor view, press the arrow up/down keys to change the value by 1. Hold the Option key meanwhile to change it by 10.\n\n## Screenshots\n\n## Building from source\n\nTo build the app in Xcode, you need to have [Rust](https://www.rust-lang.org) installed first:\n\n```sh\ncurl https://sh.rustup.rs -sSf | sh\nbrew install SwiftLint\nxcode-select --install\n```\n\n## Tips\n\n## Quick Action shortcut\n\nConvert videos to GIFs directly from Finder using the built-in [Quick Action](https://support.apple.com/en-mz/guide/mac-help/mchl97ff9142/mac) shortcut. It works without opening Gifski, and you can create multiple shortcuts with different settings, such as quality, dimensions, or looping, to match your workflow.\n\n[Download shortcut](https://www.icloud.com/shortcuts/8a00497b180742139474d5470857d699)\n\n**Requires the [TestFlight version](https://testflight.apple.com/join/iCyHNNIA) of Gifski**\n\n## FAQ\n\n#### The generated GIFs are huge!\n\nThe GIF image format is very space inefficient. It works best with short video clips. Try reducing the dimensions, FPS, or quality.\n\n#### Why are 60 FPS and higher not supported?\n\nBrowsers throttle frame rates above 50 FPS, playing them at 10 FPS. [Read more](https://github.com/sindresorhus/Gifski/issues/161#issuecomment-552547771).\n\n#### How can I convert a sequence of PNG images to a GIF?\n\nInstall [FFmpeg](https://www.ffmpeg.org/) (with Homebrew: `brew install ffmpeg`) and then run this command:\n\n```\nTMPFILE=\"$(mktemp /tmp/XXXXXXXXXXX).mov\"; \\\n\tffmpeg -f image2 -framerate 30 -i image_%06d.png -c:v prores_ks -profile:v 5 \"$TMPFILE\" \\\n\t&& open -a Gifski \"$TMPFILE\"\n```\n\nEnsure the images are nam\n\n## SimformSolutionsPvtLtd/SSffmpegVideoOperation (https://github.com/SimformSolutionsPvtLtd/SSffmpegVideoOperation)\nDescription: This is a library of FFmpeg for android... 📸  🎞  🚑 \nHomepage: -\nLanguage: Kotlin; license: Apache-2.0; created 2020-12-31; last push 2025-07-09\nLatest release: 1.0.8 (2022-02-23)\nREADME (start):\n# FFMPEG video operations\n\n[](https://kotlinlang.org) \n[](https://www.android.com/) \n[](https://android-arsenal.com/api?level=19) []( https://android-arsenal.com/details/1/8250 )\n\nFFmpeg compiled for Android.\nExecute FFmpeg commands with ease in your Android app.\n\nGetting Started\n------------------------\nThis project is provide in-build FFmpeg operation queries:\n\n  \n    \n    \n    \n  \n\n#### Video operation ffmpeg queries like\n- Cut video using time\n- Convert image to video\n- Add water mark on video\n- Add text on video\n- Combine image image and video\n- Combine images\n- Combine videos\n- Compress a video\n- Extract frames from video\n- Fast/Slow motion video\n- Reverse video\n- video fade in / fade out\n- Compress video to GIF\n- Rotate and Flip video (Mirroring)\n- Remove audio from video\n- Update aspect ratio of video\n#### Other extra operation FFmpeg queries like\n- Merge GIFs\n- Merge Audios\n- Update audio volume\n- Fast/Slow audio\n- Crop audio using time\n- Compress Audio\n\n### Architectures\nFFmpeg Android runs on the following architectures:\n- arm-v7a, arm-v7a-neon, arm64-v8a, x86 and x86_64\n\n### Features\n- Enabled network capabilities\n- Multi-threading\n- Supports zlib and Media-codec system libraries\n- Camera access on supported devices\n- Supports API Level 24+\n\n### Support target sdk\n- 30\n\n### Dependency\n- [MobileFFmpeg](https://github.com/tanersener/mobile-ffmpeg)\n\n### Gradle Dependency\n* Add it in your root build.gradle at the end of repositories:\n\n\t```\n\tallprojects {\n\t    repositories {\n\t\t...\n\t\tmaven { url 'https://jitpack.io' }\n\t    }\n\t}\n\t```\n\n* Add the dependency in your app's build.gradle file\n\n\t```\n\tdependencies {\n\t\timplementation 'com.github.SimformSolutionsPvtLtd:SSffmpegVideoOperation:1.0.8'\n\t}\n\t```\n\nThis is all you have to do to load the FFmpeg library.\n\n### Run FFmpeg command\nIn this sample code we will run the FFmpeg -version command in background call.\n```java\n  val query:Array = \"-i, input,....,...., outout\"\n        CallBackOfQuery().callQuery(query, object : FFmpegCallBack {\n            override fun statisticsProcess(statistics: Statistics) {\n                Log.i(\"FFMPEG LOG : \", statistics.videoFrameNumber)\n            }\n\n            override fun process(logMessage: LogMessage) {\n                Log.i(\"FFMPEG LOG : \", logMessage.text)\n            }\n\n            override fun success() {\n            }\n\n            override fun cancel() {\n            }\n\n            override fun failed() {\n            }\n        })\n```\n\n#### In-build query example\n```java\nval startTimeString = \"00:01:00\" (HH:MM:SS)\nval endTimeString = \"00:02:00\" (HH:MM:SS)\nval query:Array = FFmpegQueryExtension().cutVideo(inputPath, startTimeString, endTimeString, outputPath)\nCallBackOfQuery().callQuery(query, object : FFmpegCallBack {\n            override fun statisticsProcess(statistics: Statistics) {\n                Log.i(\"FFMPEG LOG : \", statistics.videoFrameNumber)\n            }\n\n            override fun process(logMessage: LogMessage) {\n                Log.i(\"FFMPEG LOG : \", logMessage.text)\n            }\n\n            override fun success() {\n                //Output = outputPath\n            }\n\n            override fun cancel() {\n            }\n\n            override fun failed() {\n            }\n        })\n```\nsame for other queries.\nAnd you can apply your query also\n\n## Medium Blog\nFor more info go to __[Multimedia Operations for Android using FFmpeg](https://medium.com/simform-engineering/multimedia-operations-for-android-using-ffmpeg-78f1fb480a83)__\n\n## Find this library useful? :heart:\nSupport it by joining __[stargazers](https://github.com/SimformSolutionsPvtLtd/ffmpeg_video_operation/stargazers)__ for this repository. :star:\n\n## Awesome Mobile Libraries\n- Check out our other available [awesome mobile libraries](https://github.com/SimformSolutionsPvtLtd/Awesome-Mobile-Libraries)\n\n## License\n\n```\nCopyright 2021 Simform Solutions\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n```\n\n## kornelski/giflossy (https://github.com/kornelski/giflossy)\nDescription: Merged into Gifsicle!\nHomepage: https://github.com/kohler/gifsicle\nLanguage: C; license: GPL-2.0; created 2013-01-07; last push 2019-05-27\nLatest release: 1.91 (2018-03-18)\nREADME (start):\nThis project has now been officially merged upstream into Gifsicle, so please use that: https://github.com/kohler/gifsicle\n\nMore pages, read on 2026-12-28:\n\n## Supergif · Rate and distortion\nURL: https://jordanful.github.io/supergif/\n\nSUPERGIF   /   FULL RESOLUTION   /   20 FPS\nSize versus visual error\n\nSmaller files sit farther left. Lower error sits closer to the bottom. Compare the current encoder with the earlier i20 and i44 builds, or inspect a single clip. See BD-rate results ↓\n\nCompare GIFs\nClip\nFour scene cuts\nSunset time-lapse\nWikipedia screen recording\nGradient and moving grid\nRestart both\nHide GIFs\nSupergif · rate 2.5\ngifski · Q100\n3.57 MB\n0.431 DSSIM × 1,000\n0.856 flicker\nSave GIF\nSupergif · rate 2.5\ngifski · Q100\n3.73 MB\n0.601 DSSIM × 1,000\n0.911 flicker\nSave GIF\n512 × 288 px · Click a GIF to open it at native size.\nFootage credits and licenses\nBD-rate at matched DSSIM\nCorpus\nAll clips (11)\nDevelopment (8)\nHeld out (3)\nQuality range\nEach pair\nAll four encoders\nDownload BD-rate CSV\n\nNegative values mean Supergif used fewer bytes at the same measured error. The mean gives each eligible clip equal weight. The pooled result compares total bytes at the same average DSSIM.\n\nBaseline\nMean per clip\nClips used\nPooled BD-rate\nPooled DSSIM × 1,000\nFFmpeg\n−19.12%\n9 / 11\n−30.65%\n0.9471 – 1.907\ngifsicle lossy80\n−17.05%\n7 / 11\n−32.19%\n1.331 – 1.907\ngifski\n−31.85%\n11 / 11\n−25.80%\n0.8054 – 1.907\n\nSupergif used fewer bytes in 26 of 27 eligible clip comparisons. It used 2.87% more than gifsicle lossy80 on wiki.mkv.\n\nEach pair uses its own overlap. Choose “All four encoders” to compare the same clips and quality ranges. Pooled curves use all 11 clips in this group.\n\nIndividual clips and quality coverage\nHow BD-rate was calculated\nRate–distortion curves\nSource\nAll clips (11)\nDevelopment (8)\nHeld out (3)\naerial\nedit\negret\nelephant\nflight\norbit\nsunset\nsurf\nterminal\ntrain\nwiki\nVertical axis\nDSSIM × 1,000\nStatic-region flicker\n95th percentile DSSIM × 1,000\n● Supergif\n● FFmpeg\n● gifsicle lossy80\n● gifski\n● Supergif i20\n● Supergif i44\n0.00\n26235\n0.85\n35047\n2.43\n46818\n5.36\n62544\n10.78\n83550\n20.81\n111613\nDSSIM × 1,000\nFile size (KB)\nSupergif · rate 1 · 85077.8 KB · 0.5998 DSSIM × 1,000 · 0.8439 flicker · 0.7548 p95\n\nAxes use logarithmic spacing for file size and log(1 + error) for distortion. Lines connect measured size and error frontier points within each encoder. Individual dots include dominated settings. Totals use summed decimal KB and unweighted mean clip errors, including the mean of per-clip 95th percentiles.\n\nSetting\tKB\tDSSIM × 1,000\tFlicker\tEncode s\tp95 × 1,000\nSupergif · rate 12\t54406.2\t1.9069\t0.8861\t51.4581\t2.4654\nSupergif · rate 10\t57157.0\t1.6589\t0.8791\t62.3575\t2.1531\nSupergif · rate 8\t60288.4\t1.4149\t0.8694\t73.1625\t1.8447\nSupergif · rate 6\t64418.9\t1.1738\t0.8568\t61.1365\t1.5295\nSupergif · rate 4\t70042.6\t0.9360\t0.8433\t75.6989\t1.2185\nSupergif · rate 2.5\t76075.9\t0.7612\t0.8319\t77.9144\t0.9828\nSupergif · rate 2\t78545.5\t0.7043\t0.8306\t78.8708\t0.9004\nSupergif · rate 1\t85077.8\t0.5998\t0.8439\t76.7961\t0.7548\nSupergif · rate 0.5\t88636.6\t0.5506\t0.8721\t79.8667\t0.6903\nSupergif · rate 0\t93107.4\t0.5062\t0.9716\t54.4048\t0.6448\nff-32-none\t43748.2\t8.4718\t1.4789\t4.4852\t10.9312\nff-64-none\t54637.3\t4.6580\t1.2471\t5.1347\t6.2136\nff-96-none\t62174.3\t3.2652\t1.1622\t4.8612\t4.4651\nff-32-sierra2_4a\t64532.1\t6.7332\t6.2494\t23.7436\t10.1998\nff-128-none\t68333.6\t2.4447\t1.0838\t5.5927\t3.4211\nff-160-none\t72981.4\t2.0229\t1.0373\t8.3210\t2.8422\nff-192-none\t77155.3\t1.7657\t1.0001\t7.6042\t2.4678\nff-64-sierra2_4a\t78137.0\t3.3050\t4.3464\t20.8958\t5.2115\nff-224-none\t80900.8\t1.4980\t0.9555\t5.3304\t2.1021\nff-256-none\t83899.0\t1.3105\t0.9327\t4.8885\t1.8503\nff-96-sierra2_4a\t86275.0\t2.3013\t3.8562\t22.9712\t3.5579\nff-128-sierra2_4a\t92681.5\t1.7593\t3.3379\t19.8616\t2.7122\nff-160-sierra2_4a\t97512.9\t1.4499\t3.0742\t28.8504\t2.3022\nff-256-bayer\t98317.4\t1.5137\t0.9728\t6.3642\t1.8438\nff-192-sierra2_4a\t101529.3\t1.2589\t2.8183\t43.5004\t1.9304\nff-224-sierra2_4a\t104663.3\t1.0856\t2.5984\t20.2378\t1.6716\nff-256-sierra2_4a\t107236.3\t0.9471\t2.4581\t20.1996\t1.3574\nlossy80-32-none\t38611.2\t8.7767\t1.6800\t30.8763\t11.6642\nlossy80-64-none\t48722.2\t4.9712\t1.4740\t45.6535\t7.0092\nlossy80-32-sierra2_4a\t55950.5\t7.0126\t6.3650\t41.7068\t10.8710\nlossy80-96-none\t56062.9\t3.5798\t1.4084\t52.7774\t5.1201\nlossy80-128-none\t61608.3\t2.7907\t1.3383\t53.7857\t4.2209\nlossy80-160-none\t66600.0\t2.3754\t1.3135\t82.0804\t3.6743\nlossy80-64-sierra2_4a\t69258.7\t3.6085\t4.4828\t51.6049\t5.8660\nlossy80-192-none\t70253.1\t2.1288\t1.2888\t90.2404\t3.3164\nlossy80-224-none\t73379.0\t1.8683\t1.2489\t57.4610\t2.9758\nlossy80-256-none\t75812.3\t1.6920\t1.2411\t52.9398\t2.7688\nlossy80-96-sierra2_4a\t77189.8\t2.6246\t4.0030\t75.8880\t4.2132\nlossy80-128-sierra2_4a\t83153.0\t2.1270\t3.5004\t65.7325\t3.5387\nlossy80-160-sierra2_4a\t88437.8\t1.8078\t3.2477\t87.0415\t3.0379\nlossy80-256-bayer\t89696.9\t1.9044\t1.2748\t65.1054\t2.7437\nlossy80-192-sierra2_4a\t91889.9\t1.6305\t3.0105\t120.5475\t2.7077\nlossy80-224-sierra2_4a\t94521.2\t1.4580\t2.7895\t95.3190\t2.5159\nlossy80-256-sierra2_4a\t96486.1\t1.3310\t2.6600\t71.4342\t2.2416\ngifski-50\t27306.0\t17.3216\t1.5746\t5.7720\t25.7522\ngifski-75\t53142.3\t6.1152\t1.5075\t11.4754\t8.4466\ngifski-90\t70472.8\t2.5911\t1.4650\t13.2488\t3.5119\ngifski-95\t75631.1\t1.9566\t1.4475\t31.2000\t2.5794\ngifski-98\t78369.6\t1.5752\t1.4836\t31.4947\t1.9993\ngifski-99\t78369.6\t1.5752\t1.4836\t30.4212\t1.9993\ngifski-100\t99273.8\t0.8054\t1.2149\t13.6965\t1.1225\nSupergif i20 · rate 4\t68510.7\t1.4075\t0.9297\t98.7776\t1.8302\nSupergif i20 · rate 2\t78357.6\t0.9660\t0.9218\t95.0636\t1.3115\nSupergif i20 · rate 1\t84802.2\t0.7759\t0.9342\t110.7321\t1.0655\nSupergif i44 · rate 8\t67726.6\t1.2322\t0.8768\t78.6001\t1.6322\nSupergif i44 · rate 4\t77515.1\t0.8143\t0.8361\t79.7864\t1.0429\nSupergif i44 · rate 2.5\t82711.5\t0.6828\t0.8316\t83.6765\t0.8767\nSupergif i44 · rate 2\t84764.3\t0.6422\t0.8359\t84.7814\t0.8230\nSupergif i44 · rate 1\t89719.4\t0.5680\t0.8601\t80.3133\t0.7258\nSupergif i44 · rate 0.5\t91966.4\t0.5356\t0.8899\t89.5127\t0.6897\n\nGifsicle consumes the corresponding FFmpeg GIF. Its elapsed time excludes the first encode. Times exclude preparation and scoring and include concurrent runs. Use the paired timings in the log for speed comparisons.\n\n## Release Supergif v0.1.2 · jordanful/supergif · GitHub\nURL: https://github.com/jordanful/supergif/releases/tag/v0.1.2\nDescription: A GIF encoder written in Rust. 26–32% smaller files at comparable image quality, using the same GIF89a format since 1989. - Release Supergif v0.1.2 · jordanful/supergif\n\nSkip to content\nNavigation Menu\nSign in\njordanful\nsupergif\nRepository navigation\nCode\nIssues\nPull requests\n2\n (2)\nMore\nitems\nReleases v0.1.2\nSupergif v0.1.2\nLatest\nCompare\n github-actions released this \n· 3 commits to master since this release\n v0.1.2\n 67758d2\nWhat's new in 0.1.2\n\nSupergif uses less memory on long clips and encodes low-color animations faster. The command line and default image settings are unchanged.\n\nThe encoder reads regular RGB files a few frames at a time. The video CLI still needs temporary disk space for decoded frames, about 1.5 GB per minute at 854 × 480 and 20 fps. Piped RGB input stays in memory.\nShots with up to 255 colors use direct palette lookup. This helps lossless screen captures and graphics. Video compression can add enough colors to bypass this shortcut.\nThe encoder shares work across overlapping LZW searches while keeping the same reset choices.\n\nIn one run on an Apple M4 Max, the Rust encoder took 19.47 seconds across the 11 benchmark clips, down from 23.30 seconds with 0.1.1. This excludes video decoding. All 11 GIFs matched the previous version byte for byte at the default rate.\n\nKeep raw input files unchanged during encoding. If the encoder detects a size or modification time change, it stops before writing the GIF.\n\nHomebrew\nbrew install jordanful/tap/supergif\nsupergif --fps 20 --width 640 input.mp4 output.gif\nManual installation\n\nEach archive includes the Rust GIF89a encoder and the video CLI.\n\nMachine\tArchive suffix\nMac with Apple silicon\taarch64-apple-darwin.tar.gz\nIntel Mac\tx86_64-apple-darwin.tar.gz\nLinux x86-64\tx86_64-unknown-linux-musl.tar.gz\nLinux ARM64\taarch64-unknown-linux-musl.tar.gz\n\nInstall Python 3.11+ and FFmpeg (including ffprobe) for video input. Extract the archive for your machine, open the extracted directory and run the CLI with a short video.\n\n./supergif --version\n./supergif --fps 20 --width 640 input.mp4 output.gif\n\nKeep both executables together. The macOS builds are not notarized. Use SHA256SUMS to verify downloads.\n\nCompare example GIFs · Encoder guide\n\nFull Changelog: v0.1.1...v0.1.2\n\nAssets\n7\nLoading\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information\n\n## GitHub - kohler/gifsicle: Create, manipulate, and optimize GIF images and animations · GitHub\nURL: https://github.com/kohler/gifsicle\nDescription: Create, manipulate, and optimize GIF images and animations - kohler/gifsicle\n\nSkip to content\nNavigation Menu\nSign in\nkohler\ngifsicle\nRepository navigation\nCode\nIssues\n24\n (24)\nPull requests\n1\n (1)\nMore\nitems\ngifsicle\nPublic\nNotifications\nFork256\n (256)\nStar4.4k\n (4.4k)\nAbout\n\nCreate, manipulate, and optimize GIF images and animations\n\nwww.lcdf.org/gifsicle/\nResources\nReadme\nGPL-2.0 license\nActivity\nStars\n4.4k stars\nWatchers\n62 watching\nForks\n256 forks\nReport repository\nmaster\nCode\nLatest commit\nkohler\nHistory\nFolders and files\nName\tLast commit date\n\n.github/workflows\n\t\n\ninclude\n\t\n\nsrc\n\t\n\ntest\n\t\n\n.appveyor.yml\n\t\n\n.gitignore\n\t\n\n.travis.yml\n\t\n\nCOPYING\n\t\n\nINSTALL\n\t\n\nMakefile.am\n\t\n\nView all files\nRepository files navigation\nREADME\nGPL-2.0 license\n\nGifsicle \n\nGifsicle manipulates GIF image files. Depending on command line options, it can merge several GIFs into a GIF animation; explode an animation into its component frames; change individual frames in an animation; turn interlacing on and off; add transparency; add delays, disposals, and looping to animations; add and remove comments; flip and rotate; optimize animations for space; change images' colormaps; and other things.\n\nGifview, a companion program, displays GIF images and animations on an X display. It can display multi-frame GIFs either as slideshows, displaying one frame at a time, or as real-time animations.\n\nGifdiff, another companion program, checks two GIF files for identical visual appearance. This is probably most useful for testing GIF-manipulating software.\n\nEach of these programs has a manpage, PROGRAMNAME.1.\n\nThe Gifsicle package comes with NO WARRANTY, express or implied, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose.\n\nSee NEWS.md in this directory for changes in recent versions. The Gifsicle home page is:\n\nhttp://www.lcdf.org/gifsicle/\n\nBuilding Gifsicle on UNIX\n\nType ./configure, then make.\n\nIf ./configure does not exist (you downloaded from Github), run autoreconf -i first.\n\n./configure accepts the usual options; see INSTALL for details. To build without gifview (for example, if you don't have X11), use ./configure --disable-gifview. To build without gifdiff, use ./configure --disable-gifdiff.\n\nmake install will build and install Gifsicle and its manual page (under /usr/local by default).\n\nBuilding Gifsicle on Windows\n\nTo build Gifsicle on Windows using Visual C, change into the src directory and run\n\nnmake -f Makefile.w32\n\nGifview will not be built. The makefile is from Emil Mikulic darkmoon@connexus.net.au with updates by Steven Marthouse comments@vrml3d.com.\n\nTo build Gifsicle on Windows using Borland C++, change into the src directory and run\n\nnmake -f Makefile.bcc\n\nStephen Schnipsel schnipsel@m4f.net provided Makefile.bcc. You will need to edit one of these Makefiles to use a different compiler. You can edit it with any text editor (like Notepad). See the file for more information.\n\nContact\n\nIf you have trouble building or running Gifsicle, try GitHub issues: https://github.com/kohler/gifsicle\n\nEddie Kohler, ekohler@gmail.com\nhttp://www.read.seas.harvard.edu/~kohler/\nPlease note that I do not provide support for Windows.\n\nCopyright/License\n\nAll source code is Copyright (C) 1997-2026 Eddie Kohler.\n\nIF YOU PLAN TO USE GIFSICLE ONLY TO CREATE OR MODIFY GIF IMAGES, DON'T WORRY ABOUT THE REST OF THIS SECTION. Anyone can use Gifsicle however they wish; the license applies only to those who plan to copy, distribute, or alter its code. If you use Gifsicle for an organizational or commercial Web site, I would appreciate a link to the Gifsicle home page on any 'About This Server' page, but it's not required.\n\nThis code is distributed under the GNU General Public License, Version 2 (and only Version 2). The GNU General Public License is available via the Web at http://www.gnu.org/licenses/gpl.html or in the 'COPYING' file in this directory.\n\nThe following alternative license may be used at your discretion.\n\nPermission is granted to copy, distribute, or alter Gifsicle, whole or in part, as long as source code copyright notices are kept intact, with the following restriction: Developers or distributors who plan to use Gifsicle code, whole or in part, in a product whose source code will not be made available to the end user -- more precisely, in a context which would violate the GPL -- MUST contact the author and obtain permission before doing so.\n\nAuthors\n\nThis program is dedicated to the memory of Anne Dudfield, who named it. Anne was an incredible friend and ridiculous person. ANNIED!!!!!!\n\nEddie Kohler ekohler@gmail.com\nhttp://www.read.seas.harvard.edu/~kohler/\nHe wrote it.\n\nDavid Hedbor david@hedbor.org\nMany bug reports and constructive whining about the optimizer.\n\nEmil Mikulic darkmoon@connexus.net.au\nWin32 port help.\n\nHans Dinsen-Hansen dino@danbbs.dk\nhttp://www.danbbs.dk/~dino/\nAdaptive tree method for GIF writing.\n\nKornel Lesiński\n--lossy option.\n\nReleases\n77tags\nContributors\n15\n (15)\nLanguages\nC\n82.1%\nPerl\n6%\nPython\n4.9%\nRoff\n4.6%\nM4\n1.1%\nShell\n0.9%\nOther\n0.4%\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information",
+  "footage": [
+    {
+      "scene": "s1",
+      "query": "developer desk night",
+      "file": "footage/developer-desk-night-pixabay-369865.mp4",
+      "id": "pixabay-369865",
+      "page": "https://pixabay.com/videos/id-369865/",
+      "author": "Turning_Pages",
+      "tags": "coding, programmer, computer, technology, developer, software, anime, lofi, computer setup, monitors, work from home, productivity, studying, night, city lights, desk setup, tech aesthetic, animated, loop, ai generated",
+      "duration": 10,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2026/08/10/369865_medium.mp4"
+    },
+    {
+      "scene": "s4",
+      "query": "server room racks",
+      "file": "footage/server-room-racks-pixabay-377885.mp4",
+      "id": "pixabay-377885",
+      "page": "https://pixabay.com/videos/id-377885/",
+      "author": "mignic",
+      "tags": "servers, computers, technology, data center, server room, IT infrastructure, network, hardware, lights, racks, equipment, electronics, business, storage, cables, digital, system, information, communication, power",
+      "duration": 43,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2026/09/21/377885_large.mp4"
+    },
+    {
+      "scene": "s9",
+      "query": "hard drive spinning closeup",
+      "file": "footage/hard-drive-spinning-closeup-pixabay-57307.mp4",
+      "id": "pixabay-57307",
+      "page": "https://pixabay.com/videos/id-57307/",
+      "author": "padrinan",
+      "tags": "vinyl, lp, turntable, analog, retro, sound, record, music, audio, album, classic, old, media, vintage, stereo, gramophone, technology, spinning, groove, nostalgia",
+      "duration": 30,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2020/11/25/57307-484331149_medium.mp4"
+    },
+    {
+      "scene": "s11",
+      "query": "waiting for computer render",
+      "file": "footage/waiting-for-computer-render-pixabay-1383.mp4",
+      "id": "pixabay-1383",
+      "page": "https://pixabay.com/videos/id-1383/",
+      "author": "Activedia",
+      "tags": "airport, silhouette, passengers, plane, gate, waiting, sitting, glass, reflection, walking, people, journey, trip, vacation, departure, terminal, waiting area, travel, window, interior",
+      "duration": 7,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2015/11/26/1383-147055496_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "hard drive disk platter closeup",
+      "file": "footage/hard-drive-disk-platter-closeup-pixabay-210934.mp4",
+      "id": "pixabay-210934",
+      "page": "https://pixabay.com/videos/id-210934/",
+      "author": "Nerd_Nonsense",
+      "tags": "spiral galaxy, black hole, accretion disk, outer space, starfield, star, cosmos, universe, astronomy, deep space, galaxy, celestial, cosmic dust, event horizon, glowing, rotation, animation, eye-like, science, stellar",
+      "duration": 15,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2024/05/06/210934_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "hard disk drive hardware",
+      "file": "footage/hard-disk-drive-hardware-pixabay-19179.mp4",
+      "id": "pixabay-19179",
+      "page": "https://pixabay.com/videos/id-19179/",
+      "author": "juanrendonprod",
+      "tags": "hard drive, HDD, hard disk drive, platter, read head, actuator arm, spindle, data storage, computer hardware, technology, electronics, mechanism, rotation, movement, close-up, macro, silver, disk, magnetic storage, computer component, memory, data reading, storage technology",
+      "duration": 19,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2018/11/06/19179-299997261_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "laptop coding dark",
+      "file": "footage/laptop-coding-dark-pixabay-223248.mp4",
+      "id": "pixabay-223248",
+      "page": "https://pixabay.com/videos/id-223248/",
+      "author": "NickyPe",
+      "tags": "hacker, hooded figure, silhouette, cybersecurity, digital code, data stream, digital rain, computer, network, internet, technology, anonymity, data protection, privacy, encryption, cybercrime, programming, glowing, yellow, darkness",
+      "duration": 10,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2024/07/26/223248_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "hourglass time",
+      "file": "footage/hourglass-time-pixabay-357743.mp4",
+      "id": "pixabay-357743",
+      "page": "https://pixabay.com/videos/id-357743/",
+      "author": "klaatubaradanikto",
+      "tags": "hourglass, sand, time, vintage, timer, antique, glass, ornate, classic, decorative, timepiece, retro, history, elegant, old, traditional, desk, wood, countdown, chronometer",
+      "duration": 5,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2026/06/10/357743_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "programmer typing keyboard code",
+      "file": "footage/programmer-typing-keyboard-code-pixabay-136268.mp4",
+      "id": "pixabay-136268",
+      "page": "https://pixabay.com/videos/id-136268/",
+      "author": "blackmarketmusic",
+      "tags": "office, computer, work, desk, technology, programmer, software, developer, monitor, programming, keyboard, workspace, contemporary, internet, engineer, business, job, laptop, coding, typing",
+      "duration": 5,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2022/10/24/136268-764387688_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "computer chip macro",
+      "file": "footage/computer-chip-macro-pixabay-311332.mp4",
+      "id": "pixabay-311332",
+      "page": "https://pixabay.com/videos/id-311332/",
+      "author": "doktorkleinmusic",
+      "tags": "circuit board, microchip, processor, motherboard, electronics, technology, circuitry, gold, glowing, macro, computer hardware, semiconductor, data, connection, digital, electric, close-up, black, light, engineering, microprocessor technology",
+      "duration": 17,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2025/10/22/311332_medium.mp4"
+    }
+  ]
+}
