@@ -1458,5 +1458,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 4
+  },
+  {
+    "slug": "pcp-tu-host-vps-link-https",
+    "topic": "Tự host PCP (Pirate Context Protocol) trên VPS Linux: Cho LLM truy cập server của bạn chỉ bằng một link, so sánh trực tiếp với MCP",
+    "format": "tutorial",
+    "date": "2026-12-29",
+    "direction": "terminal-tutorial",
+    "pacing": "Fast cuts: a new shot or visual change at least every 1.5s.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 2
   }
 ]

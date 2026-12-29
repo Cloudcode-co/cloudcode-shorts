@@ -1,0 +1,270 @@
+{
+  "slug": "pcp-tu-host-vps-link-https",
+  "format": "explainer",
+  "topic": "Tự host PCP (Pirate Context Protocol) trên VPS Linux: Cho LLM truy cập server của bạn chỉ bằng một link, so sánh trực tiếp với MCP",
+  "title": "Chỉ một link HTTPS, LLM vào được server?",
+  "caption": "PCP ghi bằng GET và ai có link là dùng được quyền. Đặt cạnh MCP thì khác gì? Xem cách dựng node trên máy bạn rồi tự đánh giá.",
+  "hashtags": [
+    "#MCP",
+    "#PCP",
+    "#selfhost",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Instrumental tech-explainer bed: minimal synth pulse, light percussive ticks, curious and building energy, clean modern production, steady tempo, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious synth pulse",
+        "minimal percussion",
+        "clean"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "steady arpeggio",
+        "tech house groove",
+        "focused"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s9",
+      "styles": [
+        "big drop",
+        "confident synth bass",
+        "driving beat",
+        "wide stereo"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s13",
+      "styles": [
+        "resolved",
+        "warm pad",
+        "gentle fade",
+        "calm"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/thom-heinrich/piratecontextprotocol",
+    "https://github.com/modelcontextprotocol/servers",
+    "https://github.com/Evil0ctal/Douyin_TikTok_Download_API",
+    "https://github.com/Kong/kong",
+    "https://pcp.cx/try#install",
+    "https://pcp.cx/try/spec.html",
+    "https://pcp.cx/try/link.html",
+    "https://pcp.cx/#demo"
+  ],
+  "voiceId": "ueSxRO0nLF1bj93J2hVt",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] PCP ghi bằng GET, và ai có link là dùng được quyền đó.",
+      "headline": "Ai có link là có quyền",
+      "lines": [
+        "Ai có URL = dùng được quyền",
+        "Coi link như mật khẩu"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì muốn LLM đọc server, bạn phải cài MCP client và khai config. [excited] Còn PCP chỉ cần một link HTTPS, không plugin, không API key.",
+      "headline": "MCP cần client, PCP cần link",
+      "lines": [
+        "MCP: client + config",
+        "PCP: mở link HTTPS",
+        "Không plugin, không API key"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer coding at night desk"
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Agent mở link, đọc state ở trang đầu, rồi theo NEXT hoặc gọi HELP để dựng request. Server check grant ở từng call, owner thu hồi lúc nào cũng được.",
+      "headline": "Đọc state, theo NEXT",
+      "lines": [
+        "Trang đầu: data + action",
+        "NEXT · HELP · COMMANDS",
+        "Check grant mỗi call"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[curious] Capability nằm trong URL: 16 byte ngẫu nhiên thành 22 ký tự Base64url. [warmly] Tức là link là bearer credential, coi như mật khẩu, đừng commit .grants.",
+      "headline": "16 byte thành 22 ký tự",
+      "lines": [
+        "16 byte → 22 ký tự Base64url",
+        "Bearer credential",
+        "Đừng commit .grants hay pcp.db"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[casually] Cài từ repo: Python 3.11 trở lên, venv, pip install, rồi chạy cockpit. [excited] Dashboard 8766, listener 8765.",
+      "headline": "Chạy cockpit và listener",
+      "lines": [
+        "Dashboard http://127.0.0.1:8766/",
+        "Listener: port 8765",
+        "Chạy dashboard từ repo checkout"
+      ],
+      "commands": [
+        "python3 -m venv .venv",
+        ". .venv/bin/activate",
+        "python -m pip install .",
+        "pcp cockpit",
+        "pcp serve --host 127.0.0.1"
+      ],
+      "repos": [],
+      "footage": "server room rack blinking lights"
+    },
+    {
+      "id": "s6",
+      "text": "[casually] Còn đường pcp.cx: tải wheel, pin bằng SHA-256, export DB, port, origin.",
+      "headline": "Wheel pin SHA-256",
+      "lines": [
+        "Node SQLite trên 127.0.0.1",
+        "Wheel tải từ pcp.cx",
+        "Hash pin package server"
+      ],
+      "commands": [
+        "python3 -m venv .venv",
+        ".venv/bin/python -m pip install 'https://pcp.cx/try/pcp_server-0.5.10-py3-none-any.whl#sha256=bd72c50551fd9c3b740e47d60ef7ab1028ce68e36797883591544463e1034e8b'",
+        "export PCP_DB_PATH=\"$PWD/pcp.db\"",
+        "export PCP_PORT=8765",
+        "export PCP_PUBLIC_ORIGIN=\"http://127.0.0.1:$PCP_PORT\"",
+        "export PCP_MOUNT_PREFIX=/pcp/0.4 PCP_MOUNT_PREFIX_V05=/pcp/0.5"
+      ],
+      "repos": [
+        "thom-heinrich/piratecontextprotocol"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[casually] Tạo workspace, app weather, check smoke, install, grant read, rồi serve. Grant URL nằm trong .grants.",
+      "headline": "Tạo workspace, cấp grant",
+      "lines": [
+        "App weather chỉ đọc",
+        "Grant profile read",
+        "Entry URL nằm trong .grants"
+      ],
+      "commands": [
+        "pcp workspace create --slug demo --name \"My node\"",
+        "pcp app init weather",
+        "pcp app check ./weather --smoke",
+        "pcp app install ./weather",
+        "pcp grant create --workspace demo --application weather --profile read > .grants",
+        "pcp serve --host 127.0.0.1"
+      ],
+      "repos": [
+        "thom-heinrich/piratecontextprotocol"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[impressed] Script kiểm chứng in PASS 0.5.10, Hamburg 17 °C sang Lisbon 22 °C, state vẫn v0, agent đi qua menu NEXT thật.",
+      "headline": "PASS 0.5.10, state vẫn v0",
+      "lines": [
+        "Hamburg 17 °C → Lisbon 22 °C",
+        "Qua NEXT menu thật",
+        "State vẫn v0"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer terminal screen closeup"
+    },
+    {
+      "id": "s9",
+      "text": "[thoughtful] Còn MCP là JSON-RPC 2.0 qua stdio hoặc Streamable HTTP bằng POST; stdio thì client spawn server, không mở port. [casually] PCP là HTTPS GET, URL tối đa 2.000 byte.",
+      "headline": "MCP POST, PCP GET",
+      "lines": [
+        "MCP: JSON-RPC 2.0, stdio / Streamable HTTP (POST)",
+        "stdio: server không mở port",
+        "PCP: HTTPS GET, URL ≤ 2.000 byte"
+      ],
+      "commands": [],
+      "repos": [
+        "modelcontextprotocol/servers"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[casually] MCP discovery bằng tools, resources, prompts; PCP bằng NEXT, HELP, COMMANDS. [impressed] PCP trả HTML hoặc Markdown kèm action, và batch ghi có dry run, receipt.",
+      "headline": "NEXT thay vì list tools",
+      "lines": [
+        "MCP: tools / resources / prompts",
+        "PCP: NEXT / HELP / COMMANDS",
+        "Kết quả: HTML hoặc Markdown + action",
+        "Batch: dry run, version check, receipt"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[curious] Nhưng ghi bằng GET thì đụng RFC 9110, prefetch lạ kích hoạt được write đầu tiên, nonce chỉ chống commit trùng.",
+      "headline": "Prefetch vẫn ghi được",
+      "lines": [
+        "Ghi bằng GET ↔ RFC 9110 §9.2.1",
+        "Prefetch lạ = write đầu tiên",
+        "Nonce chặn commit trùng"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[thoughtful] Phá hoại cần hai GET: stage rồi confirm, mà ticket không chứng minh được con người đồng ý. Grant thu hồi hay không tồn tại trả cùng một 404; link localhost chỉ chạy trên máy chạy node.",
+      "headline": "Ticket không phải chữ ký",
+      "lines": [
+        "Phá hoại: stage → confirm",
+        "Ticket ≠ đồng ý của con người",
+        "Thu hồi hay không tồn tại: cùng 404",
+        "Link localhost chỉ chạy trên máy chạy node"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s13",
+      "text": "[cheerfully] Lưu video lại để thử, follow để xem tiếp. [curious] Nhớ nhé: PCP ghi bằng GET, ai có link là dùng được quyền đó.",
+      "headline": "Lưu lại, thử sau",
+      "lines": [
+        "Lưu video để thử",
+        "Follow để xem tiếp"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "person scrolling phone smiling"
+    }
+  ]
+}
