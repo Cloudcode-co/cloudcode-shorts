@@ -1,0 +1,126 @@
+{
+  "slug": "rsync-delete-bay-4tb",
+  "format": "meme",
+  "topic": "rsync --delete đảo nguồn đích, bay sạch 4TB dữ liệu homelab",
+  "title": "rsync --delete chạy đúng, mà bay sạch 4TB dữ liệu",
+  "caption": "Đảo nguồn với đích trong script rsync, sáng ra 4TB dữ liệu bay màu. Ai từng quên --dry-run điểm danh 👇",
+  "hashtags": [
+    "#homelab",
+    "#rsync",
+    "#selfhosting",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "bouncy comedic meme track: playful pizzicato intro, rising tension with ticking percussion, sudden sad violin drop, then a cheeky cheeky triumphant outro, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "playful",
+        "bouncy",
+        "pizzicato",
+        "light percussion"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "ticking percussion",
+        "curious",
+        "mysterious"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s4",
+      "styles": [
+        "sad violin",
+        "dramatic drop",
+        "tragic",
+        "slow"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s6",
+      "styles": [
+        "cheeky",
+        "triumphant",
+        "funky bass",
+        "comic outro"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev homelab 2h sáng viết script rsync backup 4TB phim với ảnh gia đình",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Đảo nguồn với đích, vẫn thêm --delete cho chắc",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Enter một cái, màn hình chạy 12 tiếng không báo lỗi",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Sáng ra mở NAS: 4TB còn đúng 0 byte, ảnh cưới cũng đi",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Tra Google mới biết rsync --delete làm đúng chức năng",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s6",
+      "text": "",
+      "headline": "Bài học: luôn --dry-run, còn cron 3h sáng vẫn chạy đều",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "bedroom at night computer"
+    }
+  ]
+}

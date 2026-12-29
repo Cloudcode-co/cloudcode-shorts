@@ -1469,5 +1469,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 2
+  },
+  {
+    "slug": "rsync-delete-bay-4tb",
+    "topic": "rsync --delete đảo nguồn đích, bay sạch 4TB dữ liệu homelab",
+    "format": "meme",
+    "date": "2026-12-29",
+    "direction": "meme-skit",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 2
   }
 ]
