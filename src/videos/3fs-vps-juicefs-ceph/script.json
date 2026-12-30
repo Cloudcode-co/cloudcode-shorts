@@ -1,0 +1,311 @@
+{
+  "slug": "3fs-vps-juicefs-ceph",
+  "format": "explainer",
+  "topic": "Tự host deepseek-ai/3FS trên VPS Linux: filesystem phân tán siêu nhanh cho AI của DeepSeek, so sánh trực tiếp với Ceph và JuiceFS",
+  "title": "240 node, 20 ổ NVMe, mà 3FS chưa có release nào?",
+  "caption": "3FS của DeepSeek đo 4.67 TiB/s read trên cluster 240 node, nhưng repo chưa có release nào. JuiceFS thì một dòng curl là chạy, chọn cái nào cho VPS của bạn?",
+  "hashtags": [
+    "#3FS",
+    "#JuiceFS",
+    "#Ceph",
+    "#congnghe",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Instrumental tech bed: dark minimal electronic with pulsing analog bass, tight hi-hat ticks and glitchy data textures; restrained and confident, the kind of track under a technical breakdown, rising in energy through a build and landing on a clean resolved outro. no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "analog bass drone",
+        "glitch ticks",
+        "curious tension"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "steady mid-tempo groove",
+        "arpeggiated synth",
+        "tight percussion",
+        "focused"
+      ]
+    },
+    {
+      "name": "Pressure",
+      "from": "s6",
+      "styles": [
+        "rising tension",
+        "low sub hits",
+        "ticking clock",
+        "filtered build"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s10",
+      "styles": [
+        "brighter synth lead",
+        "open chords",
+        "rhythmic drop",
+        "confident"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s14",
+      "styles": [
+        "warm pads",
+        "gentle pulse",
+        "clean ending",
+        "resolved"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/deepseek-ai/3FS",
+    "https://github.com/ceph/ceph-ansible",
+    "https://github.com/juicedata/juicefs",
+    "https://github.com/lustre/lustre-release",
+    "https://github.com/CurvineIO/curvine",
+    "https://github.com/deepseek-ai/3FS/issues/368",
+    "https://juicefs.com/docs/community/getting-started/standalone/",
+    "https://juicefs.com/docs/community/benchmark/",
+    "https://docs.ceph.com/projects/ceph-ansible/en/latest/"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] 240 node, 20 ổ NVMe mỗi node, mà repo 3FS chưa có release nào.",
+      "headline": "240 node, không release nào",
+      "lines": [
+        "deepseek-ai/3FS",
+        "20× 30.72TB PCIe 5.0 mỗi storage node",
+        "Repo: No releases"
+      ],
+      "commands": [],
+      "repos": [
+        "deepseek-ai/3FS"
+      ],
+      "footage": "server room data center"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] 3FS là filesystem phân tán C++, license MIT, làm riêng cho AI training và inference. Thường thì eventual consistency; còn nó dùng CRAQ, strong consistency.",
+      "headline": "C++ MIT · CRAQ, không eventual",
+      "lines": [
+        "Filesystem phân tán cho AI training + inference",
+        "CRAQ → strong consistency",
+        "Metadata stateless, backed by transactional KV store"
+      ],
+      "commands": [],
+      "repos": [
+        "deepseek-ai/3FS"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Nó có FUSE và USRBIO, cộng native filesystem và blob client. Branch vnext thêm erasure coding và KVCache client, gọi thẳng storage service qua chunk API.",
+      "headline": "FUSE, USRBIO, KVCache client",
+      "lines": [
+        "FUSE + USRBIO (user-space ring-based I/O)",
+        "Native filesystem client + blob client",
+        "vnext: erasure coding (EC) + KVCache client"
+      ],
+      "commands": [],
+      "repos": [
+        "deepseek-ai/3FS"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[impressed] Cluster production 240 node: read trung bình 0.96 TiB/s, đỉnh 4.67; write đỉnh 3.23. Mỗi node 20 ổ 30.72TB PCIe 5.0 và 2 NIC RDMA 400Gbps.",
+      "headline": "0.96 TiB/s read, đỉnh 4.67",
+      "lines": [
+        "Read: 0.96 TiB/s avg → 4.67 peak",
+        "Write: 0.25 TiB/s avg → 3.23 peak",
+        "96-core · 12×96GB DDR5 · 20×30.72TB · 2×400Gbps RDMA"
+      ],
+      "commands": [],
+      "repos": [
+        "deepseek-ai/3FS"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[excited] Còn KVCache: instance 300 node giữ khoảng 100 PiB, read trung bình 6.3 TiB/s, latency 14.7 mili giây. Tức là thay được cache DRAM.",
+      "headline": "100 PiB KVCache",
+      "lines": [
+        "300 node · ~100 PiB",
+        "Read 6.3 TiB/s (peak 10.8) · median latency 14.7 ms",
+        "Hit rate ~95.0% / 97.6% · TTL 2.7–7.7 ngày"
+      ],
+      "commands": [],
+      "repos": [
+        "deepseek-ai/3FS"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[curious] Dựng trên VPS được không? Host cần SSE4.2 với AVX2; build full cần khoảng 32 GiB RAM và 60 GiB đĩa trống.",
+      "headline": "32 GiB RAM, 60 GiB đĩa để build",
+      "lines": [
+        "SSE4.2 + AVX2 (x86_64) hoặc ARMv8-A có LSE",
+        "Full RelWithDebInfo + test, 8 job: ~32 GiB RAM, 60 GiB đĩa",
+        "Chưa có release → phải build từ source"
+      ],
+      "commands": [],
+      "repos": [
+        "deepseek-ai/3FS"
+      ],
+      "footage": "developer at desk night"
+    },
+    {
+      "id": "s7",
+      "text": "[casually] Repo có sẵn Docker build env Ubuntu 24.04 với clang-18 và Rust 1.100.1. Ba lệnh: kéo submodule, build image, chạy container.",
+      "headline": "Build bằng Docker env có sẵn",
+      "lines": [
+        "Ubuntu 24.04 · clang-18/lld-18 · Rust 1.100.1",
+        "git submodule → docker build → docker run"
+      ],
+      "commands": [
+        "git submodule update --init --recursive",
+        "docker build -f docker/Dockerfile.build-env -t 3fs-build-env:dev docker",
+        "docker run --rm -it -v \"$PWD\":/workspace -w /workspace 3fs-build-env:dev bash"
+      ],
+      "repos": [
+        "deepseek-ai/3FS"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] Build xong ra storage_main, meta_main, mgmtd_main, hf3fs_fuse_main, tức phải tự dựng từng daemon. Và metadata cần transactional KV store như FoundationDB.",
+      "headline": "Tự dựng từng daemon",
+      "lines": [
+        "build/bin: storage_main · meta_main · mgmtd_main · admin_cli · hf3fs_fuse_main",
+        "Metadata phụ thuộc transactional KV store (VD: FoundationDB)",
+        "Install vào /opt/hf3fs, tránh /usr"
+      ],
+      "commands": [
+        "cmake --build build -j \"$jobs\"",
+        "docker/build-components.sh --build-dir build --tag dev storage trash-cli"
+      ],
+      "repos": [
+        "deepseek-ai/3FS"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[thoughtful] Bẫy nữa: trộn binary g++10 với g++11 cùng cluster có thể hỏng dữ liệu, vì 3FS dùng std::shuffle chia chain.",
+      "headline": "Trộn g++10 và g++11 = hỏng dữ liệu",
+      "lines": [
+        "3FS dùng std::shuffle để chia chain",
+        "HF3FS_SHUFFLE_METHOD: g++10 hoặc g++11",
+        "stripe 20000: gần như seed nào cũng khác"
+      ],
+      "commands": [],
+      "repos": [
+        "deepseek-ai/3FS"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[warmly] Còn JuiceFS viết bằng Go, Apache-2.0: data trên object storage, metadata ở Redis hoặc SQLite. Cài một dòng curl, format, mount -d là chạy.",
+      "headline": "JuiceFS: một dòng curl",
+      "lines": [
+        "Go · Apache-2.0 · POSIX",
+        "Data → object storage · Meta → Redis/MySQL/TiKV/SQLite",
+        "Chunk 64 MiB → Slice → Block 4 MiB"
+      ],
+      "commands": [
+        "curl -sSL https://d.juicefs.com/install | sh -",
+        "juicefs format sqlite3://myjfs.db myjfs",
+        "juicefs mount sqlite3://myjfs.db ~/jfs -d"
+      ],
+      "repos": [
+        "juicedata/juicefs"
+      ],
+      "footage": "developer laptop terminal"
+    },
+    {
+      "id": "s11",
+      "text": "[thoughtful] Nhưng SQLite là file đơn, không nhiều máy cùng đọc. Còn 'nhanh hơn 10 lần' là so với Amazon EFS và S3FS, không phải 3FS hay Ceph.",
+      "headline": "SQLite chỉ để thử",
+      "lines": [
+        "SQLite: 1 file → không nhiều máy cùng lúc",
+        "'10x' = so với Amazon EFS và S3FS, dùng Redis metadata engine",
+        "Trong bucket chỉ thấy thư mục chunks và file đánh số"
+      ],
+      "commands": [],
+      "repos": [
+        "juicedata/juicefs"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[casually] Ceph thì ceph-ansible release mới nhất từ 2022, stable-3.0 tới 7.0 deprecated, và chính dự án khuyên chuyển sang cephadm.",
+      "headline": "ceph-ansible: 2022, đã deprecated",
+      "lines": [
+        "Release mới nhất: v6.0.28 (2022-08-18)",
+        "stable-3.0 → stable-7.0 deprecated · dự án khuyên migrate sang cephadm",
+        "stable-9.0 (Ceph squid): Ansible 2.15–2.19 · min RHEL 9 / Ubuntu 22.04 / Debian 12"
+      ],
+      "commands": [
+        "git clone https://github.com/ceph/ceph-ansible",
+        "git checkout $branch",
+        "ansible-galaxy install -r requirements.yml",
+        "mv site.yml.sample site.yml"
+      ],
+      "repos": [
+        "ceph/ceph-ansible"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s13",
+      "text": "[warmly] Nên mọi số của 3FS đều đo trên 240–300 node với RDMA; không có số nào cho một VPS. JuiceFS thử vài phút, Ceph thì theo cephadm.",
+      "headline": "Không có số nào cho 1 VPS",
+      "lines": [
+        "Mọi benchmark 3FS: 240–300 node, NIC 400Gbps RDMA",
+        "README không nói RDMA có bắt buộc hay không",
+        "JuiceFS: thử trong vài phút · Ceph: theo cephadm"
+      ],
+      "commands": [],
+      "repos": [
+        "deepseek-ai/3FS",
+        "juicedata/juicefs",
+        "ceph/ceph-ansible"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s14",
+      "text": "[cheerfully] Lưu video lại để thử sau, follow để xem thêm, còn 240 node với cái repo chưa release nào thì tính sau nhé.",
+      "headline": "Lưu lại, thử sau",
+      "lines": [
+        "Lưu video để thử JuiceFS sau",
+        "Follow để xem thêm",
+        "240 node và repo chưa release: tính sau"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}

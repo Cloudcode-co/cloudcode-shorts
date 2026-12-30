@@ -1,0 +1,410 @@
+{
+  "topic": "Tự host deepseek-ai/3FS trên VPS Linux: filesystem phân tán siêu nhanh cho AI của DeepSeek, so sánh trực tiếp với Ceph và JuiceFS",
+  "models": [
+    "ag/gemini-4-hydrogen",
+    "ds/deepseek-v4.1-flash",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2026-12-30",
+  "repos": [
+    {
+      "repo": "deepseek-ai/3FS",
+      "asked": "deepseek-ai/3FS",
+      "name": "3FS",
+      "stars": 13092,
+      "description": " A high-performance distributed file system designed to address the challenges of AI training and inference workloads. ",
+      "license": "MIT",
+      "language": "C++",
+      "pushedAt": "2026-12-25T06:24:54Z",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "avatar": "repos/deepseek-ai.png"
+    },
+    {
+      "repo": "juicedata/juicefs",
+      "asked": "juicedata/juicefs",
+      "name": "JuiceFS",
+      "stars": 14900,
+      "description": "JuiceFS is a distributed POSIX file system built on top of Redis and S3.",
+      "license": "Apache-2.0",
+      "language": "Go",
+      "pushedAt": "2026-12-30T10:33:23Z",
+      "url": "https://github.com/juicedata/juicefs",
+      "avatar": "repos/juicedata.png"
+    },
+    {
+      "repo": "ceph/ceph-ansible",
+      "asked": "ceph/ceph-ansible",
+      "name": "ceph-ansible",
+      "stars": 1789,
+      "description": "Ansible playbooks to deploy Ceph, the distributed filesystem.",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "pushedAt": "2026-12-23T03:25:19Z",
+      "url": "https://github.com/ceph/ceph-ansible",
+      "avatar": "repos/ceph.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Vietnamese dev/self-hoster who runs VPS và game server, đang tò mò về shared storage cho AI/LLM và muốn biết 3FS có dựng được trên một VPS Linux hay không, thay vì Ceph hay JuiceFS.",
+    "angle": "3FS là filesystem MIT-license của DeepSeek nhưng được thiết kế cho cluster hàng trăm node NVMe + RDMA — con số thật chỉ có ở quy mô đó; video dựng thử những gì 3FS đòi hỏi để build, rồi chỉ ra JuiceFS cài bằng một dòng curl và Ceph-ansible đã khuyến nghị chuyển sang cephadm, để người xem tự chọn cho VPS của mình.",
+    "facts": [
+      {
+        "fact": "3FS là filesystem phân tán hiệu năng cao, thiết kế riêng cho workload AI training và inference, viết bằng C++, license MIT.",
+        "quote": "The Fire-Flyer File System (3FS) is a high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "3FS đảm bảo strong consistency bằng CRAQ (Chain Replication with Apportioned Queries) chứ không phải eventual consistency.",
+        "quote": "Implements Chain Replication with Apportioned Queries (CRAQ) for strong consistency, making application code simple and easy to reason about.",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Metadata service của 3FS là stateless và dựa trên một transactional key-value store, ví dụ FoundationDB — đây là dependency thật sự khi deploy.",
+        "quote": "Develops stateless metadata services backed by a transactional key-value store (e.g., FoundationDB).",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "3FS expose cả FUSE lẫn USRBIO (user-space ring-based I/O), cộng thêm native filesystem client và blob client cho app cần truy cập trực tiếp không qua mount.",
+        "quote": "Provides FUSE and USRBIO (user-space ring-based I/O) interfaces, as well as native filesystem and blob clients",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Branch vnext của 3FS thêm erasure coding và một KVCache client riêng, client này gọi thẳng storage service qua chunk API thay vì đọc file thường.",
+        "quote": "Compared with `main`, this `vnext` branch adds **erasure coding (EC)** support and a dedicated **[KVCache client](src/client/kvcache/lib/README.md)**.",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "KVCache cho inference là use case được DeepSeek nhấn mạnh: thay thế cache DRAM, throughput cao và dung lượng lớn hơn nhiều.",
+        "quote": "Provides a cost-effective alternative to DRAM-based caching, offering high throughput and significantly larger capacity.",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Con số hiệu năng công bố đến từ cluster production 240 node: read trung bình 0.96 TiB/s, đỉnh 4.67 TiB/s; write trung bình 0.25 TiB/s, đỉnh 3.23 TiB/s.",
+        "quote": "Aggregate read bandwidth averages 0.96 TiB/s and peaks at 4.67 TiB/s, while aggregate write bandwidth averages 0.25 TiB/s and peaks at 3.23 TiB/s",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Mỗi storage node trong bài benchmark production có 96-core CPU, 12×96GB DDR5, 20 ổ PCIe 5.0 30.72TB và 2 NIC RDMA 400Gbps — tức mỗi node cỡ hàng trăm TB NVMe.",
+        "quote": "Each storage node is equipped with a 96-core CPU, 12×96GB DDR5 6400 MHz RAM, 20×30.72TB PCIe 5.0×4 SSDs, and 2×400Gbps RDMA NICs.",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Một instance 3FS 300 node chuyên cho KVCache chứa khoảng 100 PiB, read trung bình 6.3 TiB/s (đỉnh 10.8 TiB/s), write trung bình 530 GiB/s (đỉnh 858 GiB/s), read latency trung vị 14.7 ms.",
+        "quote": "a dedicated 300-node 3FS instance stores ~100 PiB of KVCache. Over one day, it sustains an average aggregate read bandwidth of 6.3 TiB/s (peaking at 10.8 TiB/s)",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Tỷ lệ hit KVCache trung bình ~95.0% cho DeepSeek-V4-Flash và 97.6% cho DeepSeek-V4-Pro, TTL tính theo ngày: ít nhất 2.7 ngày cho API, 7.7 ngày cho chatbot.",
+        "quote": "averaging ~95.0% for DeepSeek-V4-Flash and 97.6% for DeepSeek-V4-Pro) and day-level TTLs (at least 2.7 days for API and 7.7 days for chatbot)",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Host chạy 3FS phải có SSE4.2 và AVX2 trên x86_64, hoặc ARMv8-A có LSE trên ARM64 — VPS quá cũ sẽ không chạy được.",
+        "quote": "Target hosts require SSE4.2 and AVX2 on x86_64, or ARMv8-A with LSE on ARM64.",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Cách build được khuyến nghị là dùng Docker build env có sẵn: Ubuntu 24.04, clang-18/lld-18, CMake, Ninja, Meson, Rust 1.100.1, uv, nasm.",
+        "quote": "The repository includes a reproducible Ubuntu 24.04 build environment in `docker/Dockerfile.build-env`. It provides clang-18/lld-18, CMake, Ninja, Meson, Rust 1.100.1",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Build full RelWithDebInfo kèm test với 8 job cần khoảng 32 GiB RAM và 60 GiB đĩa trống — vượt xa cấu hình VPS phổ thông.",
+        "quote": "For a full `RelWithDebInfo` build with tests enabled and 8 parallel jobs, plan for roughly **32 GiB of RAM and 60 GiB of free disk space**.",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Lúc configure, CMake tự tải Boost 1.83.0 và package FoundationDB client; bản test còn tải thêm fdbserver và fdbcli.",
+        "quote": "During configure, CMake automatically downloads the pinned Boost 1.83.0 archive and FoundationDB client package (plus `fdbserver` and `fdbcli` for test builds).",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Nên install vào prefix riêng như /opt/hf3fs (mặc định build/install), tránh /usr hoặc /usr/local để không shadow library hệ thống và fusermount3.",
+        "quote": "into a dedicated prefix such as `/opt/hf3fs` (default: `build/install`; avoid `/usr` or `/usr/local`",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Các binary thành phần nằm trong build/bin: storage_main, meta_main, mgmtd_main, admin_cli, hf3fs_fuse_main, hf3fs_fuse_ro_main, gc_worker_main, ec_worker_main… — tức phải tự dựng và chạy từng daemon.",
+        "quote": "C++ component binaries are built under `build/bin/` (`storage_main`, `meta_main`, `mgmtd_main`, `admin_cli`, `hf3fs_fuse_main`",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Repo có sẵn USRBIO fio engine để benchmark mount 3FS, nhưng README không công bố số đo fio nào.",
+        "quote": "To benchmark a 3FS mount with fio, see the [USRBIO fio engine](benchmarks/fio_usrbio/README.md).",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Tính đến lần fetch, repo 3FS chưa có release nào (không có tag/bản ổn định), tạo 2025-02-27, push gần nhất 2026-12-25 — muốn dùng phải build từ source.",
+        "quote": "No releases",
+        "source": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "fact": "Cảnh báo nghiêm trọng: trộn binary biên dịch bằng các phiên bản g++/libstdc++ khác nhau trong cùng cluster có thể gây hỏng dữ liệu, vì 3FS dùng std::shuffle để chia chain.",
+        "quote": "If binaries compiled with different g++/libstdc++ versions are mixed in the same cluster, data corruption may occur. The probability of this issue increases with stripe size.",
+        "source": "https://github.com/deepseek-ai/3FS/issues/368"
+      },
+      {
+        "fact": "Xác suất lệch shuffle tăng theo stripe size: stripe_size=50 gần như luôn giống nhau (900 tỷ seed), stripe_size=100 lệch 12/900 tỷ, stripe_size=200 khoảng 1 trên 2.8 tỷ, stripe_size=20000 gần như seed nào cũng khác.",
+        "quote": "stripe_size=100: 12 mismatches out of 900 billion seeds tested\nstripe_size=200: approximately 1 in 2.8 billion chance of mismatch",
+        "source": "https://github.com/deepseek-ai/3FS/issues/368"
+      },
+      {
+        "fact": "Cách xử lý: chọn cờ build SHUFFLE_METHOD (g++10 / g++11 / stdshuffle – không khuyến nghị), cluster cũ phải khớp compiler lúc deploy, cluster mới chọn một và giữ nguyên mãi; có tool kiểm tra file bị ảnh hưởng qua admin_cli dump-inodes + duckdb.",
+        "quote": "Added compile option SHUFFLE_METHOD with possible values: g++10, g++11, or stdshuffle (not recommended).",
+        "source": "https://github.com/deepseek-ai/3FS/issues/368"
+      },
+      {
+        "fact": "JuiceFS là POSIX filesystem phân tán viết bằng Go, license Apache-2.0, dữ liệu lưu trên object storage còn metadata lưu ở Redis/MySQL/TiKV/SQLite.",
+        "quote": "the corresponding metadata can be persisted in various compatible database engines such as Redis, MySQL, and TiKV based on the scenarios and requirements.",
+        "source": "https://github.com/juicedata/juicefs"
+      },
+      {
+        "fact": "Kiến trúc lưu trữ JuiceFS: file chia thành Chunk (mặc định tối đa 64 MiB), rồi Slice, rồi Block 4 MiB lưu vào object storage.",
+        "quote": "Each file stored in JuiceFS is split into **\"Chunk\"** s at a fixed size with the default upper limit of 64 MiB.",
+        "source": "https://github.com/juicedata/juicefs"
+      },
+      {
+        "fact": "JuiceFS cài bằng một dòng script và có thể chạy standalone với SQLite + đĩa local để thử ngay trên một máy: format rồi mount, thêm -d để chạy nền.",
+        "quote": "curl -sSL https://d.juicefs.com/install | sh -",
+        "source": "https://juicefs.com/docs/community/getting-started/standalone/"
+      },
+      {
+        "fact": "Giới hạn của chế độ standalone: SQLite là file đơn nên không thể nhiều máy cùng truy cập một lúc — muốn distributed phải đổi sang Redis/PostgreSQL/MySQL.",
+        "quote": "it is difficult for a single file database like SQLite to be accessed by multiple computers at the same time.",
+        "source": "https://juicefs.com/docs/community/getting-started/standalone/"
+      },
+      {
+        "fact": "Tuyên bố benchmark của JuiceFS (dùng Redis làm metadata engine): nhanh hơn Amazon EFS và S3FS khoảng 10 lần về throughput, và metadata IOPS cũng cao hơn rõ rệt.",
+        "quote": "Redis is used as Metadata Engine in this benchmark. Under this test condition, JuiceFS performs 10x better than Amazon EFS and S3FS.",
+        "source": "https://juicefs.com/docs/community/benchmark/"
+      },
+      {
+        "fact": "Dữ liệu JuiceFS trong bucket không hiện thành file bình thường mà chỉ có thư mục chunks và các file đánh số — dễ gây hoang mang khi soi bucket.",
+        "quote": "the source files stored in JuiceFS cannot be found in the file browser of the Object Storage platform; instead, there are only a chunks directory",
+        "source": "https://github.com/juicedata/juicefs"
+      },
+      {
+        "fact": "Bản ceph-ansible mới nhất là v6.0.28 (2022-08-18); các branch stable-3.0 đến stable-7.0 đã deprecated, branch stable-9.0 hỗ trợ Ceph squid và cần Ansible 2.15–2.19, OS tối thiểu RHEL 9 / Ubuntu 22.04 / Debian 12.",
+        "quote": "stable-9.0 Supports Ceph version squid. This branch requires Ansible version 2.15, 2.16, 2.17, 2.18 or 2.19.",
+        "source": "https://docs.ceph.com/projects/ceph-ansible/en/latest/"
+      }
+    ],
+    "install": [
+      "curl -sSL https://d.juicefs.com/install | sh -",
+      "juicefs format sqlite3://myjfs.db myjfs",
+      "juicefs mount sqlite3://myjfs.db ~/jfs -d",
+      "juicefs umount ~/jfs",
+      "git submodule update --init --recursive",
+      "docker build -f docker/Dockerfile.build-env -t 3fs-build-env:dev docker",
+      "docker run --rm -it -v \"$PWD\":/workspace -w /workspace 3fs-build-env:dev bash",
+      "cmake --build build -j \"$jobs\"",
+      "docker/build-components.sh --build-dir build --tag dev storage trash-cli",
+      "git clone https://github.com/ceph/ceph-ansible",
+      "git checkout $branch",
+      "python3 -m pip install -r requirements.txt",
+      "ansible-galaxy install -r requirements.yml",
+      "mv site.yml.sample site.yml"
+    ],
+    "caveats": [
+      "3FS chưa có release nào: không có bản ổn định/tag, phải build từ source (và submodule) — rủi ro cho production nhỏ.",
+      "Build 3FS full cần ~32 GiB RAM và 60 GiB đĩa trống (8 job); hết RAM phải giảm xuống jobs=4, và có thể thêm -DBUILD_TESTING=OFF để tiết kiệm đĩa.",
+      "Yêu cầu CPU: SSE4.2 + AVX2 (x86_64) hoặc ARMv8-A có LSE (ARM64); cần clang-18, CMake 3.25+, Rust 1.95+ (image dùng 1.100.1).",
+      "Binary build trong container Ubuntu 24.04 chạy trực tiếp trên host vẫn cần glibc và system library tương thích Ubuntu 24.04; nếu không thì phải chạy trong container hoặc build native.",
+      "Không install vào /usr hoặc /usr/local vì libfdb_c.so, libjemalloc.so.2 và fusermount3 bundled sẽ shadow package hệ thống.",
+      "Bẫy shuffle: trộn binary g++10 và g++11+ trong cùng cluster có thể làm hỏng dữ liệu; phải cố định HF3FS_SHUFFLE_METHOD và giữ nguyên suốt vòng đời cluster; cluster cũ phải chọn theo compiler lúc deploy.",
+      "Metadata của 3FS phụ thuộc transactional KV store (ví dụ FoundationDB) — không có FDB thì không có metadata service.",
+      "Mọi con số bandwidth của 3FS (0.96/4.67 TiB/s read, 100 PiB KVCache, 14.7 ms latency) đều đo trên cluster 240–300 node với NIC 400Gbps RDMA và 20 ổ NVMe/node; không có số nào cho 1 VPS.",
+      "README không nói RDMA có bắt buộc hay không, cũng không có hướng dẫn deploy cluster tối thiểu.",
+      "JuiceFS chế độ SQLite chỉ dùng cho thử nghiệm: một file DB không chia sẻ được cho nhiều máy cùng lúc.",
+      "Dữ liệu JuiceFS trong bucket bị chia thành chunks/block đánh số, không đọc trực tiếp như file thường.",
+      "Con số 'nhanh hơn 10 lần' của JuiceFS là so với Amazon EFS và S3FS với Redis làm metadata engine (benchmark cập nhật 2023), không phải so với 3FS hay Ceph.",
+      "ceph-ansible: bản release mới nhất từ 2022, stable-3.0→7.0 đã deprecated, và chính dự án khuyên migrate sang cephadm."
+    ],
+    "gaps": [
+      "3FS có chạy được trên một VPS đơn lẻ (single node) không, hay bắt buộc tối thiểu bao nhiêu node/bao nhiêu storage?",
+      "3FS có bắt buộc RDMA/InfiniBand không, hay chạy được trên TCP/Ethernet thường như VPS?",
+      "Số đo hiệu năng thực tế của 3FS trên 1–3 VPS (fio qua USRBIO, FUSE) — repo chỉ có engine benchmark, không có kết quả.",
+      "Không có benchmark so sánh trực tiếp 3FS vs Ceph vs JuiceFS trên cùng phần cứng.",
+      "Quy trình deploy 3FS đầy đủ (mgmtd, meta, storage, FoundationDB) và các file cấu hình mẫu — README chỉ trỏ tới docker/ và src/.",
+      "Branch vnext (erasure coding + KVCache client) ổn định tới đâu, có nên dùng cho cluster mới không?",
+      "Yêu cầu RAM/CPU tối thiểu khi vận hành (không phải lúc build) cho từng daemon của 3FS.",
+      "Chi phí, giá VPS và dung lượng thực tế cần cho JuiceFS/Ceph trên nhà cung cấp VPS Việt Nam.",
+      "JuiceFS Community vs Cloud/Enterprise khác nhau gì về giới hạn và tính năng (README chỉ nêu các feature chung).",
+      "Ceph phần file (CephFS/MDS) và yêu cầu phần cứng tối thiểu — nguồn chỉ có ceph-ansible, không có chi tiết CephFS."
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2026-12-30:\n\n## deepseek-ai/3FS (https://github.com/deepseek-ai/3FS)\nDescription:  A high-performance distributed file system designed to address the challenges of AI training and inference workloads. \nHomepage: -\nLanguage: C++; license: MIT; created 2025-02-27; last push 2026-12-25\nNo releases\nREADME (start):\n# Fire-Flyer File System (3FS)\n\n[](LICENSE)\n[](docs/3fs_paper.pdf)\n\n> [!NOTE]\n> Compared with `main`, this `vnext` branch adds **erasure coding (EC)** support and a dedicated **[KVCache client](src/client/kvcache/lib/README.md)**. Whereas KVCache was previously stored as regular files, the new client accesses the storage service directly via its chunk API.\n\nThe Fire-Flyer File System (3FS) is a high-performance distributed file system designed to address the challenges of AI training and inference workloads. It leverages modern SSDs and RDMA networks to provide a shared storage layer that simplifies development of distributed applications. Key features and benefits of 3FS include:\n\n- Performance and Usability\n  - **Disaggregated Architecture**: Combines the throughput of thousands of SSDs and the network bandwidth of hundreds of storage nodes, enabling applications to access storage resources in a locality-oblivious manner.\n  - **Strong Consistency**: Implements Chain Replication with Apportioned Queries (CRAQ) for strong consistency, making application code simple and easy to reason about.\n  - **File Interfaces**: Develops stateless metadata services backed by a transactional key-value store (e.g., FoundationDB). The file interface is well known and used everywhere. There is no need to learn a new storage API.\n  - **High-Performance I/O Interfaces**: Provides FUSE and USRBIO (user-space ring-based I/O) interfaces, as well as native filesystem and blob clients for applications that need direct access without a FUSE mount.\n\n- Diverse Workloads\n  - **Data Preparation**: Organizes outputs of data analytics pipelines into hierarchical directory structures and manages a large volume of intermediate outputs efficiently.\n  - **Dataloaders**: Eliminates the need for prefetching or shuffling datasets by enabling random access to training samples across compute nodes.\n  - **Checkpointing**: Supports high-throughput parallel checkpointing for large-scale training.\n  - **KVCache for Inference**: Provides a cost-effective alternative to DRAM-based caching, offering high throughput and significantly larger capacity.\n\n  \n\n## Documentation\n\n* [3FS Paper (PDF)](docs/3fs_paper.pdf)\n* [Native Filesystem Client](src/client/fs/README.md)\n* [Python USRBIO and FUSE I/O Bindings](src/lib/py/README.md)\n* [KVCache Client SDK](src/client/kvcache/lib/README.md)\n* [Blob KV Client](src/client/blob_kv/README.md)\n* [Chunk Engine](src/storage/chunk_engine/README.md)\n* [WebUI](src/client/hf3fs-webui/README.md)\n* [Trash CLI](src/client/trash_cli/README.md) and [hf3fs_cli Utilities](hf3fs_utils/README.md)\n* [Data Placement](deploy/data_placement/README.md)\n* [Running 3FS Containers](docker/README.md)\n\nAdditional component documentation can be found under `src/`.\n\n## Performance\n\n### 1. Cluster-scale bandwidth\n\nThe following figure shows the cluster-wide read and write bandwidth over one day on a 240-node production 3FS cluster while post-training and evaluation jobs run concurrently. Each storage node is equipped with a 96-core CPU, 12×96GB DDR5 6400 MHz RAM, 20×30.72TB PCIe 5.0×4 SSDs, and 2×400Gbps RDMA NICs. Aggregate read bandwidth averages 0.96 TiB/s and peaks at 4.67 TiB/s, while aggregate write bandwidth averages 0.25 TiB/s and peaks at 3.23 TiB/s; every 20 minutes, write bandwidth bursts to around 3 TiB/s for about 6 seconds during checkpoint writes.\n\n  \n\nTo benchmark a 3FS mount with fio, see the [USRBIO fio engine](benchmarks/fio_usrbio/README.md).\n\n### 2. KVCache\n\nKVCache is a technique used to optimize the LLM inference process. It avoids redundant computations by caching the key and value vectors of previous tokens in the decoder layers.\n\nIn our production LLM serving deployment, a dedicated 300-node 3FS instance stores ~100 PiB of KVCache. Over one day, it sustains an average aggregate read bandwidth of 6.3 TiB/s (peaking at 10.8 TiB/s) and an average write bandwidth of 530 GiB/s (peaking at 858 GiB/s) with a 14.7 ms median read latency per request. The large dedicated capacity maintains high KVCache hit rates (averaging ~95.0% for DeepSeek-V4-Flash and 97.6% for DeepSeek-V4-Pro) and day-level TTLs (at least 2.7 days for API and 7.7 days for chatbot) across a full week.\n\n  \n\n  \n\n## Check out source code\n\nAfter cloning the repository, check out the submodules:\n\n```bash\ngit submodule update --init --recursive\n```\n\n## Install dependencies\n\nTarget hosts require SSE4.2 and AVX2 on x86_64, or ARMv8-A with LSE on ARM64.\n\n### Docker build environment (recommended)\n\nThe repository includes a reproducible Ubuntu 24.04 build environment in `docker/Dockerfile.build-env`. It provides clang-18/lld-18, CMake, Ninja, Meson, Rust 1.100.1, `uv`, `nasm`, and the system libraries required by 3FS and its third-party dependencies.\n\n```bash\ndocker build -f docker/Dockerfile.build-env -t 3fs-build-env:dev docker\ndocker run --rm -it -v \"$PWD\":/workspace -w /workspace 3fs-build-env:dev bash\n```\n\nThe Dockerfile supports `BASE_IMAGE`, `RUSTUP_INIT_URL`, `RUSTUP_DIST_SERVER`, `RUSTUP_UPDATE_ROOT`, `RUST_VERSION`, `UV_RELEASE_URL`, and `UV_VERSION` build arguments (for example, to use a different base image or release mirror). Build-tree binaries embed `$ORIGIN`-relative `RUNPATH` entries (`CMAKE_BUILD_RPATH_USE_ORIGIN`) for bundled `libfdb_c.so` and `libjemalloc.so.2`, but running container-built binaries directly on the host still requires compatible host glibc and system libraries (matching Ubuntu 24.04); otherwise run them inside the container or build natively.\n\n### Native prerequisites (Ubuntu 24.04)\n\nTo build outside Docker, install the packages listed in [docker/Dockerfile.build-env](docker/Dockerfile.build-env) (or equivalents for your distribution). Key requirements:\n\n- Clang/LLVM 18 (`clang-18`, `clang++-18`, `lld-18`, `g++` for `libstdc++`, plus `clang-format-18`, `clang-tidy-18`, `libclang-rt-18-dev`, and `llvm-18` for formatting, sanitizers, and coverage)\n- CMake 3.25+, Ninja or Unix Makefiles, Meson, `make`, autotools (`autoconf`, `automake`, `libtool`, `m4`), pkg-config, Git, `python3-dev`, and `nasm` (on x86_64)\n- Rust 1.95+ (the build image uses Rust 1.100.1)\n- System libraries from `docker/Dockerfile.build-env` (Boost, gflags, and glog are built from source by CMake, so their system packages are unnecessary)\n\nDuring configure, CMake automatically downloads the pinned Boost 1.83.0 archive and FoundationDB client package (plus `fdbserver` and `fdbcli` for test builds). For offline or mirrored builds, pass `-DHF3FS_BOOST_URL` for Boost and `-DHF3FS_FDB_ROOT` (local prefix) or `-DHF3FS_FDB_RELEASE_URL` (mirror) for FoundationDB; see [cmake/Boost.cmake](cmake/Boost.cmake) and [cmake/FoundationDB.cmake](cmake/FoundationDB.cmake) for details. libfuse, Apache Arrow, and (if needed) libpqxx are also downloaded and compiled during the build.\n\n## Build 3FS\n\nFor a full `RelWithDebInfo` build with tests enabled and 8 parallel jobs, plan for roughly **32 GiB of RAM and 60 GiB of free disk space**. Check available resources with `free -h` and `df -h .`. Reduce `jobs` if the host or container has less memory. Allow extra disk space for Docker images, caches and additional build presets.\n\n```bash\njobs=8\ncmake -S . -B build \\\n      -DCMAKE_CXX_COMPILER=clang++-18 -DCMAKE_C_COMPILER=clang-18 \\\n      -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \\\n      -DHF3FS_DEPENDENCY_BUILD_JOBS=\"$jobs\" \\\n      -DHF3FS_SHUFFLE_METHOD=g++10\ncmake --build build -j \"$jobs\"\n```\n\nThe main build and nested dependency builds can run concurrently. If you run out of memory, set `jobs=4` and rerun both CMake commands with the same `build/` directory to reuse completed work. If you don't need tests, add `-DBUILD_TESTING=OFF` to the configure command to save disk space.\n\nC++ component binaries are built under `build/bin/` (`storage_main`, `meta_main`, `mgmtd_main`, `admin_cli`, `hf3fs_fuse_main`, `hf3fs_fuse_ro_main`, `gc_worker_main`, `ec_worker_main`, `meta_cache_directory_main`, `monitor_collector_main`), and Rust binaries (`hf3fs-webui`, `trash_cli`, `trash_cleaner`) under `build/cargo-target//` (override with `-DHF3FS_CARGO_TARGET_DIR=`).\n\n`cmake --install build --prefix ` installs binaries, bundled `libjemalloc.so.2`/`libfdb_c.so`, and default configs into a dedicated prefix such as `/opt/hf3fs` (default: `build/install`; avoid `/usr` or `/usr/local` so bundled libraries and `fusermount3` do not shadow system packages).\n\n[CMakePresets.json](CMakePresets.json) also defines `release`, `dev`, `asan`, and `tsan` Ninja presets that build under `build/` (for example, `cmake --preset release -DHF3FS_DEPENDENCY_BUILD_JOBS=8 && cmake --build --preset release -j 8`). The `release` preset sets `BUILD_TESTING=OFF` (skipping tests and `fdbserver`/`fdbcli` downloads). The other presets enable tests by default.\n\n### CMake options\n\n[cmake/Options.cmake](cmake/Options.cmake) defines all project options (pass as `-DNAME=value` at configure time). Common options:\n\n- `BUILD_TESTING=OFF`: skip tests and test-only dependencies (enabled by default).\n- `HF3FS_BUILD_BENCHMARKS=ON` / `HF3FS_BUILD_TOOLS=OFF`: toggle microbenchmarks (`benchmarks/`) and development tools (`tools/`).\n- `HF3FS_DEPENDENCY_BUILD_JOBS=`: parallelism for nested dependency builds (defaults to CPU count capped at 48; Arrow also honors `HF3FS_ARROW_BUILD_JOBS`, Cargo honors `CARGO_BUILD_JOBS`).\n- `HF3FS_ENABLE_CLANG_TIDY=ON` / `HF3FS_ENABLE_COVERAGE=ON` / `HF3FS_ENABLE_FRAME_POINTER=ON`: enable clang-tidy, coverage, or frame pointers (`perf record --call-graph fp`).\n- `HF3FS_ENABLE_LTO=ON`: enable IPO/ThinLTO for optimized 3FS targets without sanitizers (default `OFF`).\n- `HF3FS_ENABLE_ASSERTIONS=AUTO|ON|OFF`: control assertions (`AUTO` enables them for `Debug` and `FastDebug` only).\n- `HF3FS_SANITIZER=OFF|ASAN|MSAN|UBSAN|TSAN`: select a sanitizer (default `OFF`).\n- `HF3FS_ALLOCATOR_MODE=DEFAULT|OVERRIDE|OVERRIDE_WITH_SIZE`: configure the global C++ allocator (keep `DEFAULT` for the C++ SDKs).\n- `HF3FS_ROCKSDB_PORTABLE=OFF`: let RocksDB use `-march=native` on x86_64 instead of portable builds.\n- `-DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache`: enable optional `ccache` caching.\n\n### HF3FS_SHUFFLE_METHOD\n\nBinaries built with different implementations of `std::shuffle` may be [incompatible](https://github.com/deepseek-ai/3FS/issues/368). Set `HF3FS_SHUFFLE_METHOD` to `g++10` (the default), `g++11`, or `stdshuffle`:\n\n- For existing clusters, match the shuffle algorithm used at deployment.\n- For new clusters, choose `g++10` or `g++11` and keep that choice for all future builds.\n\n### Build component runtime images\n\nFor preset builds, use `build/` (for example, `build/release`) wherever the commands below use `build`.\n\nTo build all component runtime images from a native build on a host with Docker installed:\n\n```bash\ndocker/build-components.sh --build-dir build --tag dev\n```\n\nPass component names (see `docker/build-components.sh --help`) to build a subset, and use `--base-image`, `--registry`, and `--push` to customize the base image and publishing. For example, to build only `storage` and `trash-cli`:\n\n```bash\ndocker/build-components.sh --build-dir build --tag dev storage trash-cli\n```\n\nIf you built inside `docker/Dockerfile.build-env` (which does not include a Docker CLI), collect the runtime files inside the build container first, then build the images on the Docker host (pass the same component names to both commands when building a subset):\n\n```bash\n# Inside the build container\ndocker/collect-runtime.sh --build-dir build --output runtime\n\n# On the Docker host\ndocker/build-components.sh --runtime-dir runtime --tag dev\n```\n\nEach directory under [docker/components](docker/components) contains one component's `Dockerfile`. [docker/collect-runtime.sh](docker/collect-runtime.sh) installs the binaries, bundled libraries, and config templates into a runtime directory and strips debug sections from the installed executables and jemalloc (pass `--keep-debug`\n\n## ceph/ceph-ansible (https://github.com/ceph/ceph-ansible)\nDescription: Ansible playbooks to deploy Ceph, the distributed filesystem.\nHomepage: -\nLanguage: Python; license: Apache-2.0; created 2014-03-03; last push 2026-12-23\nLatest release: v6.0.28 (2022-08-18)\nREADME (start):\nCeph Ansible\n==============\n\n    The project is still maintained for the time being but it is encouraged to migrate to `cephadm `_.\n\nAnsible playbooks for Ceph, the distributed object, block, and file storage platform.\n\nPlease refer to our hosted documentation here: https://docs.ceph.com/projects/ceph-ansible/en/latest/\nYou can view documentation for our ``stable-*`` branches by substituting ``main`` in the link\nabove for the name of the branch. For example: https://docs.ceph.com/projects/ceph-ansible/en/stable-8.0/\n\n## juicedata/juicefs (https://github.com/juicedata/juicefs)\nDescription: JuiceFS is a distributed POSIX file system built on top of Redis and S3.\nHomepage: https://juicefs.com\nLanguage: Go; license: Apache-2.0; created 2021-01-08; last push 2026-12-30\nLatest release: v1.4.2 (2026-10-22)\nREADME (start):\n**JuiceFS** is a high-performance [POSIX](https://en.wikipedia.org/wiki/POSIX) file system released under Apache License 2.0, particularly designed for the cloud-native environment. The data, stored via JuiceFS, will be persisted in Object Storage _(e.g. Amazon S3)_, and the corresponding metadata can be persisted in various compatible database engines such as Redis, MySQL, and TiKV based on the scenarios and requirements.\n\nWith JuiceFS, massive cloud storage can be directly connected to big data, machine learning, artificial intelligence, and various application platforms in production environments. Without modifying code, the massive cloud storage can be used as efficiently as local storage.\n\n📖 **Document**: [Quick Start Guide](https://juicefs.com/docs/community/quick_start_guide)\n\n## Highlighted Features\n\n1. **Fully POSIX-compatible**: Use as a local file system, seamlessly docking with existing applications without breaking business workflow.\n2. **Fully Hadoop-compatible**: JuiceFS' [Hadoop Java SDK](https://juicefs.com/docs/community/hadoop_java_sdk) is compatible with Hadoop 2.x and Hadoop 3.x as well as a variety of components in the Hadoop ecosystems.\n3. **S3-compatible**:  JuiceFS' [S3 Gateway](https://juicefs.com/docs/community/s3_gateway) provides an S3-compatible interface.\n4. **Cloud Native**: A [Kubernetes CSI Driver](https://juicefs.com/docs/community/how_to_use_on_kubernetes) is provided for easily using JuiceFS in Kubernetes.\n5. **Shareable**: JuiceFS is a shared file storage that can be read and written by thousands of clients.\n6. **Strong Consistency**: The confirmed modification will be immediately visible on all the servers mounted with the same file system.\n7. **Outstanding Performance**: The latency can be as low as a few milliseconds, and the throughput can be expanded nearly unlimitedly _(depending on the size of the Object Storage)_. [Test results](https://juicefs.com/docs/community/benchmark)\n8. **Data Encryption**: Supports data encryption in transit and at rest (please refer to [the guide](https://juicefs.com/docs/community/security/encrypt) for more information).\n9. **Global File Locks**: JuiceFS supports both BSD locks (flock) and POSIX record locks (fcntl).\n10. **Data Compression**: JuiceFS supports [LZ4](https://lz4.github.io/lz4) or [Zstandard](https://facebook.github.io/zstd) to compress all your data.\n\n---\n\n[Architecture](#architecture) | [Getting Started](#getting-started) | [Advanced Topics](#advanced-topics) | [POSIX Compatibility](#posix-compatibility) | [Performance Benchmark](#performance-benchmark) | [Supported Object Storage](#supported-object-storage) | [Who is using](#who-is-using) | [Roadmap](#roadmap) | [Reporting Issues](#reporting-issues) | [Contributing](#contributing) | [Community](#community) | [Usage Tracking](#usage-tracking) | [License](#license) | [Credits](#credits) | [FAQ](#faq)\n\n---\n\n## Architecture\n\nJuiceFS consists of three parts:\n\n1. **JuiceFS Client**: Coordinates Object Storage and metadata storage engine as well as implementation of file system interfaces such as POSIX, Hadoop, Kubernetes, and S3 gateway.\n2. **Data Storage**: Stores data, with supports of a variety of data storage media, e.g., local disk, public or private cloud Object Storage, and HDFS.\n3. **Metadata Engine**: Stores the corresponding metadata that contains information of file name, file size, permission group, creation and modification time and directory structure, etc., with supports of different metadata engines, e.g., Redis, MySQL, SQLite and TiKV.\n\nJuiceFS can store the metadata of file system on different metadata engines, like Redis, which is a fast, open-source, in-memory key-value data storage, particularly suitable for storing metadata; meanwhile, all the data will be stored in Object Storage through JuiceFS client. [Learn more](https://juicefs.com/docs/community/architecture)\n\nEach file stored in JuiceFS is split into **\"Chunk\"** s at a fixed size with the default upper limit of 64 MiB. Each Chunk is composed of one or more **\"Slice\"**(s), and the length of the slice varies depending on how the file is written. Each slice is composed of size-fixed **\"Block\"** s, which are 4 MiB by default. These blocks will be stored in Object Storage in the end; at the same time, the metadata information of the file and its Chunks, Slices, and Blocks will be stored in metadata engines via JuiceFS. [Learn more](https://juicefs.com/docs/community/architecture/#how-juicefs-store-files)\n\nWhen using JuiceFS, files will eventually be split into Chunks, Slices and Blocks and stored in Object Storage. Therefore, the source files stored in JuiceFS cannot be found in the file browser of the Object Storage platform; instead, there are only a chunks directory and a bunch of digitally numbered directories and files in the bucket. Don't panic! This is just the secret of the high-performance operation of JuiceFS!\n\n## Getting Started\n\nBefore you begin, make sure you have:\n\n1. One supported meta\n\n## lustre/lustre-release (https://github.com/lustre/lustre-release)\nDescription: Mirror of official Lustre development repository http://git.whamcloud.com/fs/lustre-release\nHomepage: https://www.lustre.org/\nLanguage: C; license: NOASSERTION; created 2020-06-06; last push 2026-12-28\nNo releases\nREADME (start):\n_           _\n | |         | |\n | |_   _ ___| |_ _ __ ___\n | | | | / __| __| '__/ _ \\\n | | |_| \\__ | |_| | |  __/\n |_|\\__,_|___/\\__|_|  \\___|\n\nLustre is an open-source, distributed parallel file system designed for\nscalability, high-performance, and high-availability.\n\nLustre is purpose-built to provide a coherent, global POSIX-compliant\nnamespace for very large scale computer clusters, including the world's\nlargest supercomputer platforms.\n\nIt can support hundreds of petabytes of data storage and terabytes per\nsecond in simultaneous, aggregate throughput.\n\n+---------------+\n| Documentation |\n+---------------+\n\nMore information about Lustre:\n    https://www.lustre.org/\nMany resources for using, configuring, and troubleshooting Lustre are at:\n    https://wiki.lustre.org/\n\nFor in-tree documentation, see:\n    Documentation/\nGuidance for AI coding agents working on Lustre is in:\n    AGENTS.md\n\n+-----------+\n| Community |\n+-----------+\n\nThe low-volume list for announcements of new releases is at:\n    https://lists.lustre.org/mailman/listinfo/lustre-announce_lists.lustre.org\nThe generic Lustre discussion mailing list is available at:\n    https://lists.lustre.org/mailman/listinfo/lustre-discuss_lists.lustre.org\nThe Lustre developer mailing list is at:\n    https://lists.lustre.org/mailman/listinfo/lustre-devel_lists.lustre.org\n\nTo report bugs, please visit:\n    https://jira.whamcloud.com/\n\nThe official repository is hosted at:\n    https://git.whamcloud.com/fs/lustre-release.git\nMirror is available at:\n    https://github.com/lustre/lustre-release\n\n+----------+\n| Building |\n+----------+\n\nDetailed instructions for building, configuring and running Lustre:\n    https://wiki.lustre.org/Compiling_Lustre\nand\n    https://wiki.whamcloud.com/display/PUB/Getting+started+with+Lustre\n\nTo build Lustre:\n\n    bash autogen.sh\n    ./configure\n    make\nOR\n    make rpms\nOR\n    make debs\n\nTo see all available make targets:\n\n    make help\n\n+---------+\n| Testing |\n+---------+\n\nExplanation of Lustre test suites:\n    https://wiki.lustre.org/Test_Descriptions\nand Lustre test environment variables:\n    https://wiki.whamcloud.com/display/PUB/Lustre+Test+Tools+Environment+Variables\n\nTo play with a **temporary** test Lustre filesystem:\n\n    ./lustre/tests/llmount.sh\n\nTo run a test on the filesystem:\n\n    ./lustre/tests/auster -v sanity --only 1\n\nTo clean up:\n\n    ./lustre/tests/llmountcleanup.sh\n\n+--------------+\n| Contributing |\n+--------------+\n\nInstructions for contributing patches for Lustre:\n    https://wiki.lustre.org/Submitting_Changes\nand\n    https://wiki.lustre.org/Using_Gerrit\n\nThe Lustre Coding Style Guidelines can be found at:\n    https://wiki.lustre.org/Lustre_Coding_Style_Guidelines\n\nThe Lustre Test Script Style Guidelines can be found at:\n    https://wiki.lustre.org/Lustre_Script_Coding_Style\n\nIn order to improve the quality of patches submitted to the Lustre tree,\nit is possible to automatically check every patch and commit against the\nLustre Coding Guidelines.  To do this, run in the top-level lustre/ tree:\n\n    cd .git/hooks\n    ln -s ../../contrib/git-hooks/{prepare-,}commit-msg ./\n    cd ../..\n\n## CurvineIO/curvine (https://github.com/CurvineIO/curvine)\nDescription: AI-native, cloud-native file system in Rust. Full POSIX on object storage with a multi-tier distributed cache, for AI training, inference, and agents. CNCF Sandbox project.\nHomepage: https://curvineio.github.io\nLanguage: Rust; license: Apache-2.0; created 2025-05-27; last push 2026-12-30\nLatest release: v0.6.3-alpha (2026-12-21)\nREADME (start):\nEnglish |\n  简体中文 |\n  Türkçe |\n  Deutsch |\n  Español |\n  français |\n  日本語 |\n  한국어 |\n  Português |\n  Русский\n\n  \n  \n  \n  \n  \n  \n  \n  \n\n  \n  Join CNCF Slack, then join the #curvine channel.\n\n  The AI-native, cloud-native file system.\n  Full POSIX semantics on top of object storage, with a built-in multi-tier distributed cache.\n  Built in Rust for AI training, inference, and AI agent platforms.\n\n  Quick Start ·\n  Documentation ·\n  Benchmarks ·\n  Community\n\n---\n\n## ✨ Why Curvine\n\nObject storage is cheap and durable, but AI workloads expect a fast local file system. Curvine sits between the two: your data stays in S3 (or any compatible store), and your applications see a POSIX file system backed by a memory, SSD, and HDD cache.\n\n- **Fast enough for GPUs.** In an [MLPerf Storage v2.0 comparison](https://curvineio.github.io/blog/2026/09/07/mlperf-storage-curvine-vs-alluxio) on the same AWS instance types, open-source Curvine beat Alluxio Enterprise AI's submitted results on accelerator utilization in 6 of 8 runs.\n- **Real POSIX compatibility.** The FUSE mount [passed 1,129 Linux Test Project (LTP) file system tests with zero failures](https://curvineio.github.io/blog/2026/08/11/curvine-ltp-compatibility), so tools like `git`, Vite, and `inotify` work without changes.\n- **Built for agents at scale.** A single cluster holds 5 billion files. On Kubernetes, a new volume is just a `mkdir`, so you can [run 10,000+ stateful agent pods on EKS](https://curvineio.github.io/blog/2026/07/07/ai-agent-storage-curvine-eks) without per-volume cloud API calls.\n- **Proven with LLM inference.** AWS published a reference architecture for [tiered KV cache on Amazon SageMaker HyperPod with Curvine](https://aws.amazon.com/blogs/machine-learning/tiered-kv-cache-for-large-llms-on-amazon-sagemaker-hyperpod-with-curvine/).\n- **No lock-in.** Files map 1:1 to object paths in S3. Data persisted to your bucket stays readable as plain objects, even when Curvine is down.\n\n## 🚀 Quick Start\n\n### Try it with Docker\n\nStart a single-node demo cluster (one master, one worker) with one command:\n\n```bash\ncurl -fsSL https://curvineio.github.io/install.sh | bash\n```\n\nThe script prints the Web UI address and the commands for inspecting and removing the containers.\n\n### Deploy on Kubernetes\n\n```bash\nhelm repo add curvineio https://curvineio.github.io/helm-charts\nhelm repo update\n\n# Curvine cluster\nhelm upgrade --install curvine curvineio/curvine -n curvine --create-namespace\n\n# CSI driver, once the cluster is reachable\nhelm upgrade --install curvine-csi curvineio/curvine-csi -n curvine-system --create-namespace\n```\n\nSee the [Helm charts](https://github.com/CurvineIO/curvine-helm) for configuration and the [CSI driver guide](https://curvineio.github.io/docs/User-Manuals/K8S-CSI-Driver/) for creating a `StorageClass`.\n\n### Build and run from source\n\nFollow the [build instructions](https://curvineio.github.io/docs/Deploy/build-instructions/) to produce a package in `build/dist`, then:\n\n```bash\ncd build/dist\nexport CURVINE_MASTER_HOSTNAME=localhost\n./bin/curvine-master.sh start\n./bin/curvine-worker.sh start\n./bin/curvine-fuse.sh start   # mounts at /curvine-fuse\n\nbin/cv report                 # check cluster status\nbin/cv fs mkdir /hello\nls /curvine-fuse\n```\n\nTo stop, run the same scripts with `stop` in reverse order: `curvine-fuse.sh`, `curvine-worker.sh`, then `curvine-master.sh`.\n\nWeb UIs: master at `http://:9001`, worker at `http://:9002`.\n\nThe [Quick Start guide](https://curvineio.github.io/docs/Deploy/quick-start/) covers each step in detail.\n\n## 📈 Use Cases\n\n| Use case | What Curvine does |\n| --- | --- |\n| **AI agent platform storage** | Gives tens of thousands of stateful agent pods their own POSIX workspaces, provisioned in milliseconds, with no per-node volume limits. |\n| **LLM training** | Caches datasets and checkpoints next to GPU nodes so training spends less time waiting on I/O. |\n| **Model distribution** | Distributes model weights across regions through the cache instead of pulling from object storage on every node. |\n| **Multimodal data lakes** | Serves images, video, and Lance datasets over POSIX without copying them to local disk. |\n| **OLAP acceleration** | Caches hot data for compute-storage separated engines such as StarRocks. |\n| **Big data processing** | Provides remote shuffle storage for Spark jobs using Apache Celeborn. |\n| **Multi-cloud caching** | Puts one cache layer in front of object storage from different cloud providers. |\n\nSee each use case in action\n\n**AI agent platform storage**\n\n**LLM training**\n\n**Model distribution**\n\n**Multimodal data lakes**\n\n**OLAP acceleration**\n\n**Multi-cloud caching**\n\n## 🏗️ Architecture\n\nCurvine has four layers, color-coded in the diagram above:\n\n- **Access layer.** The workloads on top: AI agent pods, training and inference jobs, OLAP and big-data engines, and the `cv` CLI.\n- **Protocol layer.** Existing tools connect without code changes through POSIX (FUSE), an S3-compatible gateway, the Hadoo\n\nMore pages, read on 2026-12-30:\n\n## Non-deterministic chain shuffling across different libstdc++ versions · Issue #368 · deepseek-ai/3FS\nURL: https://github.com/deepseek-ai/3FS/issues/368\nDescription: When creating files, 3FS allocates chains for the file based on stripe size and stores data chunks on these chains. 3FS selects a contiguous range of chains from the chain table, then shuffles them for more even data distribution. File m...\n\nSkip to content\nNavigation Menu\nSign in\ndeepseek-ai\n3FS\nRepository navigation\nCode\nIssues\n148\n (148)\nMore\nitems\nNon-deterministic chain shuffling across different libstdc++ versions\n #368\nNew issue\nClosed\n#369\nDescription\nyiyuanliu\nopened \nLast edited by yiyuanliu\nCollaborator\n\nWhen creating files, 3FS allocates chains for the file based on stripe size and stores data chunks on these chains. 3FS selects a contiguous range of chains from the chain table, then shuffles them for more even data distribution. File metadata stores the chain table id/version, the chain range for the file, and the random seed used for shuffling. Clients need to perform the shuffle themselves to obtain the final chain list.\n\nCurrently, 3FS directly uses std::shuffle, which depends on the specific implementation of the standard library (libstdc++). There were some changes in random number generation starting from g++11 link, so given the same random seed, g++10 and g++11 (or later versions) may produce different results.\n\nWhether g++10 and g++11+ produce the same result for a given array length and shuffle seed is probabilistic, and the probability of difference increases with array length (stripe size):\n\nstripe_size=50: almost always identical (tested 900 billion seeds, all results matched between g++10 and g++11)\nstripe_size=100: 12 mismatches out of 900 billion seeds tested\nstripe_size=200: approximately 1 in 2.8 billion chance of mismatch\nstripe_size=20000: nearly every seed produces different results between g++10 and g++11+\n\nImpact: If binaries compiled with different g++/libstdc++ versions are mixed in the same cluster, data corruption may occur. The probability of this issue increases with stripe size.\n\nRequired fixes:\n\nRemove dependency on std::shuffle and implement a fixed shuffle algorithm that is not affected by g++ version\nThe new shuffle implementation needs to be consistent with either g++10 or g++11 selectable at compile time.\nMeta should avoid generating random seeds that produce different results between g++10 and g++11\nProvide a tool to detect which files may have shuffle seeds that produce different results between g++10 and g++11, for users who have unfortunately mixed g++10 and g++11+ binaries in their deployment\n👍\nReact with 👍\n1\nReacted by SF-Zhou\nComments\nPreview\nyiyuanliu commented \nyiyuanliu\nCollaborator\nAuthor\n\nFixed in #369\n\nChanges:\n\nAdded compile option SHUFFLE_METHOD with possible values: g++10, g++11, or stdshuffle (not recommended). The g++11 option is compatible with g++11 and later versions. You need to manually specify cmake -DSHUFFLE_METHOD='...' when compiling.\n\nIf you have already deployed a 3FS cluster, choose g++10 or g++11 based on the compiler version used when deploying that cluster.\nIf you are deploying a new 3FS cluster, you can choose either g++10 or g++11, but please note that you need to keep using the same configuration afterwards.\n\nWhen creating files, 3FS meta now searches for a random seed that produces the same result on both g++10 and g++11. Since file stripe sizes are generally small, it is very easy to find a qualifying random seed.\n\nChecking for affected files in mixed-version deployments:\n\nIf you have mixed g++10 and g++11 binaries in a cluster, you can check whether any files have shuffle seeds that produce different results under different compilers:\n\nFirst use admin_cli to dump inode information:\ndump-inodes --fdb-cluster-file /path/to/fdb.cluster --parquet-format\n\nUse duckdb to extract file inode, shuffle seed and stripe size information:\ncreate table t as (select inode_id, inode_typeFile_layout_chainsChainRange_seed, inode_typeFile_layout_stripeSize from '*.parquet' where inode_typeFile_layout_chainsChainRange_seed != 0);\ncopy (from t) to '~/dump-inodes.csv'\n\nUse the tool to check the results\n./tests/test_common --gtest_filter='TestShuffle.CheckDump' --test_dump_path bug.csv 2> mismatch.csv\n\nyiyuanliu\nclosed this as completedin #369\nSign up for free\n to join this conversation on GitHub. Already have an account? Sign in to comment\nMetadata\nAssignees\nNo one assigned\nLabels\nNo labels\nType\nNo type\nProjects\nNo projects\nMilestone\nNo milestone\nRelationships\nNone yet\nDevelopment\nfix #368\ndeepseek-ai/3FS\nParticipants\nIssue actions\nOpen in GitHub Copilot app\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information\n\n## Performance Benchmark | JuiceFS Document Center\nURL: https://juicefs.com/docs/community/benchmark/\nDescription: This article describes benchmarking the file system using FIO, mdtest, and the bench command that comes with JuiceFS.\n\nSkip to main content\nBenchmark & ProfilingPerformance Benchmark\nOn this page\nPerformance Benchmark\n\nRedis is used as Metadata Engine in this benchmark. Under this test condition, JuiceFS performs 10x better than Amazon EFS and S3FS.\n\nBasic benchmark​\n\nJuiceFS provides a subcommand bench to run a few basic benchmarks to evaluate how it works in your environment:\n\nThroughput​\n\nPerformed sequential read/write benchmarks on JuiceFS, EFS and S3FS by fio. Here is the result:\n\nIt shows JuiceFS can provide 10X more throughput than the other two. Read more details.\n\nMetadata IOPS​\n\nPerformed a simple mdtest benchmark on JuiceFS, EFS and S3FS by mdtest. Here is the result:\n\nIt shows JuiceFS can provide significantly more metadata IOPS than the other two. Read more details.\n\nAnalyze performance​\n\nSee Real-Time Performance Monitoring if you encounter performance issues.\n\nEdit this page\nLast updated on Mar 29, 2023\nPrevious\nCreate NFS Shares\nNext\nPerformance Evaluation Guide\nProduct\nCommunity Edition\nCloud Service\nEnterprise Edition\nSolution\nAI + Machine Learning\nBig Data\nKubernetes PV\nSelf-Driving\nQuant Investment\nBiotechnology\nResources\nCommunity Edition Docs\nCloud Service Docs\nJuiceFS CSI Driver Docs\nCommunity\nBlog\nJoin Slack\nCompany\nAbout Juicedata\nCareer\nTerms of Service\nPrivacy Policy\nContact Us\nHot Topics\nKubernetes CSI Driver\nClickHouse Data-Tiering\nCephFS vs. JuiceFS\nAlluxio vs. JuiceFS\nS3FS vs. JuiceFS\nDistributed File System Comparison\nPOSIX Compatibility Comparison\nCopyright © 2017-2026 Juicedata, Inc.\n\n## Standalone Mode | JuiceFS Document Center\nURL: https://juicefs.com/docs/community/getting-started/standalone/\nDescription: Learn how to use JuiceFS in standalone mode, combining object storage and databases for efficient file system management.\n\nSkip to main content\nQuick StartStandalone Mode\nOn this page\nStandalone Mode\n\nThe JuiceFS file system is driven by both \"Object Storage\" and \"Database\". In addition to object storage, it also supports using local disks, WebDAV, and HDFS as underlying storage options. Therefore, you can create a standalone file system using local disks and SQLite database to get a quick overview of how JuiceFS works.\n\nInstall the client​\n\nFor Linux distributions and macOS users, you can quickly install the JuiceFS client using a one-click installation script:\n\ncurl -sSL https://d.juicefs.com/install | sh -\n\nFor other operating systems and installation methods, refer to Installation.\n\nOnce installed successfully, executing the juicefs command in the terminal will return a help message regardless of the operating system.\n\nCreate a file system​\nBasic concepts​\n\nThe JuiceFS client provides the format command to create a file system as follows:\n\njuicefs format [command options] META-URL NAME\n\nTo format a file system, three types of information are required:\n\n[command options]: Specifies the storage medium for the file system. By default, the local disk is used with the path set to \"$HOME/.juicefs/local\"(on darwin/macOS), \"/var/jfs\"(on Linux), or \"C:/jfs/local\"(on Windows).\nMETA-URL: Defines the metadata engine, typically a URL or the file path of a database.\nNAME: The name of the file system.\nTIP\n\nJuiceFS supports a wide range of storage media and metadata storage engines. For more details, see JuiceFS supported storage media and JuiceFS supported metadata storage engines.\n\nHands-on practice​\n\nFor example, on a Linux system, you can create a file system named myjfs with the following command:\n\njuicefs format sqlite3://myjfs.db myjfs\n\nAfter executing the command, you will receive an output similar to the following:\n\n2021/12/14 18:26:37.666618 juicefs[40362] <INFO>: Meta address: sqlite3://myjfs.db\n\n[xorm] [info]  2021/12/14 18:26:37.667504 PING DATABASE sqlite3\n2021/12/14 18:26:37.674147 juicefs[40362] <WARNING>: The latency to database is too high: 7.257333ms\n\n2021/12/14 18:26:37.675713 juicefs[40362] <INFO>: Data use file:///Users/herald/.juicefs/local/myjfs/\n\n2021/12/14 18:26:37.689683 juicefs[40362] <INFO>: Volume is formatted as {Name:myjfs UUID:d5bdf7ea-472c-4640-98a6-6f56aea13982 Storage:file Bucket:/Users/herald/.juicefs/local/ AccessKey: SecretKey: BlockSize:4096 Compression:none Shards:0 Partitions:0 Capacity:0 Inodes:0 EncryptKey:}\n\nThis output shows that SQLite is being used as the metadata storage engine. The database file named myjfs.db is located in the current directory. It creates a table to store all the metadata for the myjfs file system.\n\nSince no storage-related options were specified, the file system uses the local disk by default, with the storage path set to file:///Users/herald/.juicefs/local/myjfs/.\n\nMount the file system​\nBasic concepts​\n\nThe JuiceFS client provides the mount command to mount file systems in the following format:\n\njuicefs mount [command options] META-URL MOUNTPOINT\n\nSimilar to the command of creating a file system, the following information is also required to mount a file system:\n\n[command options]: Specifies file system-related options. For example, -d enables background mounting.\nMETA-URL: Defines the metadata storage, typically a URL or file path of a database.\nMOUNTPOINT: Specifies a mount point of the file system.\nTIP\n\nThe mount point (MOUNTPOINT) on Windows systems should be an unused drive letter, such as Z: or Y:.\n\nHands-on practice​\nNOTE\n\nAs SQLite is a single-file database, please pay attention to the path of the database file when mounting it. JuiceFS supports both relative and absolute paths.\n\nTo mount the myjfs file system to the ~/jfs folder, use the following command:\n\njuicefs mount sqlite3://myjfs.db ~/jfs\n\nThe client mounts the file system in the foreground by default. As you can see in the above image, the program keeps running in the current terminal. To unmount the file system, press Ctrl + C or close the terminal window.\n\nTo keep the file system mounted in the background, specify the -d or --background option when mounting. This allows you to mount the file system in the daemon:\n\njuicefs mount sqlite3://myjfs.db ~/jfs -d\n\nNext, any files stored in the ~/jfs mount point will be split into specific blocks according to How JuiceFS Stores Files and stored in the $HOME/.juicefs/local/myjfs directory; the corresponding metadata will be stored in the myjfs.db database.\n\nTo unmount ~/jfs, execute the following command:\n\njuicefs umount ~/jfs\n\nFurther exploration​\n\nThe example above offers a quick local experience with JuiceFS and a basic understanding of its operation. For a more practical use case, you can use SQLite for metadata storage while replacing local storage with \"object storage.\"\n\nObject storage​\n\nObject storage is a web storage service based on the HTTP protocol that offers simple APIs for access. It has a flat structure and is easy to scale and cost-effective, particularly suitable for storing large amounts of unstructured data. Almost all mainstream cloud computing platforms provide object storage services, such as Amazon S3, Alibaba Cloud OSS, and Backblaze B2.\n\nJuiceFS supports almost all object storage services, see JuiceFS supported storage media.\n\nTo set up object storage:\n\nCreate a Bucket and get the Endpoint address.\nCreate the Access Key ID and Access Key Secret, which serve as the access keys for the Object Storage API.\n\nTaking AWS S3 as an example, the created resources would look like the following:\n\nBucket Endpoint: https://myjfs.s3.us-west-1.amazonaws.com\nAccess Key ID: ABCDEFGHIJKLMNopqXYZ\nAccess Key Secret: ZYXwvutsrqpoNMLkJiHgfeDCBA\nNOTE\n\nThe process of creating object storage may vary slightly from platform to platform. It is recommended to check the help manual of the corresponding cloud platform. In addition, some platforms may provide different Endpoint addresses for internal and external networks. Please choose the external network access for your application. This document illustrates accessing object storage from a local environment.\n\nHands-on practice​\n\nTo create a JuiceFS file system using SQLite and Amazon S3 object storage:\n\nNOTE\n\nIf the myjfs.db file already exists, delete it first and then execute the following command.\n\n# Replace relevant options with the actual object storage being used\njuicefs format --storage s3 \\\n    --bucket https://myjfs.s3.us-west-1.amazonaws.com \\\n    --access-key ABCDEFGHIJKLMNopqXYZ \\\n    --secret-key ZYXwvutsrqpoNMLkJiHgfeDCBA \\\n    sqlite3://myjfs.db myjfs\n\nThe command above creates a file system using the same database name and file system name with the object storage options provided.\n\n--storage: Specifies the storage type, such as oss or s3.\n--bucket: Specifies the Endpoint address of the object storage.\n--access-key: Specifies the Object Storage Access Key ID.\n--secret-key: Specifies the Object Storage Access Key Secret.\n\nOnce created, you can mount the file system:\n\njuicefs mount sqlite3://myjfs.db ~/jfs\n\nThe mount command is exactly the same as using the local storage because JuiceFS has already written the metadata of the object storage to the myjfs.db database. Therefore, you do not need to provide it again when mounting.\n\nCompared with using local disks, the combination of SQLite and object storage is more practical. From an application perspective, this approach is equivalent to plugging an object storage with almost unlimited capacity into your local computer, allowing you to use cloud storage as a local disk.\n\nFurther, all the data of the file system is stored in the cloud-based object storage. Therefore, the myjfs.db database can be copied to other computers where JuiceFS clients are installed for mounting, reading, and writing. That is, any computer that can read the metadata database can mount and read/write the file system.\n\nObviously, it is difficult for a single file database like SQLite to be accessed by multiple computers at the same time. If SQLite is replaced by databases like Redis, PostgreSQL, and MySQL, which can be accessed by multiple computers at the same time through the network, it is possible to achieve distributed reads and writes on the JuiceFS file system.\n\nEdit this page\nLast updated on Sep 20, 2024\nPrevious\nInstallation\nNext\nDistributed Mode\nProduct\nCommunity Edition\nCloud Service\nEnterprise Edition\nSolution\nAI + Machine Learning\nBig Data\nKubernetes PV\nSelf-Driving\nQuant Investment\nBiotechnology\nResources\nCommunity Edition Docs\nCloud Service Docs\nJuiceFS CSI Driver Docs\nCommunity\nBlog\nJoin Slack\nCompany\nAbout Juicedata\nCareer\nTerms of Service\nPrivacy Policy\nContact Us\nHot Topics\nKubernetes CSI Driver\nClickHouse Data-Tiering\nCephFS vs. JuiceFS\nAlluxio vs. JuiceFS\nS3FS vs. JuiceFS\nDistributed File System Comparison\nPOSIX Compatibility Comparison\nCopyright © 2017-2026 Juicedata, Inc.\n\n## ceph-ansible — ceph-ansible documentation\nURL: https://docs.ceph.com/projects/ceph-ansible/en/latest/\n\nceph-ansible\n\nAnsible playbooks for Ceph, the distributed filesystem.\n\nInstallation\nGitHub\n\nYou can install directly from the source on GitHub by following these steps:\n\nInstall Git and python3-pip:\n\n$ dnf install git python3-pip\n\nClone the repository:\n\n$ git clone https://github.com/ceph/ceph-ansible\n\nNext, you must decide which branch of ceph-ansible you wish to use (for example: stable-9.0). There are stable branches to choose from or you could use the main branch:\n\n$ git checkout $branch\n\nNext, use pip and the provided requirements.txt to install Ansible and other needed Python libraries:\n\n$ python3 -m pip install -r requirements.txt\n\nAnsible on RHEL, CentOS Stream, Rocky Linux or AlmaLinux\n\nYou can acquire Ansible on RHEL and CentOS by installing from Ansible channel.\n\nOn RHEL:\n\n$ subscription-manager repos --enable=ansible-automation-platform-2.4-for-rhel-9-x86_64-rpms\n\nOn CentOS Stream, Rocky Linux or AlmaLinux you need to install EPEL repository:\n\n$ sudo dnf install epel-release\n\nInstall Ansible:\n\n$ sudo dnf install ansible\n\nFor Rocky Linux 10 or AlmaLinux 10, at this moment package unavailable.\n\nAnsible on Ubuntu\n\nYou can acquire Ansible on Ubuntu by using the Ansible PPA.\n\n$ sudo add-apt-repository ppa:ansible/ansible\n$ sudo apt update\n$ sudo apt install ansible\n\nAnsible collections\n\nIn order to install third-party collections that are required for ceph-ansible, please run:\n\n$ ansible-galaxy install -r requirements.yml\n\nReleases\n\nThe following branches should be used depending on your requirements. The stable-* branches have been QE tested and sometimes receive backport fixes throughout their lifecycle. The main branch should be considered experimental and used with caution.\n\nstable-3.0 Supports Ceph versions jewel and luminous. This branch requires Ansible version 2.4.\n\nstable-3.1 Supports Ceph versions luminous and mimic. This branch requires Ansible version 2.4.\n\nstable-3.2 Supports Ceph versions luminous and mimic. This branch requires Ansible version 2.6.\n\nstable-4.0 Supports Ceph version nautilus. This branch requires Ansible version 2.9.\n\nstable-5.0 Supports Ceph version octopus. This branch requires Ansible version 2.9.\n\nstable-6.0 Supports Ceph version pacific. This branch requires Ansible version 2.10.\n\nstable-7.0 Supports Ceph version quincy. This branch requires Ansible version 2.15.\n\nstable-8.0 Supports Ceph version reef. This branch requires Ansible version 2.15 or 2.16.\n\nstable-9.0 Supports Ceph version squid. This branch requires Ansible version 2.15, 2.16, 2.17, 2.18 or 2.19.\n\nmain Supports the main (devel) branch of Ceph. This branch requires Ansible version 2.16, 2.17, 2.18, 2.19, 2.20 or 2.21.\n\nNote\n\nstable-3.0 to stable-7.0 branches of ceph-ansible are deprecated and no longer maintained.\n\nSupport Matrix\nOperating System and Ceph Release Support\n\nceph-ansible supports the following operating system distributions and Ceph releases when using the community repository (ceph_repository: community):\n\nCeph Community Repository Support Matrix\n\nDistribution\n\n\t\n\nVersion\n\n\t\n\nSupported Ceph Releases\n\nRHEL / CentOS Stream / Rocky Linux / AlmaLinux\n\n\t\n\n9\n\n\t\n\nreef, squid\n\nRHEL / CentOS Stream / Rocky Linux / AlmaLinux\n\n\t\n\n10\n\n\t\n\ntentacle, umbrella\n\nUbuntu\n\n\t\n\n22.04 LTS\n\n\t\n\nreef, squid, tentacle, umbrella\n\nUbuntu\n\n\t\n\n24.04 LTS\n\n\t\n\ntentacle, umbrella\n\nUbuntu\n\n\t\n\n26.04 LTS\n\n\t\n\numbrella\n\nDebian\n\n\t\n\n12\n\n\t\n\nreef, squid, tentacle, umbrella\n\nDebian\n\n\t\n\n13\n\n\t\n\numbrella\n\nMinimum Supported Operating System Versions\n\nceph-ansible requires the following minimum distribution versions:\n\nRed Hat Enterprise Linux / derivatives: 9 or higher.\n\nUbuntu: 22.04 LTS (Jammy) or higher.\n\nDebian: 12 (Bookworm) or higher.\n\nInstallation Origins and Repository Types\n\nThe installation source is controlled via ceph_origin and ceph_repository:\n\nInstallation Origin Matrix\n\nceph_origin\n\n\t\n\nceph_repository\n\n\t\n\nDescription\n\nrepository\n\n\t\n\ncommunity\n\n\t\n\nOfficial upstream packages from https://download.ceph.com (see support matrix above).\n\nrepository\n\n\t\n\nuca\n\n\t\n\nUbuntu Cloud Archive (Ubuntu only, configured with ceph_stable_openstack_release_uca).\n\nrepository\n\n\t\n\ndev\n\n\t\n\nShaman development builds (configured with ceph_dev_branch and ceph_dev_sha1).\n\nrepository\n\n\t\n\ncustom\n\n\t\n\nCustom repository defined by ceph_custom_repo.\n\ndistro\n\n\t\n\n(none)\n\n\t\n\nNative packages provided directly by the operating system distribution.\n\nlocal\n\n\t\n\n(none)\n\n\t\n\nLocal installation from binaries (e.g., development build trees).\n\nConfiguration and Usage\n\nThis project assumes you have a basic knowledge of how Ansible works and have already prepared your hosts for configuration by Ansible.\n\nAfter you’ve cloned the ceph-ansible repository, selected your branch and installed Ansible then you’ll need to create your inventory file, playbook and configuration for your Ceph cluster.\n\nInventory\n\nThe Ansible inventory file defines the hosts in your cluster and what roles each host plays in your Ceph cluster. The default location for an inventory file is /etc/ansible/hosts but this file can be placed anywhere and used with the -i flag of ansible-playbook.\n\nAn example inventory file would look like:\n\n[mons]\nmon1\nmon2\nmon3\n\n[osds]\nosd1\nosd2\nosd3\n\nNote\n\nFor more information on Ansible inventories please refer to the Ansible documentation: http://docs.ansible.com/ansible/latest/intro_inventory.html\n\nPlaybook\n\nYou must have a playbook to pass to the ansible-playbook command when deploying your cluster. There is a sample playbook at the root of the ceph-ansible project called site.yml.sample. This playbook should work fine for most usages, but it does include by default every daemon group which might not be appropriate for your cluster setup. Perform the following steps to prepare your playbook:\n\nRename the sample playbook: mv site.yml.sample site.yml\n\nModify the playbook as necessary for the requirements of your cluster\n\nNote\n\nIt’s important the playbook you use is placed at the root of the ceph-ansible project. This is how Ansible will be able to find the roles that ceph-ansible provides.\n\nConfiguration Validation\n\nThe ceph-ansible project provides config validation through the ceph-validate role. If you are using one of the provided playbooks this role will be run early in the deployment as to ensure you’ve given ceph-ansible the correct config. This check is only making sure that you’ve provided the proper config settings for your cluster, not that the values in them will produce a healthy cluster. For example, if you give an incorrect address for monitor_address then the mon will still fail to join the cluster.\n\nAn example of a validation failure might look like:\n\nTASK [ceph-validate : validate provided configuration] *************************\ntask path: /Users/andrewschoen/dev/ceph-ansible/roles/ceph-validate/tasks/main.yml:3\nWednesday 02 May 2018  13:48:16 -0500 (0:00:06.984)       0:00:18.803 *********\n [ERROR]: [mon0] Validation failed for variable: osd_objectstore\n\n [ERROR]: [mon0] Given value for osd_objectstore: foo\n\n [ERROR]: [mon0] Reason: osd_objectstore must be either 'bluestore' or 'filestore'\n\n fatal: [mon0]: FAILED! => {\n     \"changed\": false\n     }\n\nSupported Validation\n\nThe ceph-validate role currently supports validation of the proper config for the following osd scenarios:\n\ncollocated\n\nnon-collocated\n\nlvm\n\nThe following install options are also validated by the ceph-validate role:\n\nceph_origin set to distro\n\nceph_origin set to repository\n\nceph_origin set to local\n\nceph_repository set to dev\n\nceph_repository set to community\n\nInstallation methods\n\nCeph can be installed through several methods.\n\nInstallation methods\nConfiguration\n\nThe configuration for your Ceph cluster will be set by the use of ansible variables that ceph-ansible provides. All of these options and their default values are defined in the group_vars/ directory at the root of the ceph-ansible project. Ansible will use configuration in a group_vars/ directory that is relative to your inventory file or your playbook. Inside of the group_vars/ directory there are many sample Ansible configuration files that relate to each of the Ceph daemon groups by their filename. For example, the osds.yml.sample contains all the default configuration for the OSD daemons. The all.yml.sample file is a special group_vars file that applies to all hosts in your cluster.\n\nNote\n\nFor more information on setting group or host specific configuration refer to the Ansible documentation: http://docs.ansible.com/ansible/latest/intro_inventory.html#splitting-out-host-and-group-specific-data\n\nAt the most basic level you must tell ceph-ansible what version of Ceph you wish to install, the method of installation, your clusters network settings and how you want your OSDs configured. To begin your configuration rename each file in group_vars/ you wish to use so that it does not include the .sample at the end of the filename, uncomment the options you wish to change and provide your own value.\n\nAn example configuration that deploys the upstream octopus version of Ceph with lvm batch method would look like this in group_vars/all.yml:\n\nceph_origin: repository\nceph_repository: community\npublic_network: \"192.168.3.0/24\"\ncluster_network: \"192.168.4.0/24\"\ndevices:\n  - '/dev/sda'\n  - '/dev/sdb'\n\nThe following config options are required to be changed on all installations but there could be other required options depending on your OSD scenario selection or other aspects of your cluster.\n\nceph_origin\n\npublic_network\n\nWhen deploying RGW instance(s) you are required to set the radosgw_interface or radosgw_address config option.\n\nceph.conf Configuration File\n\nThe supported method for defining your ceph.conf is to use the ceph_conf_overrides variable. This allows you to specify configuration options using an INI format. This variable can be used to override sections already defined in ceph.conf (see: roles/ceph-config/templates/ceph.conf.j2) or to provide new configuration options.\n\nThe following sections in ceph.conf are supported:\n\n[global]\n\n[mon]\n\n[osd]\n\n[mds]\n\n[client.rgw.{instance_name}]\n\nAn example:\n\nceph_conf_overrides:\n   global:\n     foo: 1234\n     bar: 5678\n   osd:\n     osd_mkfs_type: ext4\n\nNote\n\nWe will no longer accept pull requests that modify the ceph.conf template unless it helps the deployment. For simple configuration tweaks please use the ceph_conf_overrides variable.\n\nFull documentation for configuring each of the Ceph daemon types are in the following sections.\n\nOSD Configuration\n\nOSD configuration was used to be set by selecting an OSD scenario and providing the configuration needed for that scenario. As of nautilus in stable-4.0, the only scenarios available is lvm.\n\nOSD Scenario\nDay-2 Operations\n\nceph-ansible provides a set of playbook in infrastructure-playbooks directory in order to perform some basic day-2 operations.\n\nAdding osd(s)\nShrinking osd(s)\nPurging the cluster\nUpgrading the ceph cluster\nRBD Mirroring\n\nCeph-ansible provides the role ceph-rbd-mirror that can setup an RBD mirror replication.\n\nRBD Mirroring\nContribution\n\nSee the following section for guidelines on how to contribute to ceph-ansible.\n\nContribution Guidelines\nTesting\n\nDocumentation for writing functional testing scenarios for ceph-ansible.\n\nTesting\nDemos\nVagrant Demo\n\nDeployment from scratch on vagrant machines: https://youtu.be/E8-96NamLDo\n\nBare metal demo\n\nDeployment from scratch on bare metal machines: https://youtu.be/dv_PEp9qAqg\n\nceph-ansible\nNavigation\nInstallation methods\nOSD Scenario\nAdding osd(s)\nShrinking osd(s)\nPurging the cluster\nUpgrading the ceph cluster\nRBD Mirroring\nContribution Guidelines\nTesting\nQuick search",
+  "footage": [
+    {
+      "scene": "s1",
+      "query": "server room data center",
+      "file": "footage/server-room-data-center-pixabay-380334.mp4",
+      "id": "pixabay-380334",
+      "page": "https://pixabay.com/videos/id-380334/",
+      "author": "MrWashingt0n",
+      "tags": "data center, server room, cloud computing, data streaming, network infrastructure, information technology, cyber security, digital transformation, high speed data, technology background, futuristic network, enterprise storage, web hosting, telecommunication, big data, computing power, digital connection, illuminated, perspective, symmetrical",
+      "duration": 8,
+      "width": 2542,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2026/10/02/380334_large.mp4"
+    },
+    {
+      "scene": "s6",
+      "query": "developer at desk night",
+      "file": "footage/developer-at-desk-night-pixabay-3145.mp4",
+      "id": "pixabay-3145",
+      "page": "https://pixabay.com/videos/id-3145/",
+      "author": "Life-Of-Vids",
+      "tags": "laptop, keyboard, typing, writing, notebook, developer, user, using, study, work, top view, working, computer, technology, communication, desk, office, workspace, hands, mouse",
+      "duration": 43,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/05/12/3145-166335957_large.mp4"
+    },
+    {
+      "scene": "s10",
+      "query": "developer laptop terminal",
+      "file": "footage/developer-laptop-terminal-pixabay-14214.mp4",
+      "id": "pixabay-14214",
+      "page": "https://pixabay.com/videos/id-14214/",
+      "author": "voltamax",
+      "tags": "code, programming, system, failure, computer, screen, technology, syntax, compile, debug, error, bug, command, terminal, developer, interface, text, monitor, script, binary",
+      "duration": 40,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2018/02/09/14214-255797028_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "fiber optic network cables",
+      "file": "footage/fiber-optic-network-cables-pixabay-356423.mp4",
+      "id": "pixabay-356423",
+      "page": "https://pixabay.com/videos/id-356423/",
+      "author": "Masvill",
+      "tags": "fiber, optic, cable, macro, cinematic, neon, blue, magenta, electric, data, transmission, network, technology, digital, bandwidth, light, signal, connectivity, broadband, server",
+      "duration": 5,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2026/06/03/356423_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "hard drive server rack",
+      "file": "footage/hard-drive-server-rack-pixabay-14900.mp4",
+      "id": "pixabay-14900",
+      "page": "https://pixabay.com/videos/id-14900/",
+      "author": "cipnt",
+      "tags": "network, ethernet cable, network switch, data center, server rack, internet, data, connection, hardware, port, LED, indicator light, blue light, close-up, network infrastructure, communication, digital, wiring, LAN, networking technology, status light",
+      "duration": 24,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "programmer coding screen",
+      "file": "footage/programmer-coding-screen-pixabay-348042.mp4",
+      "id": "pixabay-348042",
+      "page": "https://pixabay.com/videos/id-348042/",
+      "author": "doktorkleinmusic",
+      "tags": "coding, programmer, developer, screen, glasses, reflection, code, technology, focus, work, computer, concentration, software, programming, digital, internet, cyber, business, data, monitor",
+      "duration": 10,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2026/04/21/348042_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "server racks data center corridor",
+      "file": "footage/server-racks-data-center-corridor-pixabay-14906.mp4",
+      "id": "pixabay-14906",
+      "page": "https://pixabay.com/videos/id-14906/",
+      "author": "cipnt",
+      "tags": "network, ethernet, cable, network switch, port, connection, data, internet, technology, networking, LAN, equipment, indicator light, LED, blinking, close-up, blue, signal, infrastructure, network rack, connector",
+      "duration": 8,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2018/03/09/14906-259623339_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "gpu graphics card close up",
+      "file": "footage/gpu-graphics-card-close-up-pixabay-15793.mp4",
+      "id": "pixabay-15793",
+      "page": "https://pixabay.com/videos/id-15793/",
+      "author": "macdanet",
+      "tags": "graphics card, GPU, gaming computer, computer hardware, motherboard, cooling fan, computer case, circuit board, LED light, red light, ventilation, technology, close-up, macro, internal component, gaming, video game, performance, black, fan",
+      "duration": 10,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2018/04/25/15793-266811392_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "supercomputer server room",
+      "file": "footage/supercomputer-server-room-pixabay-4001.mp4",
+      "id": "pixabay-4001",
+      "page": "https://pixabay.com/videos/id-4001/",
+      "author": "FindingFootage",
+      "tags": "abstract, animation, digital, data, data-tunnel, cyberspace, technology, network, connection, internet, computer, data-stream, particle, green, glow, light, beautiful wallpaper, motion-blur, vortex, futuristic, background, speed, light-beam",
+      "duration": 30,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/07/25/4001-176277735_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "typing keyboard close up night",
+      "file": "footage/typing-keyboard-close-up-night-pixabay-232538.mp4",
+      "id": "pixabay-232538",
+      "page": "https://pixabay.com/videos/id-232538/",
+      "author": "Darioguzben",
+      "tags": "typing, hand, keyboard, computer, technology, work, office, writing, digital, hardware, electronics, close-up, white, manicure, fingernail, ring, productivity, data-entry, desk, finger, keyboard-typing",
+      "duration": 12,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2024/09/21/232538_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "abstract digital data network",
+      "file": "footage/abstract-digital-data-network-pixabay-12716.mp4",
+      "id": "pixabay-12716",
+      "page": "https://pixabay.com/videos/id-12716/",
+      "author": "NewHumanDesigns",
+      "tags": "network, loop, energy, technology, futuristic, design, geometric, line, particle, future, connect, data, connectivity, digital, structure, connection, information, system, abstract, patterns",
+      "duration": 20,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2017/11/02/12716-241674181_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "cloud computing server",
+      "file": "footage/cloud-computing-server-pixabay-13461.mp4",
+      "id": "pixabay-13461",
+      "page": "https://pixabay.com/videos/id-13461/",
+      "author": "onijake",
+      "tags": "circuit-board, motherboard, printed-circuit-board, electronics, computer-hardware, server-hardware, microchip, semiconductor, resistor, capacitor, heat-sink, transistor, circuitry, technology, macro, close-up, green, electronic-component, circuit-design, soldering",
+      "duration": 11,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2017/12/18/13461-248644882_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "error glitch screen",
+      "file": "footage/error-glitch-screen-pixabay-286634.mp4",
+      "id": "pixabay-286634",
+      "page": "https://pixabay.com/videos/id-286634/",
+      "author": "seyhmuskino",
+      "tags": "404, error, page-not-found, glitch, digital-glitch, website, web-page, internet, computer, technology, system-error, failure, unavailable, screen, text, purple, neon, distortion, scanline, flicker, signal-interference, animation",
+      "duration": 10,
+      "width": 1080,
+      "height": 1920,
+      "link": "https://cdn.pixabay.com/video/2025/06/19/286634_large.mp4"
+    }
+  ]
+}
