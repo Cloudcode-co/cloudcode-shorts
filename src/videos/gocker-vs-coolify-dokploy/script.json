@@ -1,0 +1,255 @@
+{
+  "slug": "gocker-vs-coolify-dokploy",
+  "format": "explainer",
+  "topic": "Tự host gocker trên VPS Linux: panel web một binary Go giúp đưa app lên online mà ai cũng hiểu — so sánh trực tiếp với Coolify và Dokploy",
+  "title": "Panel 45 MB thay vì 649 MB, có đáng đổi?",
+  "caption": "Một binary Go 45 MB, không container nào cho chính nó — Coolify 649 MB, 6 container. Số đo lúc máy rảnh, đọc kỹ trước khi đổi.",
+  "hashtags": [
+    "#selfhosted",
+    "#docker",
+    "#vpslinux",
+    "#congnghe",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Minimal tech-house instrumental bed for a self-hosting explainer: warm analog bass, soft plucked arpeggio, crisp light percussion around 100 BPM, subtle risers between sections, uncluttered and clean, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "curious synth arpeggio",
+        "soft pulse",
+        "clean"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "steady bass",
+        "light percussion",
+        "momentum"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s7",
+      "styles": [
+        "big drop",
+        "confident bass",
+        "bright synth stabs",
+        "energetic"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s12",
+      "styles": [
+        "triumphant resolve",
+        "warm pad",
+        "gentle fade",
+        "optimistic"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/boracomet/gocker",
+    "https://github.com/voidagency/opsifier",
+    "https://github.com/coollabsio/coolify",
+    "https://github.com/supabase-multitenant/supabase-multitenant",
+    "https://github.com/OptLTD/dock-panel",
+    "https://gocker.org/",
+    "https://coolify.io/docs/start-with-self-hosted"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Panel 45 MB, không container nào. Coolify ngốn 649 MB, sáu container.",
+      "headline": "45 MB, không container nào",
+      "lines": [
+        "Gocker: 45 MB · 0 container",
+        "Coolify: 649 MB · 6 container"
+      ],
+      "commands": [],
+      "repos": [
+        "boracomet/gocker"
+      ],
+      "footage": "server room rack blinking lights"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Gocker là một binary Go, chạy Linux, macOS, Windows, FreeBSD. [excited] Không cần Dockerfile, tự nhận ra Node, Python, PHP, Go, Rust.",
+      "headline": "Một binary Go, không cần Dockerfile",
+      "lines": [
+        "Linux · macOS · Windows · FreeBSD",
+        "Không cần biết Docker",
+        "Tự nhận ra stack của bạn"
+      ],
+      "commands": [],
+      "repos": [
+        "boracomet/gocker"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[cheerfully] Cài một dòng. Xong nó in địa chỉ kèm mã một lần để tạo tài khoản. [thoughtful] Thiếu Docker thì panel hiện nút bấm, không tự cài trước.",
+      "headline": "Cài bằng một dòng",
+      "lines": [
+        "Chạy dưới dạng system service",
+        "Địa chỉ kèm mã một lần",
+        "Thiếu Docker: panel hiện nút bấm"
+      ],
+      "commands": [
+        "curl -fsSL https://github.com/boracomet/gocker/releases/latest/download/install.sh | sudo sh"
+      ],
+      "repos": [
+        "boracomet/gocker"
+      ],
+      "footage": "developer desk at night coding"
+    },
+    {
+      "id": "s4",
+      "text": "[curious] Mặc định panel chỉ nghe trên chính máy đó. Muốn vào từ điện thoại, anh em bật tunnel WireGuard có hướng dẫn, traffic còn lại đi đường riêng.",
+      "headline": "Panel đóng với internet",
+      "lines": [
+        "Chỉ nghe trên chính máy đó",
+        "Tunnel WireGuard có hướng dẫn"
+      ],
+      "commands": [],
+      "repos": [
+        "boracomet/gocker"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[casually] Thường thì Coolify cần hai nhân, hai GB RAM, mười GB disk. Vào bằng user sudo thì chạy sudo -i trước.",
+      "headline": "Coolify cần gì để chạy",
+      "lines": [
+        "2 nhân CPU · 2 GB RAM · 10 GB disk",
+        "Vào bằng user sudo: sudo -i trước"
+      ],
+      "commands": [
+        "sudo -i",
+        "curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash"
+      ],
+      "repos": [
+        "coollabsio/coolify"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[thoughtful] Mở cổng 8000, cửa sổ mười phút tạo admin: ai vào trang đăng ký trước thành admin. Kẹt thì docker restart coolify; nhớ sao lưu file .env.",
+      "headline": "Cửa sổ 10 phút cho admin đầu tiên",
+      "lines": [
+        "http://<server-ip>:8000",
+        "Ai vào trang đăng ký trước → admin",
+        "Sao lưu /data/coolify/source/.env"
+      ],
+      "commands": [
+        "docker restart coolify"
+      ],
+      "repos": [
+        "coollabsio/coolify"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[impressed] Lúc rảnh: Gocker 45 MB, Dokploy 354, Coolify 649. Container cho chính nó: không, ba, sáu. Disk cài xong: 50 MB so với 2.1 GB.",
+      "headline": "45 / 354 / 649 MB lúc rảnh",
+      "lines": [
+        "Container cho chính nó: 0 / 3 / 6",
+        "Disk: 50 MB / 2.1 GB / 1.8 GB",
+        "Ubuntu 24.04 · Docker 28 · 10 phút nghỉ"
+      ],
+      "commands": [],
+      "repos": [
+        "boracomet/gocker"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[thoughtful] Nhưng chính README thừa nhận: đó là số lúc nghỉ, không khách, không build. Và là Gocker 0.5, trong khi bản mới nhất đã 0.7.10.",
+      "headline": "Số lúc nghỉ, và bản 0.5",
+      "lines": [
+        "Không khách truy cập, không build",
+        "Đo Gocker 0.5 — bản mới nhất 0.7.10"
+      ],
+      "commands": [],
+      "repos": [
+        "boracomet/gocker"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[excited] Còn chuyển từ Coolify hay Dokploy: đưa địa chỉ với key panel cũ, nó đọc app, database, địa chỉ. Panel cũ không đổi gì. Cùng máy thì chuyển nguyên server, một click hoàn tác.",
+      "headline": "Chuyển nguyên server, một click hoàn tác",
+      "lines": [
+        "Địa chỉ + key panel cũ",
+        "App · database · dữ liệu · địa chỉ · chứng chỉ",
+        "Panel cũ không bị đổi gì"
+      ],
+      "commands": [],
+      "repos": [
+        "boracomet/gocker"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[curious] Một tên miền chia nhiều app theo path, và game server hay database có port TCP hoặc UDP riêng. Ai host game để ý.",
+      "headline": "Game server có port TCP/UDP riêng",
+      "lines": [
+        "shop.example.com và /api → hai app",
+        "Game server hoặc database: port riêng"
+      ],
+      "commands": [],
+      "repos": [
+        "boracomet/gocker"
+      ],
+      "footage": "friends gaming together online"
+    },
+    {
+      "id": "s11",
+      "text": "[thoughtful] Nhưng repo mới tạo 22/12, bản 0.7.10 ra 30/12, tám ngày tuổi. [casually] Thêm server chỉ cần địa chỉ với mật khẩu, trạng thái gói trong một file SQLite.",
+      "headline": "Tám ngày tuổi",
+      "lines": [
+        "Repo tạo 22/12 · bản 0.7.10 ngày 30/12",
+        "Thêm server: địa chỉ + mật khẩu",
+        "Trạng thái: một file SQLite"
+      ],
+      "commands": [],
+      "repos": [
+        "boracomet/gocker",
+        "coollabsio/coolify"
+      ],
+      "footage": "server room rack cables"
+    },
+    {
+      "id": "s12",
+      "text": "[warmly] Nên nếu VPS của anh em chỉ một hai GB RAM, lưu video này lại để thử sau. [cheerfully] Theo dõi để xem thêm mấy tool kiểu này — và nhớ: 45 MB, không container nào.",
+      "headline": "Lưu lại để thử sau",
+      "lines": [
+        "45 MB, không container nào"
+      ],
+      "commands": [],
+      "repos": [
+        "boracomet/gocker"
+      ],
+      "footage": ""
+    }
+  ]
+}
