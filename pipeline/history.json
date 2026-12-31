@@ -1502,5 +1502,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 5
+  },
+  {
+    "slug": "trapman-vs-endlessh-cowrie",
+    "topic": "Tự host Trapman trên VPS Linux: Giăng mê cung honeypot vô tận bẫy các AI Agent tấn công mạng, so sánh trực tiếp với Endlessh và Cowrie",
+    "format": "quiz",
+    "date": "2026-12-31",
+    "direction": "quiz-show",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 3
   }
 ]

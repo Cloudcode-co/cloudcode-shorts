@@ -1,0 +1,90 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 7.091
+    },
+    "s2": {
+      "start": 7.091,
+      "length": 8.711
+    },
+    "s3": {
+      "start": 15.802,
+      "length": 8.946
+    },
+    "s4": {
+      "start": 24.748,
+      "length": 8.528
+    },
+    "s5": {
+      "start": 33.276,
+      "length": 11.741
+    },
+    "s6": {
+      "start": 45.017,
+      "length": 7.666
+    },
+    "s7": {
+      "start": 52.683,
+      "length": 8.946
+    },
+    "s8": {
+      "start": 61.629,
+      "length": 9.808
+    },
+    "s9": {
+      "start": 71.437,
+      "length": 15.973
+    },
+    "s10": {
+      "start": 87.41,
+      "length": 7.744
+    },
+    "s11": {
+      "start": 95.154,
+      "length": 7.546
+    }
+  },
+  "total": 102.7,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 24.75,
+      "scenes": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 24.75,
+      "length": 36.88,
+      "scenes": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "start": 61.63,
+      "length": 33.52,
+      "scenes": [
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 95.15,
+      "length": 7.55,
+      "scenes": [
+        "s11"
+      ]
+    }
+  ]
+}

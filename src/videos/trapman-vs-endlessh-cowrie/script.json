@@ -1,0 +1,224 @@
+{
+  "slug": "trapman-vs-endlessh-cowrie",
+  "format": "explainer",
+  "topic": "Tự host Trapman trên VPS Linux: Giăng mê cung honeypot vô tận bẫy các AI Agent tấn công mạng, so sánh trực tiếp với Endlessh và Cowrie",
+  "title": "Dùng 48.384 máy chủ giả đốt sạch token AI tấn công?",
+  "caption": "So sánh Trapman với Endlessh và Cowrie khi tự host trên VPS Linux. Giăng mê cung 48.384 máy chủ giả không cần LLM để bẫy AI agent.",
+  "hashtags": [
+    "#honeypot",
+    "#cybersecurity",
+    "#selfhost",
+    "#laptrinh",
+    "#congnghe"
+  ],
+  "musicPrompt": "Tense modern tech synthwave with pulsing bassline, subtle glitch percussion, and dark cybersecurity atmosphere, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse",
+        "mysterious",
+        "pulsing bass"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s4",
+      "styles": [
+        "rising tension",
+        "crisp synth",
+        "driving beat"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s8",
+      "styles": [
+        "energetic",
+        "tech groove",
+        "confident"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s11",
+      "styles": [
+        "warm synth",
+        "smooth fade",
+        "looping rhythm"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/colombo-77/Trapman",
+    "https://github.com/skeeto/endlessh",
+    "https://github.com/cowrie/cowrie",
+    "https://nullprogram.com/blog/2019/03/22/"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Làm sao dùng 48.384 máy chủ giả đốt sạch token của AI tấn công?",
+      "headline": "48.384 máy chủ giả bẫy AI",
+      "lines": [
+        "48.384 host giả lập",
+        "Đốt sạch token AI agent"
+      ],
+      "commands": [],
+      "repos": [
+        "colombo-77/Trapman"
+      ],
+      "footage": "developer working late night"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Thường thì anh em dùng Endlessh trên cổng 22 để ghìm chân bot quét SSH bằng cách gửi từng dòng banner ngẫu nhiên mỗi 10 giây.",
+      "headline": "Endlessh ghìm chân qua banner SSH",
+      "lines": [
+        "Viết bằng C, dùng poll()",
+        "Gửi banner mỗi 10 giây",
+        "78 byte theo dõi mỗi bot"
+      ],
+      "commands": [],
+      "repos": [
+        "skeeto/endlessh"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Còn muốn ghi lệnh shell thì phải dựng Cowrie giả lập hệ thống Debian 5.0 cũ, hoặc gắn thêm backend LLM vẫn đang thử nghiệm.",
+      "headline": "Cowrie giả lập shell Debian 5.0",
+      "lines": [
+        "Giả lập shell UNIX bằng Python",
+        "Lưu file tải qua wget, curl",
+        "Backend LLM đang thử nghiệm"
+      ],
+      "commands": [],
+      "repos": [
+        "cowrie/cowrie"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[excited] Trapman thì khác, nó không mở shell mà dựng hẳn mê cung web của một công ty vận tải giả để bẫy AI agent.",
+      "headline": "Trapman dựng mê cung công ty giả",
+      "lines": [
+        "Không có shell thật",
+        "13 loại dịch vụ doanh nghiệp",
+        "Mê cung chạy trên cổng 8088"
+      ],
+      "commands": [],
+      "repos": [
+        "colombo-77/Trapman"
+      ],
+      "footage": "server rack blinking lights"
+    },
+    {
+      "id": "s5",
+      "text": "[impressed] Tức là toàn bộ 48.384 host hay 13 loại dịch vụ đều tính toán từ một khóa secret chứ không cần database hay LLM nào cả.",
+      "headline": "Tính từ secret, không cần LLM",
+      "lines": [
+        "Tính toán từ data/secret",
+        "Không thư viện ngoài",
+        "Không kết nối ra ngoài"
+      ],
+      "commands": [],
+      "repos": [
+        "colombo-77/Trapman"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[curious] Vì vậy, bot đoán mò tên miền con sẽ ăn ngay lỗi 404 do ba ký tự cuối phải khớp checksum.",
+      "headline": "Đoán mò tên miền ăn 404",
+      "lines": [
+        "Subdomain có 3 ký tự checksum",
+        "Đoán bừa trả về 404",
+        "Phải lần theo manh mối"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[cheerfully] Nên AI buộc phải lần theo token rò rỉ và giải đố trong thư mục /handover/, mở hết dịch vụ này sang dịch vụ khác không hồi kết.",
+      "headline": "Lần manh mối và giải đố vô tận",
+      "lines": [
+        "Token rò rỉ mở dịch vụ mới",
+        "Thư mục /handover/ chứa câu đố",
+        "Không có cờ kết thúc"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[impressed] Hay ở chỗ Trapman phân biệt được AI agent hay script qua nhịp nghỉ suy nghĩ, còn gộp luôn nhiều IP dùng chung token vào một hồ sơ.",
+      "headline": "Bắt bài AI qua nhịp nghỉ",
+      "lines": [
+        "AI chạy theo đợt có nhịp nghỉ",
+        "Gộp IP dùng chung token",
+        "Dashboard cổng 9091"
+      ],
+      "commands": [],
+      "repos": [
+        "colombo-77/Trapman"
+      ],
+      "footage": "cybersecurity analyst monitoring dashboard"
+    },
+    {
+      "id": "s9",
+      "text": "[casually] Nhưng mặc định 48.384 host dễ làm AI sinh nghi, nên anh em bật TRAP_COMPACT=1 để thu gọn thành công ty sáu chi nhánh khoảng 360 máy cho thật hơn.",
+      "headline": "Thu gọn 360 máy bằng TRAP_COMPACT=1",
+      "lines": [
+        "TRAP_COMPACT=1: 6 chi nhánh",
+        "Khoảng 360 máy, 5 vault",
+        "Mỗi hệ thống có token riêng"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[cheerfully] Cài trên VPS Linux cũng gọn, chỉ cần Node 20 trở lên rồi clone repo về chạy npm start thôi.",
+      "headline": "Chạy ngay chỉ với Node 20+",
+      "lines": [
+        "Yêu cầu Node 20 trở lên",
+        "Mê cung :8088, dashboard :9091"
+      ],
+      "commands": [
+        "git clone https://github.com/colombo-77/trapman.git && cd trapman",
+        "npm start"
+      ],
+      "repos": [
+        "colombo-77/Trapman"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[warmly] Anh em lưu video lại để thử sau và follow mình nhé, vậy là khỏi đau đầu chuyện...",
+      "headline": "Lưu video để bẫy bot sau",
+      "lines": [
+        "Lưu video lại để thử sau",
+        "Follow xem thêm tool self-host"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "software engineer smiling at desk"
+    }
+  ]
+}
