@@ -1,0 +1,126 @@
+{
+  "slug": "tu-host-pihole-mat-mang",
+  "format": "meme",
+  "topic": "Tự host Pi-hole rồi cả nhà mất mạng",
+  "title": "Tự host Pi-hole cho cả nhà, sáng ra mất mạng cả xóm",
+  "caption": "Tự host Pi-hole chặn quảng cáo cho cả nhà, sáng ra mất mạng cả xóm.\nAnh em có để DNS dự phòng không hay cũng liều như tôi?",
+  "hashtags": [
+    "#pihole",
+    "#homelab",
+    "#tuhost",
+    "#dev",
+    "#hoclaptrinh"
+  ],
+  "musicPrompt": "Bouncy comedy TikTok meme beat that turns into dramatic tension and then sad trombone punchline, playful synth plucks, claps, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful",
+        "quirky",
+        "claps"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s3",
+      "styles": [
+        "rising tension",
+        "pulsing synth",
+        "nervous",
+        "fast hats"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s5",
+      "styles": [
+        "big drop",
+        "dramatic",
+        "chaotic",
+        "bass hit"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s6",
+      "styles": [
+        "sad trombone",
+        "awkward",
+        "comedic",
+        "fading"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev tự host Pi-hole chặn quảng cáo cho cả nhà",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Mẹ gọi: YouTube không vào được, mạng nhà sao vậy con",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Dev SSH vào VPS, thấy Pi-hole chết vì hết RAM",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Cài lại, thêm DNS dự phòng, hứa lần này ổn",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat dancing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Sáng ra router reboot trước Pi-hole, mạng chết cả tiếng",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s6",
+      "text": "",
+      "headline": "Cả nhà xài 4G, dev lặng lẽ trỏ DNS về nhà mạng",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
