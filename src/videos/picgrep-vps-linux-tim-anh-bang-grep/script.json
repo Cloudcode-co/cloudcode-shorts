@@ -1,0 +1,240 @@
+{
+  "slug": "picgrep-vps-linux-tim-anh-bang-grep",
+  "format": "explainer",
+  "topic": "Trải nghiệm picgrep trên VPS Linux: ripgrep cho ảnh — tìm ảnh local bằng object, layout, OCR và CLIP, so sánh trực tiếp với ripgrep và grep",
+  "title": "Tìm ảnh bằng grep mà F1 1.000, 54ms?",
+  "caption": "picgrep là ripgrep cho ảnh trên VPS Linux: đếm object, layout, OCR regex, CLIP, 100% local. Benchmark đo bằng v0.2.1, không phải bản mới nhất v0.3.6.",
+  "hashtags": [
+    "#picgrep",
+    "#ripgrep",
+    "#linux",
+    "#congnghe",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Minimal tech house instrumental bed with tight clicky percussion, warm analog bass, subtle synth arpeggio, steady confident build and clean outro, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "sparse tech pulse",
+        "curious synth",
+        "tight hi-hat",
+        "low bass"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "steady tech house",
+        "warm analog bass",
+        "rising arpeggio",
+        "clean percussion"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s6",
+      "styles": [
+        "confident groove",
+        "bright synth stab",
+        "driving kick",
+        "subtle tension"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s10",
+      "styles": [
+        "warm resolve",
+        "soft pad",
+        "gentle pulse",
+        "clean fade"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/sunmodza/picgrep",
+    "https://github.com/orkunisitmak/clipboardline",
+    "https://github.com/Masudbro94/python-hacked-mobile-phone-",
+    "https://github.com/sunmodza/picgrep/releases",
+    "https://sunmodza.github.io/picgrep/benchmarks.html",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.sunmodza/picgrep"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[impressed] Tìm ảnh bằng grep mà F1 1.000, 54 mili giây?",
+      "headline": "Grep được cả ảnh?",
+      "lines": [
+        "F1 1.000",
+        "54 ms warm",
+        "picgrep"
+      ],
+      "commands": [],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": "developer desk night"
+    },
+    {
+      "id": "s2",
+      "text": "[curious] Thường thì grep chỉ quét chữ. Còn picgrep là ripgrep cho ảnh: đếm object, layout, OCR regex, CLIP; chạy 100% local, offline, read-only, không telemetry.",
+      "headline": "ripgrep cho ảnh",
+      "lines": [
+        "object · layout",
+        "OCR regex · CLIP",
+        "100% local · no telemetry"
+      ],
+      "commands": [],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": "programmer typing terminal"
+    },
+    {
+      "id": "s3",
+      "text": "[casually] Trên VPS Linux, cài một lệnh: curl -fsSL https://sunmodza.github.io/picgrep/install.sh | sh. Lệnh kèm ONNX Runtime v1.20.1 và model starter: blur/color, object detection, OCR. Xong gõ picgrep vocab.",
+      "headline": "Cài một lệnh",
+      "lines": [
+        "ONNX Runtime v1.20.1",
+        "starter: blur/color, object, OCR",
+        "picgrep vocab"
+      ],
+      "commands": [
+        "curl -fsSL https://sunmodza.github.io/picgrep/install.sh | sh",
+        "picgrep vocab"
+      ],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[thoughtful] cat{2} on sofa -dog: từ không tiền tố là vật thể trong ảnh; chỉ text: mới đọc chữ. Số đếm theo từng ảnh. Detector sai số, nên thêm --explain, --contact-sheet, hoặc tăng ngưỡng cat~0.7{2}.",
+      "headline": "Đếm object, bắt lỗi",
+      "lines": [
+        "cat{2} on sofa -dog",
+        "count theo từng ảnh",
+        "--explain · --contact-sheet",
+        "cat~0.7{2}"
+      ],
+      "commands": [
+        "picgrep -r \"cat{2} on sofa -dog\" ./photos"
+      ],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[excited] Ảnh chụp màn hình lọc kiểu grep: -dark text:/Error 500/ @top; hóa đơn: -blur text:/INV-\\d+/. OCR + vị trí đạt F1 1.000, 24/24, 53,6 mili giây warm; rclip F1 0.500 do lẫn @top với @bottom.",
+      "headline": "OCR regex + vị trí",
+      "lines": [
+        "-dark text:/Error 500/ @top",
+        "-blur text:/INV-\\d+/",
+        "F1 1.000 · 24/24",
+        "53,6 ms warm"
+      ],
+      "commands": [
+        "picgrep -r -l '-dark text:/Error 500/ @top' ./screenshots",
+        "picgrep -r '-blur text:/INV-\\d+/' ./invoices"
+      ],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[thoughtful] Benchmark đo bằng picgrep v0.2.1, không phải bản mới nhất v0.3.6. Nguồn chỉ so với rclip v5.1.6 và czkawka 12.0.2, không có số trực tiếp với ripgrep hay grep.",
+      "headline": "Số đo bằng v0.2.1",
+      "lines": [
+        "picgrep v0.2.1",
+        "so với rclip v5.1.6",
+        "czkawka 12.0.2",
+        "không có số với ripgrep/grep"
+      ],
+      "commands": [],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[excited] Cơ chế: check rẻ trước, dừng ngay khi kết quả đã quyết định, cache detection local. Cache 5.000 ảnh, số v0.1.0: 174 mili giây, 28.700 ảnh mỗi giây, 18 MB RAM.",
+      "headline": "Rẻ trước, dừng sớm",
+      "lines": [
+        "cheapest → expensive",
+        "cache detection local",
+        "174 ms · 28.700 img/s",
+        "18 MB RAM"
+      ],
+      "commands": [],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": "server room lights"
+    },
+    {
+      "id": "s8",
+      "text": "[impressed] Loại trừ person -car -bus -truck: F1 0.946, 57 mili giây, hơn rclip 0.630. Còn --similar: F1 1.000, 55 mili giây cold, 29,1 MB; rclip 1,161 giây, 414 MB, tức nhanh 21 lần. Còn CLIP thì rclip nhanh hơn warm: 240 so với 508 mili giây.",
+      "headline": "Loại trừ và trùng ảnh",
+      "lines": [
+        "person -car -bus -truck",
+        "F1 0.946 · 57 ms",
+        "--similar: F1 1.000",
+        "21× nhanh · 14× ít RAM"
+      ],
+      "commands": [],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[curious] Chạy local nên agent dùng được: MCP server lộ 9 typed tools qua stdio, hoặc npx skills add sunmodza/picgrep. AgenticBench-V1: F1 0.953, pass 100%, 1,61 triệu token, 50 ảnh mở. Offline thì picgrep setup --with-clip rồi thêm --no-auto-install.",
+      "headline": "Agent + offline",
+      "lines": [
+        "MCP: 9 typed tools",
+        "AgenticBench-V1: F1 0.953",
+        "1,61M token · 50 ảnh",
+        "picgrep setup --with-clip"
+      ],
+      "commands": [
+        "npx skills add sunmodza/picgrep",
+        "picgrep setup --with-clip"
+      ],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": "photographer reviewing photos"
+    },
+    {
+      "id": "s10",
+      "text": "[warmly] Lưu video để thử sau, theo dõi kênh để xem thêm. Tìm ảnh bằng grep: F1 1.000, 54 mili giây. Nhớ benchmark là v0.2.1.",
+      "headline": "Lưu để thử sau",
+      "lines": [
+        "Lưu video",
+        "Theo dõi để xem thêm",
+        "F1 1.000 · 54 ms"
+      ],
+      "commands": [],
+      "repos": [
+        "sunmodza/picgrep"
+      ],
+      "footage": ""
+    }
+  ]
+}
