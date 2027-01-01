@@ -1,0 +1,296 @@
+{
+  "slug": "stem-fission-vps-linux",
+  "format": "explainer",
+  "topic": "Tự host Stem Fission trên VPS Linux: tách vocal, bass, trống khỏi bài hát bằng model mã nguồn mở mới, cài bằng pip từ GitHub, so sánh trực tiếp với Demucs và Spleeter",
+  "title": "7 GB VRAM cho model tách nhạc mới của Meta?",
+  "caption": "Stem Fission của Meta tách vocal, bass, trống khỏi bài hát, cài bằng pip từ GitHub. So với Demucs và Spleeter thì sao? Lưu lại thử ngay.",
+  "hashtags": [
+    "#stemfission",
+    "#tachnhac",
+    "#demucs",
+    "#congnghe",
+    "#laptrinh"
+  ],
+  "musicPrompt": "Driving modern tech-explainer instrumental, warm analog synths, tight percussion, subtle bass pulse, curious build with a clean drop, focused conversational energy, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "minimal synth pulse",
+        "curious arpeggio",
+        "soft kick",
+        "clean texture"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s4",
+      "styles": [
+        "rising synth pad",
+        "steady percussion",
+        "forward motion",
+        "tech explainer"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s8",
+      "styles": [
+        "bright synth lead",
+        "confident bass",
+        "open hi-hats",
+        "energetic"
+      ]
+    },
+    {
+      "name": "Reveal",
+      "from": "s9",
+      "styles": [
+        "focused pulse",
+        "clean pluck",
+        "light tension",
+        "steady groove"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s13",
+      "styles": [
+        "warm synth chord",
+        "soft pulse",
+        "clean resolve",
+        "short tail"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/facebookresearch/stem-fission",
+    "https://github.com/fabiogra/moseca",
+    "https://github.com/Anjok07/ultimatevocalremovergui",
+    "https://github.com/nomadkaraoke/python-audio-separator",
+    "https://github.com/deezer/spleeter",
+    "https://huggingface.co/facebook/stem-fission",
+    "https://arxiv.org/abs/2612.27694",
+    "https://docs.astral.sh/uv/getting-started/installation/",
+    "https://github.com/meta-pytorch/torchcodec"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] 7 GB VRAM cho model tách nhạc mới của Meta, đáng thay Demucs?",
+      "headline": "7 GB VRAM, thay Demucs?",
+      "lines": [
+        "v1-Large: 1034M tham số",
+        "4.1 GB lưu trữ",
+        "7 GB VRAM ở bf16"
+      ],
+      "commands": [],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": "developer working late night"
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Stem Fission tách bài hát thành vocals, bass, drums và other. [excited] Meta mở mã nguồn MIT, repo mới, chưa release.",
+      "headline": "Tách 4 stem, mã nguồn mở",
+      "lines": [
+        "vocals",
+        "bass",
+        "drums",
+        "other"
+      ],
+      "commands": [],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[thoughtful] Bài hát cắt thành đoạn 8 giây chồng nhau, tức là vẫn giữ ngữ cảnh. [curious] v1-Large còn tinh chỉnh qua nhiều lượt.",
+      "headline": "Đoạn 8 giây, nhiều lượt tinh chỉnh",
+      "lines": [
+        "Chunk 8 giây chồng nhau",
+        "v1-Large tinh chỉnh nhiều lượt"
+      ],
+      "commands": [],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s4",
+      "text": "[excited] v1-Large: 1034 triệu tham số, 4.1 GB, 7 GB VRAM bf16. [curious] v1-Small: 4 GB VRAM, nhanh 40 lần; máy anh em đủ chưa?",
+      "headline": "Bảng VRAM: Large và Small",
+      "lines": [
+        "v1-Large: 1034M • 4.1 GB • 7 GB VRAM",
+        "v1-Small: 1.8 GB • 4 GB VRAM • nhanh ~40x"
+      ],
+      "commands": [],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[casually] Cài bằng pip một dòng từ GitHub; cần Python 3.11 trở lên, GPU khuyến nghị mạnh. [excited] Chạy file WAV là ra stem.",
+      "headline": "Cài bằng pip một dòng",
+      "lines": [
+        "Python 3.11+",
+        "GPU khuyến nghị mạnh",
+        "WAV chạy sẵn"
+      ],
+      "commands": [
+        "pip install git+https://github.com/facebookresearch/stem-fission",
+        "stem-fission song.wav"
+      ],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": "server room racks"
+    },
+    {
+      "id": "s6",
+      "text": "[warmly] README còn chỉ cách cài bằng uv với Python 3.12. [casually] Không thấy lệnh thì chạy update-shell.",
+      "headline": "Đường uv của README",
+      "lines": [
+        "Ví dụ dùng Python 3.12",
+        "Không thấy lệnh: update-shell"
+      ],
+      "commands": [
+        "uv tool install --python 3.12 git+https://github.com/facebookresearch/stem-fission",
+        "uv tool update-shell"
+      ],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s7",
+      "text": "[impressed] Lệnh cơ bản ghi ra separated/song bốn file WAV 32-bit float, giữ độ dài và sample rate. [thoughtful] FLAC, MP3 cần TorchCodec như FFmpeg.",
+      "headline": "Bốn file WAV 32-bit",
+      "lines": [
+        "separated/song/vocals.wav",
+        "drums.wav • bass.wav • other.wav",
+        "Chỉ WAV chạy sẵn",
+        "FLAC/MP3 cần TorchCodec + FFmpeg"
+      ],
+      "commands": [],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s8",
+      "text": "[excited] v1-Large chạy một mạng riêng mỗi stem, nên chỉ tách vocals mất một phần ba thời gian. [thoughtful] highest chậm gấp 6 lần medium.",
+      "headline": "Nhanh hơn nhờ chọn stem",
+      "lines": [
+        "--stems vocals: 1/3 thời gian",
+        "v1-Small mặc định medium",
+        "highest: 3 lượt, 4 chunk, 6×"
+      ],
+      "commands": [
+        "stem-fission one.flac two.mp3 --stems vocals --quality medium",
+        "stem-fission song.wav --model v1-Small --output-dir stems"
+      ],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[thoughtful] Thường thì model học có giám sát cần stem tách sẵn; còn đây dùng PupuM2D, học trên hàng triệu bài không cần stem. [impressed] Bài báo báo 14.97 dB cSDR trên MUSDB18-HQ.",
+      "headline": "14.97 dB cSDR trên MUSDB18-HQ",
+      "lines": [
+        "MUSDB18-HQ: 14.97 dB cSDR",
+        "vocals 15.30 • drums 16.84",
+        "bass 15.68 • other 12.05",
+        "joint museval: 14.48 dB"
+      ],
+      "commands": [],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[curious] Có bảng so sánh với Demucs hay Spleeter chưa? [thoughtful] Nguồn không có, nên đừng coi 14.97 dB là thắng tuyệt đối. Spleeter v2.3.0 từ 2021; Demucs được Moseca và python-audio-separator dùng.",
+      "headline": "Chưa có bảng đấu trực tiếp",
+      "lines": [
+        "Spleeter: v2.3.0 (2021)",
+        "Moseca dùng Demucs",
+        "python-audio-separator gói Demucs",
+        "UVR6 Linux: chưa có"
+      ],
+      "commands": [],
+      "repos": [
+        "facebookresearch/demucs",
+        "deezer/spleeter",
+        "fabiogra/moseca",
+        "nomadkaraoke/python-audio-separator",
+        "Anjok07/ultimatevocalremovergui"
+      ],
+      "footage": "music producer headphones"
+    },
+    {
+      "id": "s11",
+      "text": "[warmly] Meta nói người nghe chấm ngang stem gốc, nhưng đó là tuyên bố tác giả. [thoughtful] Code tham chiếu chưa tối ưu tốc độ; UVR6 chưa có bản Linux.",
+      "headline": "Tuyên bố của tác giả",
+      "lines": [
+        "Người nghe: ngang stem gốc (tác giả)",
+        "Code tham chiếu chưa tối ưu tốc độ",
+        "Chưa có tuned kernels"
+      ],
+      "commands": [],
+      "repos": [
+        "facebookresearch/stem-fission",
+        "Anjok07/ultimatevocalremovergui"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[casually] Lần đầu chạy trên VPS tải weight từ Hugging Face, nên cần mạng ra ngoài và đủ đĩa. [thoughtful] Moseca và Spleeter ghi rõ người dùng tự chịu trách nhiệm bản quyền.",
+      "headline": "VPS: mạng, đĩa, bản quyền",
+      "lines": [
+        "Weight tải lần đầu từ Hugging Face",
+        "Cần mạng ra ngoài + đủ đĩa",
+        "Bản quyền: tự chịu trách nhiệm"
+      ],
+      "commands": [],
+      "repos": [
+        "fabiogra/moseca",
+        "deezer/spleeter"
+      ],
+      "footage": "server room technician"
+    },
+    {
+      "id": "s13",
+      "text": "[cheerfully] 7 GB VRAM, đáng thay Demucs? Lưu video để thử sau, follow để xem tiếp.",
+      "headline": "Lưu lại, thử sau",
+      "lines": [
+        "Lưu video",
+        "Follow để xem tiếp"
+      ],
+      "commands": [],
+      "repos": [
+        "facebookresearch/stem-fission"
+      ],
+      "footage": ""
+    }
+  ]
+}

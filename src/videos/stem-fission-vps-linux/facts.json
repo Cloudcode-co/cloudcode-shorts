@@ -1,0 +1,429 @@
+{
+  "topic": "Tự host Stem Fission trên VPS Linux: tách vocal, bass, trống khỏi bài hát bằng model mã nguồn mở mới, cài bằng pip từ GitHub, so sánh trực tiếp với Demucs và Spleeter",
+  "models": [
+    "ag/gemini-4-hydrogen",
+    "ds/deepseek-v4.1-flash",
+    "oc/deepseek-v4.1-flash-free"
+  ],
+  "date": "2027-01-01",
+  "repos": [
+    {
+      "repo": "facebookresearch/stem-fission",
+      "asked": "facebookresearch/stem-fission",
+      "name": "Stem Fission",
+      "stars": 1129,
+      "description": "Stem Fission is a state of the art audio source separation model. It takes a song as input, and splits it into vocals, bass, drums, and other instruments.",
+      "license": "MIT",
+      "language": "Python",
+      "pushedAt": "2026-12-31T05:14:05Z",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "avatar": "repos/facebookresearch.png"
+    },
+    {
+      "repo": "deezer/spleeter",
+      "asked": "deezer/spleeter",
+      "name": "Spleeter",
+      "stars": 28594,
+      "description": "Deezer source separation library including pretrained models.",
+      "license": "MIT",
+      "language": "Python",
+      "pushedAt": "2026-10-28T15:05:22Z",
+      "url": "https://github.com/deezer/spleeter",
+      "avatar": "repos/deezer.png"
+    },
+    {
+      "repo": "fabiogra/moseca",
+      "asked": "fabiogra/moseca",
+      "name": "Moseca",
+      "stars": 404,
+      "description": "A Streamilt web app for music source separation & karaoke",
+      "license": "MIT",
+      "language": "Python",
+      "pushedAt": "2026-02-28T18:01:48Z",
+      "url": "https://github.com/fabiogra/moseca",
+      "avatar": "repos/fabiogra.png"
+    },
+    {
+      "repo": "nomadkaraoke/python-audio-separator",
+      "asked": "nomadkaraoke/python-audio-separator",
+      "name": "python-audio-separator",
+      "stars": 1604,
+      "description": "Easy to use stem (e.g. instrumental/vocals) separation from CLI or as a python package, using a variety of amazing pre-trained models (primarily from UVR)",
+      "license": "MIT",
+      "language": "Python",
+      "pushedAt": "2026-12-24T01:17:54Z",
+      "url": "https://github.com/nomadkaraoke/python-audio-separator",
+      "avatar": "repos/nomadkaraoke.png"
+    },
+    {
+      "repo": "Anjok07/ultimatevocalremovergui",
+      "asked": "Anjok07/ultimatevocalremovergui",
+      "name": "Ultimate Vocal Remover",
+      "stars": 28458,
+      "description": " GUI for a Vocal Remover that uses Deep Neural Networks.",
+      "license": "NOASSERTION",
+      "language": "Python",
+      "pushedAt": "2026-12-18T11:47:18Z",
+      "url": "https://github.com/Anjok07/ultimatevocalremovergui",
+      "avatar": "repos/Anjok07.png"
+    },
+    {
+      "repo": "facebookresearch/demucs",
+      "asked": "facebookresearch/demucs",
+      "name": "Demucs",
+      "stars": 10468,
+      "description": "Code for the paper Hybrid Spectrogram and Waveform Source Separation",
+      "license": "MIT",
+      "language": "Python",
+      "pushedAt": "2024-04-24T20:25:19Z",
+      "url": "https://github.com/facebookresearch/demucs",
+      "avatar": "repos/facebookresearch.png"
+    }
+  ],
+  "pages": [],
+  "idea": null,
+  "notes": {
+    "audience": "Vietnamese developers and self-hosters running Linux VPS or game servers who want vocal, bass, drum, and instrumental stems for karaoke or audio tooling.",
+    "angle": "Meta just released a new open-source SOTA separator; show the two install paths and VRAM cost, but frame Demucs and Spleeter as unverified head-to-head rather than claiming a benchmark win.",
+    "facts": [
+      {
+        "fact": "Stem Fission separates a song into vocals, bass, drums, and other instruments.",
+        "quote": "Stem Fission is a music source separation model. It takes a song and splits it into vocals, bass, drums, and other instruments.",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "Meta claims state-of-the-art quality and human-listener parity with ground-truth stems on average.",
+        "quote": "At the time of release, it's state-of-the-art, providing extremely high quality results. Human listeners rate the quality of its outputs just as highly as ground truth stems (on average).",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "Default v1-Large has 1034M parameters, needs 4.1 GB storage, and needs 7 GB VRAM at bf16.",
+        "quote": "| `v1-Large` (default) | Song | `vocals`, `drums`, `bass`, `other` | 1034M | 4.1 GB| 7 GB |",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "v1-Small is intended for on-device inference and is about 40 times faster than v1-Large.",
+        "quote": "`v1-Small` is our smaller model for on-device inference, and it runs around 40x faster than the large model.",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "Requires Python 3.11 or newer; GPU strongly recommended.",
+        "quote": "Stem Fission needs Python 3.11 or later. A GPU is strongly recommended.",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "Hugging Face model card gives the shorter pip-from-GitHub install command.",
+        "quote": "pip install git+https://github.com/facebookresearch/stem-fission",
+        "source": "https://huggingface.co/facebook/stem-fission"
+      },
+      {
+        "fact": "GitHub README recommends installing the CLI with uv and Python 3.12.",
+        "quote": "uv tool install --python 3.12 git+https://github.com/facebookresearch/stem-fission",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "Basic CLI invocation writes four 32-bit float WAV stems with the song's length and sample rate.",
+        "quote": "This writes `separated/song/vocals.wav`, `drums.wav`, `bass.wav` and `other.wav` as 32-bit float files with the length and sample rate of the song.",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "Songs are processed in overlapping 8-second chunks; v1-Large can make multiple refinement passes.",
+        "quote": "Songs are separated in overlapping chunks of 8 seconds, and `v1-Large` can refine its estimates in several passes.",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "Highest quality uses 3 passes and 4 chunks per sample, making v1-Large 6 times slower than medium.",
+        "quote": "| `highest` | 3 | 4 | 6× | 2× |",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "v1-Small defaults to medium quality; v1-Large and dereverb default to highest.",
+        "quote": "`v1-Small` defaults to `medium`, while the others default to `highest`.",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "v1-Large runs one network per stem, so extracting only vocals, bass, or drums takes one third of the time; v1-Small separates jointly.",
+        "quote": "`v1-Large` runs one network per stem, so separating *only* the vocals (or bass, or drums) takes one third of the time. `v1-Small` separates everything jointly, so that doesn't apply for it.",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "Optional hf CLI can pre-download weights and --weights-dir can point to them.",
+        "quote": "hf download facebook/stem-fission --include \"stem-fission-v1-Small-*.pt\" --local-dir weights",
+        "source": "https://github.com/facebookresearch/stem-fission"
+      },
+      {
+        "fact": "The paper reports 14.97 dB average cSDR on MUSDB18-HQ four-stem benchmark.",
+        "quote": "On the standard MUSDB18-HQ four-stem benchmark, our model achieves a 14.97 dB average cSDR (15.30 vocals, 16.84 drums, 15.68 bass, 12.05 other;",
+        "source": "https://arxiv.org/abs/2612.27694"
+      },
+      {
+        "fact": "The paper also reports 14.48 dB under the strictest joint museval protocol.",
+        "quote": "14.48 dB even under the strictest joint museval protocol",
+        "source": "https://arxiv.org/abs/2612.27694"
+      },
+      {
+        "fact": "Paper says the model conditions a separator on features from PupuM2D, a self-supervised music foundation model pre-trained on millions of songs without isolated stems.",
+        "quote": "conditions a separator on features extracted from a self-supervised music foundation model, PupuM2D, pre-trained on millions of songs without access to isolated stems",
+        "source": "https://arxiv.org/abs/2612.27694"
+      },
+      {
+        "fact": "Paper claims it exceeds prior published academic baselines and commercial products across every stem.",
+        "quote": "establishing a new state of the art across every stem that substantially exceeds all prior published academic baselines and commercial products",
+        "source": "https://arxiv.org/abs/2612.27694"
+      },
+      {
+        "fact": "Spleeter repository lists latest release v2.3.0 from 2021, making it a much older baseline than Stem Fission.",
+        "quote": "Latest release: v2.3.0 (2021-09-03)",
+        "source": "https://github.com/deezer/spleeter"
+      },
+      {
+        "fact": "Moseca uses Facebook's Demucs model for separation and another model for fast karaoke vocal removal.",
+        "quote": "Moseca utilizes the Hybrid Spectrogram and Waveform Source Separation ([DEMUCS](https://github.com/facebookresearch/demucs)) model from Facebook.",
+        "source": "https://github.com/fabiogra/moseca"
+      },
+      {
+        "fact": "Moseca can separate up to 6 stems including vocals, drums, bass, guitar, piano beta, and other.",
+        "quote": "Separate up to 6 stems including 🗣voice, 🥁drums, 🔉bass, 🎸guitar, 🎹piano (beta), and 🎶 others.",
+        "source": "https://github.com/fabiogra/moseca"
+      },
+      {
+        "fact": "python-audio-separator wraps UVR models including Demucs and exposes CLI and Python API.",
+        "quote": "using the amazing MDX-Net, VR Arch, Demucs and MDXC models available in UVR by @Anjok07 & @aufr33.",
+        "source": "https://github.com/nomadkaraoke/python-audio-separator"
+      },
+      {
+        "fact": "UVR6 includes Demucs alongside newer architectures, but its Linux download is not yet available.",
+        "quote": "BS-Roformer, Mel-Band Roformer, SpatialFormer, DeFormer, SCNet, Bandit, Apollo and more, next to MDX-Net, VR and Demucs.",
+        "source": "https://github.com/Anjok07/ultimatevocalremovergui"
+      },
+      {
+        "fact": "UVR6 Linux build is listed as coming after the Mac version.",
+        "quote": "Coming after the Mac version.",
+        "source": "https://github.com/Anjok07/ultimatevocalremovergui"
+      }
+    ],
+    "install": [
+      "pip install git+https://github.com/facebookresearch/stem-fission",
+      "uv tool install --python 3.12 git+https://github.com/facebookresearch/stem-fission",
+      "uv tool update-shell",
+      "stem-fission song.wav",
+      "stem-fission one.flac two.mp3 --stems vocals --quality medium",
+      "stem-fission song.wav --model v1-Small --output-dir stems",
+      "stem-fission vocals.wav --model dereverb-v1-Large",
+      "uv add git+https://github.com/facebookresearch/stem-fission"
+    ],
+    "caveats": [
+      "Sources do not include a direct Stem Fission versus Demucs or Spleeter benchmark table, so avoid claiming specific head-to-head scores.",
+      "The reference implementation is not speed-optimized; tuned kernels are not provided.",
+      "A GPU is strongly recommended; v1-Large needs 7 GB VRAM at bf16 and 4.1 GB storage before cache overhead.",
+      "Only WAV works out of the box; FLAC and MP3 require TorchCodec system libraries such as FFmpeg.",
+      "Weights download on first run unless pre-fetched with hf, so a VPS needs outbound network access and disk space.",
+      "v1-Large defaults to highest quality: 3 passes, 4 chunks per sample, 6 times the cost of medium.",
+      "The repository was created 2026-12-23 and lists no releases, so this is very fresh code.",
+      "The human-listener parity claim comes from the model authors, not an independent test in the sources.",
+      "UVR6 has no Linux build yet, so it is not the drop-in Linux alternative implied by the topic.",
+      "Spleeter's listed latest release is from 2021, so any comparison should account for its age.",
+      "Moseca and Spleeter disclaimers put responsibility on the user for copyright and local-law compliance; Stem Fission sources do not discuss copyright use.",
+      "Do not present the arXiv state-of-the-art claim as proof of better Vietnamese vocal separation; sources give no language-specific test."
+    ],
+    "gaps": [
+      "Actual runtime per song and VRAM use on common Linux VPS GPUs; sources give relative speed but no wall-clock benchmark.",
+      "Direct Demucs and Spleeter cSDR numbers on the same MUSDB18-HQ test, plus blind listening comparison.",
+      "Whether CPU-only Linux VPS execution is practical and how slow it is.",
+      "Supported GPU generations, CUDA versions, and driver requirements for Linux.",
+      "Exact distro commands for installing FFmpeg and TorchCodec shared libraries on Ubuntu, Debian, or Alma Linux.",
+      "Maximum song length, RAM usage, and disk usage during separation.",
+      "Whether pip install behaves identically to uv install and which Python versions are tested beyond 3.11 and 3.12.",
+      "Quality on Vietnamese vocals, live recordings, karaoke tracks, and noisy game audio.",
+      "Whether Stem Fission can run safely as a shared multi-user service or needs a job queue and sandboxing.",
+      "Legal guidance for separating copyrighted songs on a hosted VPS.",
+      "Details of the Hugging Face finetunes and quantizations listed on the model page.",
+      "Whether more optimized kernels or production inference builds are available elsewhere."
+    ]
+  },
+  "research": "Primary sources, fetched from GitHub on 2027-01-01:\n\n## facebookresearch/stem-fission (https://github.com/facebookresearch/stem-fission)\nDescription: Stem Fission is a state of the art audio source separation model. It takes a song as input, and splits it into vocals, bass, drums, and other instruments.\nHomepage: -\nLanguage: Python; license: MIT; created 2026-12-23; last push 2026-12-31\nNo releases\nREADME (start):\nStem Fission\n\n  \n  \n  \n  \n\nStem Fission is a music source separation model. It takes a song and splits it into vocals, bass, drums, and other instruments. At the time of release, it's state-of-the-art, providing extremely high quality results. Human listeners rate the quality of its outputs just as highly as ground truth stems (on average).\n\n| Model | Input | Stems | Total Parameters | Storage Needed | vRAM Needed at bf16 |\n|---|---|---|---|---|---|\n| `v1-Large` (default) | Song | `vocals`, `drums`, `bass`, `other` | 1034M | 4.1 GB| 7 GB |\n| `v1-Small` | Song | `vocals`, `drums`, `bass`, `other` | 444M | 1.8 GB | 4 GB |\n| `dereverb-v1-Large` | Isolated vocals | `vocals`, `reverb` | 909M | 3.6 GB | 7 GB |\n\n`v1-Large` is our highest quality model. `v1-Small` is our smaller model for on-device inference, and it runs around 40x faster than the large model. Use `v1-Small` when you need fast results, or when you need to run on consumer hardware.\n\nThis repository contains the reference inference code for the model. However, inference can be optimized much further using tuned kernels (which are not provided here, but are relatively easy to create given this implementation).\n\n## Installation\n\nStem Fission needs Python 3.11 or later. A GPU is strongly recommended.\n\nInstall the command-line tool with [uv](https://docs.astral.sh/uv/getting-started/installation/). This example uses Python 3.12.\n\n```bash\nuv tool install --python 3.12 git+https://github.com/facebookresearch/stem-fission\n```\n\nIf your shell can't find `stem-fission`, run `uv tool update-shell` and restart your shell.\n\nWAV files work out of the box. To read other formats, such as FLAC and MP3, please install the system libraries required for\n[TorchCodec](https://github.com/meta-pytorch/torchcodec#installing-torchcodec).\n\n## Command Line Usage\n\n```bash\nstem-fission song.wav\n```\n\nThis writes `separated/song/vocals.wav`, `drums.wav`, `bass.wav` and `other.wav` as 32-bit float files with the length\nand sample rate of the song. The weights are downloaded on first use.\n\n```bash\n# Separate only the vocals of several songs, faster but at a lower quality\nstem-fission one.flac two.mp3 --stems vocals --quality medium\n\n# Use the small model and choose the output directory\nstem-fission song.wav --model v1-Small --output-dir stems\n\n# Remove the reverb from isolated vocals, such as the vocals stem of the other models\nstem-fission vocals.wav --model dereverb-v1-Large\n```\n\n`stem-fission --help` lists all options.\n\n## Programmatic Usage\n\nTo use Stem Fission in Python, run `uv add` in your project directory.\n\n```bash\nuv add git+https://github.com/facebookresearch/stem-fission\n```\n\n```python\nfrom stem_fission import StemSeparator, load_audio, save_wav\n\nseparator = StemSeparator.from_pretrained(\"v1-Large\", stems=[\"vocals\", \"other\"])\nwaveform, sample_rate = load_audio(\"song.wav\")\nstems = separator.separate(waveform, sample_rate)\nsave_wav(\"vocals.wav\", stems[\"vocals\"], sample_rate)\n```\n\n`waveform` is a float tensor `[channels, samples]` with one or two channels at any sample rate. The result maps the name\nof each stem to a stereo tensor `[2, samples]` at the same sample rate. The `other` stem of `v1-Large` and the `reverb`\nstem of `dereverb-v1-Large` are the residuals after subtracting the other stems, rather than a model output specifically for other instruments.\n\n## Quality Settings\n\nAs noted above, this reference implementation is not optimized for speed, so tuned kernels can be used to speed up separation significantly. However, we do provide various quality settings here in order to control the tradeoff of quality vs speed.\n\nSongs are separated in overlapping chunks of 8 seconds, and `v1-Large` can refine its estimates in several passes. The\nquality setting (`--quality`, or `quality` in Python) sets both the overlap amounts, as well as how many passes are performed:\n\n| Quality | Passes (`v1-Large` only) | Chunks per sample | Time for `v1-Large` | Time for `v1-Small` |\n|---|---|---|---|---|\n| `medium` | 1 | 2 | 1× | 1× |\n| `high` | 3 | 2 | 3× | 1× |\n| `highest` | 3 | 4 | 6× | 2× |\n\n`v1-Small` defaults to `medium`, while the others default to `highest`.\n\n`v1-Large` runs one network per stem, so separating *only* the vocals (or bass, or drums) takes one third of the time. `v1-Small` separates everything jointly, so that doesn't apply for it.\n\n## Weights\n\nStem Fission downloads the weights it needs from [Hugging Face](https://huggingface.co/facebook/stem-fission)\non first use. PyTorch caches them in `~/.cache/torch/hub/checkpoints` by default. Use `--weights-dir`\n(`weights_dir` in Python) to choose another directory. Any missing files are downloaded automatically.\n\nAlternatively, you can download the files ahead of time with the optional `hf` CLI. For example, to use\n`v1-Small` with manually downloaded weights, you can run this:\n\n```bash\nhf download facebook/stem-fission --include \"stem-fission-v1-Small-*.pt\" --local-dir weights\nstem-fission song.wav --model v1-Small --weights-dir weights\n```\n\n## Contributing\n\nSee [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).\n\n## License\n\nThe code and the weights are released under the [MIT license](LICENSE). The weights of the audio encoders\n(`stem-fission-*-encoder-*.pt`) are derived from [PupuM2D](https://github.com/sizigi/PupuM2D) and are also covered by\nits [MIT license](LICENSE_PupuM2D).\n\n## Citation\n\nIf you use Stem Fission in your research, please cite [the paper](https://arxiv.org/abs/2612.27694):\n\n```bibtex\n@misc{dunn2026stemfissionsourceseparation,\n      title={Stem Fission: Source Separation Using Pre-learned Embeddings},\n      author={Reuben Dunn and Labinot Polisi and Zhentian Qian and Jiahui Cheng and Gene-Ping Yang},\n      year={2026},\n      eprint={2612.27694},\n      archivePrefix={arXiv},\n      primaryClass={cs.LG},\n      url={https://arxiv.org/abs/2612.27694},\n}\n```\n\n## fabiogra/moseca (https://github.com/fabiogra/moseca)\nDescription: A Streamilt web app for music source separation & karaoke\nHomepage: https://fabiogra.com/moseca\nLanguage: Python; license: MIT; created 2023-02-27; last push 2026-02-28\nLatest release: v1.0.0 (2023-07-02)\nREADME (start):\n---\ntitle: Moseca\nemoji: 🎤🎸🥁🎹\ncolorFrom: yellow\ncolorTo: purple\nsdk: docker\napp_port: 7860\nmodels: [\"https://huggingface.co/fabiogra/baseline_vocal_remover\"]\ntags: [\"audio\", \"music\", \"vocal-removal\", \"karaoke\", \"music-separation\", \"music-source-separation\"]\npinned: true\n---\n\nMoseca - Music Source Separation & Karaoke\n\n    \n        \n    \n    \n        \n    \n    \n        \n    \n    \n        \n    \n\n---\n\n  \n\n    \n        \n    \n\n- [Setup](#setup)\n  - [Local environment](#local-environment)\n  - [Docker](#docker)\n  - [(Optional) Preprocess samples](#optional-preprocess-samples)\n- [About](#about)\n  - [High-Quality Stem Separation](#high-quality-stem-separation)\n  - [Advanced AI Algorithms](#advanced-ai-algorithms)\n  - [Karaoke Fun](#karaoke-fun)\n  - [Easy Deployment](#easy-deployment)\n  - [Open-Source and Free](#open-source-and-free)\n  - [Support](#support)\n- [FAQs](#faqs)\n  - [What is Moseca?](#what-is-moseca)\n  - [Are there any limitations?](#are-there-any-limitations)\n  - [How does Moseca work?](#how-does-moseca-work)\n  - [How do I use Moseca?](#how-do-i-use-moseca)\n  - [Where can I find the code for Moseca?](#where-can-i-find-the-code-for-moseca)\n  - [How can I get in touch with you?](#how-can-i-get-in-touch-with-you)\n- [Disclaimer](#disclaimer)\n\n---\n\n## Setup\n### Local environment\nCreate a new environment with Python 3.10 and install the requirements:\n```bash\npip install -r requirements.txt\n```\nset the `PYTHONPATH` to the root folder:\n```bash\nexport PYTHONPATH=path/to/moseca\n```\ndownload the vocal remover model:\n```bash\nwget --progress=bar:force:noscroll https://huggingface.co/fabiogra/baseline_vocal_remover/resolve/main/baseline.pth\n```\nthen run the app with:\n```bash\nstreamlit run app/header.py\n```\n### Docker\nYou can also run the app with Docker:\n```bash\ndocker build -t moseca .\ndocker run -it --rm -p 7860:7860 $(DOCKER_IMAGE_NAME)\n```\nor pull the image from Hugging Face Spaces:\n```bash\ndocker run -it -p 7860:7860 --platform=linux/amd64 \\\n\tregistry.hf.space/fabiogra-moseca:latest\n```\n\nYou can set the following environment variables to limit the resources used by the app:\n- ENV_LIMITATION=true\n- LIMIT_CPU=true\n\n### (Optional) Preprocess samples\nIf you want to preprocess the samples used in the demo, you need to set the env variable `PREPARE_SAMPLES=true` as a secret (create the file `run/secrets/PREPARE_SAMPLES` with `true` value inside).\n\nIf you run locally you also need to move the files inside `scripts` to the root folder and run `prepare_samples.sh`.\n```\ncp scripts/ .\nchmod +x prepare_samples.sh\npython prepare_samples.sh\n```\n\n---\n## About\n\nWelcome to Moseca, your personal web application designed to redefine your music experience.\nWhether you're a musician looking to remix your favorite songs, a karaoke\nenthusiast, or a music lover wanting to dive deeper into your favorite tracks,\nMoseca is for you.\n\n### High-Quality Stem Separation\n\nSeparate up to 6 stems including 🗣voice, 🥁drums, 🔉bass, 🎸guitar,\n🎹piano (beta), and 🎶 others.\n\n### Advanced AI Algorithms\n\nMoseca utilizes state-of-the-art AI technology to extract voice or music from\nyour original songs accurately.\n\n### Karaoke Fun\n\nEngage with your favorite tunes in a whole new way!\n\nMoseca offers an immersive online karaoke experience, allowing you to search\nfor any song on YouTube and remove the vocals online.\n\nEnjoy singing along with high-quality instrumentals at the comfort of your home.\n\n### Easy Deployment\n\nWith Moseca, you can deploy your personal Moseca app in the\n\n or locally with\n[](https://huggingface.co/spaces/fabiogra/moseca/discussions?docker=true)\nin just one click.\n\nYou can also speed up the music separation process by [](https://colab.research.google.com/drive/1ODoK3VXajprNbskqy7G8P1h-Zom92TMA?usp=sharing) with GPU support.\n\n### Open-Source and Free\n\nMoseca is the free and open-source alternative to lalal.ai, splitter.ai or media.io vocal remover.\n\nYou can modify, distribute, and use it free of charge. I believe in the power of community\ncollaboration and encourage users to contribute to our source code, making Moseca better with\neach update.\n\n### Support\n\n- Show your support by giving a star to the GitHub repository [](https://github.com/fabiogra/moseca).\n- If you have found an issue or have a suggestion to improve Moseca, you can open an [](https://github.com/fabiogra/moseca/issues/new)\n- Enjoy Moseca? [](https://www.buymeacoffee.com/fabiogra)\n\n------\n\n## FAQs\n\n### What is Moseca?\n\nMoseca is an open-source web app that utilizes advanced AI technology to separate vocals and\ninstrumentals from music tracks. It also provides an online karaoke experience by allowing you\nto search for any song on YouTube and remove the vocals.\n\n### Are there any limitations?\nYes, in this environment there are some limitations regarding lenght processing\nand CPU usage to allow a smooth experience for all users.\n\nIf you want to remove these limitations you can deploy a Moseca app in your personal\nenvironment like in the  or locally with [](https://huggingface.co/spaces/fabiogra/moseca/discussions?docker=true)\n\n### How does Moseca work?\nMoseca utilizes the Hybrid Spectrogram and Waveform Source Separation ([DEMUCS](https://github.com/facebookresearch/demucs)) model from Facebook. For fast karaoke vocal removal, Moseca uses the AI vocal remover developed by [tsurumeso](https://github.com/tsurumeso/vocal-remover).\n\n### How do I use Moseca?\n1. Upload your file: choose your song and upload it to Moseca. It supports\na wide range of music formats for your convenience.\n\n2. Choose separation mode: opt for voice only, 4-stem or 6-stem separation\ndepending on your requirement.\n\n3. Let AI do its magic: Moseca’s advanced AI will work to separate vocals\nfrom music in a matter of minutes, giving you high-quality, separated audio tracks.\n\n4. Download and enjoy: preview and download your separated audio tracks.\nNow you can enjoy them anytime, anywhere!\n\n### Where can I find the code for Moseca?\n\nThe code for Moseca is readily available on\n[GitHub](https://github.com/fabiogra/moseca) and\n[Hugging Face](https://huggingface.co/spaces/fabiogra/moseca).\n\n### How can I get in touch with you?\n\nFor any questions or feedback, feel free to contact me on\n[](https://twitter.com/grsFabio)\nor [LinkedIn](https://www.linkedin.com/in/fabio-grasso/en).\n\n------\n## Disclaimer\n\nMoseca is designed to separate vocals and instruments from copyrighted music for\nlegally permissible purposes, such as learning, practicing, research, or other non-commercial\nactivities that fall within the scope of fair use or exceptions to copyright. As a user, you are\nresponsible for ensuring that your use of separated audio tracks complies with the legal\nrequirements in your jurisdiction.\n\n## Anjok07/ultimatevocalremovergui (https://github.com/Anjok07/ultimatevocalremovergui)\nDescription:  GUI for a Vocal Remover that uses Deep Neural Networks.\nHomepage: -\nLanguage: Python; license: NOASSERTION; created 2020-07-20; last push 2026-12-18\nLatest release: v6.0.3 (2026-12-18)\nREADME (start):\n# Ultimate Vocal Remover 6\n\n[](https://github.com/anjok07/ultimatevocalremovergui/releases/latest)\n[](https://github.com/anjok07/ultimatevocalremovergui/releases)\n\n## About\n\nUltimate Vocal Remover (UVR) separates a song into its parts, such as vocals, instrumental, drums and bass. It uses state-of-the-art AI models and runs entirely on your own computer. It's free and open source.\n\nUVR6 is a complete rewrite of UVR5. It has a new interface, a Download Center with models from across the community, new networks, new Audio Tools, and a Finished Results window where you can listen to your stems and mix them before you save them.\n\n- **Support the Project**\n    - [Donate](https://www.buymeacoffee.com/uvr5)\n\n## What's New\n\n- **A New Interface.** Rebuilt from the ground up, with themes and accessibility options built in.\n- **Finished Results.** Listen to your stems, mute and solo them, and mix them before you save anything. Practice mode lets you loop a part and change its key.\n- **A New Download Center.** Every model in one table. Sort it, search it, and see what each model is for before you download it.\n- **New Architectures.** BS-Roformer, Mel-Band Roformer, SpatialFormer, DeFormer, SCNet, Bandit, Apollo and more, next to MDX-Net, VR and Demucs.\n- **Ensemble With Model Weights.** Run several models on the same song, blend their results, and let one model count more than the others.\n- **Audio Tools.** Fourteen tools in one place, from Time Stretch and Matchering to AutoMashup and Audio to MIDI.\n- **More Graphics Cards.** NVIDIA cards from the GTX 900 series up to the RTX 50 series, AMD Radeon, and Intel Arc.\n- **Seven Languages.** English, Spanish, French, Chinese (Simplified), Korean, Brazilian Portuguese and Japanese, the Help Guide included. You can also install a language someone else made.\n- **A Command Line Tool.** `UVR_CLI.exe` separates songs from a script, without opening the window.\n\n## Download\n\nAll downloads are on the [release page](https://github.com/Anjok07/ultimatevocalremovergui/releases/latest).\n\n### Windows\n\nUVR6 needs a 64-bit version of Windows 10 or Windows 11. Pick the installer that matches your graphics card:\n\n| Installer | Graphics Cards |\n|---|---|\n| **UVR6** | NVIDIA GeForce GTX 900 series up to RTX 40 series. Also the one to pick if your computer has no supported graphics card. UVR then runs on the processor. |\n| **UVR6 for RTX 50 Series** | NVIDIA GeForce RTX 50 series |\n| **UVR6 for AMD Radeon** | AMD Radeon RX 7000 and RX 9000 series |\n| **UVR6 DirectML** | Older AMD Radeon cards (RX 400 up to RX 6000 series) and Intel Arc, on Windows 10 version 2004 or newer |\n\nPlease Note:\n- If you pick an installer that doesn't match your card, Setup tells you which one does before anything is installed.\n- One model comes with every installer, so you can separate a song right away. You download the others you want from the Download Center inside UVR6, so plan for extra disk space.\n- Please only download UVR from this page or from one of our official websites: [uvr6.ai](https://uvr6.ai), [ultimatevocalremover.com](https://ultimatevocalremover.com) and [ultimatevocalremover.ai](https://ultimatevocalremover.ai). Those are the only official downloads.\n\n### Mac\n\nUVR6 for Mac comes as two apps. Pick the one that matches your Mac:\n\n| Download | Macs | macOS |\n|---|---|---|\n| **UVR6 for Apple Silicon** (the arm64 file) | Macs with an M1 chip or newer | Ventura 13.4 or newer |\n| **UVR6 for Intel** (the x86_64 file) | Macs with an Intel processor | Monterey 12 or newer |\n\nmacOS stops UVR6 the first time you open it, because it isn't signed with Apple yet. [How to open it](docs/INSTALLATION.md#mac).\n\n### Linux\n\nComing after the Mac version.\n\n### Looking for UVR5?\n\nUVR v5.6 is still available for anyone who wants to keep using it. You can have UVR5 and UVR6 installed side by side. Installing UVR6 does not remove or change UVR5.\n\n- [UVR v5.6 downloads for Windows, Mac and Linux](https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v5.6)\n- [UVR v5.6 source code](https://github.com/Anjok07/ultimatevocalremovergui/tree/uvr5)\n\n## Learn More\n\nThe Help Guide inside UVR6 has been greatly extended. It explains every option: what it does, when to use it, and what to pick when you're unsure. That's why this page doesn't repeat it. To open it, click the question mark button in UVR6 or press F1. You can also hover over any option for a short description.\n\n- [Installation](docs/INSTALLATION.md): which installer to pick, the Windows warning, and your first start.\n- [Features](docs/FEATURES.md): a short tour of what UVR6 can do.\n- [Audio Tools](docs/AUDIO_TOOLS.md): the fourteen tools, and how to get the Audio to MIDI model.\n- [Command Line](docs/COMMAND_LINE.md): every `UVR_CLI` command, with examples.\n- [Troubleshooting](docs/TROUBLESHOOTING.md): the logs, GPU Safe Mode, and how to report an issue.\n- [Building From Source](docs/BUILDING_FROM_SOURCE.md): for developers.\n\n## Privacy: When UVR Goes Online\n\nYour a\n\n## nomadkaraoke/python-audio-separator (https://github.com/nomadkaraoke/python-audio-separator)\nDescription: Easy to use stem (e.g. instrumental/vocals) separation from CLI or as a python package, using a variety of amazing pre-trained models (primarily from UVR)\nHomepage: -\nLanguage: Python; license: MIT; created 2023-06-30; last push 2026-12-24\nLatest release: v0.49.2 (2026-12-23)\nREADME (start):\n# 🎶 Audio Separator 🎶\n\n[](https://badge.fury.io/py/audio-separator)\n[](https://anaconda.org/conda-forge/audio-separator)\n[](https://hub.docker.com/r/beveradb/audio-separator/tags)\n[](https://codecov.io/gh/karaokenerds/python-audio-separator)\n[](https://colab.research.google.com/drive/1gSlmSmna7f7fH6OjsiMEDLl-aJ9kGPkY?usp=sharing)\n[](https://huggingface.co/spaces/nomadkaraoke/audio-separator)\n\n**Summary:** Easy to use audio stem separation from the command line or as a dependency in your own Python project, using the amazing MDX-Net, VR Arch, Demucs and MDXC models available in UVR by @Anjok07 & @aufr33.\n\nAudio Separator is a Python package that allows you to separate an audio file into various stems, using models trained by @Anjok07 for use with [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).\n\nThe simplest (and probably most used) use case for this package is to separate an audio file into two stems, Instrumental and Vocals, which can be very useful for producing karaoke videos! However, the models available in UVR can separate audio into many more stems, such as Drums, Bass, Piano, and Guitar, and perform other audio processing tasks, such as denoising or removing echo/reverb.\n\nTable of Contents\n\n- [🎶 Audio Separator 🎶](#-audio-separator-)\n  - [Features](#features)\n  - [Installation 🛠️](#installation-%EF%B8%8F)\n    - [🐳 Docker](#-docker)\n    - [🎮 Nvidia GPU with CUDA or 🧪 Google Colab](#-nvidia-gpu-with-cuda-or--google-colab)\n    - [ Apple Silicon, macOS Sonoma+ with M1 or newer (CoreML and MPS acceleration)](#-apple-silicon-macos-sonoma-with-m1-or-newer-coreml-and-mps-acceleration)\n    - [🐢 No hardware acceleration, CPU only](#-no-hardware-acceleration-cpu-only)\n    - [🪟 Windows AMD / Intel GPU with DirectML (experimental)](#-windows-amd--intel-gpu-with-directml-experimental)\n    - [Inference precision and compilation](#inference-precision-and-compilation)\n    - [🎥 FFmpeg dependency](#-ffmpeg-dependency)\n  - [GPU / CUDA specific installation steps with Pip](#gpu--cuda-specific-installation-steps-with-pip)\n    - [Multiple CUDA library versions may be needed](#multiple-cuda-library-versions-may-be-needed)\n  - [Usage 🚀](#usage-)\n    - [Command Line Interface (CLI)](#command-line-interface-cli)\n    - [Listing and Filtering Available Models](#listing-and-filtering-available-models)\n      - [Filtering Models](#filtering-models)\n      - [Limiting Results](#limiting-results)\n      - [JSON Output](#json-output)\n    - [Full command-line interface options](#full-command-line-interface-options)\n    - [As a Dependency in a Python Project](#as-a-dependency-in-a-python-project)\n      - [Batch processing and processing with multiple models](#batch-processing-and-processing-with-multiple-models)\n      - [Output and error handling](#output-and-error-handling)\n      - [Renaming Stems](#renaming-stems)\n  - [Parameters for the Separator class](#parameters-for-the-separator-class)\n  - [Remote API Usage 🌐](#remote-api-usage-)\n  - [Requirements 📋](#requirements-)\n  - [Developing Locally](#developing-locally)\n    - [Prerequisites](#prerequisites)\n    - [Clone the Repository](#clone-the-repository)\n    - [Create and activate the Conda Environment](#create-and-activate-the-conda-environment)\n    - [Install Dependencies](#install-dependencies)\n    - [Running the Command-Line Interface Locally](#running-the-command-line-interface-locally)\n    - [Deactivate the Virtual Environment](#deactivate-the-virtual-environment)\n    - [Building the Package](#building-the-package)\n  - [Contributing 🤝](#contributing-)\n  - [License 📄](#license-)\n  - [Credits 🙏](#credits-)\n  - [Contact 💌](#contact-)\n  - [Thanks to all contributors for their efforts](#thanks-to-all-contributors-for-their-efforts)\n\n---\n\n## Features\n\n- Separate audio into multiple stems, e.g. instrumental and vocals.\n- Supports all common audio formats (WAV, MP3, FLAC, M4A, etc.)\n- Ability to inference using a pre-trained model in PTH or ONNX format.\n- CLI support for easy use in scripts and batch processing.\n- Python API for integration into other projects.\n\n## Installation 🛠️\n\n### 🐳 Docker\n\nIf you're able to use docker, you don't actually need to _install_ anything - there are [images published on Docker Hub](https://hub.docker.com/r/beveradb/audio-separator/tags) for GPU (CUDA) and CPU inferencing, for both `amd64` and `arm64` platforms.\n\nYou probably want to volume-mount a folder containing whatever file you want to separate, which can then also be used as the output folder.\n\nFor instance, if your current directory has the file `input.wav`, you could execute `audio-separator` as shown below (see [usage](#usage-) section for more details):\n\n```sh\ndocker run -it -v `pwd`:/workdir beveradb/audio-separator input.wav\n```\n\nIf you're using a machine with a GPU, you'll want to use the GPU specific image and pass in the GPU device to the container, like this:\n\n```sh\ndocker run -it --gpus all -v `pwd`:/workdir beveradb/audio-separator:gpu in\n\n## deezer/spleeter (https://github.com/deezer/spleeter)\nDescription: Deezer source separation library including pretrained models.\nHomepage: https://research.deezer.com/projects/spleeter.html\nLanguage: Python; license: MIT; created 2019-09-26; last push 2026-10-28\nLatest release: v2.3.0 (2021-09-03)\nREADME (start):\n[](https://github.com/deezer/spleeter/actions)  [](https://badge.fury.io/py/spleeter) [](https://anaconda.org/deezer-research/spleeter) [](https://hub.docker.com/r/deezer/spleeter) [](https://colab.research.google.com/github/deezer/spleeter/blob/master/spleeter.ipynb) [](https://gitter.im/spleeter/community) [](https://joss.theoj.org/papers/259e5efe669945a343bad6eccb89018b)\n\n> :warning: [Spleeter 2.1.0](https://pypi.org/project/spleeter/) release introduces some breaking changes, including new CLI option naming for input, and the drop\n> of dedicated GPU package. Please read [CHANGELOG](CHANGELOG.md) for more details.\n\n## About\n\n**Spleeter** is [Deezer](https://www.deezer.com/) source separation library with pretrained models\nwritten in [Python](https://www.python.org/) and uses [Tensorflow](https://tensorflow.org/). It makes it easy\nto train source separation model (assuming you have a dataset of isolated sources), and provides\nalready trained state of the art model for performing various flavour of separation :\n\n* Vocals (singing voice) / accompaniment separation ([2 stems](https://github.com/deezer/spleeter/wiki/2.-Getting-started#using-2stems-model))\n* Vocals / drums / bass / other separation ([4 stems](https://github.com/deezer/spleeter/wiki/2.-Getting-started#using-4stems-model))\n* Vocals / drums / bass / piano / other separation ([5 stems](https://github.com/deezer/spleeter/wiki/2.-Getting-started#using-5stems-model))\n\n2 stems and 4 stems models have [high performances](https://github.com/deezer/spleeter/wiki/Separation-Performances) on the [musdb](https://sigsep.github.io/datasets/musdb.html) dataset. **Spleeter** is also very fast as it can perform separation of audio files to 4 stems 100x faster than real-time when run on a GPU.\n\nWe designed **Spleeter** so you can use it straight from [command line](https://github.com/deezer/spleeter/wiki/2.-Getting-started#usage)\nas well as directly in your own development pipeline as a [Python library](https://github.com/deezer/spleeter/wiki/4.-API-Reference#separator). It can be installed with [pip](https://github.com/deezer/spleeter/wiki/1.-Installation#using-pip) or be used with\n[Docker](https://github.com/deezer/spleeter/wiki/2.-Getting-started#using-docker-image).\n\n### Projects and Softwares using **Spleeter**\n\nSince it's been released, there are multiple forks exposing **Spleeter** through either a Guided User Interface (GUI) or a standalone free or paying website. Please note that we do not host, maintain or directly support any of these initiatives.\n\nThat being said, many cool projects have been built on top of ours. Notably the porting to the *Ableton Live* ecosystem through the [Spleeter 4 Max](https://github.com/diracdeltas/spleeter4max#spleeter-for-max) project.\n\n**Spleeter** pre-trained models have also been used by professionnal audio softwares. Here's a non-exhaustive list:\n\n* [iZotope](https://www.izotope.com/en/shop/rx-8-standard.html) in its *Music Rebalance* feature within **RX 8**\n* [SpectralLayers](https://new.steinberg.net/spectralayers/) in its *Unmix* feature in **SpectralLayers 7**\n* [Acon Digital](https://acondigital.com/products/acoustica-audio-editor/) within **Acoustica 7**\n* [VirtualDJ](https://www.virtualdj.com/stems/) in their stem isolation feature\n* [Algoriddim](https://www.algoriddim.com/apps) in their **NeuralMix** and **djayPRO** app suite\n\n🆕 **Spleeter** is a baseline in the ongoing [Music Demixing Challenge](https://www.aicrowd.com/challenges/music-demixing-challenge-ismir-2021)!\n\n## Spleeter Pro (Commercial version)\n\nCheck out our commercial version : [Spleeter Pro](https://www.deezer-techservices.com/solutions/spleeter/). Benefit from our expertise for precise audio separation, faster processing speeds, and dedicated professional support. \n\n## Quick start\n\nWant to try it out but don't want to install anything ? We have set up a [Google Colab](https://colab.research.google.com/github/deezer/spleeter/blob/master/spleeter.ipynb).\n\nReady to dig into it ? In a few lines you can install **Spleeter**  and separate the vocal and accompaniment parts from an example audio file.\nYou need first to install `ffmpeg` and `libsndfile`. It can be done on most platform using [Conda](https://github.com/deezer/spleeter/wiki/1.-Installation#using-conda):\n\n```bash\n# install dependencies using conda\nconda install -c conda-forge ffmpeg libsndfile\n# install spleeter with pip\npip install spleeter\n# download an example audio file (if you don't have wget, use another tool for downloading)\nwget https://github.com/deezer/spleeter/raw/master/audio_example.mp3\n# separate the example audio into two components\nspleeter separate -p spleeter:2stems -o output audio_example.mp3\n```\n\n> :warning: Note that we no longer recommend using `conda` for installing spleeter.\n\n> ⚠️ There are known issues with Apple M1 chips, mostly due to TensorFlow compatibility. Until these are fixed, you can use [this workaround](https://github.com/deezer/spleeter/issues/607#issueco\n\nMore pages, read on 2027-01-01:\n\n## [2612.27694] Stem Fission: Source Separation Using Pre-learned Embeddings\nURL: https://arxiv.org/abs/2612.27694\nDescription: Abstract page for arXiv paper 2612.27694: Stem Fission: Source Separation Using Pre-learned Embeddings\n\nSkip to main content\nAs a precautionary security measure, new user registration is paused until Mon, Jan 4, 9:00 AM ET.\nDismiss announcement\nSearch\nComputer Science > Machine Learning\narXiv:2612.27694 (cs)\n[Submitted on 17 Dec 2026]\nStem Fission: Source Separation Using Pre-learned Embeddings\nReuben Dunn, Labinot Polisi, Zhentian Qian, Jiahui Cheng, Gene-Ping Yang\nView PDF\nHTML (experimental)\nMusic source separation is conventionally formulated as a purely supervised learning problem, where models train on mixtures paired with ground-truth isolated stems. However, high-quality multitrack recordings with separated stems are scarce compared to the vast corpora of mixed audio available for self-supervised representation learning. We introduce Stem Fission, a music source separation architecture that conditions a separator on features extracted from a self-supervised music foundation model, PupuM2D, pre-trained on millions of songs without access to isolated stems. Stem Fission bridges the gap between stem-labeled datasets and large-scale unlabeled music.\nWe conduct systematic, single-variable ablation studies across conditioning backbones, encoder scale, spectral front ends, band counts, transformer geometry, temporal context, and more, isolating the design choices that govern separation performance. On the standard MUSDB18-HQ four-stem benchmark, our model achieves a 14.97 dB average cSDR (15.30 vocals, 16.84 drums, 15.68 bass, 12.05 other; 14.48 dB even under the strictest joint museval protocol), establishing a new state of the art across every stem that substantially exceeds all prior published academic baselines and commercial products.\nSubjects:\tMachine Learning (cs.LG); Sound (cs.SD)\nCite as:\tarXiv:2612.27694 [cs.LG]\n \t(or arXiv:2612.27694v1 [cs.LG] for this version)\n \t\nhttps://doi.org/10.48550/arXiv.2612.27694\nFocus to learn more\nSubmission history\nFrom: Reuben Dunn [view email]\n[v1] Thu, 17 Dec 2026 00:42:47 UTC (198 KB)\n\nAccess Paper:\nView PDFHTML (experimental)TeX Source\nview license\nAdditional Features\nAudio Summary\nCurrent browse context: cs.LG\n< prev next >\n\nnew recent 2026-12\nChange to browse by: cs cs.SD\nReferences & Citations\nSciX\nGoogle Scholar\nSemantic Scholar\nExport BibTeX Citation\nBookmark\n \nBibliographic Tools\nBibliographic and Citation Tools\nBibliographic Explorer Toggle\nBibliographic Explorer (What is the Explorer?)\nConnected Papers Toggle\nConnected Papers (What is Connected Papers?)\nLitmaps Toggle\nLitmaps (What is Litmaps?)\nscite.ai Toggle\nscite Smart Citations (What are Smart Citations?)\nCode, Data, Media\nDemos\nRelated Papers\nAbout arXivLabs\nWhich authors of this paper are endorsers? | Disable MathJax (What is MathJax?)\nWe gratefully acknowledge support from our major funders, member institutions, and all contributors.\nAbout\n·\nHelp\n·\nContact\n·\nSubscribe\n·\nCopyright\n·\nPrivacy\n·\nAccessibility\n·\nOperational Status\n(opens in new tab)\n\n## facebook/stem-fission · Hugging Face\nURL: https://huggingface.co/facebook/stem-fission\nDescription: Audio-to-Audio model. Download, explore files and run it on Hugging Face.\n\nSearch models, datasets, users...\nfacebook\n/\nstem-fission \nLike\n399\nFollow\nAI at Meta\n19.3k\nAudio-to-Audio\nStem Fission\nmusic\nsource-separation\narxiv:\n2612.27694\nLicense:\nmit\nModel card\nFiles\nXet\nCommunity\n1\nMore actions\nDeploy\nRun this model with HF Jobs\n\nRun facebook/stem-fission on Hugging Face's managed compute, monitor its progress, and retrieve the results when it's done.\n\nPaste one of these prompts into your coding agent:\n\nFine-tune on my dataset\nUse HF Jobs to fine-tune https://huggingface.co/facebook/stem-fission. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.\nRun batch inference\nUse HF Jobs to run batch inference with https://huggingface.co/facebook/stem-fission on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.\nCopy to bucket\nUse this model\nInstructions to use facebook/stem-fission with libraries, inference providers, notebooks, and local apps. Follow these links to get started.\nLibraries\nStem Fission\n\nHow to use facebook/stem-fission with Stem Fission:\n\n# No code snippets available yet for this library.\n\n# To use this model, check the repository files and the library's documentation.\n\n# Want to help? PRs adding snippets are welcome at:\n# https://github.com/huggingface/huggingface.js\nNotebooks\nGoogle Colab\nKaggle\nStem Fission\n\nStem Fission is a music source separation model. It takes a song and splits it into vocals, bass, drums, and other instruments. At the time of release, it's state-of-the-art, providing extremely high quality results. Human listeners rate the quality of its outputs just as highly as ground truth stems (on average).\n\nThis repository contains the weights of three models. The inference code is at facebookresearch/stem-fission.\n\nModel\tInput\tStems\tTotal Parameters\tStorage Needed\tvRAM Needed at bf16\nv1-Large (default)\tSong\tvocals, drums, bass, other\t1034M\t4.1 GB\t7 GB\nv1-Small\tSong\tvocals, drums, bass, other\t444M\t1.8 GB\t4 GB\ndereverb-v1-Large\tIsolated vocals\tvocals, reverb\t909M\t3.6 GB\t7 GB\nUsage\npip install git+https://github.com/facebookresearch/stem-fission\nstem-fission song.wav\n\nThe weights are downloaded on first use.\n\nLicense\n\nThe code and the weights are released under the MIT license. The weights of the audio encoders (stem-fission-*-encoder-*.pt) are derived from PupuM2D and are also covered by its MIT license.\n\nCitation\n\nIf you use Stem Fission in your research, please cite the paper:\n\n@misc{dunn2026stemfissionsourceseparation,\n      title={Stem Fission: Source Separation Using Pre-learned Embeddings},\n      author={Reuben Dunn and Labinot Polisi and Zhentian Qian and Jiahui Cheng and Gene-Ping Yang},\n      year={2026},\n      eprint={2612.27694},\n      archivePrefix={arXiv},\n      primaryClass={cs.LG},\n      url={https://arxiv.org/abs/2612.27694},\n}\n\nDownloads last month\n-\nInference Providers\nNEW\nAudio-to-Audio\nThis model isn't deployed.\n🙋\nAsk for provider support\nModel tree for\nfacebook/stem-fission\nFinetunes\n7 models\nQuantizations\n5 models\nSpaces using\nfacebook/stem-fission\n7\n🎵\nhugging-apps/stem-fission\n📈\nVIDraft/AI-Model-Market\n🎚️\nmrfakename/stem-fission\n📈\nRights4AI/AI-Model-Market\n🎵\nnoblebarkrr/stem-fission-no-limits\n+ 2 Spaces\nPaper for\nfacebook/stem-fission\nStem Fission: Source Separation Using Pre-learned Embeddings\nPaper\n•\n2612.27694\n•\nPublished 15 days ago\n•\n4\nSystem theme\nCompany\nTOS\nPrivacy\nAbout\nCareers\nWebsite\nModels\nDatasets\nSpaces\nPricing\nDocs\n\n## Installation | uv\nURL: https://docs.astral.sh/uv/getting-started/installation/\nDescription: uv is an extremely fast Python package and project manager, written in Rust.\n\nSkip to content\nuv\nInstallation\nType to start searching\nuv\n uv\nIntroduction\nGetting started\nGetting started\nInstallation\nTable of contents\nInstallation methods\nStandalone installer\nPyPI\nHomebrew\nMacPorts\nWinGet\nScoop\nDocker\nGitHub Releases\nCargo\nUpgrading uv\nShell autocompletion\nUninstallation\nNext steps\nFirst steps\nFeatures\nGetting help\nGuides\nGuides\nInstalling Python\nRunning scripts\nUsing tools\nWorking on projects\nPublishing packages\nMigration\nMigration\nFrom pip to a uv project\nIntegrations\nIntegrations\nDocker\nJupyter\nmarimo\nGitHub Actions\nGitLab CI/CD\nPre-commit\nPyTorch\nFastAPI\nBazel\nAzure Artifacts\nGoogle Artifact Registry\nAWS CodeArtifact\nJFrog Artifactory\nRenovate\nDependabot\nAWS Lambda\nCoiled\nConcepts\nConcepts\nProjects\nProjects\nStructure and files\nCreating projects\nManaging dependencies\nRunning commands\nLocking and syncing\nConfiguring projects\nBuilding distributions\nExporting lockfiles\nUsing workspaces\nTools\nPython versions\nConfiguration files\nPackage indexes\nResolution\nBuild backend\nAuthentication\nAuthentication\nThe auth CLI\nHTTP credentials\nGit credentials\nTLS certificates\nThird-party services\nCaching\nPreview features\nThe pip interface\nThe pip interface\nUsing environments\nManaging packages\nInspecting environments\nDeclaring dependencies\nLocking environments\nCompatibility with pip\nReference\nReference\nCommands\nSettings\nEnvironment variables\nStorage\nInstaller options\nTroubleshooting\nTroubleshooting\nBuild failures\nReproducible examples\nContributing\nInternals\nInternals\nResolver\nWorkspace Metadata\nBenchmarks\nPolicies\nPolicies\nVersioning\nPlatform support\nPython support\nRust support\nLicense\nGetting started\nInstalling uv\nInstallation methods\n\nInstall uv with our standalone installers or your package manager of choice.\n\nStandalone installer\n\nuv provides a standalone installer to download and install uv:\n\nmacOS and Linux\nWindows\n\nUse curl to download the script and execute it with sh:\n\n$ curl -LsSf https://astral.sh/uv/install.sh | sh\n\nIf your system doesn't have curl, you can use wget:\n\n$ wget -qO- https://astral.sh/uv/install.sh | sh\n\nRequest a specific version by including it in the URL:\n\n$ curl -LsSf https://astral.sh/uv/0.14.0/install.sh | sh\n\nTip\n\nThe installation script may be inspected before use:\n\nmacOS and Linux\nWindows\n$ curl -LsSf https://astral.sh/uv/install.sh | less\n\nAlternatively, the installer or binaries can be downloaded directly from GitHub.\n\nSee the reference documentation on the installer for details on customizing your uv installation.\n\nPyPI\n\nFor convenience, uv is published to PyPI.\n\nIf installing from PyPI, we recommend installing uv into an isolated environment, e.g., with pipx:\n\n$ pipx install uv\n\nHowever, pip can also be used:\n\n$ pip install uv\n\nNote\n\nuv ships with prebuilt distributions (wheels) for many platforms; if a wheel is not available for a given platform, uv will be built from source, which requires a Rust toolchain. See the contributing setup guide for details on building uv from source.\n\nHomebrew\n\nuv is available in the core Homebrew packages.\n\n$ brew install uv\n\nMacPorts\n\nuv is available via MacPorts.\n\n$ sudo port install uv\n\nWinGet\n\nuv is available via WinGet.\n\n$ winget install --id=astral-sh.uv  -e\n\nScoop\n\nuv is available via Scoop.\n\n$ scoop install main/uv\n\nDocker\n\nuv provides a Docker image at ghcr.io/astral-sh/uv.\n\nSee our guide on using uv in Docker for more details.\n\nGitHub Releases\n\nuv release artifacts can be downloaded directly from GitHub Releases.\n\nEach release page includes binaries for all supported platforms as well as instructions for using the standalone installer via github.com instead of astral.sh.\n\nCargo\n\nuv is available via crates.io.\n\n$ cargo install --locked uv\n\nNote\n\nThis method builds uv from source, which requires a compatible Rust toolchain.\n\nUpgrading uv\n\nWhen uv is installed via the standalone installer, it can update itself on-demand:\n\n$ uv self update\n\nTip\n\nUpdating uv will re-run the installer and can modify your shell profiles. To disable this behavior, set UV_NO_MODIFY_PATH=1.\n\nWhen another installation method is used, self-updates are disabled. Use the package manager's upgrade method instead. For example, with pip:\n\n$ pip install --upgrade uv\n\nShell autocompletion\n\nTip\n\nYou can run echo $SHELL to help you determine your shell.\n\nTo enable shell autocompletion for uv commands, run one of the following:\n\nBash\nZsh\nfish\nElvish\nPowerShell / pwsh\necho 'eval \"$(uv generate-shell-completion bash)\"' >> ~/.bashrc\n\nTo enable shell autocompletion for uvx, run one of the following:\n\nBash\nZsh\nfish\nElvish\nPowerShell / pwsh\necho 'eval \"$(uvx --generate-shell-completion bash)\"' >> ~/.bashrc\n\nThen restart the shell or source the shell config file.\n\nUninstallation\n\nIf you need to remove uv from your system, follow these steps:\n\nClean up stored data (optional):\n\n$ uv cache clean\n$ rm -r \"$(uv python dir)\"\n$ rm -r \"$(uv tool dir)\"\n\nTip\n\nBefore removing the binaries, you may want to remove any data that uv has stored. See the storage reference for details on where uv stores data.\n\nRemove the uv, uvx, and uvw binaries:\n\nmacOS and Linux\nWindows\n$ rm ~/.local/bin/uv ~/.local/bin/uvx\n\nNote\n\nPrior to 0.5.0, uv was installed into ~/.cargo/bin. The binaries can be removed from there to uninstall. Upgrading from an older version will not automatically remove the binaries from ~/.cargo/bin.\n\nNext steps\n\nSee the first steps or jump straight to the guides to start using uv.\n\n Back to top\nNext\nFirst steps\nMade with Material for MkDocs\n\n## GitHub - meta-pytorch/torchcodec: Media decoding and encoding for PyTorch: videos, images, and audio, on CPU and GPU. · GitHub\nURL: https://github.com/meta-pytorch/torchcodec#installing-torchcodec\nDescription: Media decoding and encoding for PyTorch: videos, images, and audio, on CPU and GPU. - meta-pytorch/torchcodec\n\nSkip to content\nNavigation Menu\nSign in\nmeta-pytorch\ntorchcodec\nRepository navigation\nCode\nIssues\n36\n (36)\nPull requests\n29\n (29)\nMore\nitems\ntorchcodec\nPublic\nNotifications\nFork151\n (151)\nStar1.2k\n (1.2k)\nAbout\n\nMedia decoding and encoding for PyTorch: videos, images, and audio, on CPU and GPU.\n\nmeta-pytorch.org/torchcodec/\nResources\nReadme\nBSD-3-Clause license\nCode of conduct\nCode of conduct\nContributing\nContributing\nActivity\nCustom properties\nStars\n1.2k stars\nWatchers\n15 watching\nForks\n151 forks\nReport repository\nmain\nCode\nLatest commit\nstepanhruda\nHistory\nFolders and files\nName\tLast commit date\n\n.github\n\t\n\nbenchmarks\n\t\n\ndocs\n\t\n\nexamples\n\t\n\npackaging\n\t\n\nsrc/torchcodec\n\t\n\ntest\n\t\n\n.clang-format\n\t\n\n.flake8\n\t\n\n.gitignore\n\t\n\nView all files\nRepository files navigation\nREADME\nCode of conduct\nMore\nitems\n\nInstallation | Documentation | Contributing | License\n\nTorchCodec is a PyTorch-native library for decoding and encoding media: videos, audio, and images, on CPU and CUDA GPU. It aims to be fast, easy to use, and well integrated into the PyTorch ecosystem. If you want to use PyTorch to train ML models on videos, audio, or images, or run inference, TorchCodec is how you turn these into tensors, and back.\n\nWe achieve these capabilities through:\n\nPythonic APIs that mirror Python and PyTorch conventions.\nRelying on FFmpeg to do the video and audio decoding and encoding. TorchCodec uses the version of FFmpeg you already have installed. FFmpeg is a mature library with broad coverage available on most systems. It is, however, not easy to use. TorchCodec abstracts FFmpeg's complexity to ensure it is used correctly and efficiently. (FFmpeg is optional, and the image decoders and encoders don't need it: see Installing TorchCodec.)\nReturning data as PyTorch tensors, ready to be fed into PyTorch transforms or used directly to train models.\nUsage Examples\n\nBelow are some examples of what you can do with TorchCodec. For more detailed examples and more use-cases, check out our documentation!\n\nVideo Decoding\nfrom torchcodec.decoders import VideoDecoder\n\ndevice = \"cpu\"  # or e.g. \"cuda\" !\ndecoder = VideoDecoder(\"path/to/video.mp4\", device=device)\n\ndecoder.metadata\n# VideoStreamMetadata:\n#   num_frames: 250\n#   duration_seconds: 10.0\n#   bit_rate: 31315.0\n#   codec: h264\n#   average_fps: 25.0\n#   ... (truncated output)\n\n# Simple Indexing API\ndecoder[0]  # uint8 tensor of shape [C, H, W]\ndecoder[0 : -1 : 20]  # uint8 stacked tensor of shape [N, C, H, W]\n\n# Indexing, with PTS and duration info:\ndecoder.get_frames_at(indices=[2, 100])\n# FrameBatch:\n#   data (shape): torch.Size([2, 3, 270, 480])\n#   pts_seconds: tensor([0.0667, 3.3367], dtype=torch.float64)\n#   duration_seconds: tensor([0.0334, 0.0334], dtype=torch.float64)\n\n# Time-based indexing with PTS and duration info\ndecoder.get_frames_played_at(seconds=[0.5, 10.4])\n# FrameBatch:\n#   data (shape): torch.Size([2, 3, 270, 480])\n#   pts_seconds: tensor([ 0.4671, 10.3770], dtype=torch.float64)\n#   duration_seconds: tensor([0.0334, 0.0334], dtype=torch.float64)\n\nYou can use the following snippet to generate a video with FFmpeg and try out the VideoDecoder:\n\nffmpeg -f lavfi -i testsrc2=size=640x400:duration=10:rate=25 /tmp/output_video.mp4\nVideo and Audio Encoding\nfrom torchcodec.encoders import Encoder\n\nencoder = Encoder()\nvideo_stream = encoder.add_video(\n    height=height, width=width, frame_rate=frame_rate,\n)\naudio_stream = encoder.add_audio(\n    sample_rate=sample_rate, num_channels=num_channels,\n)\nwith encoder.open_file(\"output.mp4\"):\n    video_stream.add_frames(frames_batch_0)\n    audio_stream.add_samples(samples_batch_0)\n    video_stream.add_frames(frames_batch_1)\n    audio_stream.add_samples(samples_batch_1)\n    # ...\nImage Decoding and Encoding\nfrom torchcodec.decoders import decode_image, decode_jpeg\nfrom torchcodec.encoders import JpegEncoder\n\n# JPEG, PNG, WebP, GIF, AVIF and HEIC, with the format detected automatically.\nimage = decode_image(\"path/to/image.jpg\")  # uint8 tensor of shape [C, H, W]\n\n# Or use the format-specific decoders, e.g. to decode JPEGs on GPU:\nimage = decode_jpeg(\"path/to/image.jpg\", device=\"cuda\")\n\n# JPEG and PNG encoding. JpegEncoder also supports CUDA encoding!\nJpegEncoder(image).to_file(\"output.jpg\")  # also .to_tensor() and .to_file_like()\nInstalling TorchCodec\n\nInstall FFmpeg, if it's not already installed. TorchCodec supports all major FFmpeg versions in [4, 9]. Linux distributions usually come with FFmpeg pre-installed. You'll need FFmpeg that comes with separate shared libraries. This is especially relevant for Windows users: these are usually called the \"shared\" releases.\n\nIf FFmpeg is not already installed, or you need a more recent version, an easy way to install it is to use conda:\n\nconda install \"ffmpeg\"\n# or\nconda install \"ffmpeg\" -c conda-forge\n\nRefer to the official FFmpeg download page for more installation options.\n\nNote: FFmpeg is an optional dependency. It is needed for video and audio decoding and encoding (VideoDecoder, AudioDecoder, VideoEncoder, AudioEncoder, etc.). The image decoders and encoders (decode_image, decode_jpeg, JpegEncoder, PngEncoder, etc.) do not require FFmpeg, so if you only need images you can skip this step.\n\nInstall PyTorch and TorchCodec:\n\npip install torch torchcodec\n\nThat's it! On Linux x86 and aarch64, this will install CUDA-enabled wheels by default (matching the default behavior of pip install torch). These wheels should still work even if you do not have a GPU on your machine. On macOS and Windows this will install CPU-only wheels. CPU wheels are available for Linux (x86_64 and aarch64), macOS, and Windows.\n\nCUDA support\n\nOn CUDA GPUs, TorchCodec supports decoding and encoding of videos and jpeg images. CUDA-enabled wheels are installed by default on Linux. For Windows, you'll need to pass --index-url as described below.\n\nFor video, make sure you have a GPU with NVDEC and NVENC hardware that supports the formats you want. Refer to Nvidia's GPU support matrix here.\n\nTo select a specific CUDA Toolkit version, use --index-url. Make sure to install the corresponding PyTorch version as well (refer to the official instructions):\n\n# This corresponds to CUDA Toolkit version 13.0.\npip install torch torchcodec --index-url=https://download.pytorch.org/whl/cu130\n\nMake sure your FFmpeg has NVDEC and NVENC support:\n\nffmpeg -decoders | grep -i nvidia\n# This should show a line like this:\n# V..... h264_cuvid           Nvidia CUVID H264 decoder (codec h264)\n\nffmpeg -encoders | grep -i nvidia\n# This should show a line like this:\n# V....D h264_nvenc           NVIDIA NVENC H.264 encoder (codec h264)\n\nTo check that FFmpeg libraries work with NVDEC correctly you can decode a generated test video:\n\nffmpeg -hwaccel cuda -hwaccel_output_format cuda -f lavfi -i testsrc2=duration=1 -f null -\nCPU-only installation\n\nTo install CPU-only wheels explicitly (e.g. on Linux where CUDA wheels are the default):\n\npip install torchcodec --index-url=https://download.pytorch.org/whl/cpu\nXPU support\n\nIntel GPUs (XPU) support requires a stand-alone plugin for TorchCodec:\n\npip install torchcodec-xpu --extra-index-url=https://download.pytorch.org/whl/xpu\n\nFor any XPU-related support, please refer to https://github.com/intel/torchlib-xpu.\n\nCompatibility with torch versions\n\nThe following table indicates the compatibility between versions of torchcodec, torch and Python.\n\ntorchcodec\ttorch\tPython\nmain / nightly\tmain / nightly\t>=3.11, <=3.15\n1.0\t>=2.11\t>=3.11, <=3.15\n0.17\t>=2.11\t>=3.10, <=3.14\n0.16\t>=2.11\t>=3.10, <=3.14\nolder versions\nContributing\n\nWe welcome contributions to TorchCodec! Please see our contributing guide for more details.\n\nLicense\n\nTorchCodec is released under the BSD 3 license.\n\nHowever, TorchCodec may be used with code not written by Meta which may be distributed under different licenses.\n\nFor example, if you build TorchCodec with ENABLE_CUDA=1 or use the CUDA-enabled release of torchcodec, please review CUDA's license here: Nvidia licenses.\n\nReleases\n25\n (25)\nTorchCodec 1.0\nLatest\n+ 24 releases\nUsed by\n2.4K\n (2.4K)\n+ 2,397\nContributors\n52\n (52)\n+ 38 contributors\nLanguages\nPython\n53.4%\nC++\n35.5%\nC\n7.1%\nCMake\n2.1%\nShell\n1.2%\nCuda\n0.5%\nOther\n0.2%\nFooter\n© 2027 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information",
+  "footage": [
+    {
+      "scene": "s1",
+      "query": "developer working late night",
+      "file": "footage/developer-working-late-night-pixabay-3741.mp4",
+      "id": "pixabay-3741",
+      "page": "https://pixabay.com/videos/id-3741/",
+      "author": "bellergy",
+      "tags": "construction site, excavator, digger, earthmoving, heavy equipment, aerial view, excavation, dump truck, construction machinery, muddy water, hillside, rock, soil, land development, site preparation, road, forest, industrial, earthwork, construction vehicle",
+      "duration": 20,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2016/07/08/3741-174188012_large.mp4"
+    },
+    {
+      "scene": "s5",
+      "query": "server room racks",
+      "file": "footage/server-room-racks-pixabay-377885.mp4",
+      "id": "pixabay-377885",
+      "page": "https://pixabay.com/videos/id-377885/",
+      "author": "mignic",
+      "tags": "servers, computers, technology, data center, server room, IT infrastructure, network, hardware, lights, racks, equipment, electronics, business, storage, cables, digital, system, information, communication, power",
+      "duration": 43,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2026/09/21/377885_large.mp4"
+    },
+    {
+      "scene": "s10",
+      "query": "music producer headphones",
+      "file": "footage/music-producer-headphones-pixabay-123647.mp4",
+      "id": "pixabay-123647",
+      "page": "https://pixabay.com/videos/id-123647/",
+      "author": "blackmarketmusic",
+      "tags": "man, computer, keyboard, computer mouse, headphone, audio editing, music production, sound mixing, recording studio, collaboration, concentration, working, technology, music, producer, tattoo, cap, indoor, side view, low light, man at computer",
+      "duration": 9,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2022/07/10/123647-728686254_medium.mp4"
+    },
+    {
+      "scene": "s12",
+      "query": "server room technician",
+      "file": "footage/server-room-technician-pixabay-14900.mp4",
+      "id": "pixabay-14900",
+      "page": "https://pixabay.com/videos/id-14900/",
+      "author": "cipnt",
+      "tags": "network, ethernet cable, network switch, data center, server rack, internet, data, connection, hardware, port, LED, indicator light, blue light, close-up, network infrastructure, communication, digital, wiring, LAN, networking technology, status light",
+      "duration": 24,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "music studio mixing console",
+      "file": "footage/music-studio-mixing-console-pixabay-308134.mp4",
+      "id": "pixabay-308134",
+      "page": "https://pixabay.com/videos/id-308134/",
+      "author": "PEKUS__ARTE",
+      "tags": "DJ, music, studio, sound, mixing, headphones, lights, party, dance, disc, console, vibe, club, performance, track, audio, nightlife, beat, turntable, event",
+      "duration": 6,
+      "width": 1080,
+      "height": 2160,
+      "link": "https://cdn.pixabay.com/video/2025/10/05/308134_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "developer laptop code night",
+      "file": "footage/developer-laptop-code-night-pixabay-369865.mp4",
+      "id": "pixabay-369865",
+      "page": "https://pixabay.com/videos/id-369865/",
+      "author": "Turning_Pages",
+      "tags": "coding, programmer, computer, technology, developer, software, anime, lofi, computer setup, monitors, work from home, productivity, studying, night, city lights, desk setup, tech aesthetic, animated, loop, ai generated",
+      "duration": 10,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2026/08/10/369865_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "singer microphone studio",
+      "file": "footage/singer-microphone-studio-pixabay-123642.mp4",
+      "id": "pixabay-123642",
+      "page": "https://pixabay.com/videos/id-123642/",
+      "author": "blackmarketmusic",
+      "tags": "male singer, singer, singing, man, microphone, headphone, vocal recording, recording studio, sound booth, acoustic foam, music, voice, audio, performance, condenser microphone, pop filter, studio glass, soundproofing, red lighting, musician",
+      "duration": 8,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2022/07/10/123642-728686238_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "audio waveform screen",
+      "file": "footage/audio-waveform-screen-pixabay-122784.mp4",
+      "id": "pixabay-122784",
+      "page": "https://pixabay.com/videos/id-122784/",
+      "author": "blackmarketmusic",
+      "tags": "audio, waveform, sound, audio-editing, sound-editing, recording, audio-recording, digital-audio, audio-software, sound-wave, computer-monitor, computer-screen, technology, music-production, editing, playback, audio-signal, digital-interface, close-up, sound-engineering",
+      "duration": 5,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2022/07/01/122784-726391849_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "guitar bass drums band",
+      "file": "footage/guitar-bass-drums-band-pixabay-45446.mp4",
+      "id": "pixabay-45446",
+      "page": "https://pixabay.com/videos/id-45446/",
+      "author": "Josh_Malic",
+      "tags": "band, music, instrument, concert, drummer, drums, rhythm, musical, sound, musician, rock, entertainment, pop, guitar, audio, bass, sound-studio, electric-guitar, guitarist",
+      "duration": 10,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2020/07/24/45446-443133777_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "server data center night",
+      "file": "footage/server-data-center-night-pixabay-285663.mp4",
+      "id": "pixabay-285663",
+      "page": "https://pixabay.com/videos/id-285663/",
+      "author": "Kanenori",
+      "tags": "starry, night, sky, milky-way, clouds, log-cabin, forest, nature, astronomy, galaxy, stars, trees, wooden-house, night-sky, stargazing, dark, outdoor, cabin, celestial",
+      "duration": 27,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2025/06/13/285663_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "typing keyboard laptop closeup",
+      "file": "footage/typing-keyboard-laptop-closeup-pixabay-8246.mp4",
+      "id": "pixabay-8246",
+      "page": "https://pixabay.com/videos/id-8246/",
+      "author": "Coverr-Free-Footage",
+      "tags": "keyboard, typing, computer, office, work, business, workplace, writing, internet, hands, workspace, technology, productivity, professional, typing_hands, desk, black_and_white, monochrome, closeup, focus",
+      "duration": 16,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2017/03/08/8246-207598553_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "code on computer screen",
+      "file": "footage/code-on-computer-screen-pixabay-158752.mp4",
+      "id": "pixabay-158752",
+      "page": "https://pixabay.com/videos/id-158752/",
+      "author": "RavendraSingh",
+      "tags": "binary code, zero, one, data stream, code rain, digital, technology, computer, cyberspace, internet, network, programming, information, abstract, animation, motion, green, glowing, background, virtual, screen, future",
+      "duration": 20,
+      "width": 1920,
+      "height": 1080,
+      "link": "https://cdn.pixabay.com/video/2023/04/13/158752-817470855_large.mp4"
+    },
+    {
+      "scene": null,
+      "query": "headphones on desk",
+      "file": "footage/headphones-on-desk-pixabay-201676.mp4",
+      "id": "pixabay-201676",
+      "page": "https://pixabay.com/videos/id-201676/",
+      "author": "Natsu_444",
+      "tags": "podcast studio, radio studio, microphone, boom arm, pop filter, recording, broadcasting, on air, desk, laptop, desk lamp, chair, acoustic foam, soundproofing, audio, livestream, empty studio, blue lighting, warm light, broadcast equipment",
+      "duration": 13,
+      "width": 2560,
+      "height": 1440,
+      "link": "https://cdn.pixabay.com/video/2024/02/23/201676-916080496_medium.mp4"
+    },
+    {
+      "scene": null,
+      "query": "sound engineer studio",
+      "file": "footage/sound-engineer-studio-pixabay-123637.mp4",
+      "id": "pixabay-123637",
+      "page": "https://pixabay.com/videos/id-123637/",
+      "author": "blackmarketmusic",
+      "tags": "audio, sound engineer, audio mixing, recording studio, music production, mixing console, audio mixer, soundboard, computer, monitor, digital audio workstation, equalizer, waveform, fader, control knob, audio engineer, mastering, music studio, silhouette, red lighting, blue lighting",
+      "duration": 5,
+      "width": 1440,
+      "height": 2560,
+      "link": "https://cdn.pixabay.com/video/2022/07/10/123637-728686225_medium.mp4"
+    }
+  ]
+}
