@@ -1557,5 +1557,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 6
+  },
+  {
+    "slug": "quen-master-password-vaultwarden",
+    "topic": "Tự host Vaultwarden rồi quên master password",
+    "format": "meme",
+    "date": "2027-01-02",
+    "direction": "meme-skit",
+    "pacing": "Chapters: a title card before each section, then quick shots inside it.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 4
   }
 ]

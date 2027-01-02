@@ -1,0 +1,126 @@
+{
+  "slug": "quen-master-password-vaultwarden",
+  "format": "meme",
+  "topic": "Tự host Vaultwarden rồi quên master password",
+  "title": "Tự host Vaultwarden xong quên master password thì sao?",
+  "caption": "Dựng Vaultwarden để thoát Chrome, xong quên master password. Ai từng bị khóa mình ngoài server chưa?",
+  "hashtags": [
+    "#selfhost",
+    "#vaultwarden",
+    "#vps",
+    "#devviet",
+    "#congnghe"
+  ],
+  "musicPrompt": "Bouncy meme track, playful ukulele and claps, rising comedic tension, sudden sad violin drop, snappy outro, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "bouncy",
+        "playful ukulele",
+        "claps",
+        "upbeat meme"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "light drums",
+        "confident",
+        "sneaky"
+      ]
+    },
+    {
+      "name": "Drop",
+      "from": "s4",
+      "styles": [
+        "panic strings",
+        "fast percussion",
+        "dramatic",
+        "chaotic"
+      ]
+    },
+    {
+      "name": "Punchline",
+      "from": "s6",
+      "styles": [
+        "sad violin",
+        "deadpan",
+        "short pause",
+        "comedic"
+      ]
+    }
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "",
+      "headline": "Dev dựng Vaultwarden trên VPS để bỏ hẳn mật khẩu trong Chrome",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat typing laptop",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s2",
+      "text": "",
+      "headline": "Cài xong, import hơn 300 mật khẩu, bật 2FA, tự thấy mình ngầu",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat vibing",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s3",
+      "text": "",
+      "headline": "Sáng hôm sau mở app, nó hỏi master password",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "shocked cat",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s4",
+      "text": "",
+      "headline": "Não đặc. Từ khoá gợi ý... hình như nằm trong email công ty cũ",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat panic",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s5",
+      "text": "",
+      "headline": "Bot Discord, VPS, domain, ngân hàng — tất cả nằm trong đó",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat crying",
+      "place": "bedroom at night computer"
+    },
+    {
+      "id": "s6",
+      "text": "",
+      "headline": "May quá, vẫn còn file Excel matkhau_cuoi_cung_final_v2.xlsx",
+      "lines": [],
+      "commands": [],
+      "repos": [],
+      "footage": "",
+      "reaction": "cat facepalm",
+      "place": "bedroom at night computer"
+    }
+  ]
+}
