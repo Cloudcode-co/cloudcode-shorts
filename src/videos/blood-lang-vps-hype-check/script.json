@@ -1,0 +1,265 @@
+{
+  "slug": "blood-lang-vps-hype-check",
+  "format": "explainer",
+  "topic": "Trải nghiệm Blood trên VPS Linux: ngôn ngữ lập trình mới \"stupidly fast\", cài trên Linux và so sánh trực tiếp với Rust, C và Zig",
+  "title": "Blood nhanh gấp 2,37× ripgrep, có đáng tin?",
+  "caption": "Blood: 2,37× ripgrep, WASM nhỏ hơn Rust 25–27%, nhưng vẫn pre-alpha. Cài lên VPS Linux thử, đừng đưa lên production.",
+  "hashtags": [
+    "#bloodlang",
+    "#linuxvps",
+    "#ngonngulaptrinh",
+    "#congnghe",
+    "#devviet"
+  ],
+  "musicPrompt": "Upbeat modern tech-explainer instrumental, tight percussive pulse, clean synth bass, light Asian pentatonic plucks, energetic but not overwhelming, builds in layers, tight transitions, no vocals",
+  "musicSections": [
+    {
+      "name": "Hook",
+      "from": "s1",
+      "styles": [
+        "punchy",
+        "curious",
+        "sparse",
+        "clean synth pluck"
+      ]
+    },
+    {
+      "name": "Build",
+      "from": "s2",
+      "styles": [
+        "rising tension",
+        "steady beat",
+        "tech explainer",
+        "driving bass"
+      ]
+    },
+    {
+      "name": "Install",
+      "from": "s7",
+      "styles": [
+        "focused",
+        "clicky percussion",
+        "momentum",
+        "bright arps"
+      ]
+    },
+    {
+      "name": "Reality check",
+      "from": "s10",
+      "styles": [
+        "darker",
+        "low tom hits",
+        "wary",
+        "held tension"
+      ]
+    },
+    {
+      "name": "Outro",
+      "from": "s13",
+      "styles": [
+        "lighter",
+        "resolved",
+        "clean ending",
+        "warm synth"
+      ]
+    }
+  ],
+  "sources": [
+    "https://github.com/anomalyco/blood",
+    "https://github.com/ruby/ruby",
+    "https://github.com/ratfactor/ziglings",
+    "https://github.com/crystal-lang/crystal",
+    "https://github.com/vinixorg/vinix",
+    "https://blood-lang.org/",
+    "https://blood-lang.org/install.sh",
+    "https://github.com/anomalyco/blood/issues"
+  ],
+  "voiceId": "aN7cv9yXNrfIR87bDmyD",
+  "modelId": "eleven_v3",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "[curious] Nhanh gấp 2,37 lần ripgrep, mà vẫn đang pre-alpha.",
+      "headline": "2,37× ripgrep, vẫn pre-alpha",
+      "lines": [
+        "Blood: nhanh gấp 2,37× ripgrep",
+        "Trạng thái: pre-alpha"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s2",
+      "text": "[casually] Blood là ngôn ngữ đa dụng, biên dịch ra native code và WebAssembly. Tức là một repo, hai đích.",
+      "headline": "Native code + WebAssembly",
+      "lines": [
+        "Ngôn ngữ đa dụng",
+        "Biên dịch ra native code và WebAssembly",
+        "Repo: anomalyco/blood"
+      ],
+      "commands": [],
+      "repos": [
+        "anomalyco/blood"
+      ],
+      "footage": ""
+    },
+    {
+      "id": "s3",
+      "text": "[impressed] Trong chính codebase 3,6 triệu dòng của nó, sửa một dòng hàm compiler, blood check mất khoảng 0,2 giây.",
+      "headline": "0,2 giây cho 3,6 triệu dòng",
+      "lines": [
+        "blood check tái dùng kết quả cũ",
+        "Codebase: 3,6 triệu dòng",
+        "Sửa 1 dòng → khoảng 0,2 giây"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "developer coding at night"
+    },
+    {
+      "id": "s4",
+      "text": "[thoughtful] Thường thì Rust bắt ghi lifetime annotation. Còn Blood thì không: compiler vẫn kiểm tra ownership lúc compile, không GC, không lifetime parameter.",
+      "headline": "Không cần lifetime annotation",
+      "lines": [
+        "Rust: cần lifetime annotation",
+        "Blood: check ownership lúc compile",
+        "Không GC, không lifetime parameter"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s5",
+      "text": "[impressed] Còn WebAssembly? Module benchmark của Blood nhỏ hơn bản Rust 25 đến 27% sau khi gzip.",
+      "headline": "WASM nhỏ hơn Rust 25–27%",
+      "lines": [
+        "Module benchmark WebAssembly",
+        "Sau gzip",
+        "25–27% nhỏ hơn bản Rust"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s6",
+      "text": "[curious] Nhưng Linux x86-64 cần glibc 2.27+, Clang 16+, CPU Intel Haswell hoặc AMD Zen trở lên. Máy cũ hơn thì đặt BLOOD_CPU=generic.",
+      "headline": "Yêu cầu phần cứng Linux",
+      "lines": [
+        "Linux x86-64: glibc 2.27+, Clang 16+",
+        "CPU: Intel Haswell / AMD Zen trở lên",
+        "arm64: Clang 18+, Graviton2 / Pi 5",
+        "Máy cũ: BLOOD_CPU=generic"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": "server room racks blinking lights"
+    },
+    {
+      "id": "s7",
+      "text": "[casually] Cài bằng một dòng curl, thêm PATH, rồi scaffold, test, run.",
+      "headline": "Cài Blood trên VPS Linux",
+      "lines": [
+        "Một dòng curl",
+        "export PATH",
+        "scaffold → test → run"
+      ],
+      "commands": [
+        "curl -fsSL https://blood-lang.org/install.sh | sh",
+        "export PATH=\"$HOME/.blood/bin:$PATH\"",
+        "blood new hello && cd hello",
+        "blood test",
+        "blood run"
+      ],
+      "repos": [],
+      "footage": "hands typing terminal keyboard"
+    },
+    {
+      "id": "s8",
+      "text": "[warmly] Installer kiểm SHA-256 với SHA256SUMS.txt trước khi giải nén, fail-closed. Blood không gửi telemetry, không tự check update, cache nằm ở ~/.cache/blood.",
+      "headline": "Installer kiểm SHA-256 trước khi giải nén",
+      "lines": [
+        "Fail-closed: sai hash là dừng",
+        "Không telemetry, không tự check update",
+        "Cache: ~/.cache/blood",
+        "blood update để lên bản mới"
+      ],
+      "commands": [
+        "blood update"
+      ],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s9",
+      "text": "[thoughtful] Về crypto: crypto.Unaudited và tls.Unaudited chưa audit, chỉ dùng cho test. Muốn thật thì dùng crypto.awslc, tls.awslc, wrapper AWS-LC link thẳng vào binary.",
+      "headline": "Crypto: bản native chưa audit",
+      "lines": [
+        "crypto.Unaudited / tls.Unaudited: chưa audit, chỉ test",
+        "crypto.awslc / tls.awslc: wrapper AWS-LC",
+        "Cần allow_ffi: true trong package.blood"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s10",
+      "text": "[casually] Nhưng issue đang mở: blood check cần gấp 5 lần bộ nhớ khi hàm trong package gọi vòng, Fs chỉ ghi cả file, không stream hay append.",
+      "headline": "Bug đang mở",
+      "lines": [
+        "#15023: blood check cần 5× bộ nhớ khi hàm gọi vòng",
+        "#15149: Fs chỉ ghi cả file",
+        "#15030: sql.pg gửi placeholder sai",
+        "#15126: SIMD đi qua bộ nhớ"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s11",
+      "text": "[curious] Với C và Zig thì nguồn chưa có benchmark nào, chỉ so với Rust: WASM nhỏ hơn 25–27% và 2,37 lần ripgrep.",
+      "headline": "Chưa có benchmark với C và Zig",
+      "lines": [
+        "Nguồn chỉ so với Rust",
+        "WASM nhỏ hơn 25–27% sau gzip",
+        "Regex trên log 50 MB: 2,37× ripgrep"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s12",
+      "text": "[warmly] Nên: Blood là pre-alpha, không hứa tương thích ngược trước 1.0, cũng không nhận PR ngoài. Chơi trên VPS test thì được, đừng đưa lên production.",
+      "headline": "Pre-alpha, không tương thích ngược trước 1.0",
+      "lines": [
+        "Pre-alpha: sẽ thay đổi nhiều",
+        "Không backward compat trước 1.0",
+        "Không nhận PR ngoài"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    },
+    {
+      "id": "s13",
+      "text": "[cheerfully] Lưu video lại để thử sau, follow để xem thêm. Mà nhớ: 2,37 lần ripgrep, mà vẫn pre-alpha.",
+      "headline": "Lưu lại để thử sau",
+      "lines": [
+        "2,37× ripgrep",
+        "pre-alpha"
+      ],
+      "commands": [],
+      "repos": [],
+      "footage": ""
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "scenes": {
+    "s1": {
+      "start": 0,
+      "length": 5.419
+    },
+    "s2": {
+      "start": 5.419,
+      "length": 7.248
+    },
+    "s3": {
+      "start": 12.667,
+      "length": 8.528
+    },
+    "s4": {
+      "start": 21.195,
+      "length": 11.009
+    },
+    "s5": {
+      "start": 32.204,
+      "length": 8.528
+    },
+    "s6": {
+      "start": 40.732,
+      "length": 16.939
+    },
+    "s7": {
+      "start": 57.671,
+      "length": 9.05
+    },
+    "s8": {
+      "start": 66.721,
+      "length": 18.951
+    },
+    "s9": {
+      "start": 85.672,
+      "length": 19.342
+    },
+    "s10": {
+      "start": 105.014,
+      "length": 10.147
+    },
+    "s11": {
+      "start": 115.161,
+      "length": 12.211
+    },
+    "s12": {
+      "start": 127.372,
+      "length": 11.009
+    },
+    "s13": {
+      "start": 138.381,
+      "length": 10.446
+    }
+  },
+  "total": 148.827,
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "length": 5.42,
+      "scenes": [
+        "s1"
+      ]
+    },
+    {
+      "name": "Build",
+      "start": 5.42,
+      "length": 52.25,
+      "scenes": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "name": "Install",
+      "start": 57.67,
+      "length": 47.34,
+      "scenes": [
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "name": "Reality check",
+      "start": 105.01,
+      "length": 33.37,
+      "scenes": [
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "name": "Outro",
+      "start": 138.38,
+      "length": 10.45,
+      "scenes": [
+        "s13"
+      ]
+    }
+  ]
+}

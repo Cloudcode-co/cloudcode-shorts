@@ -1546,5 +1546,16 @@
     "built": "beag",
     "costUsd": 0,
     "reviewIssues": 3
+  },
+  {
+    "slug": "blood-lang-vps-hype-check",
+    "topic": "Trải nghiệm Blood trên VPS Linux: ngôn ngữ lập trình mới \"stupidly fast\", cài trên Linux và so sánh trực tiếp với Rust, C và Zig",
+    "format": "whatif",
+    "date": "2027-01-02",
+    "direction": "what-if-sim",
+    "pacing": "Few long shots: 3–5 shots, each building up in place.",
+    "built": "beag",
+    "costUsd": 0,
+    "reviewIssues": 6
   }
 ]
